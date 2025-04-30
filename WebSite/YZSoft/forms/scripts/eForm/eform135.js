@@ -235,42 +235,65 @@ function excludeDeptChange() {
 
 }
 function applyRed() {
-    debugger;
-    var $tbl = $('#實際的tableID');  // 確定這個是畫面上顯示資料的 table
-    // 取得各假別對應欄位
-    var idx = {};
-    $tbl.find('thead th').each(function (i, th) {
-        var txt = $(th).text().trim();
-        if (txt === '事假時數') idx.ABS01 = i;
-        if (txt === '無薪病假時數') idx.ABS18 = i;
-        if (txt === '防疫照顧假時數') idx.ABS048 = i;
-        if (txt === '一般病假時數') idx.ABS03 = i;
-        if (txt === '半薪產假時數') idx.ABS19 = i;
-        if (txt === '一般產假時數') idx.ABS10 = i;
-        if (txt === '產假(流產)時數') idx.ABS033 = i;
-        if (txt === '婚假時數') idx.ABS09 = i;
-        //if (txt === '喪假時數') idx.ABS11 = i;
-        if (txt === '加班(1.34)	') idx.ABS14 = i;
-    });
-    // 大於等於16
-    ['ABS01', 'ABS18', 'ABS048', 'ABS03'].forEach(function (code) {
-        var c = idx[code]; if (c == null) return;
-        $tbl.find('tbody tr').each(function () {
-            var $td = $(this).find('td').eq(c);
-            var v = parseFloat($td.text()) || 0;
-            if (v >= 16) $td.css('color', 'red');
-        });
-    });
-    // 大於0
-    ['ABS01', 'ABS19', 'ABS10', 'ABS033', 'ABS09', 'ABS14'].forEach(function (code) {
-        var c = idx[code]; if (c == null) return;
-        $tbl.find('tbody tr').each(function () {
-            var $td = $(this).find('td').eq(c);
-            var v = parseFloat($td.text()) || 0;
-            if (v > 0) $td.css('color', 'red');
-        });
+    var ge16 = ['ABS01', 'ABS18', 'ABS048', 'ABS03'];
+    var gt0 = ['ABS01', 'ABS19', 'ABS10', 'ABS033', 'ABS09', 'ABS11'];
+
+    // 1. 先抓所有 id^="lblABS" 底下的 span
+    $("div[id^='lblABS'] span.yz-xform-field-label").each(function () {
+        var $span = $(this);
+        var txt = $span.text().trim();
+        var val = parseFloat(txt) || 0;
+
+        // 2. 往上找到那個真正有 id 的 div[id^='lblABS']
+        var $container = $span.closest("div[id^='lblABS']");    // :contentReference[oaicite:0]{index=0}
+        var id = $container.attr("id");                // e.g. "lblABS19"
+        var code = id.replace(/^lbl/, "");               // 變成 "ABS19"
+
+        // 3. 套規則：ge16 群大於等於16、gt0 群大於0
+        if ((ge16.indexOf(code) >= 0 && val >= 16) ||
+            (gt0.indexOf(code) >= 0 && val > 0)) {
+            $span.css("color", "red");
+        }
     });
 }
+
+//function applyRed() {
+//    debugger;
+//    var $tbl = $('#實際的tableID');  // 確定這個是畫面上顯示資料的 table
+//    // 取得各假別對應欄位
+//    var idx = {};
+//    $tbl.find('thead th').each(function (i, th) {
+//        var txt = $(th).text().trim();
+//        if (txt === '事假時數') idx.ABS01 = i;
+//        if (txt === '無薪病假時數') idx.ABS18 = i;
+//        if (txt === '防疫照顧假時數') idx.ABS048 = i;
+//        if (txt === '一般病假時數') idx.ABS03 = i;
+//        if (txt === '半薪產假時數') idx.ABS19 = i;
+//        if (txt === '一般產假時數') idx.ABS10 = i;
+//        if (txt === '產假(流產)時數') idx.ABS033 = i;
+//        if (txt === '婚假時數') idx.ABS09 = i;
+//        //if (txt === '喪假時數') idx.ABS11 = i;
+//        if (txt === '加班(1.34)	') idx.ABS14 = i;
+//    });
+//    // 大於等於16
+//    ['ABS01', 'ABS18', 'ABS048', 'ABS03'].forEach(function (code) {
+//        var c = idx[code]; if (c == null) return;
+//        $tbl.find('tbody tr').each(function () {
+//            var $td = $(this).find('td').eq(c);
+//            var v = parseFloat($td.text()) || 0;
+//            if (v >= 16) $td.css('color', 'red');
+//        });
+//    });
+//    // 大於0
+//    ['ABS01', 'ABS19', 'ABS10', 'ABS033', 'ABS09', 'ABS14'].forEach(function (code) {
+//        var c = idx[code]; if (c == null) return;
+//        $tbl.find('tbody tr').each(function () {
+//            var $td = $(this).find('td').eq(c);
+//            var v = parseFloat($td.text()) || 0;
+//            if (v > 0) $td.css('color', 'red');
+//        });
+//    });
+//}
 
 function showColumnGroup(group) {
     debugger;
