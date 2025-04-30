@@ -25,7 +25,7 @@
     var bpStation = $("#hidBpStation").val();
     var hfDataTid = $("#hidTaskId").val();
 
-    return false;
+    return true;
 }
 function afterPostDoTransaction(tempData, data) {
     tempData['FormData'].APP_EFORM_COMMON.FormInstID = data.SN;
