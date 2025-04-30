@@ -143,15 +143,19 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624005"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
 
     <script src="../../scripts/eForm/eform135.js?20250416014"></script>
+<%--    <script src="https://unpkg.com/exceljs/dist/exceljs.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>--%>
+
+    <!-- 保留 exceljs + FileSaver -->
+<script src="https://unpkg.com/exceljs/dist/exceljs.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
 
-    
+
 </head>
 <body id="table1">
     <form runat="server">
@@ -504,102 +508,213 @@
             debugger;
 
 
-            document.getElementById('btnExport').addEventListener('click', function (e) {
-                e.preventDefault();
+            //document.getElementById('btnExport').addEventListener('click', function (e) {
+            //    e.preventDefault();
 
-                // 1. 抓到 tableD1
-                var tbl = document.getElementById('tableD1');
-                var coName = document.getElementById('hidCoCodeName').value;
-                var calYM = document.getElementById('hidCalYM').value;
+            //    // 1. 抓到 tableD1
+            //    var tbl = document.getElementById('tableD1');
+            //    var coName = document.getElementById('hidCoCodeName').value;
+            //    var calYM = document.getElementById('hidCalYM').value;
 
-                // 2. 轉成 workbook
-                var sheetName = (coName + '-' + calYM)
-                    .substring(0, 31)
-                    .replace(/[\]\\\/\?\*\[\]]/g, '');
-                //var wb = XLSX.utils.table_to_book(tbl, { sheet: sheetName });
-                var wb = XLSX.utils.table_to_book(tbl, {
-                    sheet: sheetName,
-                    raw: true
-                });
+            //    // 2. 轉成 workbook
+            //    var sheetName = (coName + '-' + calYM)
+            //        .substring(0, 31)
+            //        .replace(/[\]\\\/\?\*\[\]]/g, '');
+            //    //var wb = XLSX.utils.table_to_book(tbl, { sheet: sheetName });
+            //    var wb = XLSX.utils.table_to_book(tbl, {
+            //        sheet: sheetName,
+            //        raw: true
+            //    });
 
-                // 3. 找到剛剛產出的 worksheet
-                var ws = wb.Sheets[sheetName];
-                var range = XLSX.utils.decode_range(ws['!ref']);
+
+            //    // 3. 找到剛剛產出的 worksheet
+            //    var ws = wb.Sheets[sheetName];
+            //    var range = XLSX.utils.decode_range(ws['!ref']);
 
                 
 
-                // 4. 動態偵測標題列「工號」在哪一欄
-                var gonghaoCol = -1;
-                for (var C = range.s.c; C <= range.e.c; ++C) {
-                    var hdr = ws[XLSX.utils.encode_cell({ c: C, r: range.s.r })];
-                    if (hdr && hdr.v && hdr.v.toString().trim() === '工號') {
-                        gonghaoCol = C;
-                        break;
-                    }
-                }
+            //    // 4. 動態偵測標題列「工號」在哪一欄
+            //    var gonghaoCol = -1;
+            //    for (var C = range.s.c; C <= range.e.c; ++C) {
+            //        var hdr = ws[XLSX.utils.encode_cell({ c: C, r: range.s.r })];
+            //        if (hdr && hdr.v && hdr.v.toString().trim() === '工號') {
+            //            gonghaoCol = C;
+            //            break;
+            //        }
+            //    }
 
-                // 5. 如果找到，就把從第2列開始整欄都設成文字型別
-                if (gonghaoCol >= 0) {
-                    // （也可以設定整欄格式讓 Excel 顯示為文字）
-                    ws['!cols'] = ws['!cols'] || [];
-                    ws['!cols'][gonghaoCol] = { z: '@' };
+            //    // 5. 如果找到，就把從第2列開始整欄都設成文字型別
+            //    if (gonghaoCol >= 0) {
+            //        // （也可以設定整欄格式讓 Excel 顯示為文字）
+            //        ws['!cols'] = ws['!cols'] || [];
+            //        ws['!cols'][gonghaoCol] = { z: '@' };
 
-                    // 再把每個儲存格的 type 也設成 string
-                    for (var R = range.s.r + 1; R <= range.e.r; ++R) {
-                        var addr = XLSX.utils.encode_cell({ c: gonghaoCol, r: R });
-                        var cell = ws[addr];
-                        if (cell != null) {
-                            cell.t = 's';
-                            cell.v = cell.v.toString();
-                        }
-                    }
-                }
+            //        // 再把每個儲存格的 type 也設成 string
+            //        for (var R = range.s.r + 1; R <= range.e.r; ++R) {
+            //            var addr = XLSX.utils.encode_cell({ c: gonghaoCol, r: R });
+            //            var cell = ws[addr];
+            //            if (cell != null) {
+            //                cell.t = 's';
+            //                cell.v = cell.v.toString();
+            //            }
+            //        }
+            //    }
 
-                //// 建一個 cols 陣列，如果之前沒有就 new 一個
-                //ws['!cols'] = ws['!cols'] || [];
-                //// 把 B 欄(索引1) 寬度設為 15 個字元寬 (wch = character width)
-                //ws['!cols'][1] = { wch: 15 };
-
-
-                // 一次設定整個 cols 陣列
-                ws['!cols'] = [];
-                for (var C = 0; C <= 47; C++) {
-                    ws['!cols'][C] = { wch: 12 }; // 全欄預設12字元寬
-                }
-                // 然後特別把工號那一欄加寬
-                ws['!cols'][1].wch = 15;
-
-                // 6. 寫檔下載
-                var fileName = ("月請假時數彙總表-" + calYM)
-                    .substring(0, 31)
-                    .replace(/[\]\\\/\?\*\[\]]/g, '');
-                XLSX.writeFile(wb, fileName + '.xlsx');
-            });
+            //    //// 建一個 cols 陣列，如果之前沒有就 new 一個
+            //    //ws['!cols'] = ws['!cols'] || [];
+            //    //// 把 B 欄(索引1) 寬度設為 15 個字元寬 (wch = character width)
+            //    //ws['!cols'][1] = { wch: 15 };
 
 
+            //    // 一次設定整個 cols 陣列
+            //    ws['!cols'] = [];
+            //    for (var C = 0; C <= 47; C++) {
+            //        ws['!cols'][C] = { wch: 12 }; // 全欄預設12字元寬
+            //    }
+            //    // 然後特別把工號那一欄加寬
+            //    ws['!cols'][1].wch = 15;
 
-            //document.getElementById('btnExport').addEventListener('click', function (e) {
-            //    debugger;
-            //    // 1. 阻擋原本 postback
-            //    e.preventDefault();
-            //    // 2. 找到 table 元素
-            //    var tbl = document.getElementById('tableD1');
-            //    // 3. 產生 workbook，並指定工作表名稱
-            //    //    sheet 參數即對應 <Worksheet ss:Name="…" />                
-            //    var coName = $("#hidCoCodeName").val();
-            //    var calYM = $("#hidCalYM").val();
-               
-            //    // Excel sheet 名稱最長 31 字元，且不能含 \ / ? * [ ]
-            //    var sheetName = (coName + '-' + calYM).substring(0, 31).replace(/[\]\\\/\?\*\[\]]/g, '');
-            //    var wb = XLSX.utils.table_to_book(tbl, { sheet: sheetName });  // :contentReference[oaicite:2]{index=2}
-            //    //CoCodeName - CalYM            
-            //    // 4. 下載檔案
-            //    //XLSX.writeFile(wb, "月請假時數彙總表-崇越.xlsx")
-            //    var fileName = ("月請假時數彙總表" + '-' + calYM).substring(0, 31).replace(/[\]\\\/\?\*\[\]]/g, '');
-            //    XLSX.writeFile(wb, fileName + '.xlsx');
+
+            //    // 6. 寫檔下載
+            //    var fileName = ("月請假時數彙總表-" + calYM)
+            //        .substring(0, 31)
+            //        .replace(/[\]\\\/\?\*\[\]]/g, '');
+            //    //XLSX.writeFile(wb, fileName + '.xlsx');
+
+
+            //    const ExcelJS = require('exceljs');
+
+            //    const workbook = new ExcelJS.Workbook();
+            //    const sheet = workbook.addWorksheet('Sheet1');
+
+            //    sheet.getCell('A1').value = 'Hello';
+            //    sheet.getCell('A1').font = {
+            //        color: { argb: 'FFFF0000' }, // 紅色
+            //        bold: true,
+            //    };
+
+            //    workbook.xlsx.writeFile('styled.xlsx');
+
             //});
+
+
+
             applyRed();
         </script>
+        <script>
+            document.getElementById('btnExport').addEventListener('click', async function () {
+                debugger;
+                const tbl = document.getElementById('tableD1');
+
+                //var coName = document.getElementById('hidCoCodeName').value;
+                //var calYM = document.getElementById('hidCalYM').value;
+
+                const workbook = new ExcelJS.Workbook();
+
+                const coName = document.getElementById('hidCoCodeName').value;
+                const calYM = document.getElementById('hidCalYM').value;
+                let sheetName = (coName + '-' + calYM)
+                    .substring(0, 31)                     // 限制長度
+                    .replace(/[\]\\\/\?\*\[\]]/g, '');    // 過濾非法字元
+                const sheet = workbook.addWorksheet(sheetName);
+
+
+                // 合併 A1 到 H1，寫上 coName（公司名稱）
+                sheet.mergeCells('A1:H1');
+                sheet.getCell('A1').value = coName;
+                sheet.getCell('A1').font = { bold: true, size: 12 };
+                sheet.getCell('A1').alignment = { horizontal: 'left' };
+
+                // 合併 A2 到 H2，寫上 計算年月
+                sheet.mergeCells('A2:H2');
+                sheet.getCell('A2').value = '計算年月：' + calYM;
+                sheet.getCell('A2').font = { italic: true, size: 11 };
+                sheet.getCell('A2').alignment = { horizontal: 'left' };
+
+
+                
+                // 將 table 的內容加進 Excel
+                const trs = tbl.querySelectorAll('tr');
+                trs.forEach((tr, rowIdx) => {
+                    const cells = tr.querySelectorAll('th, td');
+                    cells.forEach((cell, colIdx) => {
+                        const value = cell.innerText.trim();
+                        const excelCell = sheet.getCell(rowIdx + 3, colIdx + 1); // +3 是從第3列開始
+                        excelCell.value = value;
+
+                        if (rowIdx === 0) {
+                            excelCell.font = { bold: true };
+                        }
+                    });
+                });
+
+                //const trs = tbl.querySelectorAll('tr');
+                //trs.forEach((tr, rowIdx) => {
+                //    const cells = tr.querySelectorAll('th, td');
+                //    cells.forEach((cell, colIdx) => {
+                //        const value = cell.innerText.trim();
+                //        const excelCell = sheet.getCell(rowIdx + 1, colIdx + 1);
+                //        excelCell.value = value;
+
+                //        // 第一列當標題，加粗字體
+                //        if (rowIdx === 0) {
+                //            excelCell.font = { bold: true };
+                //        }
+                //    });
+                //});
+
+
+
+                // 設定欄寬（全部 12，B欄加寬 15）
+                //for (let i = 1; i <= 48; i++) {
+                //    sheet.getColumn(i).width = (i === 2) ? 15 : 12;
+                //}
+
+                for (let i = 1; i <= 48; i++) {
+                    if (i === 1) {
+                        sheet.getColumn(i).width = 12; // A欄
+                    } else if (i === 2) {
+                        sheet.getColumn(i).width = 12; // B欄
+                    } else {
+                        sheet.getColumn(i).width = 12; // 其他欄
+                    }
+                }
+
+//大於等於16小時：事假(ABS01)D、無薪病假(ABS18)F、無薪颱風假(ABS048)I、一般病假(ABS03)Q
+//大於0小時：事假(ABS01)D、半薪產假(ABS19)S、產假(ABS10)Y、產假(ABS033)Z、婚假(ABS09)X、喪假(ABS11)W
+
+
+                //// 把 A1 設成紅色粗體
+                //sheet.getCell('A1').font = {
+                //    color: { argb: 'FFFF0000' },
+                //    bold: true
+                //};
+
+                // 調整 D 欄（第4欄）從第2列開始，如果數值 > 1，就讓文字變紅
+                for (let row = 2; row <= sheet.rowCount; row++) {
+                    const cell = sheet.getCell(row, 4); // 第4欄是D欄
+
+                    const val = parseFloat(cell.value);
+                    if (!isNaN(val) && val > 1) {
+                        cell.font = {
+                            color: { argb: 'FFFF0000' } // 紅色字
+                        };
+                    }
+                }
+
+
+                // 匯出下載
+                const buffer = await workbook.xlsx.writeBuffer();
+                const fileName = "月請假時數彙總表-" + calYM + ".xlsx";
+                saveAs(new Blob([buffer]), fileName);
+
+
+                /*saveAs(new Blob([buffer]), '月請假時數.xlsx');*/
+            });
+        </script>
+
+
+
     </form>
 
     <script type="text/javascript">
