@@ -591,10 +591,10 @@ and ducode='O' and isactive='1'
                 foodchnList = string.Join(",", dtFoodchn.AsEnumerable()
                     .Select(row => "'" + row["empno"].ToString() + "'"));
             }
-            else
-            {
-                foodchnList = "'99999'"; // 避免 IN () 錯誤，給不會命中的值
-            }
+            //else
+            //{
+            //    foodchnList = "'99999'"; // 避免 IN () 錯誤，給不會命中的值
+            //}
 
             // 組出排除的表單編號
             if (dtExcludedLeaveFormInstID != null && dtExcludedLeaveFormInstID.Rows.Count > 0)
@@ -607,6 +607,8 @@ and ducode='O' and isactive='1'
                 excludeFormInstIDs1 = "'99999'";
             }
 
+            var val44 = "'05084'";
+
             sql = @"
     SELECT t1.*, hist.ItemClient, hist.eFormStatus, hist.eFormAction 
     FROM (
@@ -618,7 +620,9 @@ and ducode='O' and isactive='1'
         FROM TOPCO_EFORM.dbo.frm042 
         WHERE cocode = @Cocode
         AND (applyempno = @Empno OR applyempno IN (" + foodchnList + @")) 
-        AND status = 'FILED' 
+--AND (applyempno = @Empno OR applyempno IN (" + val44 + @"))         
+
+AND status = 'FILED' 
         AND CONVERT(CHAR(8), GETDATE(), 112) <= CONVERT(CHAR(8), eLeaveDate, 112)
         AND cocode + '_' + forminstid NOT IN (" + excludeFormInstIDs1 + @")
 
