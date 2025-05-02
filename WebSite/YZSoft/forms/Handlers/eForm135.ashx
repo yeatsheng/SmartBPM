@@ -51,13 +51,13 @@ public class eForm135 : YZServiceHandler
         return new RespData
         {
             success = true,
-            DestinationUserD = _frmSrv.GetAllUsersInStationD(formData),
+            DestinationUserA = _frmSrv.GetAllUsersInStationA(formData),
         };
     }
     class RespData
     {
         public bool success { get; set; }
-        public string DestinationUserD { get; set; }
+        public string DestinationUserA { get; set; }
     }
 
     public object GetEmpName(HttpContext context)
