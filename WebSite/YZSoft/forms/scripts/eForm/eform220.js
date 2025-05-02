@@ -8,15 +8,11 @@
     var resultData = TOPCO.ajax('../../Handlers/eForm220.ashx?method=DoTransaction', data['FormData']);
 
     var formType = $('#hidFormType').val();
-    if (formType == '008') {
-        var abcd = Common['FormTitle'] + '-' + data.FormData.APP_EFORM_COMMON.CoAbb + ' ' + data.FormData.FRM220.EmpName + ' ' + '取消' + '{單別}' + '{銷假期間}';
-    }
-    else {
-        var abcd = Common['FormTitle'] + '-' + data.FormData.APP_EFORM_COMMON.CoAbb + ' ' + data.FormData.FRM220.EmpName + ' ' + '取消' + '{單別}' + '{銷假期間}';
-    }
+    var formType_Text = data.FormData.FRM220.FormName;
+    var period_Text = data.FormData.FRM220.leave_begin_date + ' 至 ' + data.FormData.FRM220.leave_end_date;
 
     TOPCO.setFormValue('FRM220', 'DestinationUserA', resultData.DestinationUserA);
-    TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', Common['FormTitle'] + '-' + data.FormData.APP_EFORM_COMMON.CoAbb + ' ' + data.FormData.FRM220.EmpName + ' ' + '取消' + '{單別}' + '{銷假期間}');
+    TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', Common['FormTitle'] + '-' + data.FormData.APP_EFORM_COMMON.CoAbbv + ' ' + data.FormData.FRM220.EmpName + ' ' + '取消' + formType_Text + period_Text);
     if (resultData.DestinationUserA == '') {
         alert(validateMsg["noFormFlow"]);
         return false;
