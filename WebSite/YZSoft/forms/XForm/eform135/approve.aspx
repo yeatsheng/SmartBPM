@@ -61,6 +61,10 @@
 
 
         txtCalYM.XDataBind = txtCalYM.GetBPMBindingString(masterTable);
+        txtATYM.XDataBind = txtATYM.GetBPMBindingString(masterTable);
+        txtSDATE.XDataBind = txtSDATE.GetBPMBindingString(masterTable);
+        txtEDATE.XDataBind = txtEDATE.GetBPMBindingString(masterTable);
+
         uctRemark.XDataBind = uctRemark.GetBPMBindingString(masterTable);
         //hidCoCodeName.XDataBind = hidCoCodeName.GetBPMBindingString(masterTable);
         //txtCoCodeName.XDataBind = txtCoCodeName.GetBPMBindingString(masterTable);
@@ -146,7 +150,7 @@
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
 
-    <script src="../../scripts/eForm/eform135.js?20250416014"></script>
+    <script src="../../scripts/eForm/eform135.js?20250416015"></script>
 <%--    <script src="https://unpkg.com/exceljs/dist/exceljs.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>--%>
@@ -155,6 +159,7 @@
 <script src="https://unpkg.com/exceljs/dist/exceljs.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
 
+    
 
 </head>
 <body id="table1">
@@ -174,30 +179,33 @@
                                 <%=PageLangs.Get("EForm135_ym", "計薪年月")%>
                             </div>
                             <div class="col-4 ContentA AlignL">
-                                <aspxform:XTextBox ID="txtCalYM" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtCalYM" runat="server" BorderColor="#DCDCDC" Enabled="false"></aspxform:XTextBox>
                                 </div>
 
-                            <div class="col-2 Title bg-gray" >
-                                
+                            <div class="col-2 Title bg-gray">
+                                <span class="font-red">*</span>
+                                <%=PageLangs.Get("EForm135_ym", "考勤月度")%>
                             </div>
-                            <div class="col-4 ContentB">
-      
-      <!-- 換成一般的 button，就不會有奇怪的內建匯出了 -->
+                            <div class="col-4 ContentA AlignL">
+                                <aspxform:XTextBox ID="txtATYM" runat="server" BorderColor="#DCDCDC" ></aspxform:XTextBox>
+                                                                      <!-- 換成一般的 button，就不會有奇怪的內建匯出了 -->
 <button id="btnExport" type="button" class="btn btn-primary">匯出Excel</button>
-                          
-<%--<aspxform:XExcelDataExportButton
-    ID="btnExport"
-    runat="server"
-    ClientIDMode="Static"
-    ExportTableID="tableD1"
-    PrintOut="true"
-    Text="匯出Excel"
-               OnClientClick="return false;"
-    Width="100px">
-</aspxform:XExcelDataExportButton>--%>
-                                
+                                </div>
+                        </div>  
+                    
+                    <div class="row TBborder">
+                            <div class="col-2 Title bg-gray">
+                                <span class="font-red">*</span>
+                                <%=PageLangs.Get("EForm135_DATERan", "考勤區間")%>
                             </div>
-                        </div>     
+                            <div class="col-10 ContentA AlignL"> 
+                                <aspxform:XTextBox ID="txtSEdate" runat="server" BorderColor="#DCDCDC" ></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtSDATE" runat="server" BorderColor="#DCDCDC" style="display:none"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtEDATE" runat="server" BorderColor="#DCDCDC" style="display:none"></aspxform:XTextBox>
+
+
+                                </div>
+                        </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                                 <%=PageLangs.Get("EForm135_Remark", "備註")%>
@@ -494,6 +502,7 @@
 			//表單載入後事件
             var bpStation = $("#hfBpStation").val();
             applyRed();
+            fillDateInfoByCalYM(); // 填入欄位值
 
         });
 		TOPCO.FnAfterPost = function (data) {
@@ -719,7 +728,7 @@
 
     <script type="text/javascript">
         $(document).ready(function () {
-
+            $("#txtSEdate").css("width", "191px");
             //必填欄位
             validateMsg = {
 

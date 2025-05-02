@@ -129,6 +129,36 @@ function displayErrorMessages(msg) {
     alert(msg);
 }
 
+function fillDateInfoByCalYM() {
+    var ym = $("#txtCalYM input").val()?.trim();
+    if (!ym) return;
+
+    var regex = /^(19|20)\d{2}(0[1-9]|1[0-2])$/;
+    if (!regex.test(ym)) return;
+
+    var year = parseInt(ym.substring(0, 4));
+    var month = parseInt(ym.substring(4, 6));
+
+    var firstDay = new Date(year, month - 1, 1);
+    var lastDay = new Date(year, month, 0);
+    var nextMonth = new Date(year, month, 1);
+    var atym = nextMonth.getFullYear() + "/" + String(nextMonth.getMonth() + 1).padStart(2, '0');
+
+    var formatDate = function (date) {
+        var y = date.getFullYear();
+        var m = String(date.getMonth() + 1).padStart(2, '0');
+        var d = String(date.getDate()).padStart(2, '0');
+        return y + "/" + m + "/" + d;
+    };
+
+    var sdate = formatDate(firstDay);
+    var edate = formatDate(lastDay);
+
+    $("#txtATYM input").val(atym);
+    $("#txtSDATE input").val(sdate);
+    $("#txtEDATE input").val(edate);
+    $("#txtSEdate").text(sdate + " ~ " + edate);
+}
 
 function excludeDeptChange() {
     debugger;
@@ -153,6 +183,11 @@ function excludeDeptChange() {
         alert("請輸入有效的YYYYMM格式");
         return false;
     }
+
+    fillDateInfoByCalYM(); // 填入欄位值
+
+
+
     //範例
     var resultValue = TOPCO.ajax('../../Handlers/eForm135.ashx?method=GetworkingAgeBeginDate&cocode=' + cocode + '&year=' + year + '&month=' + month );
     if (resultValue && resultValue.success && Array.isArray(resultValue.data)) {

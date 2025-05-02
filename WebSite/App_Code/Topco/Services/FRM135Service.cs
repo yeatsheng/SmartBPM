@@ -332,8 +332,16 @@ public class FRM135Service
     /// <returns></returns> 
     public string GetAllUsersInStationA(Form135Data formData)
     {
-        var bpChainId = "supers-4";
-        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+        var bpChainId = "supers-3";//預設總經理
+        string Cocode = formData.APP_EFORM_COMMON.Cocode;
+        string applyDeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO;
+        string applyEmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo;
+
+        if (!String.IsNullOrEmpty(Cocode) && (Cocode.StartsWith("A") || Cocode.StartsWith("J23")))
+        {
+            bpChainId = "supers-1";//執行長
+        }
+        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, Cocode, bpChainId, applyDeptNo, applyEmpNo);
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }

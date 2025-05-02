@@ -31,6 +31,9 @@
 
         #region BPM綁定主表資料欄位
         txtCalYM.XDataBind = txtCalYM.GetBPMBindingString(masterTable);
+        txtATYM.XDataBind = txtATYM.GetBPMBindingString(masterTable);
+        txtSDATE.XDataBind = txtSDATE.GetBPMBindingString(masterTable);
+        txtEDATE.XDataBind = txtEDATE.GetBPMBindingString(masterTable);
         txtRemark.XDataBind = txtRemark.GetBPMBindingString(masterTable);
         
             hidCoCodeName.XDataBind = hidCoCodeName.GetBPMBindingString(masterTable);
@@ -127,7 +130,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624002"></script>
-    <script src="../../scripts/eForm/eform135.js?20250416024"></script>
+    <script src="../../scripts/eForm/eform135.js?20250416031"></script>
 
 
 
@@ -150,16 +153,32 @@
                                 <span class="font-red">*</span>
                                 <%=PageLangs.Get("EForm135_ym", "計薪年月")%>
                             </div>
-                            <div class="col-10 ContentA AlignL">
+                            <div class="col-4 ContentA AlignL">
                                 <aspxform:XTextBox ID="hidCoCodeName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="txtCalYM" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                 <%=PageLangs.Get("EForm135_YYYYMM", "(格式YYYYMM)")%>
                                 <button type="button" class="btn btn-secondary" onclick="excludeDeptChange();"><%= PageLangs.Get("eform135_label_Add","查詢") %></button>
                                 </div>
-
-
+                            <div class="col-2 Title bg-gray">
+                                <span class="font-red">*</span>
+                                <%=PageLangs.Get("EForm135_ym", "考勤月度")%>
+                            </div>
+                            <div class="col-4 ContentA AlignL">
+                                <aspxform:XTextBox ID="txtATYM" runat="server" BorderColor="#DCDCDC" ></aspxform:XTextBox>
+                                </div>
                         </div>
-                    
+                    <div class="row TBborder">
+                            <div class="col-2 Title bg-gray">
+                                <span class="font-red">*</span>
+                                <%=PageLangs.Get("EForm135_DATERan", "考勤區間")%>
+                            </div>
+                            <div class="col-10 ContentA AlignL"> 
+                                <aspxform:XTextBox ID="txtSEdate" runat="server" BorderColor="#DCDCDC" ></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtSDATE" runat="server" BorderColor="#DCDCDC" style="display:none"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtEDATE" runat="server" BorderColor="#DCDCDC" style="display:none"></aspxform:XTextBox>
+                                </div>
+                        </div>
+
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                                 <%=PageLangs.Get("EForm135_Remark", "備註")%>
@@ -460,7 +479,7 @@
         TOPCO.FnsReady.push(function () {
             //表單載入後事件
             TOPCO.lockRejectForm(); //退件後會將所有欄位(BPM控件)設定為唯讀
-
+            fillDateInfoByCalYM(); // 填入欄位值
 		
 
 

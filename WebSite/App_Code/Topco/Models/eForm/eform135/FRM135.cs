@@ -7,8 +7,13 @@
     public string CalYM { get; set; }
     public string DestinationUserA { get; set; }
     public string CoCodeName { get; set; }
+    public string ATYM { get; set; }
+    public string SDATE { get; set; }
+    public string EDATE { get; set; }
 
     
+        
+        
 
 }
 
