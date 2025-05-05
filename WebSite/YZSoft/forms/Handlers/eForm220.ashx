@@ -44,11 +44,12 @@ public class eForm220 : YZServiceHandler
         var result = new FRM220DestinationUser();
         var bpStation = GetBPstation();
         var forminstid = formData.APP_EFORM_COMMON.FormInstID;
+        var essno = formData.FRM220.EssNo;
         var empno = formData.FRM220.EmpCode;
         var revokeData = ObjectToXml(new
         {
             ef_form_id = "BPM220",
-            ef_sheet_no = formData.FRM220.FormInstID
+            ef_sheet_no = forminstid
         });
 
         switch (bpStation)
@@ -78,20 +79,20 @@ public class eForm220 : YZServiceHandler
                 //3. 取消請假單 刪除EF與K2代理
                 if (formData.FRM220.FormName == "請假單")
                 {
-                    var allRecords = _frmSrv.GetFRM220_D1ByEssNo("004", forminstid);
+                    var allRecords = _frmSrv.GetFRM220_D1ByEssNo("004", essno);
                     if (allRecords.Any())
                     {
                         //全部銷假
                         if (allRecords.Count() == formData.FRM220_D1.Count)
                         {
                             //刪除代理設定
-                            if (_frmSrv.DeleteDelegation_K2(forminstid, empno))
+                            if (_frmSrv.DeleteDelegation_K2(essno, empno))
                             {
-                                _logSrv.Log(LogLevel.Information, string.Format("刪除代理設定(K2)完成, forminstid= {0}, empno= {1}", forminstid, empno));
+                                _logSrv.Log(LogLevel.Information, string.Format("刪除代理設定(K2)完成, forminstid= {0}, empno= {1}", essno, empno));
                             }
-                            if (_frmSrv.DeleteDelegation_EasyFlow(forminstid, empno))
+                            if (_frmSrv.DeleteDelegation_EasyFlow(essno, empno))
                             {
-                                _logSrv.Log(LogLevel.Information, string.Format("刪除代理設定(EasyFlow)完成, forminstid= {0}, empno= {1}", forminstid, empno));
+                                _logSrv.Log(LogLevel.Information, string.Format("刪除代理設定(EasyFlow)完成, forminstid= {0}, empno= {1}", essno, empno));
                             }
                         }
                         //部分銷假
@@ -105,25 +106,25 @@ public class eForm220 : YZServiceHandler
                                 //第一筆更新代理設定起訖日
                                 if (i == 0)
                                 {
-                                    if (_frmSrv.UpdateDelegation_K2(forminstid, empno, dateRange[0].StartDate.ToString("yyyy/MM/dd HH:mm:ss"), dateRange[0].EndDate.ToString("yyyy/MM/dd HH:mm:ss")))
+                                    if (_frmSrv.UpdateDelegation_K2(essno, empno, dateRange[0].StartDate.ToString("yyyy/MM/dd HH:mm:ss"), dateRange[0].EndDate.ToString("yyyy/MM/dd HH:mm:ss")))
                                     {
-                                        _logSrv.Log(LogLevel.Information, string.Format("更新代理設定(K2)完成, forminstid= {0}, empno= {1}, startdate= {2}, startdate= {3}", forminstid, empno, dateRange[0].StartDate.ToString("yyyyMMdd HH:mm:ss"), dateRange[0].EndDate.ToString("yyyyMMdd HH:mm:ss")));
+                                        _logSrv.Log(LogLevel.Information, string.Format("更新代理設定(K2)完成, forminstid= {0}, empno= {1}, startdate= {2}, startdate= {3}", essno, empno, dateRange[0].StartDate.ToString("yyyyMMdd HH:mm:ss"), dateRange[0].EndDate.ToString("yyyyMMdd HH:mm:ss")));
                                     }
-                                    if (_frmSrv.UpdateDelegation_EasyFlow(forminstid, empno, dateRange[0].StartDate.ToString("yyyyMMddHHmmss"), dateRange[0].EndDate.ToString("yyyyMMddHHmmss")))
+                                    if (_frmSrv.UpdateDelegation_EasyFlow(essno, empno, dateRange[0].StartDate.ToString("yyyyMMddHHmmss"), dateRange[0].EndDate.ToString("yyyyMMddHHmmss")))
                                     {
-                                        _logSrv.Log(LogLevel.Information, string.Format("更新代理設定(Easyflow)完成, forminstid= {0}, empno= {1}, startdate= {2}, startdate= {3}", forminstid, empno, dateRange[0].StartDate.ToString("yyyyMMdd HH:mm:ss"), dateRange[0].EndDate.ToString("yyyyMMdd HH:mm:ss")));
+                                        _logSrv.Log(LogLevel.Information, string.Format("更新代理設定(Easyflow)完成, forminstid= {0}, empno= {1}, startdate= {2}, startdate= {3}", essno, empno, dateRange[0].StartDate.ToString("yyyyMMdd HH:mm:ss"), dateRange[0].EndDate.ToString("yyyyMMdd HH:mm:ss")));
                                     }
                                 }
                                 //如有第二筆表示日期不連續需新增代理設定
                                 else
                                 {
-                                    if (_frmSrv.AddDelegation_K2(forminstid, empno, dateRange[0].StartDate.ToString("yyyy/MM/dd HH:mm:ss"), dateRange[0].EndDate.ToString("yyyy/MM/dd HH:mm:ss")))
+                                    if (_frmSrv.AddDelegation_K2(essno, empno, dateRange[0].StartDate.ToString("yyyy/MM/dd HH:mm:ss"), dateRange[0].EndDate.ToString("yyyy/MM/dd HH:mm:ss")))
                                     {
-                                        _logSrv.Log(LogLevel.Information, string.Format("新增代理設定(K2)完成, forminstid= {0}, empno= {1}, startdate= {2}, startdate= {3}", forminstid, empno, dateRange[0].StartDate.ToString("yyyyMMdd HH:mm:ss"), dateRange[0].EndDate.ToString("yyyyMMdd HH:mm:ss")));
+                                        _logSrv.Log(LogLevel.Information, string.Format("新增代理設定(K2)完成, forminstid= {0}, empno= {1}, startdate= {2}, startdate= {3}", essno, empno, dateRange[0].StartDate.ToString("yyyyMMdd HH:mm:ss"), dateRange[0].EndDate.ToString("yyyyMMdd HH:mm:ss")));
                                     }
-                                    if (_frmSrv.AddDelegation_EasyFlow(forminstid, empno, dateRange[0].StartDate.ToString("yyyyMMddHHmmss"), dateRange[0].EndDate.ToString("yyyyMMddHHmmss")))
+                                    if (_frmSrv.AddDelegation_EasyFlow(essno, empno, dateRange[0].StartDate.ToString("yyyyMMddHHmmss"), dateRange[0].EndDate.ToString("yyyyMMddHHmmss")))
                                     {
-                                        _logSrv.Log(LogLevel.Information, string.Format("新增代理設定(EasyFlow)完成, forminstid= {0}, empno= {1}, startdate= {2}, startdate= {3}", forminstid, empno, dateRange[0].StartDate.ToString("yyyyMMdd HH:mm:ss"), dateRange[0].EndDate.ToString("yyyyMMdd HH:mm:ss")));
+                                        _logSrv.Log(LogLevel.Information, string.Format("新增代理設定(EasyFlow)完成, forminstid= {0}, empno= {1}, startdate= {2}, startdate= {3}", essno, empno, dateRange[0].StartDate.ToString("yyyyMMdd HH:mm:ss"), dateRange[0].EndDate.ToString("yyyyMMdd HH:mm:ss")));
                                     }
                                 }
                             }
@@ -131,7 +132,7 @@ public class eForm220 : YZServiceHandler
                     }
                     else
                     {
-                        _logSrv.Log(LogLevel.Information, string.Format("查無銷假明細, forminstid= {0}, empno= {1}", forminstid, empno));
+                        _logSrv.Log(LogLevel.Information, string.Format("查無銷假明細, forminstid= {0}, empno= {1}", essno, empno));
                     }
                 }
             }
