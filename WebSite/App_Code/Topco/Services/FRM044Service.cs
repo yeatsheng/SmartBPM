@@ -588,13 +588,13 @@ and ducode='O' and isactive='1'
             // 組出 foodchnList（適用 IN 條件用）
             if (dtFoodchn != null && dtFoodchn.Rows.Count > 0)
             {
-                //foodchnList = string.Join(",", dtFoodchn.AsEnumerable()
-                //    .Select(row => "'" + row["empno"].ToString() + "'"));
+                foodchnList = string.Join(",", dtFoodchn.AsEnumerable()
+                    .Select(row => "'" + row["empno"].ToString() + "'"));
             }
-            //else
-            //{
-            //    foodchnList = "'99999'"; // 避免 IN () 錯誤，給不會命中的值
-            //}
+            else
+            {
+                foodchnList = "'99999'"; // 避免 IN () 錯誤，給不會命中的值
+            }
 
             // 組出排除的表單編號
             if (dtExcludedLeaveFormInstID != null && dtExcludedLeaveFormInstID.Rows.Count > 0)
@@ -619,7 +619,7 @@ and ducode='O' and isactive='1'
                LeaveDutyScript, LeaveDeptno, LeaveDeptName, LeaveDutyNo 
         FROM TOPCO_EFORM.dbo.frm042 
         WHERE cocode = @Cocode
-        --AND (applyempno = @Empno OR applyempno IN (" + foodchnList + @")) 
+        AND (applyempno = @Empno OR applyempno IN (" + foodchnList + @")) 
 --AND (applyempno = @Empno OR applyempno IN (" + val44 + @"))         
 
 AND status = 'FILED' 
