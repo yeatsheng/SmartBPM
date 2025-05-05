@@ -384,131 +384,6 @@ and ducode='O' and isactive='1'
         return _sharedSrv.GetFormHistoryList(cocode, empno, new List<string> { "042" });
     }
 
-    //public DataTable GetForm042ServiceFormHistoryList(string cocode, string empno, IEnumerable<string> assignForms = null)
-    //{
-    //    var dt = new DataTable();
-    //    var dtFoodchn = new DataTable();
-    //    var dtLeaveFormInstID = new DataTable();
-
-    //    string foodchnList = string.Empty;
-    //    string foodchnList_QuitNot = string.Empty;
-    //    string excludeFormInstIDs1 = string.Empty;
-
-    //    // 若有指定表單類型，組合查詢條件
-    //    string extraBPMSQL = string.Empty;
-    //    string extraK2SQL = string.Empty;
-    //    string extraEFSQL = string.Empty;
-
-    //    if (assignForms != null && assignForms.Any())
-    //    {
-    //        string formatData = string.Join(",", assignForms.Select(x => string.Format("'{0}'", x)));
-    //        extraBPMSQL = " and ISNULL(e.docType,SUBSTRING(REPLACE(e.FormInstID,e.cocode+'.',''),1,3)) in (" + formatData + ")";
-    //        extraK2SQL = " and DocID in (" + formatData + ")";
-    //        extraEFSQL = " and 1 <> 1 ";
-    //    }
-
-    //    using (var exeEngine = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
-    //    using (var exeEngineEForm = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
-    //    {
-    //        // 查詢主管轄下所有人員（包含已離職）
-    //        string sql = @"
-    //        SELECT DISTINCT a.empno 
-    //        FROM groupfoodchn a, dcd003$master b
-    //        WHERE a.supervisor = :empno 
-    //        AND a.cocode = :cocode 
-    //        AND a.cocode = b.cocode 
-    //        AND a.empno = b.empno 
-    //        AND b.estatus <> '3'";
-    //        dtFoodchn = exeEngine.ExecuteDataTable(sql, new { empno, cocode });
-
-    //        foodchnList = string.Join(",", dtFoodchn.AsEnumerable().Select(row => string.Format("'{0}'", row["empno"])));
-
-    //        // 查詢主管轄下所有在職人員
-    //        sql = @"
-    //        SELECT DISTINCT a.empno 
-    //        FROM groupfoodchn a, dcd003$master b
-    //        WHERE a.supervisor = :empno 
-    //        AND a.cocode = :cocode 
-    //        AND a.cocode = b.cocode 
-    //        AND a.empno = b.empno 
-    //        AND b.estatus <> '3' 
-    //        AND a.quitdate IS NULL";
-    //        dtFoodchn = exeEngine.ExecuteDataTable(sql, new { empno, cocode });
-
-    //        foodchnList_QuitNot = string.Join(",", dtFoodchn.AsEnumerable().Select(row => string.Format("'{0}'", row["empno"])));
-
-    //        // 取得要排除的表單 ID
-    //        using (var exeEngineBPMDB = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMDBConnString))
-    //        {
-    //            sql = @"
-    //            SELECT FRM044.leaveForminstid 
-    //            FROM TOPCO_BPM.dbo.FRM044 FRM044 
-    //            JOIN BPMDB.dbo.BPMInstTasks BPMInstTasks ON FRM044.TaskID = BPMInstTasks.TaskID 
-    //            JOIN TOPCO_BPM.dbo.APP_EFORM_COMMON COMMON ON FRM044.TaskID = COMMON.TaskID 
-    //            WHERE BPMInstTasks.State <> 'Deleted'";
-    //            DataTable dtExcludedLeaveFormInstID = exeEngineBPMDB.ExecuteDataTable(sql);
-
-    //            excludeFormInstIDs1 = string.Join(",", dtExcludedLeaveFormInstID.AsEnumerable()
-    //                .Select(row => string.Format("'{0}'", row["leaveForminstid"])));
-    //        }
-
-    //        // 查詢歷史紀錄 SQL
-    //        sql = string.Format(@"
-    //        SELECT t1.*, hist.ItemClient, hist.eFormStatus, hist.eFormAction 
-    //        FROM (
-    //            -- 留職停薪表單
-    //            SELECT cocode + '_' + forminstid AS selectvalue, forminstid, leaveempno AS empno, 
-    //                   leaveempname AS empnamec, folio, cocode, LeaveScript, AccountReserved, 
-    //                   LeavesReserved, SLeaveDate, ELeaveDate, HireDate, LeaveDClass, 
-    //                   LeaveDutyScript, LeaveDeptno, LeaveDeptName, LeaveDutyNo 
-    //            FROM TOPCO_EFORM.dbo.frm042 
-    //            WHERE cocode = @Cocode
-    //            AND (applyempno = @Empno OR applyempno IN ({0})) 
-    //            AND status = 'FILED' 
-    //            AND CONVERT(CHAR(8), GETDATE(), 112) <= CONVERT(CHAR(8), eLeaveDate, 112)
-    //            AND cocode + '_' + forminstid NOT IN ({2})
-
-    //            UNION 
-
-    //            -- 離職申請
-    //            SELECT cocode + '_' + forminstid AS selectvalue, forminstid, applyempno AS empno, 
-    //                   applyempname AS empnamec, folio, cocode, QuitScript, Account_Reserved, 
-    //                   Leaves_Reserved, SstopDate, EstopDate, hiredate, Dclass, 
-    //                   Title AS LeaveDutyScript, ApplyDeptno AS LeaveDeptno, ApplyDeptName AS LeaveDeptName, NULL AS LeaveDutyNo 
-    //            FROM TOPCO_EFORM.dbo.frm026 
-    //            WHERE cocode = @Cocode
-    //            AND applyempno IN ({0}) 
-    //            AND quittype = '3' 
-    //            AND status = 'FILED' 
-    //            AND CONVERT(CHAR(8), GETDATE(), 112) <= CONVERT(CHAR(8), eStopDate, 112) 
-    //            AND cocode + '_' + forminstid NOT IN ({2})
-
-    //        ) t1 
-    //        LEFT JOIN (
-    //            SELECT ItemClient, eFormInstID, CoCode, eFormStatus, eFormAction, SUser 
-    //            FROM TOPCO_EFORM.dbo.APP_EFORM_HISTORY
-    //            WHERE eFormAction = 'START' AND eFormStatus = 'FILED'
-    //        ) hist 
-    //        ON hist.CoCode = t1.cocode 
-    //        AND hist.eFormInstID = t1.forminstid 
-    //        AND hist.SUser = t1.empno 
-    //        AND ISNULL(hist.SUser, '') = ISNULL(t1.empno, '')
-    //        ORDER BY t1.empno", foodchnList, foodchnList_QuitNot, excludeFormInstIDs1);
-
-    //        // 執行 SQL 並獲取資料
-    //        dtLeaveFormInstID = exeEngineEForm.ExecuteDataTable(sql, new { Cocode = cocode, Empno = empno });
-
-    //    }
-
-    //    // 合併查詢結果
-    //    if (dtLeaveFormInstID != null && dtLeaveFormInstID.Rows.Count > 0)
-    //    {
-    //        dt.Merge(dtLeaveFormInstID);
-    //    }
-
-    //    return dt;
-    //}
-
 
     public DataTable GetForm042ServiceFormHistoryList(string cocode, string empno, IEnumerable<string> assignForms = null)
     {
@@ -563,9 +438,12 @@ and ducode='O' and isactive='1'
             AND a.empno = b.empno 
             AND b.estatus <> '3' 
             AND a.quitdate IS NULL";
-            dtFoodchn = exeEngine.ExecuteDataTable(sql, new { empno, cocode });
+            var dtFoodchnQuitNot = exeEngine.ExecuteDataTable(sql, new { empno, cocode });
+            foodchnList_QuitNot = string.Join(",", dtFoodchnQuitNot.AsEnumerable()
+    .Select(row => "'" + row["empno"].ToString() + "'"));
 
-            foodchnList_QuitNot = string.Join(",", dtFoodchn.AsEnumerable().Select(row => string.Format("'{0}'", row["empno"])));
+            //dtFoodchn = exeEngine.ExecuteDataTable(sql, new { empno, cocode });
+            //foodchnList_QuitNot = string.Join(",", dtFoodchn.AsEnumerable().Select(row => string.Format("'{0}'", row["empno"])));
 
             // 取得要排除的表單 ID
             using (var exeEngineBPMDB = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMDBConnString))
@@ -584,7 +462,7 @@ and ducode='O' and isactive='1'
                     .Select(row => string.Format("'{0}'", row["leaveForminstid"])));
             }
 
-            
+
             // 組出 foodchnList（適用 IN 條件用）
             if (dtFoodchn != null && dtFoodchn.Rows.Count > 0)
             {
@@ -607,6 +485,11 @@ and ducode='O' and isactive='1'
                 excludeFormInstIDs1 = "'99999'";
             }
 
+            Console.WriteLine("excludeFormInstIDs1 = " + excludeFormInstIDs1);
+
+            Console.WriteLine("foodchnList = " + foodchnList);
+
+
             var val44 = "'05084'";
 
             sql = @"
@@ -620,7 +503,7 @@ and ducode='O' and isactive='1'
         FROM TOPCO_EFORM.dbo.frm042 
         WHERE cocode = @Cocode
         AND (applyempno = @Empno OR applyempno IN (" + foodchnList + @")) 
---AND (applyempno = @Empno OR applyempno IN (" + val44 + @"))         
+    
 
 AND status = 'FILED' 
         AND CONVERT(CHAR(8), GETDATE(), 112) <= CONVERT(CHAR(8), eLeaveDate, 112)
@@ -654,6 +537,9 @@ AND status = 'FILED'
     ORDER BY t1.empno";
 
 
+            Console.WriteLine(sql);
+            Console.WriteLine("Params: Cocode = " + cocode + ", Empno = " + empno);
+
             // 執行 SQL 並獲取資料
             dtLeaveFormInstID = exeEngineEForm.ExecuteDataTable(sql, new { Cocode = cocode, Empno = empno });
 
@@ -664,6 +550,8 @@ AND status = 'FILED'
         {
             dt.Merge(dtLeaveFormInstID);
         }
+
+
 
         return dt;
     }
