@@ -143,7 +143,7 @@ select CoCode, EmpNo, SysID, BPID, SetFrom, DelegateCoCode, DelegateEmpNo, @star
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
         {
-            var sql = @"";
+            var sql = @"delete from resck where resck002 = @forminstid and resck001 = @empno";
             var sqlParas = new
             {
                 forminstid = forminstid,
