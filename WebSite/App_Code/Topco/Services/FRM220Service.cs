@@ -178,8 +178,8 @@ select CoCode, EmpNo, SysID, BPID, SetFrom, DelegateCoCode, DelegateEmpNo, @star
             {
                 forminstid = forminstid,
                 empno = empno,
-                startdate = Convert.ToDateTime(startdate).ToString("yyyyMMddHHmmss"),
-                enddate = Convert.ToDateTime(enddate).ToString("yyyyMMddHHmmss"),
+                startdate = startdate,
+                enddate = enddate,
             };
 
             return ee.Execute(sql, sqlParas) > 0;
