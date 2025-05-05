@@ -249,23 +249,27 @@ select CoCode, EmpNo, SysID, BPID, SetFrom, DelegateCoCode, DelegateEmpNo, @star
         }
         var cancelRecords = _hrmSrv.GetDetailId_forBPM220(formtype, essNo);
 
-        return cancelRecords.Select(s => new FRM220_D1
+        if (cancelRecords.Any())
         {
-            EmpCode = s.EmpCode,
-            EmpNamec = s.EmpNamec,
-            at_type_name = s.at_type_name,
-            leave_date = s.leave_date.ToString("yyyy/MM/dd"),
-            begin_time = s.begin_time,
-            end_time = s.end_tme,
-            hours = s.Hours.ToString("0.00"),
-            leave_unit = s.leave_unit,
-            week = GetWeekByDate(s.leave_date.ToString("yyyy/MM/dd")),
-            class_code = s.ClassCode,
-            hrm_source_form_id = s.hrm_source_form_id,
-            hrm_source_form_detail_id = s.hrm_source_form_detail_id,
-            hrm_at_type_id = s.hrm_at_type_id,
-            Employeeid = s.EmployeeId
-        });
+            return cancelRecords.Select(s => new FRM220_D1
+            {
+                EmpCode = s.EmpCode,
+                EmpNamec = s.EmpNamec,
+                at_type_name = s.at_type_name,
+                leave_date = s.leave_date.ToString("yyyy/MM/dd"),
+                begin_time = s.begin_time,
+                end_time = s.end_tme,
+                hours = s.Hours.ToString("0.00"),
+                leave_unit = s.leave_unit,
+                week = GetWeekByDate(s.leave_date.ToString("yyyy/MM/dd")),
+                class_code = s.ClassCode,
+                hrm_source_form_id = s.hrm_source_form_id,
+                hrm_source_form_detail_id = s.hrm_source_form_detail_id,
+                hrm_at_type_id = s.hrm_at_type_id,
+                Employeeid = s.EmployeeId
+            });
+        }
+        return new List<FRM220_D1>();
     }
     public DataTable ConvertToDataTable<T>(IEnumerable<T> models)
     {
