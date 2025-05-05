@@ -249,7 +249,7 @@ select CoCode, EmpNo, SysID, BPID, SetFrom, DelegateCoCode, DelegateEmpNo, @star
         }
         var cancelRecords = _hrmSrv.GetDetailId_forBPM220(formtype, essNo);
 
-        if (cancelRecords.Any())
+        if (cancelRecords != null)
         {
             return cancelRecords.Select(s => new FRM220_D1
             {
