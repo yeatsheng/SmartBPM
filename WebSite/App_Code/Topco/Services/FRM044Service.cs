@@ -88,21 +88,26 @@ public class FRM044Service
         // 將 nextUsers 分割為列表
         var userList = nextUsers.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries).ToList();
 
-        //新增判斷預設公司別職等大於6要加入chairman、groupChairman
-        if (int.TryParse(Grade, out gradeValue) && gradeValue > 6)
+
+        if (!(formData.APP_EFORM_COMMON.Cocode.Equals("J10") || formData.APP_EFORM_COMMON.Cocode.Equals("J07")))
         {
-            // 加入 chairman 和 groupChairman
-            if (!string.IsNullOrEmpty(chairman)) userList.Add(chairman); //+董事長
-            if (!string.IsNullOrEmpty(groupChairman)) userList.Add(groupChairman); //+集董
+            //新增判斷預設公司別職等大於6要加入chairman、groupChairman
+            if (int.TryParse(Grade, out gradeValue) && gradeValue > 6)
+            {
+                // 加入 chairman 和 groupChairman
+                if (!string.IsNullOrEmpty(chairman)) userList.Add(chairman); //+董事長
+                if (!string.IsNullOrEmpty(groupChairman)) userList.Add(groupChairman); //+集董
+            }
+            else
+            {
+                // 預設公司別職等小於等於6加入 chairman
+                if (!string.IsNullOrEmpty(chairman)) userList.Add(chairman); //+董事長
+            }
+            //// 加入 chairman 和 groupChairman
+            //if (!string.IsNullOrEmpty(chairman)) userList.Add(chairman); //+董事長
+            //if (!string.IsNullOrEmpty(groupChairman)) userList.Add(groupChairman); //+集董
         }
-        else
-        {
-            // 預設公司別職等小於等於6加入 chairman
-            if (!string.IsNullOrEmpty(chairman)) userList.Add(chairman); //+董事長
-        }
-        //// 加入 chairman 和 groupChairman
-        //if (!string.IsNullOrEmpty(chairman)) userList.Add(chairman); //+董事長
-        //if (!string.IsNullOrEmpty(groupChairman)) userList.Add(groupChairman); //+集董
+
 
 
 
@@ -213,37 +218,6 @@ public class FRM044Service
         //return string.Join(";", userList);
     }
 
-
-
-    //public string GetAllUsersInStationA(Form044Data formData)
-    //{
-    //    var ccodeValue = formData.APP_EFORM_COMMON.Cocode;
-    //    var bpChainId = "";
-
-    //    if (formData.APP_EFORM_COMMON.Cocode.StartsWith("T") || formData.APP_EFORM_COMMON.Cocode.StartsWith("Z") || formData.APP_EFORM_COMMON.Cocode.StartsWith("P"))
-    //    {
-    //        if (formData.FRM044.AreaId.Equals("1"))
-    //        {
-    //            bpChainId = "supers-3";
-    //        }
-    //        else if (formData.FRM044.AreaId.Equals("2"))
-    //        {
-    //            bpChainId = "supers-1";
-    //        }
-    //    }
-    //    else if (formData.APP_EFORM_COMMON.Cocode.StartsWith("M"))
-    //    {
-    //        bpChainId = "supers-3";
-    //    }
-    //    else
-    //    {
-    //        bpChainId = "supers-1";
-    //    }
-
-    //    var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
-    //    if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
-    //    return nextUsers;
-    //}
 
 
     /// <summary>
