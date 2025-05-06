@@ -218,6 +218,41 @@ public class FRM002Service
             return ee.ExecuteDataTable(sql, sqlParams).Rows[0]["empnamec"].ToString();
         }
     }
+    /// <summary>
+    /// 檢核申請人是否須考核且考核通過
+    /// </summary>
+    /// <param name="empno">工號</param>
+    /// <returns></returns>
+    public string GetHIREDATE(string cocode, string empno)
+    {
+
+        //若值為空或NULL，表示無須考核或考核通過，不繼續執行；若有值，表示在試用期內，RETURN Y往下執行2.
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var sql = @"
+            SELECT HIREDATE 
+            FROM dcd003$master 
+            WHERE ESTATUS <> '3' 
+              AND QUITDATE IS NULL 
+              AND CERTIFICATE = 'Y' 
+              AND PASS IS NULL 
+              AND CERT_DATE1 < TO_CHAR(SYSDATE, 'yyyyMMdd') 
+              AND cocode = :cocode 
+              AND empno = :empno";
+
+            var sqlParams = new { cocode = cocode, empno = empno };
+            var dt = ee.ExecuteDataTable(sql, sqlParams);
+
+            if (dt.Rows.Count > 0 && dt.Rows[0]["HIREDATE"] != DBNull.Value)
+            {
+                return "Y";
+            }
+
+            return string.Empty;
+        }
+    }
+
+
 
     /// <summary>
     /// 取得會簽人員的簽核資訊
@@ -386,7 +421,7 @@ public class FRM002Service
         var chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman"); // 董事長
         var supers0NO6 = "00006";
         var cocodeVal = formData.APP_EFORM_COMMON.Cocode;
-        var XPASS1Val = GetXPASS1(formData.APP_EFORM_COMMON.ApplyEmpNo);
+        var EmployeeStateIdVal = EmployeeStateId(formData.APP_EFORM_COMMON.ApplyEmpNo);
         var nextUsers = "";
         var nextUsersList = new List<string>();
         //var bpChainId = "supers-0";
@@ -491,8 +526,49 @@ public class FRM002Service
             }
         }
 
-        //找無XPASS1欄位 或 XPASS1欄位內容為N或空或NULL，表示在試用期內簽核至「supers-0(董事長級)」+ 董事長(簽核角色：Chairman)
-        if (XPASS1Val != "Y") {
+        if (string.IsNullOrWhiteSpace(EmployeeStateIdVal))//(EmployeeStateIdVal == "")
+        {
+            //找無EmployeeStateId欄位或EmployeeStateId為空，表示該公司員工資料無上HRM，繼續執行STEP 2
+
+            //如果RETURN Y 往下執行2=>簽核至「supers-0(董事長級)」+ 董事長(簽核角色：Chairman)
+            var step2Val = GetHIREDATE(cocodeVal, formData.APP_EFORM_COMMON.ApplyEmpNo);
+            if (step2Val == "Y")
+            {
+                bpChainId = "supers-0";
+                nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+
+                // 簽核至「supers-0(董事長級)」+ 董事長(簽核角色：Chairman)
+                var Chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");
+                // 將 nextUsers 轉為 List 並檢查是否已包含 Chairman
+                var userList = nextUsers.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries).ToList();
+                if (!string.IsNullOrEmpty(Chairman) && !userList.Contains(Chairman))
+                {
+                    userList.Add(Chairman);
+                }
+                // 如果 userList 原本有 groupChairman，就把它移到最後
+                if (!string.IsNullOrEmpty(groupChairman) && userList.Contains(groupChairman))
+                {
+                    userList.RemoveAll(u => u == groupChairman); // 移除所有出現的 groupChairman
+                    userList.Add(groupChairman); // 加到最後
+                }
+
+                // 重組 nextUsers
+                nextUsers = string.Join(";", userList);
+
+            }
+
+        }
+        //EmployeeStateId欄位內容為EmployeeState1001，表示在試用期內，往下執行2.
+        //EmployeeStateId欄位內容非EmployeeState1001，表示無須考核或考核通過，不繼續執行
+        else if (EmployeeStateIdVal != "EmployeeState1001")
+        {
+
+
+        }
+        else if (EmployeeStateIdVal == "EmployeeState1001")
+        {
+            //EmployeeStateId欄位內容為EmployeeState1001，表示在試用期內，往下執行2.
+            //2.簽核至「supers-0(董事長級)」+ 董事長(簽核角色：Chairman)
             bpChainId = "supers-0";
             nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
 
@@ -504,13 +580,6 @@ public class FRM002Service
             {
                 userList.Add(Chairman);
             }
-            //// 處理 groupChairman：先移除，最後再加回
-            //if (!string.IsNullOrEmpty(groupChairman))
-            //{
-            //    userList.RemoveAll(u => u == groupChairman); // 移除所有重複的集團董事長
-            //    userList.Add(groupChairman); // 加到最後
-            //}
-
             // 如果 userList 原本有 groupChairman，就把它移到最後
             if (!string.IsNullOrEmpty(groupChairman) && userList.Contains(groupChairman))
             {
@@ -521,10 +590,50 @@ public class FRM002Service
             // 重組 nextUsers
             nextUsers = string.Join(";", userList);
 
-
-            //nextUsers += ";" + Chairman;
-
         }
+        else { 
+        
+        }
+
+
+
+
+
+
+        //找無XPASS1欄位 或 XPASS1欄位內容為N或空或NULL，表示在試用期內簽核至「supers-0(董事長級)」+ 董事長(簽核角色：Chairman)
+        //if (XPASS1Val != "Y") {
+        //    bpChainId = "supers-0";
+        //    nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+
+        //    // 簽核至「supers-0(董事長級)」+ 董事長(簽核角色：Chairman)
+        //    var Chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");
+        //    // 將 nextUsers 轉為 List 並檢查是否已包含 Chairman
+        //    var userList = nextUsers.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries).ToList();
+        //    if (!string.IsNullOrEmpty(Chairman) && !userList.Contains(Chairman))
+        //    {
+        //        userList.Add(Chairman);
+        //    }
+        //    //// 處理 groupChairman：先移除，最後再加回
+        //    //if (!string.IsNullOrEmpty(groupChairman))
+        //    //{
+        //    //    userList.RemoveAll(u => u == groupChairman); // 移除所有重複的集團董事長
+        //    //    userList.Add(groupChairman); // 加到最後
+        //    //}
+
+        //    // 如果 userList 原本有 groupChairman，就把它移到最後
+        //    if (!string.IsNullOrEmpty(groupChairman) && userList.Contains(groupChairman))
+        //    {
+        //        userList.RemoveAll(u => u == groupChairman); // 移除所有出現的 groupChairman
+        //        userList.Add(groupChairman); // 加到最後
+        //    }
+
+        //    // 重組 nextUsers
+        //    nextUsers = string.Join(";", userList);
+
+
+        //    //nextUsers += ";" + Chairman;
+
+        //}
 
 
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
@@ -724,10 +833,10 @@ public class FRM002Service
     /// </summary>
     /// <param name="pEMPNO"></param>
     /// <returns></returns> 
-    public string GetXPASS1(string pEMPNO)
+    public string EmployeeStateId(string pEMPNO)
     {
         string resultStatus = "", errorMessage = "", url = "";
-        string XPASS1 = "";
+        string EmployeeStateId = "";
 
         try
         {
@@ -735,13 +844,13 @@ public class FRM002Service
             string currentUrl = HttpContext.Current.Request.Url.ToString().ToLower();
             if (currentUrl.Contains("portal.topco-global.com/bpm"))
             {
-                // 正式區網址
-                url = string.Format("http://10.129.1.153/Hrws/TSCIntegrationService.asmx/GetEmployee?pEmployeeCode={0}&pStrWhere={1}", pEMPNO, "");
+                // 正式區網址 http://10.129.1.153/hrws/efIntegration.asmx?op=GetEmployeeData
+                url = string.Format("http://10.129.1.153/Hrws/efIntegration.asmx/GetEmployeeData?pEmployeeCode={0}", pEMPNO);
             }
             else
             {
                 // 測試區網址
-                url = string.Format("http://10.129.1.153/Hrws_Test/TSCIntegrationService.asmx/GetEmployee?pEmployeeCode={0}&pStrWhere={1}", pEMPNO, "");
+                url = string.Format("http://10.129.1.153/hrws_test/efIntegration.asmx/GetEmployeeData?pEmployeeCode={0}", pEMPNO);
             }
 
             // 調用 GetServiceResult 方法取得 DataTable
@@ -753,9 +862,9 @@ public class FRM002Service
                 foreach (DataRow row in dt.Rows)
                 {
                     // 取得 workingAgeBeginDate
-                    if (dt.Columns.Contains("XPASS1") && row["XPASS1"] != DBNull.Value)
+                    if (dt.Columns.Contains("EmployeeStateId") && row["EmployeeStateId"] != DBNull.Value)
                     {
-                        XPASS1 = row["XPASS1"].ToString().Trim();
+                        EmployeeStateId = row["EmployeeStateId"].ToString().Trim();
                         break; // 找到後直接跳出迴圈
                     }
                 }
@@ -768,8 +877,56 @@ public class FRM002Service
             return "Error: " + ex.Message;
         }
 
-        return XPASS1;
+        return EmployeeStateId;
     }
+
+
+    //public string GetXPASS1(string pEMPNO)
+    //{
+    //    string resultStatus = "", errorMessage = "", url = "";
+    //    string XPASS1 = "";
+
+    //    try
+    //    {
+    //        // 判斷當前網址，選擇對應的 WebService URL
+    //        string currentUrl = HttpContext.Current.Request.Url.ToString().ToLower();
+    //        if (currentUrl.Contains("portal.topco-global.com/bpm"))
+    //        {
+    //            // 正式區網址
+    //            url = string.Format("http://10.129.1.153/Hrws/TSCIntegrationService.asmx/GetEmployee?pEmployeeCode={0}&pStrWhere={1}", pEMPNO, "");
+    //        }
+    //        else
+    //        {
+    //            // 測試區網址
+    //            url = string.Format("http://10.129.1.153/Hrws_Test/TSCIntegrationService.asmx/GetEmployee?pEmployeeCode={0}&pStrWhere={1}", pEMPNO, "");
+    //        }
+
+    //        // 調用 GetServiceResult 方法取得 DataTable
+    //        DataTable dt = GetServiceResult(url, out resultStatus, out errorMessage);
+
+    //        // 確保返回的 DataTable 非空且有資料
+    //        if (dt != null && dt.Rows.Count > 0)
+    //        {
+    //            foreach (DataRow row in dt.Rows)
+    //            {
+    //                // 取得 workingAgeBeginDate
+    //                if (dt.Columns.Contains("XPASS1") && row["XPASS1"] != DBNull.Value)
+    //                {
+    //                    XPASS1 = row["XPASS1"].ToString().Trim();
+    //                    break; // 找到後直接跳出迴圈
+    //                }
+    //            }
+    //        }
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        // 記錄錯誤並返回錯誤訊息
+    //        System.Diagnostics.Debug.WriteLine("Error in GetEmployType: " + ex.Message);
+    //        return "Error: " + ex.Message;
+    //    }
+
+    //    return XPASS1;
+    //}
 
     /// <summary>
     /// 取得年資起算日

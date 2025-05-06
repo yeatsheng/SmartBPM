@@ -11,6 +11,7 @@ public class FRM002
     public string ClassAmt { get; set; }
     public string ApplySubsidy { get; set; }
 
+
     public string ApprovedSubsidy { get; set; }
     public string AccumulatedSubsidy { get; set; }
     public string YearSubsidy { get; set; }
