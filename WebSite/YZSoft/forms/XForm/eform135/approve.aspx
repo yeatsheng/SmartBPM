@@ -640,13 +640,17 @@
                 sheet.getCell('A2').font = { italic: true, size: 11 };
                 sheet.getCell('A2').alignment = { horizontal: 'left' };
 
-
-                
-                // 將 table 的內容加進 Excel
                 const trs = tbl.querySelectorAll('tr');
                 trs.forEach((tr, rowIdx) => {
-                    const cells = tr.querySelectorAll('th, td');
-                    cells.forEach((cell, colIdx) => {
+                    const cells = Array.from(tr.querySelectorAll('th, td'));
+
+                    // 將第12到16欄（L~P）取出移到最後
+                    const fixedPart = cells.slice(0, 11);             // 前11欄
+                    const movedPart = cells.slice(11, 16);            // L~P欄
+                    const remainingPart = cells.slice(16);            // 後面其他欄
+                    const reorderedCells = fixedPart.concat(remainingPart, movedPart); // 新順序
+
+                    reorderedCells.forEach((cell, colIdx) => {
                         const value = cell.innerText.trim();
                         const excelCell = sheet.getCell(rowIdx + 3, colIdx + 1); // +3 是從第3列開始
                         excelCell.value = value;
@@ -657,15 +661,16 @@
                     });
                 });
 
+
+                //// 將 table 的內容加進 Excel
                 //const trs = tbl.querySelectorAll('tr');
                 //trs.forEach((tr, rowIdx) => {
                 //    const cells = tr.querySelectorAll('th, td');
                 //    cells.forEach((cell, colIdx) => {
                 //        const value = cell.innerText.trim();
-                //        const excelCell = sheet.getCell(rowIdx + 1, colIdx + 1);
+                //        const excelCell = sheet.getCell(rowIdx + 3, colIdx + 1); // +3 是從第3列開始
                 //        excelCell.value = value;
 
-                //        // 第一列當標題，加粗字體
                 //        if (rowIdx === 0) {
                 //            excelCell.font = { bold: true };
                 //        }

@@ -238,18 +238,25 @@ function excludeDeptChange() {
             grid.Blocks[i].Eles[34].setValue(item.abs14);    // 加班(1.34)
             grid.Blocks[i].Eles[35].setValue(item.abs15);    // 加班(1.67)
             grid.Blocks[i].Eles[36].setValue(item.abs16);    // 國定假日加班(1+1)
-            grid.Blocks[i].Eles[37].setValue(item.abs044);   // 休息日加班(1.34)
-            grid.Blocks[i].Eles[38].setValue(item.abs045);   // 休息日加班(1.67)
-            grid.Blocks[i].Eles[39].setValue(item.abs047); //不能用，ABS047 WebService 無此欄位 → 保留不寫
+            grid.Blocks[i].Eles[37].setValue(item.abs050);
+            grid.Blocks[i].Eles[38].setValue(item.abs051);
 
-            grid.Blocks[i].Eles[40].setValue(item.new_pay_hrs);               // 特休時數
-            grid.Blocks[i].Eles[41].setValue(item.ottype4_abs014);            // 補休結薪(1.34)
-            grid.Blocks[i].Eles[42].setValue(item.ottype4_abs015);            // 補休結薪(1.67)
-            grid.Blocks[i].Eles[43].setValue(item.ottype4_abs016);            // 補休結薪國定(1+1)
-            grid.Blocks[i].Eles[44].setValue(item.ottype4_abs052);            // 補休結薪國定(1.34)
-            grid.Blocks[i].Eles[45].setValue(item.ottype4_abs053);            // 補休結薪國定(1.67)
-            grid.Blocks[i].Eles[46].setValue(item.ottype4_abs046);            // 補休結薪休息日(2.67)
-            grid.Blocks[i].Eles[47].setValue(item.ottype4_abs047);            // 補休結薪特殊(1+2)
+            grid.Blocks[i].Eles[39].setValue(item.abs044);   // 休息日加班(1.34)
+            grid.Blocks[i].Eles[40].setValue(item.abs045);   // 休息日加班(1.67)
+            grid.Blocks[i].Eles[41].setValue(item.abs046);
+            grid.Blocks[i].Eles[42].setValue(item.abs047); //不能用，ABS047 WebService 無此欄位 → 保留不寫
+            grid.Blocks[i].Eles[43].setValue(item.abs036);
+
+            grid.Blocks[i].Eles[44].setValue(item.new_pay_hrs);               // 特休時數
+            grid.Blocks[i].Eles[45].setValue(item.ottype4_abs014);            // 補休結薪(1.34)
+            grid.Blocks[i].Eles[46].setValue(item.ottype4_abs015);            // 補休結薪(1.67)
+            grid.Blocks[i].Eles[47].setValue(item.ottype4_abs016);            // 補休結薪國定(1+1)
+            grid.Blocks[i].Eles[48].setValue(item.ottype4_abs052);            // 補休結薪國定(1.34)
+            grid.Blocks[i].Eles[49].setValue(item.ottype4_abs053);            // 補休結薪國定(1.67)
+            grid.Blocks[i].Eles[50].setValue(item.ottype4_abs044);
+            grid.Blocks[i].Eles[51].setValue(item.ottype4_abs045);
+            grid.Blocks[i].Eles[52].setValue(item.ottype4_abs046);            // 補休結薪休息日(2.67)
+            grid.Blocks[i].Eles[53].setValue(item.ottype4_abs047);            // 補休結薪特殊(1+2)
 
 
 
