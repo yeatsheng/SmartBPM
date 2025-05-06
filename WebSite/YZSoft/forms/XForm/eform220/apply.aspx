@@ -63,6 +63,7 @@
 
     protected void PageInit(FRM220Service srv)
     {
+        var formData = GetFormData<Form220Data>();
         //員工
         var emplist = srv.GetEmployees(LoginUser.CoCode, LoginUser.UserID, LoginUser.UserName);
         atcEmpNo.DataSource = emplist;
@@ -71,6 +72,10 @@
         if (Request["did"] != null)//草稿
         {
             hidDraftId.Value = Request["did"].ToString();
+
+            var detailIDs = string.Join(";", formData.FRM220_D1.Select(s => s.hrm_source_form_detail_id));
+            hidEssNo_Draft.Value = formData.FRM220.EssNo;
+            hidDetailId_Draft.Value = detailIDs;
         }
 
         if (Request["tid"] != null) //退件
@@ -106,7 +111,7 @@
             margin-top: 5px;
         }
 
-        .notFilled{
+        .notFilled {
             color: red;
         }
     </style>
@@ -251,7 +256,7 @@
                             <span><%=PageLangs.Get("eform220_leave_remark", "銷假事由")%></span>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XTextBox ID="txtRemark" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="txtRemark" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine" Rows="3"></aspxform:XTextBox>
                         </div>
                     </div>
                     <br />
@@ -356,6 +361,8 @@
             <div>
                 <input type="hidden" id="hidTaskId" runat="server">
                 <input type="hidden" id="hidDraftId" runat="server">
+                <input type="hidden" id="hidEssNo_Draft" runat="server">
+                <input type="hidden" id="hidDetailId_Draft" runat="server">
                 <input type="hidden" id="hidBpStation" runat="server">
                 <input type="hidden" id="hidCocode" runat="server">
                 <input type="hidden" id="hidCoName" runat="server">
@@ -383,16 +390,14 @@
 
             var empno = $('#hidEmpno').val();
             var empname = $('#hidEmpName').val();
-            if ($('#hidDraftId').val() == '' && $('#hidTaskId').val() == '') {
+            if ($('#hidTaskId').val() == '') {
                 $("#atcEmpNo_xtxt_Value input").val(empno);
                 $("#atcEmpNo_xtxt_Text input").val(empname);
                 SearchCancelForms();
             }
-            else {
-                var emp = $("#atcEmpNo_xtxt_Value input").val();
-                if (emp != empno) {
-                    $('#divIsAgent').show();
-                }
+            var emp = $("#atcEmpNo_xtxt_Value input").val();
+            if (emp != empno) {
+                $('#divIsAgent').show();
             }
 
         });
@@ -403,7 +408,7 @@
             empnoEmpty: '<%= PageLangs.Get("eform220_leave_emp_require","銷假員工為必填！") %>',
             remarkEmpty: '<%= PageLangs.Get("eform220_leave_remark_require","銷假事由為必填！") %>',
             essnoEmpty: '<%= PageLangs.Get("eform220_leave_essno_require","銷假表單為必填！") %>',
-            noCheckedDetail: '<%= PageLangs.Get("eform220_leave_remark_require","銷假明細資料至少要有一筆資料！") %>',
+            noCheckedDetail: '<%= PageLangs.Get("eform220_leave_detail_require","銷假明細資料至少要有一筆資料！") %>',
             noFormFlow: '<%= PageLangs.Get("eform220_no_form_flow","查無原表單簽核歷程, 不可送審!") %>',
             overtimeWarning: '<%= PageLangs.Get("eform220_overtime_waring","取消加班若重新申請, 仍需依公司規定發單期限內送審, 否則無法送出!") %>',
             attendanceClosed: '<%= PageLangs.Get("eform220_attendance_closed","考勤期間已關帳, 不可送審或歸檔!") %>',

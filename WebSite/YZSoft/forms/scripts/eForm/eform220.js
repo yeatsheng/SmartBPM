@@ -84,12 +84,12 @@ function validation(data) {
         return false;
     }
 
-    ////判斷考勤是否關帳
-    //var closed = validResult.attendanceClosed;
-    //if (closed == "N") {
-    //    alert(validateMsg["attendanceClosed"]);
-    //    return false;
-    //}
+    //判斷考勤是否關帳
+    var closed = validResult.attendanceClosed;
+    if (closed == "N") {
+        alert(validateMsg["attendanceClosed"]);
+        return false;
+    }
 
     return true;
 }
@@ -150,12 +150,19 @@ function getCancelForms(empno, formType) {
     tbody.empty(); // 清空現有內容
     $('#tableCancelRecord tbody').empty(); // 清空現有內容
     $('#tableCancelRecord_FRM008 tbody').empty(); // 清空現有內容
+    let triggerClick = forms.length === 1;
     $.each(forms, function (index, item) {
         let row = $('<tr>');
         let radio = $('<input type="radio" name="formCheck" value="' + item.formType + '" onclick="CancelFormSelected(this)">');
 
+        if ($('#hidEssNo_Draft').val() != '') {
+            if (item.formInstID == $('#hidEssNo_Draft').val()) {
+                triggerClick = true;
+            }
+        }
+
         // 如果只有一筆資料，設定為選中
-        if (forms.length === 1) {
+        if (triggerClick) {
             radio.prop('checked', true);
         }
 
@@ -182,7 +189,7 @@ function getCancelForms(empno, formType) {
     });
 
     // 如果只有一筆資料，觸發 CancelFormSelected
-    if (forms.length === 1) {
+    if (triggerClick) {
         let radioBtn = tbody.find('input[type="radio"]').get(0);
         CancelFormSelected(radioBtn);
     };
@@ -203,9 +210,24 @@ function getCancelRecords(selectedRadio) {
     let tbody = $(tableId + ' tbody');
     $.each(forms, function (index, item) {
         let row = $('<tr>');
+        let checkbox = $('<input type="checkbox" name="recordCheckbox" class="leave-record" onclick="CancelRecordConfirm()">');
+
+        // 如果只有一筆資料，設定為選中
+        let triggerClick = forms.length === 1;
+
+        //暫存顯示之前選的明細
+        if ($('#hidDetailId_Draft').val() != '') {
+            if ($('#hidDetailId_Draft').val().indexOf(item.hrm_source_form_detail_id) > -1) {
+                triggerClick = true;
+            }
+        }
+
+        if (triggerClick) {
+            checkbox.prop('checked', true);
+        }
 
         // 新增各個欄位
-        row.append($('<td>').html('<input type="checkbox" name="recordCheckbox" class="leave-record" onclick="CancelRecordConfirm()">').css({
+        row.append($('<td>').html(checkbox).css({
             'text-align': 'center',
             'vertical-align': 'middle'
         }));
@@ -252,6 +274,10 @@ function getCancelRecords(selectedRadio) {
 
         // 將新行加入tbody
         tbody.append(row);
+
+        if (triggerClick) {
+            CancelRecordConfirm();
+        }
     });
 }
 function selectedForm() {
