@@ -813,17 +813,24 @@ public class FRM002Service
     /// 取得集董前一個簽核人
     /// </summary>
     /// <param name="formData"></param>
-    /// <returns></returns> 
+    /// <returns></returns>
     public string ReportToPreSigner(Form002Data formData, UserInfoModel loginUser)
     {
         var reporttopresigner = "";
-        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
-        //List<string> stationASigners = GetAllUsersInStationE(formData, loginUser).Split(';').ToList(); //高階主管簽核人員資料
-        List<string> stationASigners = GetAllUsersInStationC(formData).Split(';').ToList(); //高階主管簽核人員資料
+        var AllUsersInStationC = formData.FRM002.DestinationUserC;//撈取資料表
+        //List<string> stationASigners = GetAllUsersInStationC(formData).Split(';').ToList(); //重新撈取
+        List<string> stationASigners = new List<string>();
+        if (!string.IsNullOrEmpty(AllUsersInStationC))
+        {
+            stationASigners = AllUsersInStationC.Split(';').ToList();
+        }
+        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman");
         for (var i = 0; i < stationASigners.Count; i++)
         {
-            if (stationASigners[i].Equals(groupChairman) && !i.Equals(0))
+            if (stationASigners[i].Equals(groupChairman) && i > 0)
+            {
                 reporttopresigner = stationASigners[i - 1];
+            }
         }
         return reporttopresigner;
     }
@@ -844,7 +851,6 @@ public class FRM002Service
             string currentUrl = HttpContext.Current.Request.Url.ToString().ToLower();
             if (currentUrl.Contains("portal.topco-global.com/bpm"))
             {
-                // 正式區網址 http://10.129.1.153/hrws/efIntegration.asmx?op=GetEmployeeData
                 url = string.Format("http://10.129.1.153/Hrws/efIntegration.asmx/GetEmployeeData?pEmployeeCode={0}", pEMPNO);
             }
             else
@@ -1218,84 +1224,5 @@ public class FRM002Service
             }
         }
     }
-
-    //public string SetDataStationFinish(Form002Data formData)
-    //{
-    //    var cocodeVal = formData.APP_EFORM_COMMON.Cocode;
-
-    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-    //    {
-    //        try
-    //        {
-    //            ee.BeginTransaction();
-
-
-    //            var val1 = formData.APP_EFORM_COMMON.Cocode;
-    //            var val2 = formData.APP_EFORM_COMMON.FormInstID;
-
-    //            var val3 = formData.APP_EFORM_COMMON.ApplyEmpNo;
-    //            var val4 = formData.APP_EFORM_COMMON.ApplyEmpName;
-    //            var val5 = formData.APP_EFORM_COMMON.ApplyDeptNO;
-    //            var val6 = formData.APP_EFORM_COMMON.ApplyDeptName;
-
-
-    //            var val7 = formData.FRM002.ClassName ?? ""; // 避免 NULL 值
-    //            var val8 = formData.FRM002.Unit ?? "";
-    //            var val9 = formData.FRM002.ClassTime;//上課總時數
-
-
-
-    //            string sClassDate = Convert.ToDateTime(formData.FRM002.SClassDate).ToString("yyyy-MM-dd HH:mm:ss");
-    //            string eClassDate = Convert.ToDateTime(formData.FRM002.EClassDate).ToString("yyyy-MM-dd HH:mm:ss");
-
-    //            // 如果是 decimal 類型的數字，直接轉換為字串
-    //            string classAmt = formData.FRM002.ClassAmt; // 用 "0" 或其他格式來格式化數字
-
-
-
-    //            string ApplySubsidy = formData.FRM002.ApplySubsidy;//申請補助金額
-    //            string AccumulatedSubsidy = formData.FRM002.AccumulatedSubsidy;//累計補助金額
-    //            string approvedSubsidy = formData.FRM002.ApprovedSubsidy;
-
-    //            // 插入 Edureport 
-    //            ee.Execute(string.Format(@"
-    //            INSERT INTO TOPCO_EFORM.dbo.Edureport 
-    //            (cocode, doc_no, doc_time, empno, empnamec, deptno, deptno_des, cmark, doc_no2, coursename,
-    //            institute, studyhour, date1, date2, fee1, fee2,fee3,fee4) 
-    //            VALUES 
-    //            ('{0}', '{1}', '{2}', '{3}', '{4}', '{5}', '{6}', '{7}', '{8}', '{9}',
-    //            '{10}', {11}, '{12}', '{13}', {14}, {15}, {16}, {17})
-    //        ",
-    //                formData.APP_EFORM_COMMON.Cocode,
-    //                formData.APP_EFORM_COMMON.FormInstID,
-    //                formData.APP_EFORM_COMMON.ApplyDate,
-    //                formData.APP_EFORM_COMMON.ApplyEmpNo,
-    //                formData.APP_EFORM_COMMON.ApplyEmpName,
-    //                formData.APP_EFORM_COMMON.ApplyDeptNO,
-    //                formData.APP_EFORM_COMMON.ApplyDeptName,
-    //                "", // cmark 預設為空
-    //                "0", // doc_no2 預設為 0
-    //                formData.FRM002.ClassName ?? "", // 避免 NULL 值
-    //                formData.FRM002.Unit ?? "",
-    //                formData.FRM002.ClassTime,//上課總時數
-    //                sClassDate,
-    //                eClassDate,
-    //                classAmt,
-    //                ApplySubsidy,
-    //                AccumulatedSubsidy,
-    //                approvedSubsidy
-    //            ));
-
-    //            ee.Commit();
-    //            return "true";
-    //        }
-    //        catch (Exception ex)
-    //        {
-    //            ee.Rollback();
-    //            _logSrv.Log(LogLevel.Warning, ex, string.Format("歸檔資料異動處置失敗, {0}, {1}", formData.APP_EFORM_COMMON.FormInstID, ex.ToString()));
-    //            return string.Empty;
-    //        }
-    //    }
-    //}
 
 }

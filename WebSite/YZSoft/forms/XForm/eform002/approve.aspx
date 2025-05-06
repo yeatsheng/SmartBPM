@@ -96,7 +96,6 @@
             uceFormApply.HasReportTo = true;
             hidIsReportToChairman.Value = "NO"; //送件的狀態判斷，送件略過集董
         }
-        
         hidGroupChairman.Value = groupChairman;
 
 
