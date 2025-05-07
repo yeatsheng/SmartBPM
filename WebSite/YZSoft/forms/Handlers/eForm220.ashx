@@ -174,9 +174,9 @@ public class eForm220 : YZServiceHandler
         var revokeData = ObjectToXml(new
         {
             ef_form_id = "BPM220",
-            ef_sheet_no = formData.APP_EFORM_COMMON.FormInstID
+            ef_sheet_no = formData.FRM220.FormInstID
         });
-        _frmSrv.SetRevokeResult(formData.APP_EFORM_COMMON.FormInstID, revokeData, "Disagree", formData.APP_EFORM_COMMON.ApplyEmpNo, formData.FRM220.remark);
+        _frmSrv.SetRevokeResult(formData.FRM220.FormInstID, revokeData, "Disagree", formData.FRM220.EmpCode, formData.FRM220.remark);
 
         return true;
     }
