@@ -450,11 +450,11 @@ public class FRM002Service
         //if (!cocodeVal.StartsWith("Z") && !cocodeVal.StartsWith("T") && !cocodeVal.StartsWith("G") && cocodeVal != "J21" && cocodeVal != "US1")
         if (isApprovedSubsidy > 0) //條件2：「核定補助金額」超過0元
         {
-            //申請補助金額>年度可用金額(參照測試案例，新增此項條件)
+            //申請補助金額>年度可用金額(參照測試案例，新增此項條件)=>在條件3裡面移除|| (isApplySubsidy > isYearSubsidy)
             //核定補助金額=申請補助金額
 
             // 條件3：新增條件：累計補助金額 + 核定補助金額 是否大於 年度可用總金額
-            if (((isAccumulatedSubsidy + isApprovedSubsidy) > isYearSubsidy) || (isApplySubsidy > isYearSubsidy))
+            if (((isAccumulatedSubsidy + isApprovedSubsidy) > isYearSubsidy))
             {
                 if (isApplySubsidy > 0)//條件4：「申請補助金額」超過0元
                 {
