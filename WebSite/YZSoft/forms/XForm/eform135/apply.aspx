@@ -137,7 +137,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624002"></script>
-    <script src="../../scripts/eForm/eform135.js?20250416032"></script>
+    <script src="../../scripts/eForm/eform135.js?20250416033"></script>
 
 
 
@@ -216,40 +216,40 @@
 <th class="tg-0pky table-warning col-fixed" ><%= PageLangs.Get("eform135_Dept","工號") %></th>
 <th class="tg-0pky table-warning col-fixed" ><%= PageLangs.Get("eform135_EmpNo","姓名") %></th>
 
-<th class="tg-0pky table-warning col-basic" ><%= PageLangs.Get("eform135_ABS01","事假時數") %></th>
-<th class="tg-0pky table-warning col-basic" ><%= PageLangs.Get("eform135_ABS02","家庭照顧假時數") %></th>
-<th class="tg-0pky table-warning col-basic" ><%= PageLangs.Get("eform135_ABS18","無薪病假時數") %></th>
-<th class="tg-0pky table-warning col-basic" ><%= PageLangs.Get("eform135_ABS040","無薪生理假時數") %></th>
-<th class="tg-0pky table-warning col-basic"><%= PageLangs.Get("eform135_ABS028","無薪安胎假時數") %></th>
-<th class="tg-0pky table-warning col-basic"><%= PageLangs.Get("eform135_ABS048","無薪颱風假時數") %></th>
-<th class="tg-0pky table-warning col-basic"><%= PageLangs.Get("eform135_MaternityWithoutSalary","無薪產假(流產)時數") %></th>
-<th class="tg-0pky table-warning col-basic"><%= PageLangs.Get("eform135_ABS07","曠職時數") %></th>
-<th class="tg-0pky table-warning col-basic"><%= PageLangs.Get("eform135_ABS057","防疫照顧假時數") %></th>
-<th class="tg-0pky table-warning col-basic"><%= PageLangs.Get("eform135_ABS058","自主健康管理時數") %></th>
-<th class="tg-0pky table-warning col-basic"><%= PageLangs.Get("eform135_ABS059","防疫隔離假時數") %></th>
-<th class="tg-0pky table-warning col-basic"><%= PageLangs.Get("eform135_ABS061","疫苗接種假時數") %></th>
+<th class="tg-0pky table-warning col-basic" ><%= PageLangs.Get("eform135_ABS01","事假") %></th>
+<th class="tg-0pky table-warning col-basic" ><%= PageLangs.Get("eform135_ABS02","家庭照顧假") %></th>
+<th class="tg-0pky table-warning col-basic" ><%= PageLangs.Get("eform135_ABS18","無薪病假") %></th>
+<th class="tg-0pky table-warning col-basic" ><%= PageLangs.Get("eform135_ABS040","無薪生理假") %></th>
+<th class="tg-0pky table-warning col-basic"><%= PageLangs.Get("eform135_ABS028","無薪安胎假") %></th>
+<th class="tg-0pky table-warning col-basic"><%= PageLangs.Get("eform135_ABS048","無薪颱風假") %></th>
+<th class="tg-0pky table-warning col-basic"><%= PageLangs.Get("eform135_MaternityWithoutSalary","無薪產假(流產)") %></th>
+<th class="tg-0pky table-warning col-basic"><%= PageLangs.Get("eform135_ABS07","曠職") %></th>
+<th class="tg-0pky table-warning col-basic"><%= PageLangs.Get("eform135_ABS057","防疫照顧假") %></th>
+<th class="tg-0pky table-warning col-basic"><%= PageLangs.Get("eform135_ABS058","自主健康管理") %></th>
+<th class="tg-0pky table-warning col-basic"><%= PageLangs.Get("eform135_ABS059","防疫隔離假") %></th>
+<th class="tg-0pky table-warning col-basic"><%= PageLangs.Get("eform135_ABS061","疫苗接種假") %></th>
 <th class="tg-0pky table-warning col-basic"><%= PageLangs.Get("eform135_ABS098","特別請假(無薪)") %></th>
 
-        <th class="tg-0pky table-warning col-leave"><%= PageLangs.Get("eform135_ABS03","一般病假時數") %></th>
-        <th class="tg-0pky table-warning col-leave"><%= PageLangs.Get("eform135_ABS04","生理假時數") %></th>
-        <th class="tg-0pky table-warning col-leave"><%= PageLangs.Get("eform135_ABS19","半薪產假時數") %></th>          
-        <th class="tg-0pky table-warning col-leave"><%= PageLangs.Get("eform135_ABS041","半薪產假(流產)時數") %></th>
+        <th class="tg-0pky table-warning col-leave"><%= PageLangs.Get("eform135_ABS03","一般病假") %></th>
+        <th class="tg-0pky table-warning col-leave"><%= PageLangs.Get("eform135_ABS04","生理假") %></th>
+        <th class="tg-0pky table-warning col-leave"><%= PageLangs.Get("eform135_ABS19","半薪產假") %></th>          
+        <th class="tg-0pky table-warning col-leave"><%= PageLangs.Get("eform135_ABS041","半薪產假(流產)") %></th>
                            
-<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS08","特休時數") %></th>
-<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS024","加班補休時數") %></th>
-<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS11","喪假時數") %></th>
-<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS09","婚假時數") %></th>
-<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS10","一般產假時數") %></th>
-<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS033","產假(流產)時數") %></th>
-<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS029","陪產假時數") %></th>
-<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS12","公假時數") %></th>
-<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS032","公傷病假時數") %></th>
-<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS026","謀職假時數") %></th>
-<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS049","產檢假時數") %></th>
+<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS08","特休") %></th>
+<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS024","加班補休") %></th>
+<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS11","喪假") %></th>
+<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS09","婚假") %></th>
+<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS10","一般產假") %></th>
+<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS033","產假(流產)") %></th>
+<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS029","陪產假") %></th>
+<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS12","公假") %></th>
+<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS032","公傷病假") %></th>
+<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS026","謀職假") %></th>
+<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS049","產檢假") %></th>
                      
 
-                            <th class="tg-0pky table-warning col-grid4"><%= PageLangs.Get("eform135_ABS05","忘刷卡次數") %></th>
-                            <th class="tg-0pky table-warning col-grid4"><%= PageLangs.Get("eform135_ABS06","遲到早退次數") %></th>
+                            <th class="tg-0pky table-warning col-grid4"><%= PageLangs.Get("eform135_ABS05","忘刷卡(次)") %></th>
+                            <th class="tg-0pky table-warning col-grid4"><%= PageLangs.Get("eform135_ABS06","遲到早退(次)") %></th>
                             <th class="tg-0pky table-warning col-grid4"><%= PageLangs.Get("eform135_ABS14","加班(1.34)") %></th>
                             <th class="tg-0pky table-warning col-grid4"><%= PageLangs.Get("eform135_ABS15","加班(1.67)") %></th>
                             <th class="tg-0pky table-warning col-grid4"><%= PageLangs.Get("eform135_ABS16","國定假日加班(1+1)") %></th>
@@ -262,7 +262,7 @@
                             <th class="tg-0pky table-warning col-grid4"><%= PageLangs.Get("eform135_ABS036","加班(申請補休)") %></th>
 
 
-<th class="tg-0pky table-warning col-grid5"><%= PageLangs.Get("eform135_NEW_PAY_HRS","特休時數") %></th>
+<th class="tg-0pky table-warning col-grid5"><%= PageLangs.Get("eform135_NEW_PAY_HRS","特休") %></th>
 <th class="tg-0pky table-warning col-grid5"><%= PageLangs.Get("eform135_OTTYPE4_ABS014","補休結薪(1.34)") %></th>
 <th class="tg-0pky table-warning col-grid5"><%= PageLangs.Get("eform135_OTTYPE4_ABS015","補休結薪(1.67)") %></th>
 <th class="tg-0pky table-warning col-grid5"><%= PageLangs.Get("eform135_OTTYPE4_ABS016","補休結薪國定(1+1)") %></th>

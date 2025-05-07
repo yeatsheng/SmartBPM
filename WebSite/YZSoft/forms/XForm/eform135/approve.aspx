@@ -110,9 +110,13 @@
         lblABS14.XDataBind = lblABS14.GetBPMBindingString(d1Table);
         lblABS15.XDataBind = lblABS15.GetBPMBindingString(d1Table);
         lblABS16.XDataBind = lblABS16.GetBPMBindingString(d1Table);
+        lblABS050.XDataBind = lblABS050.GetBPMBindingString(d1Table);
+        lblABS051.XDataBind = lblABS051.GetBPMBindingString(d1Table);
         lblABS044.XDataBind = lblABS044.GetBPMBindingString(d1Table);
         lblABS045.XDataBind = lblABS045.GetBPMBindingString(d1Table);
+        lblABS046.XDataBind = lblABS046.GetBPMBindingString(d1Table);
         lblABS047.XDataBind = lblABS047.GetBPMBindingString(d1Table);
+        lblABS036.XDataBind = lblABS036.GetBPMBindingString(d1Table);
 
         lblNEW_PAY_HRS.XDataBind = lblNEW_PAY_HRS.GetBPMBindingString(d1Table);
         lblOTTYPE4_ABS014.XDataBind = lblOTTYPE4_ABS014.GetBPMBindingString(d1Table);
@@ -120,6 +124,8 @@
         lblOTTYPE4_ABS016.XDataBind = lblOTTYPE4_ABS016.GetBPMBindingString(d1Table);
         lblOTTYPE4_ABS052.XDataBind = lblOTTYPE4_ABS052.GetBPMBindingString(d1Table);
         lblOTTYPE4_ABS053.XDataBind = lblOTTYPE4_ABS053.GetBPMBindingString(d1Table);
+        lblOTTYPE4_ABS044.XDataBind = lblOTTYPE4_ABS044.GetBPMBindingString(d1Table);
+        lblOTTYPE4_ABS045.XDataBind = lblOTTYPE4_ABS045.GetBPMBindingString(d1Table);
         lblOTTYPE4_ABS046.XDataBind = lblOTTYPE4_ABS046.GetBPMBindingString(d1Table);
         lblOTTYPE4_ABS047.XDataBind = lblOTTYPE4_ABS047.GetBPMBindingString(d1Table);
 
@@ -150,7 +156,7 @@
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
 
-    <script src="../../scripts/eForm/eform135.js?20250416015"></script>
+    <script src="../../scripts/eForm/eform135.js?20250416017"></script>
 <%--    <script src="https://unpkg.com/exceljs/dist/exceljs.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>--%>
@@ -232,59 +238,66 @@
                     <table id="tableD1" runat="server" class="table table-bordered mt-4">
                         <thead class="table-secondary">
                             <tr>
-                                <%-- <th class="d-none" style="width: 100px;" id="thGno" runat="server"/>--%>
+                                 <th class="d-none" style="width: 100px;" id="thGno" runat="server"/>
                 
 <th class="tg-0pky table-warning col-fixed" ><%= PageLangs.Get("eform135_DeptNo","部門名稱") %></th>
 <th class="tg-0pky table-warning col-fixed" ><%= PageLangs.Get("eform135_Dept","工號") %></th>
 <th class="tg-0pky table-warning col-fixed" ><%= PageLangs.Get("eform135_EmpNo","姓名") %></th>
 
-<th class="tg-0pky table-warning col-basic" ><%= PageLangs.Get("eform135_ABS01","事假時數") %></th>
-<th class="tg-0pky table-warning col-basic" ><%= PageLangs.Get("eform135_ABS02","家庭照顧假時數") %></th>
-<th class="tg-0pky table-warning col-basic" ><%= PageLangs.Get("eform135_ABS18","無薪病假時數") %></th>
-<th class="tg-0pky table-warning col-basic" ><%= PageLangs.Get("eform135_ABS040","無薪生理假時數") %></th>
-<th class="tg-0pky table-warning col-basic"><%= PageLangs.Get("eform135_ABS028","無薪安胎假時數") %></th>
-<th class="tg-0pky table-warning col-basic"><%= PageLangs.Get("eform135_ABS048","無薪颱風假時數") %></th>
-<th class="tg-0pky table-warning col-basic"><%= PageLangs.Get("eform135_MaternityWithoutSalary","無薪產假(流產)時數") %></th>
-<th class="tg-0pky table-warning col-basic"><%= PageLangs.Get("eform135_ABS07","曠職時數") %></th>
-<th class="tg-0pky table-warning col-basic"><%= PageLangs.Get("eform135_ABS057","防疫照顧假時數") %></th>
-<th class="tg-0pky table-warning col-basic"><%= PageLangs.Get("eform135_ABS058","自主健康管理時數") %></th>
-<th class="tg-0pky table-warning col-basic"><%= PageLangs.Get("eform135_ABS059","防疫隔離假時數") %></th>
-<th class="tg-0pky table-warning col-basic"><%= PageLangs.Get("eform135_ABS061","疫苗接種假時數") %></th>
+<th class="tg-0pky table-warning col-basic" ><%= PageLangs.Get("eform135_ABS01","事假") %></th>
+<th class="tg-0pky table-warning col-basic" ><%= PageLangs.Get("eform135_ABS02","家庭照顧假") %></th>
+<th class="tg-0pky table-warning col-basic" ><%= PageLangs.Get("eform135_ABS18","無薪病假") %></th>
+<th class="tg-0pky table-warning col-basic" ><%= PageLangs.Get("eform135_ABS040","無薪生理假") %></th>
+<th class="tg-0pky table-warning col-basic"><%= PageLangs.Get("eform135_ABS028","無薪安胎假") %></th>
+<th class="tg-0pky table-warning col-basic"><%= PageLangs.Get("eform135_ABS048","無薪颱風假") %></th>
+<th class="tg-0pky table-warning col-basic"><%= PageLangs.Get("eform135_MaternityWithoutSalary","無薪產假(流產)") %></th>
+<th class="tg-0pky table-warning col-basic"><%= PageLangs.Get("eform135_ABS07","曠職") %></th>
+<th class="tg-0pky table-warning col-basic"><%= PageLangs.Get("eform135_ABS057","防疫照顧假") %></th>
+<th class="tg-0pky table-warning col-basic"><%= PageLangs.Get("eform135_ABS058","自主健康管理") %></th>
+<th class="tg-0pky table-warning col-basic"><%= PageLangs.Get("eform135_ABS059","防疫隔離假") %></th>
+<th class="tg-0pky table-warning col-basic"><%= PageLangs.Get("eform135_ABS061","疫苗接種假") %></th>
 <th class="tg-0pky table-warning col-basic"><%= PageLangs.Get("eform135_ABS098","特別請假(無薪)") %></th>
 
-        <th class="tg-0pky table-warning col-leave"><%= PageLangs.Get("eform135_ABS03","一般病假時數") %></th>
-        <th class="tg-0pky table-warning col-leave"><%= PageLangs.Get("eform135_ABS04","生理假時數") %></th>
-        <th class="tg-0pky table-warning col-leave"><%= PageLangs.Get("eform135_ABS19","半薪產假時數") %></th>          
-        <th class="tg-0pky table-warning col-leave"><%= PageLangs.Get("eform135_ABS041","半薪產假(流產)時數") %></th>
+        <th class="tg-0pky table-warning col-leave"><%= PageLangs.Get("eform135_ABS03","一般病假") %></th>
+        <th class="tg-0pky table-warning col-leave"><%= PageLangs.Get("eform135_ABS04","生理假") %></th>
+        <th class="tg-0pky table-warning col-leave"><%= PageLangs.Get("eform135_ABS19","半薪產假") %></th>          
+        <th class="tg-0pky table-warning col-leave"><%= PageLangs.Get("eform135_ABS041","半薪產假(流產)") %></th>
                            
-<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS08","特休時數") %></th>
-<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS024","加班補休時數") %></th>
-<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS11","喪假時數") %></th>
-<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS09","婚假時數") %></th>
-<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS10","一般產假時數") %></th>
-<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS033","產假(流產)時數") %></th>
-<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS029","陪產假時數") %></th>
-<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS12","公假時數") %></th>
-<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS032","公傷病假時數") %></th>
-<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS026","謀職假時數") %></th>
-<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS049","產檢假時數") %></th>
+<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS08","特休") %></th>
+<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS024","加班補休") %></th>
+<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS11","喪假") %></th>
+<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS09","婚假") %></th>
+<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS10","一般產假") %></th>
+<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS033","產假(流產)") %></th>
+<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS029","陪產假") %></th>
+<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS12","公假") %></th>
+<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS032","公傷病假") %></th>
+<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS026","謀職假") %></th>
+<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS049","產檢假") %></th>
                      
 
-                            <th class="tg-0pky table-warning col-grid4"><%= PageLangs.Get("eform135_ABS05","忘刷卡次數") %></th>
-                            <th class="tg-0pky table-warning col-grid4"><%= PageLangs.Get("eform135_ABS06","遲到早退次數") %></th>
+                            <th class="tg-0pky table-warning col-grid4"><%= PageLangs.Get("eform135_ABS05","忘刷卡(次)") %></th>
+                            <th class="tg-0pky table-warning col-grid4"><%= PageLangs.Get("eform135_ABS06","遲到早退(次)") %></th>
                             <th class="tg-0pky table-warning col-grid4"><%= PageLangs.Get("eform135_ABS14","加班(1.34)") %></th>
                             <th class="tg-0pky table-warning col-grid4"><%= PageLangs.Get("eform135_ABS15","加班(1.67)") %></th>
                             <th class="tg-0pky table-warning col-grid4"><%= PageLangs.Get("eform135_ABS16","國定假日加班(1+1)") %></th>
+                            <th class="tg-0pky table-warning col-grid4"><%= PageLangs.Get("eform135_ABS050","國定假日加班(1+1.34)") %></th>
+                            <th class="tg-0pky table-warning col-grid4"><%= PageLangs.Get("eform135_ABS051","國定假日加班(1+1.67)") %></th>
                             <th class="tg-0pky table-warning col-grid4"><%= PageLangs.Get("eform135_ABS044","休息日加班(1.34)") %></th>
                             <th class="tg-0pky table-warning col-grid4"><%= PageLangs.Get("eform135_ABS045","休息日加班(1.67)") %></th>
+                            <th class="tg-0pky table-warning col-grid4"><%= PageLangs.Get("eform135_ABS046","休息日加班(2.67)") %></th>
                             <th class="tg-0pky table-warning col-grid4"><%= PageLangs.Get("eform135_ABS047","特殊加班(1+2)") %></th>
+                            <th class="tg-0pky table-warning col-grid4"><%= PageLangs.Get("eform135_ABS036","加班(申請補休)") %></th>
 
-<th class="tg-0pky table-warning col-grid5"><%= PageLangs.Get("eform135_NEW_PAY_HRS","特休時數") %></th>
+
+<th class="tg-0pky table-warning col-grid5"><%= PageLangs.Get("eform135_NEW_PAY_HRS","特休") %></th>
 <th class="tg-0pky table-warning col-grid5"><%= PageLangs.Get("eform135_OTTYPE4_ABS014","補休結薪(1.34)") %></th>
 <th class="tg-0pky table-warning col-grid5"><%= PageLangs.Get("eform135_OTTYPE4_ABS015","補休結薪(1.67)") %></th>
 <th class="tg-0pky table-warning col-grid5"><%= PageLangs.Get("eform135_OTTYPE4_ABS016","補休結薪國定(1+1)") %></th>
 <th class="tg-0pky table-warning col-grid5"><%= PageLangs.Get("eform135_OTTYPE4_ABS052","補休結薪國定(1.34)") %></th>
 <th class="tg-0pky table-warning col-grid5"><%= PageLangs.Get("eform135_OTTYPE4_ABS053","補休結薪國定(1.67)") %></th>
+<th class="tg-0pky table-warning col-grid5"><%= PageLangs.Get("eform135_OTTYPE4_ABS044","補休結薪休息日(1.34)") %></th>
+<th class="tg-0pky table-warning col-grid5"><%= PageLangs.Get("eform135_OTTYPE4_ABS045","補休結薪休息日(1.67)") %></th>
 <th class="tg-0pky table-warning col-grid5"><%= PageLangs.Get("eform135_OTTYPE4_ABS046","補休結薪休息日(2.67)") %></th>
 <th class="tg-0pky table-warning col-grid5"><%= PageLangs.Get("eform135_OTTYPE4_ABS047","補休結薪特殊(1+2)") %></th>
 
@@ -412,15 +425,26 @@
                                     <aspxform:XLabel ID="lblABS16" runat="server" />
                                 </td>
                                 <td class="TBborder col-1 align-middle col-grid4">
+                                    <aspxform:XLabel ID="lblABS050" runat="server" />
+                                </td>
+                                <td class="TBborder col-1 align-middle col-grid4">
+                                    <aspxform:XLabel ID="lblABS051" runat="server" />
+                                </td>
+                                <td class="TBborder col-1 align-middle col-grid4">
                                     <aspxform:XLabel ID="lblABS044" runat="server" />
                                 </td>
                                 <td class="TBborder col-1 align-middle col-grid4">
                                     <aspxform:XLabel ID="lblABS045" runat="server" />
                                 </td>
                                 <td class="TBborder col-1 align-middle col-grid4">
+                                    <aspxform:XLabel ID="lblABS046" runat="server" />
+                                </td>
+                                <td class="TBborder col-1 align-middle col-grid4">
                                     <aspxform:XLabel ID="lblABS047" runat="server" />
                                 </td>
-
+                                <td class="TBborder col-1 align-middle col-grid4">
+                                    <aspxform:XLabel ID="lblABS036" runat="server" />
+                                </td>
 
 <td class="TBborder col-1 align-middle col-grid5">
     <aspxform:XLabel ID="lblNEW_PAY_HRS" runat="server" />
@@ -439,6 +463,12 @@
 </td>
 <td class="TBborder col-1 align-middle col-grid5">
     <aspxform:XLabel ID="lblOTTYPE4_ABS053" runat="server" />
+</td>
+<td class="TBborder col-1 align-middle col-grid5">
+    <aspxform:XLabel ID="lblOTTYPE4_ABS044" runat="server" />
+</td>
+<td class="TBborder col-1 align-middle col-grid5">
+    <aspxform:XLabel ID="lblOTTYPE4_ABS045" runat="server" />
 </td>
 <td class="TBborder col-1 align-middle col-grid5">
     <aspxform:XLabel ID="lblOTTYPE4_ABS046" runat="server" />
@@ -695,8 +725,9 @@
                 }
 
 //大於等於16小時：事假(ABS01)D、無薪病假(ABS18)F、無薪颱風假(ABS048)I、一般病假(ABS03)Q
-//大於0小時：事假(ABS01)D、半薪產假(ABS19)S、產假(ABS10)Y、產假(ABS033)Z、婚假(ABS09)X、喪假(ABS11)W
-
+//大於0小時：事假(ABS01)D、半薪產假(ABS19)N、產假(ABS10)T、產假(ABS033)U、婚假(ABS09)S、喪假(ABS11)R
+//ABS08 (特休)P >= 24小時時，標示為紅色(特休欄位有兩個注意代號)
+//>= 3小時時，標示為紅色ABS05 (忘刷卡)AA、ABS06 (遲到早退)AB
 
                 //// 把 A1 設成紅色粗體
                 //sheet.getCell('A1').font = {
@@ -704,17 +735,53 @@
                 //    bold: true
                 //};
 
-                // 調整 D 欄（第4欄）從第2列開始，如果數值 > 1，就讓文字變紅
-                for (let row = 2; row <= sheet.rowCount; row++) {
-                    const cell = sheet.getCell(row, 4); // 第4欄是D欄
+                // 1. 定義一組條件規則：欄位索引（1-based）、門檻值、比較方式
+                const rules = [
+                    { cols: [6, 9, 17], test: v => v > 16 },   // F,I,Q > 16
+                    { cols: [4, 14, 18, 19, 20, 21], test: v => v > 0 }, // D,N,T,U,S,R >0
+                    { cols: [16], test: v => v >= 24 },  // P >= 24
+                    { cols: [27, 28], test: v => v >= 3 }   // AA, AB >= 3
+                ];
 
-                    const val = parseFloat(cell.value);
-                    if (!isNaN(val) && val > 1) {
-                        cell.font = {
-                            color: { argb: 'FFFF0000' } // 紅色字
-                        };
-                    }
+                // 2. 一次跑完整個表格
+                for (let row = 2; row <= sheet.rowCount; row++) {
+                    rules.forEach(rule => {
+                        rule.cols.forEach(col => {
+                            const cell = sheet.getCell(row, col);
+                            const v = parseFloat(cell.value);
+                            if (!isNaN(v) && rule.test(v)) {
+                                cell.font = { color: { argb: 'FFFF0000' } };
+                            }
+                        });
+                    });
                 }
+
+
+                //// 調整 D 欄（第4欄）從第2列開始，如果數值 > 1，就讓文字變紅
+                //for (let row = 2; row <= sheet.rowCount; row++) {
+                //    const cell = sheet.getCell(row, 4); // 第4欄是D欄
+
+                //    const val = parseFloat(cell.value);
+                //    if (!isNaN(val) && val > 1) {
+                //        cell.font = {
+                //            color: { argb: 'FFFF0000' } // 紅色字
+                //        };
+                //    }
+                //}
+                //// 調整 F、I、Q 欄，從第2列開始，如果數值 > 16，就讓文字變紅
+                //const highlightCols = [6, 9, 17]; // F, I, Q 欄的索引（1-based）
+                //for (let row = 2; row <= sheet.rowCount; row++) {
+                //    highlightCols.forEach(col => {
+                //        const cell = sheet.getCell(row, col);
+                //        const val = parseFloat(cell.value);
+                //        if (!isNaN(val) && val > 16) {
+                //            cell.font = {
+                //                color: { argb: 'FFFF0000' } // 紅色字
+                //            };
+                //        }
+                //    });
+                //}
+
 
 
                 // 匯出下載

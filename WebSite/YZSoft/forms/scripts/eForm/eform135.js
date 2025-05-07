@@ -130,6 +130,7 @@ function displayErrorMessages(msg) {
 }
 
 function fillDateInfoByCalYM() {
+    debugger;
     var ym = $("#txtCalYM input").val()?.trim();
     if (!ym) return;
 
@@ -277,8 +278,16 @@ function excludeDeptChange() {
 
 }
 function applyRed() {
-    var ge16 = ['ABS01', 'ABS18', 'ABS048', 'ABS03'];
+//大於等於16小時：無薪病假(ABS18)F、無薪颱風假(ABS048)I、一般病假(ABS03)Q
+//大於0小時：事假(ABS01)D、半薪產假(ABS19)N、產假(ABS10)T、產假(ABS033)U、婚假(ABS09)S、喪假(ABS11)R
+//ABS08 (特休)P >= 24小時時，標示為紅色(特休欄位有兩個注意代號)
+//>= 3小時時，標示為紅色ABS05 (忘刷卡)AA、ABS06 (遲到早退)AB
+
+    var ge16 = ['ABS18', 'ABS048', 'ABS03'];
     var gt0 = ['ABS01', 'ABS19', 'ABS10', 'ABS033', 'ABS09', 'ABS11'];
+    var gt24 = ['ABS08'];
+    var gt3 = ['ABS05', 'ABS06'];
+
 
     // 1. 先抓所有 id^="lblABS" 底下的 span
     $("div[id^='lblABS'] span.yz-xform-field-label").each(function () {
@@ -293,7 +302,9 @@ function applyRed() {
 
         // 3. 套規則：ge16 群大於等於16、gt0 群大於0
         if ((ge16.indexOf(code) >= 0 && val >= 16) ||
-            (gt0.indexOf(code) >= 0 && val > 0)) {
+            (gt0.indexOf(code) >= 0 && val > 0) ||
+            (gt24.indexOf(code) >= 0 && val > 24) ||
+            (gt3.indexOf(code) >= 0 && val >= 3)) {
             $span.css("color", "red");
         }
     });
