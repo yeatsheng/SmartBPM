@@ -210,14 +210,21 @@ select CoCode, EmpNo, SysID, BPID, SetFrom, DelegateCoCode, DelegateEmpNo, @star
     {
         var cancelForms = _hrmSrv.GetFormId_forBPM220(formType, empno);
 
-        return cancelForms.Select(s => new CancelForm
+        if (cancelForms != null)
         {
-            formName = s.FormName,
-            formInstID = s.EssNo,
-            startDate = !string.IsNullOrEmpty(s.leave_begin_date) ? string.Format("{0}({1}) {2}", s.leave_begin_date.Split(' ')[0], GetWeekByDate(s.leave_begin_date.Split(' ')[0]), s.leave_begin_date.Split(' ')[1]) : s.leave_begin_date,
-            endDate = !string.IsNullOrEmpty(s.leave_end_date) ? string.Format("{0}({1}) {2}", s.leave_end_date.Split(' ')[0], GetWeekByDate(s.leave_end_date.Split(' ')[0]), s.leave_end_date.Split(' ')[1]) : s.leave_end_date,
-            reason = s.Remark
-        });
+            return cancelForms.Select(s => new CancelForm
+            {
+                formName = s.FormName,
+                formInstID = s.EssNo,
+                startDate = !string.IsNullOrEmpty(s.leave_begin_date) ? string.Format("{0}({1}) {2}", s.leave_begin_date.Split(' ')[0], GetWeekByDate(s.leave_begin_date.Split(' ')[0]), s.leave_begin_date.Split(' ')[1]) : s.leave_begin_date,
+                endDate = !string.IsNullOrEmpty(s.leave_end_date) ? string.Format("{0}({1}) {2}", s.leave_end_date.Split(' ')[0], GetWeekByDate(s.leave_end_date.Split(' ')[0]), s.leave_end_date.Split(' ')[1]) : s.leave_end_date,
+                reason = s.Remark
+            });
+        }
+        else
+        {
+            return new List<CancelForm>();
+        }
     }
     public string SetRevokeResult(string sheetNo, string xmlRevokeData, string action, string approveEmployeeCode, string remark)
     {
