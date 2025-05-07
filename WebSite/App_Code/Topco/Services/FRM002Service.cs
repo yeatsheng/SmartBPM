@@ -323,9 +323,9 @@ public class FRM002Service
         //    return "未提供 CoCode";
         //}
 
-        if (cocodeVal.StartsWith("G"))
+        if (cocodeVal.StartsWith("G")) //G01 70082+80019
         {
-            receiver = _procSrv.GetBPRoleUser("G", "G_HR_Assist3") + ";" +
+            receiver = _procSrv.GetBPRoleUser(cocodeVal, "G_HR_Assist3") + ";" +
                        _procSrv.GetBPRoleUser(cocodeVal, "HR_Assist3");
         }
         else {
