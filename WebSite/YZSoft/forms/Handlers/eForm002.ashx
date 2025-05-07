@@ -43,11 +43,18 @@ public class eForm002 : YZServiceHandler
         //var LastUserD = _frmSrv.GetIsReportTo(formData, LoginUser) == "1" ? UserD[UserD.Count - 1] : null; //取得階層主管關卡最後一位簽核人
         switch (bpStation)
         {
+
             case "":
                 result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
                 result.DestinationUserG = _frmSrv.GetAllUsersInStationG(formData);
                 result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
                 result.DestinationUserH = _frmSrv.GetAllUsersInStationH(formData);
+                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
+                break;
+            case "H":
+                result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
+                result.DestinationUserG = _frmSrv.GetAllUsersInStationG(formData);
+                result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
                 result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
                 break;
 
