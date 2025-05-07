@@ -137,7 +137,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624002"></script>
-    <script src="../../scripts/eForm/eform135.js?20250416033"></script>
+    <script src="../../scripts/eForm/eform135.js?20250416035"></script>
 
 
 
@@ -168,7 +168,7 @@
                                 </div>
                             <div class="col-2 Title bg-gray">
                                 <span class="font-red">*</span>
-                                <%=PageLangs.Get("EForm135_ym", "考勤月度")%>
+                                <%=PageLangs.Get("EForm135_ATYM", "考勤月度")%>
                             </div>
                             <div class="col-4 ContentA AlignL">
                                 <aspxform:XTextBox ID="txtATYM" runat="server" BorderColor="#DCDCDC" ></aspxform:XTextBox>
@@ -521,6 +521,7 @@
 
     <script type="text/javascript">
         $(document).ready(function () {
+            $("#txtSEdate").css("width", "191px");
             //必填欄位
             validateMsg = {
                 txtYMValue: '<%= PageLangs.Get("eform135_YMValue","計算年月必填") %>',

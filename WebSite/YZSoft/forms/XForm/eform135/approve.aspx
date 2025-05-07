@@ -190,7 +190,7 @@
 
                             <div class="col-2 Title bg-gray">
                                 <span class="font-red">*</span>
-                                <%=PageLangs.Get("EForm135_ym", "考勤月度")%>
+                                <%=PageLangs.Get("EForm135_ATYM", "考勤月度")%>
                             </div>
                             <div class="col-4 ContentA AlignL">
                                 <aspxform:XTextBox ID="txtATYM" runat="server" BorderColor="#DCDCDC" ></aspxform:XTextBox>

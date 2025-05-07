@@ -171,6 +171,10 @@ function excludeDeptChange() {
     var ym = $("#txtCalYM input").val()?.trim();
     var LoginUserCocode = $("#hfLoginUserCocode").val()?.trim();
     var LoginUserCoAbbv = $("#hfLoginUserCoAbbv").val()?.trim();
+    //var cocode = LoginUserCocode;
+    //var year = ym.substring(0, 4);
+    //var month = ym.substring(4, 6);
+    
 
 
     if (!ym) {
