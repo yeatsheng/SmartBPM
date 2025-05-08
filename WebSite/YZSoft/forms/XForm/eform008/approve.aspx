@@ -85,9 +85,13 @@
         divAttester.Visible = regreason.IndexOf("1002") > -1;
         divTempcardTitle.Visible = regreason.IndexOf("203") > -1;
         divTempcard.Visible = regreason.IndexOf("203") > -1;
+        if (formData.FRM008.otherreasonno == "1")
+        {
+            lblTempcardTitle.Text = PageLangs.Get("eform008_TempCard", "臨時卡卡號");
+        }
         if (formData.FRM008.otherreasonno == "2")
         {
-            divTempcardTitle.InnerText = PageLangs.Get("eform008_SystemError", "系統異常");
+            lblTempcardTitle.Text = PageLangs.Get("eform008_SystemError", "系統異常");
         }
 
         var regtime = string.Empty;
@@ -202,7 +206,7 @@
                             <aspxform:XLabel ID="lblRegreason" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-2 Title bg-gray" id="divTempcardTitle" runat="server">
-                            <%=PageLangs.Get("eform008_TempCard", "臨時卡卡號")%>
+                            <aspxform:XLabel ID="lblTempcardTitle" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-4 ContentB" id="divTempcard" runat="server">
                             <aspxform:XLabel ID="lblOtherreason" runat="server"></aspxform:XLabel>
