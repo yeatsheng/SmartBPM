@@ -150,7 +150,6 @@ function getCancelForms(empno, formType) {
     tbody.empty(); // 清空現有內容
     $('#tableCancelRecord tbody').empty(); // 清空現有內容
     $('#tableCancelRecord_FRM008 tbody').empty(); // 清空現有內容
-    let triggerClick = forms.length === 1;
     let isLocked = $('#hidLocked').val() == "Y";
     if (isLocked) {
         $('input[name="rblCancelType"]').prop('disabled', true);
@@ -158,6 +157,9 @@ function getCancelForms(empno, formType) {
     $.each(forms, function (index, item) {
         let row = $('<tr>');
         let radio = $('<input type="radio" name="formCheck" value="' + item.formType + '" onclick="CancelFormSelected(this)">');
+
+        // 如果只有一筆資料，設定為選中
+        let triggerClick = forms.length === 1;
         
         if ($('#hidEssNo_Draft').val() != '') {
             if (item.formInstID == $('#hidEssNo_Draft').val()) {
@@ -165,7 +167,6 @@ function getCancelForms(empno, formType) {
             }
         }
 
-        // 如果只有一筆資料，設定為選中
         if (triggerClick) {
             radio.prop('checked', true);
         }
