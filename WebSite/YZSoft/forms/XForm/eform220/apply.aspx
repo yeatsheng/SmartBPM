@@ -68,19 +68,23 @@
         var emplist = srv.GetEmployees(LoginUser.CoCode, LoginUser.UserID, LoginUser.UserName);
         atcEmpNo.DataSource = emplist;
         atcEmpNo.DataBind();
-
+        
         if (Request["did"] != null)//草稿
         {
+            var detailIDs = string.Join(";", formData.FRM220_D1.Select(s => s.hrm_source_form_detail_id));
             hidDraftId.Value = Request["did"].ToString();
 
-            var detailIDs = string.Join(";", formData.FRM220_D1.Select(s => s.hrm_source_form_detail_id));
             hidEssNo_Draft.Value = formData.FRM220.EssNo;
             hidDetailId_Draft.Value = detailIDs;
         }
 
         if (Request["tid"] != null) //退件
         {
+            var detailIDs = string.Join(";", formData.FRM220_D1.Select(s => s.hrm_source_form_detail_id));
             hidTaskId.Value = Request["tid"].ToString();
+            hidEssNo_Draft.Value = formData.FRM220.EssNo;
+            hidDetailId_Draft.Value = detailIDs;
+            hidLocked.Value = "Y";
         }
     }
 </script>
@@ -96,7 +100,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform220.js?20250502001"></script>
+    <script src="../../scripts/eForm/eform220.js?20250508001"></script>
     <style>
         .Title1 {
             background-color: #f0ffff;
@@ -363,6 +367,7 @@
                 <input type="hidden" id="hidDraftId" runat="server">
                 <input type="hidden" id="hidEssNo_Draft" runat="server">
                 <input type="hidden" id="hidDetailId_Draft" runat="server">
+                <input type="hidden" id="hidLocked" runat="server">
                 <input type="hidden" id="hidBpStation" runat="server">
                 <input type="hidden" id="hidCocode" runat="server">
                 <input type="hidden" id="hidCoName" runat="server">
@@ -393,8 +398,8 @@
             if ($('#hidTaskId').val() == '') {
                 $("#atcEmpNo_xtxt_Value input").val(empno);
                 $("#atcEmpNo_xtxt_Text input").val(empname);
-                SearchCancelForms();
             }
+            SearchCancelForms();
             var emp = $("#atcEmpNo_xtxt_Value input").val();
             if (emp != empno) {
                 $('#divIsAgent').show();

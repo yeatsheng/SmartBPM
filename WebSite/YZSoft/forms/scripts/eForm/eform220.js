@@ -151,10 +151,14 @@ function getCancelForms(empno, formType) {
     $('#tableCancelRecord tbody').empty(); // 清空現有內容
     $('#tableCancelRecord_FRM008 tbody').empty(); // 清空現有內容
     let triggerClick = forms.length === 1;
+    let isLocked = $('#hidLocked').val() == "Y";
+    if (isLocked) {
+        $('input[name="rblCancelType"]').prop('disabled', true);
+    }
     $.each(forms, function (index, item) {
         let row = $('<tr>');
         let radio = $('<input type="radio" name="formCheck" value="' + item.formType + '" onclick="CancelFormSelected(this)">');
-
+        
         if ($('#hidEssNo_Draft').val() != '') {
             if (item.formInstID == $('#hidEssNo_Draft').val()) {
                 triggerClick = true;
@@ -164,6 +168,10 @@ function getCancelForms(empno, formType) {
         // 如果只有一筆資料，設定為選中
         if (triggerClick) {
             radio.prop('checked', true);
+        }
+
+        if (isLocked) {
+            radio.prop('disabled', true);
         }
 
         // 新增各個欄位
@@ -178,21 +186,23 @@ function getCancelForms(empno, formType) {
         row.append($('<td>').text(item.reason));
 
         // 為每一行新增點擊事件
-        row.find('td:not(:first-child)').css('cursor', 'pointer').click(function () {
-            let radio = row.find('input[type="radio"]');
-            radio.prop('checked', true);
-            CancelFormSelected(radio[0]);
-        });
+        if (!isLocked) {
+            row.find('td:not(:first-child)').css('cursor', 'pointer').click(function () {
+                let radio = row.find('input[type="radio"]');
+                radio.prop('checked', true);
+                CancelFormSelected(radio[0]);
+            });
+        }
 
         // 將新行加入tbody
         tbody.append(row);
+
+        // 如果只有一筆資料，觸發 CancelFormSelected
+        if (triggerClick) {
+            CancelFormSelected(radio);
+        };
     });
 
-    // 如果只有一筆資料，觸發 CancelFormSelected
-    if (triggerClick) {
-        let radioBtn = tbody.find('input[type="radio"]').get(0);
-        CancelFormSelected(radioBtn);
-    };
 }
 function getCancelRecords(selectedRadio) {
     let tr = $(selectedRadio).closest('tr');
@@ -208,6 +218,11 @@ function getCancelRecords(selectedRadio) {
     $(tableId).show();
 
     let tbody = $(tableId + ' tbody');
+    let isLocked = $('#hidLocked').val() == "Y";
+    if (isLocked) {
+        $('input[name="selectAll"]').prop('disabled', true);
+        $('input[name="rblCancelType"]').prop('disabled', true);
+    }
     $.each(forms, function (index, item) {
         let row = $('<tr>');
         let checkbox = $('<input type="checkbox" name="recordCheckbox" class="leave-record" onclick="CancelRecordConfirm()">');
@@ -224,6 +239,9 @@ function getCancelRecords(selectedRadio) {
 
         if (triggerClick) {
             checkbox.prop('checked', true);
+        }
+        if (isLocked) {
+            checkbox.prop('disabled', true);
         }
 
         // 新增各個欄位
@@ -266,11 +284,13 @@ function getCancelRecords(selectedRadio) {
         row.append($('<td>').text(item.Employeeid).addClass('d-none')); // 員工ID(隱藏)
 
         // 為每一行新增點擊事件
-        row.find('td:not(:first-child)').css('cursor', 'pointer').click(function () {
-            let checkbox = row.find('input[type="checkbox"]');
-            checkbox.prop('checked', !checkbox.prop('checked'));
-            CancelRecordConfirm();
-        });
+        if (!isLocked) {
+            row.find('td:not(:first-child)').css('cursor', 'pointer').click(function () {
+                let checkbox = row.find('input[type="checkbox"]');
+                checkbox.prop('checked', !checkbox.prop('checked'));
+                CancelRecordConfirm();
+            });
+        }
 
         // 將新行加入tbody
         tbody.append(row);
@@ -338,6 +358,7 @@ function selectedFormRecords() {
         record.hrm_at_type_id = row.find('td:eq(13)').text();     // 假別ID
         record.Employeeid = row.find('td:eq(14)').text();         // 員工ID
 
+        debugger;
         selectedRecords.push(record);
     });
 
