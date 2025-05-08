@@ -405,6 +405,7 @@
                 $('#divIsAgent').show();
             }
 
+            TOPCO.lockRejectForm(); //退件後會將所有欄位(BPM控件)設定為唯讀
         });
         Common = {
             FormTitle: '<%= PageLangs.Get("eform220_formname", "銷假單") %>'
