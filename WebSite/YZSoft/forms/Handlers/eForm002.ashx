@@ -108,4 +108,34 @@ public class eForm002 : YZServiceHandler
 
         return result;
     }
+    public string SetDataStationFinish(Form002Data formData)
+    {
+        string[] allUsers = null;
+        string currentUser = YZAuthHelper.LoginUserAccount;
+
+        if (formData != null)
+        {
+            // 從 service.cs 撈出 DestinationUserG 清單
+            string userList = _frmSrv.GetAllUsersInStationG(formData);
+
+            if (!string.IsNullOrEmpty(userList))
+            {
+                allUsers = userList.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries);
+            }
+        }
+
+        if (allUsers != null && allUsers.Length > 0 && !string.IsNullOrEmpty(currentUser))
+        {
+            string lastUser = allUsers[allUsers.Length - 1];
+            if (lastUser == currentUser)
+            {
+                return "Y"; // 是最後一位簽核人
+            }
+        }
+
+        return ""; // 不是最後一位或資料不完整
+    }
+
+
+
 }

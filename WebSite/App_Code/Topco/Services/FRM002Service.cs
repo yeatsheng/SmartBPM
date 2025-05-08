@@ -1150,79 +1150,104 @@ public class FRM002Service
     public string SetDataStationFinish(Form002Data formData)
     {
         var cocodeVal = formData.APP_EFORM_COMMON.Cocode;
-
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-        {
-            try
+        var checkVal = formData.FRM002.DestinationUserG;
+        var checklast = CHECKLASTFinish(checkVal);
+        //新增判斷，FINISH承辦可能為多位，最後一位再執行INSERT
+        if (checklast == "Y") {
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
             {
-                ee.BeginTransaction();
+                try
+                {
+                    ee.BeginTransaction();
 
-                // 基本欄位
-                var val1 = formData.APP_EFORM_COMMON.Cocode;
-                var val2 = formData.APP_EFORM_COMMON.FormInstID;
-                var val3 = formData.APP_EFORM_COMMON.ApplyEmpNo;
-                var val4 = formData.APP_EFORM_COMMON.ApplyEmpName;
-                var val5 = formData.APP_EFORM_COMMON.ApplyDeptNO;
-                var val6 = formData.APP_EFORM_COMMON.ApplyDeptName;
-                var val7 = formData.FRM002.ClassName ?? "";
-                var val8 = formData.FRM002.Unit ?? "";
-                var val9 = formData.FRM002.ClassTime;
+                    // 基本欄位
+                    var val1 = formData.APP_EFORM_COMMON.Cocode;
+                    var val2 = formData.APP_EFORM_COMMON.FormInstID;
+                    var val3 = formData.APP_EFORM_COMMON.ApplyEmpNo;
+                    var val4 = formData.APP_EFORM_COMMON.ApplyEmpName;
+                    var val5 = formData.APP_EFORM_COMMON.ApplyDeptNO;
+                    var val6 = formData.APP_EFORM_COMMON.ApplyDeptName;
+                    var val7 = formData.FRM002.ClassName ?? "";
+                    var val8 = formData.FRM002.Unit ?? "";
+                    var val9 = formData.FRM002.ClassTime;
 
-                string sClassDate = Convert.ToDateTime(formData.FRM002.SClassDate).ToString("yyyy-MM-dd HH:mm:ss");
-                string eClassDate = Convert.ToDateTime(formData.FRM002.EClassDate).ToString("yyyy-MM-dd HH:mm:ss");
+                    string sClassDate = Convert.ToDateTime(formData.FRM002.SClassDate).ToString("yyyy-MM-dd HH:mm:ss");
+                    string eClassDate = Convert.ToDateTime(formData.FRM002.EClassDate).ToString("yyyy-MM-dd HH:mm:ss");
 
-                // 金額欄位處理，轉換失敗則為 0
-                decimal classAmt = 0;
-                decimal applySubsidy = 0;
-                decimal accumulatedSubsidy = 0;
-                decimal approvedSubsidy = 0;
+                    // 金額欄位處理，轉換失敗則為 0
+                    decimal classAmt = 0;
+                    decimal applySubsidy = 0;
+                    decimal accumulatedSubsidy = 0;
+                    decimal approvedSubsidy = 0;
 
-                decimal.TryParse(formData.FRM002.ClassAmt, out classAmt);
-                decimal.TryParse(formData.FRM002.ApplySubsidy, out applySubsidy);
-                decimal.TryParse(formData.FRM002.AccumulatedSubsidy, out accumulatedSubsidy);
-                decimal.TryParse(formData.FRM002.ApprovedSubsidy, out approvedSubsidy);
+                    decimal.TryParse(formData.FRM002.ClassAmt, out classAmt);
+                    decimal.TryParse(formData.FRM002.ApplySubsidy, out applySubsidy);
+                    decimal.TryParse(formData.FRM002.AccumulatedSubsidy, out accumulatedSubsidy);
+                    decimal.TryParse(formData.FRM002.ApprovedSubsidy, out approvedSubsidy);
 
 
-                // 插入 Edureport (使用參數化 SQL)
-                ee.Execute(@"
+                    // 插入 Edureport (使用參數化 SQL)
+                    ee.Execute(@"
                 INSERT INTO TOPCO_EFORM.dbo.Edureport 
                 (cocode, doc_no, doc_time, empno, empnamec, deptno, deptno_des, cmark, doc_no2, coursename,
                  institute, studyhour, date1, date2, fee1, fee2, fee3, fee4) 
                 VALUES 
                 (@cocode, @doc_no, @doc_time, @empno, @empnamec, @deptno, @deptno_des, @cmark, @doc_no2, @coursename,
                  @institute, @studyhour, @date1, @date2, @fee1, @fee2, @fee3, @fee4)",
-                    new
-                    {
-                        cocode = val1,
-                        doc_no = val2,
-                        doc_time = formData.APP_EFORM_COMMON.ApplyDate,
-                        empno = val3,
-                        empnamec = val4,
-                        deptno = val5,
-                        deptno_des = val6,
-                        cmark = "",
-                        doc_no2 = "0",
-                        coursename = val7,
-                        institute = val8,
-                        studyhour = val9,
-                        date1 = sClassDate,
-                        date2 = eClassDate,
-                        fee1 = classAmt,
-                        fee2 = applySubsidy,
-                        fee3 = accumulatedSubsidy,
-                        fee4 = approvedSubsidy
-                    });
+                        new
+                        {
+                            cocode = val1,
+                            doc_no = val2,
+                            doc_time = formData.APP_EFORM_COMMON.ApplyDate,
+                            empno = val3,
+                            empnamec = val4,
+                            deptno = val5,
+                            deptno_des = val6,
+                            cmark = "",
+                            doc_no2 = "0",
+                            coursename = val7,
+                            institute = val8,
+                            studyhour = val9,
+                            date1 = sClassDate,
+                            date2 = eClassDate,
+                            fee1 = classAmt,
+                            fee2 = applySubsidy,
+                            fee3 = accumulatedSubsidy,
+                            fee4 = approvedSubsidy
+                        });
 
-                ee.Commit();
-                return "true";
-            }
-            catch (Exception ex)
-            {
-                ee.Rollback();
-                _logSrv.Log(LogLevel.Warning, ex, string.Format("歸檔資料異動處置失敗, {0}, {1}", formData.APP_EFORM_COMMON.FormInstID, ex));
-                return string.Empty;
+                    ee.Commit();
+                    return "true";
+                }
+                catch (Exception ex)
+                {
+                    ee.Rollback();
+                    _logSrv.Log(LogLevel.Warning, ex, string.Format("歸檔資料異動處置失敗, {0}, {1}", formData.APP_EFORM_COMMON.FormInstID, ex));
+                    return string.Empty;
+                }
             }
         }
+
+        return "skipped";
+
+    }
+
+    public string CHECKLASTFinish(string finishVal)
+    {
+        string currentUser = YZAuthHelper.LoginUserAccount;
+
+        if (string.IsNullOrEmpty(finishVal))
+            return "N";
+
+        // 以分號分割
+        string[] userList = finishVal.Split(';');
+
+        if (userList.Length == 0)
+            return "N";
+        string lastUser = userList[userList.Length - 1];
+
+        // 比對目前使用者是否為最後一位
+        return string.Equals(currentUser, lastUser, StringComparison.OrdinalIgnoreCase) ? "Y" : "N";
     }
 
 }
