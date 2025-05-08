@@ -85,6 +85,10 @@
         divAttester.Visible = regreason.IndexOf("1002") > -1;
         divTempcardTitle.Visible = regreason.IndexOf("203") > -1;
         divTempcard.Visible = regreason.IndexOf("203") > -1;
+        if (formData.FRM008.otherreasonno == "2")
+        {
+            divTempcardTitle.InnerText = PageLangs.Get("eform008_SystemError", "系統異常");
+        }
 
         var regtime = string.Empty;
         if (!string.IsNullOrEmpty(formData.FRM008.worktimes))
