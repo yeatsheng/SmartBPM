@@ -160,7 +160,7 @@ function getCancelForms(empno, formType) {
 
         // 如果只有一筆資料，設定為選中
         let triggerClick = forms.length === 1;
-        
+
         if ($('#hidEssNo_Draft').val() != '') {
             if (item.formInstID == $('#hidEssNo_Draft').val()) {
                 triggerClick = true;
@@ -359,7 +359,6 @@ function selectedFormRecords() {
         record.hrm_at_type_id = row.find('td:eq(13)').text();     // 假別ID
         record.Employeeid = row.find('td:eq(14)').text();         // 員工ID
 
-        debugger;
         selectedRecords.push(record);
     });
 
@@ -388,5 +387,19 @@ function selectedFormRecords() {
         grid.Blocks[i].Eles[12].setValue(item.hrm_source_form_detail_id); // 明細ID
         grid.Blocks[i].Eles[13].setValue(item.hrm_at_type_id);           // 假別ID
         grid.Blocks[i].Eles[14].setValue(item.Employeeid);               // 員工ID
+    });
+}
+function ConvertGridClassCode() {
+    debugger;
+    var tableD2 = $('#tableD2 tr');
+    $.each(tableD2, function (index, item) {
+        let row = $(item).closest('tr');
+        if (index > 0) {
+            for (var i = 1; i <= 4; i++) {
+                if (row.find('td:eq(3)')[0].innerText == i) {
+                    row.find('td:eq(3)')[0].innerText = Common["RegClass_" + i];
+                }
+            }
+        }
     });
 }

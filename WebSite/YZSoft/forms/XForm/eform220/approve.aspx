@@ -96,7 +96,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform220.js?20250508002"></script>
+    <script src="../../scripts/eForm/eform220.js?20250508003"></script>
     <style>
         .Title1 {
             background-color: #f0ffff;
@@ -210,9 +210,9 @@
                                 <th class="tg-0pky TBborder bg-gray" style="padding: 10px"><%= PageLangs.Get("eform220_empno_title", "工號") %></th>
                                 <th class="tg-0pky TBborder bg-gray" style="padding: 10px"><%= PageLangs.Get("eform220_empname_title", "姓名") %></th>
                                 <th class="tg-0pky TBborder bg-gray" style="padding: 10px"><%= PageLangs.Get("eform220_regreason_title", "補登原因") %></th>
-                                <th class="tg-0pky TBborder bg-gray" style="padding: 10px"><%= PageLangs.Get("eform220_leavedate_title", "補登類別") %></th>
-                                <th class="tg-0pky TBborder bg-gray" style="padding: 10px"><%= PageLangs.Get("eform220_begintime_title", "補登日期") %></th>
-                                <th class="tg-0pky TBborder bg-gray" style="padding: 10px"><%= PageLangs.Get("eform220_endtime_title", "補登時間") %></th>
+                                <th class="tg-0pky TBborder bg-gray" style="padding: 10px"><%= PageLangs.Get("eform220_regtype_title", "補登類別") %></th>
+                                <th class="tg-0pky TBborder bg-gray" style="padding: 10px"><%= PageLangs.Get("eform220_regdate_title", "補登日期") %></th>
+                                <th class="tg-0pky TBborder bg-gray" style="padding: 10px"><%= PageLangs.Get("eform220_regtime_title", "補登時間") %></th>
                             </tr>
                         </thead>
                         <tbody>
@@ -275,9 +275,14 @@
             };
 
             TOPCO.FnsReady.push(function () {
+                ConvertGridClassCode();
             });
             Common = {
-                FormTitle: '<%= PageLangs.Get("eform220_formname", "銷假單") %>'
+                FormTitle: '<%= PageLangs.Get("eform220_formname", "銷假單") %>',
+                RegClass_1: '<%= PageLangs.Get("eform008_Worktimes", "上班") %>',
+                RegClass_2: '<%= PageLangs.Get("eform008_Worktimee", "下班") %>',
+                RegClass_3: '<%= PageLangs.Get("eform008_Resttimes", "休息開始") %>',
+                RegClass_4: '<%= PageLangs.Get("eform008_Resttimee", "休息結束") %>'
             };
             validateMsg = {
                 empnoEmpty: '<%= PageLangs.Get("eform220_leave_emp_require", "銷假員工為必填！") %>',
