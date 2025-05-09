@@ -76,6 +76,9 @@
 
             hidEssNo_Draft.Value = formData.FRM220.EssNo;
             hidDetailId_Draft.Value = detailIDs;
+
+            hidEmpno.Value = formData.FRM220.EmpCode;
+            hidEmpName.Value = formData.FRM220.EmpName;
         }
 
         if (Request["tid"] != null) //退件
