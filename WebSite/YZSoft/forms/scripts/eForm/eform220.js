@@ -10,13 +10,15 @@
     var formType_Text = data.FormData.FRM220.FormName;
     var period_Text = data.FormData.FRM220.leave_begin_date + ' 至 ' + data.FormData.FRM220.leave_end_date;
 
-    var remind = '';
+    var warningMsg = '';
     if (formType_Text.indexOf('加班') > -1) {
-        remind = validateMsg["overtimeWarning"];
+        warningMsg = validateMsg["overtimeWarning"];
     }
 
-    if (remind.length > 0) {
-        alert(remind);
+    if (warningMsg.length > 0) {
+        if (!window.confirm(warningMsg)) {
+            return false;
+        }
     }
 
     TOPCO.setFormValue('FRM220', 'DestinationUserA', resultData.DestinationUserA);
