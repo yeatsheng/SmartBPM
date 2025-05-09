@@ -168,7 +168,7 @@
                                 <th class="tg-0pky TBborder bg-gray" style="padding: 10px"><%= PageLangs.Get("eform220_leavedate_title", "銷假日期") %></th>
                                 <th class="tg-0pky TBborder bg-gray" style="padding: 10px"><%= PageLangs.Get("eform220_begintime_title", "開始時間") %></th>
                                 <th class="tg-0pky TBborder bg-gray" style="padding: 10px"><%= PageLangs.Get("eform220_endtime_title", "結束時間") %></th>
-                                <th class="tg-0pky TBborder bg-gray" style="padding: 10px"><%= PageLangs.Get("eform220_leave_hours", "銷假時間") %></th>
+                                <th class="tg-0pky TBborder bg-gray" style="padding: 10px"><%= PageLangs.Get("eform220_leave_hours", "銷假時數") %></th>
                                 <th class="tg-0pky TBborder bg-gray" style="padding: 10px"><%= PageLangs.Get("eform220_unit", "單位") %></th>
                             </tr>
                         </thead>

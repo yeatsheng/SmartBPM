@@ -65,7 +65,7 @@ public class FRM220Service
                 {
                     formType = "ODMES007";
                 }
-                if (formData.FRM220.FormName == "加班單")
+                if (formData.FRM220.FormName == "加班單(多人多時段)")
                 {
                     formType = "ODMES008";
                 }
