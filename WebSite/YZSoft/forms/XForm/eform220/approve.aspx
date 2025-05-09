@@ -21,6 +21,9 @@
         var srv = new FRM220Service(_dbSrv);
         var formData = GetFormData<Form220Data>();
         uceFormHeader.FormName = PageLangs.Get("eform220_formname", "銷假單");
+                
+        hidApplyEmpno.Value = LoginUser.UserID;
+        hidEmpno.Value = formData.FRM220.EmpCode;
 
         var formType = string.Empty;
         //補登類別        
@@ -129,6 +132,9 @@
                         <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="hidEmpCode" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             <aspxform:XLabel ID="lblEmployee" runat="server"></aspxform:XLabel>
+                            <div id="divIsAgent">
+                                <p class="TableText font-red" style="margin-top: 0.5rem">【<%=PageLangs.Get("eform220_Agent_Title", "代填")%>】</p>
+                            </div>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -263,6 +269,8 @@
             <div>
                 <input type="hidden" id="hidBpStation" runat="server">
                 <input type="hidden" id="hidFormType" runat="server">
+                <input type="hidden" id="hidApplyEmpno" runat="server">
+                <input type="hidden" id="hidEmpno" runat="server">
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server" />
@@ -275,6 +283,14 @@
             };
 
             TOPCO.FnsReady.push(function () {
+                $('#divIsAgent').hide();
+
+                var applyempno = $("#hidApplyEmpno").val();
+                var empno = $('#hidEmpno').val();
+                if (applyempno != empno) {
+                    $('#divIsAgent').show();
+                }
+
                 ConvertGridClassCode();
             });
             Common = {
