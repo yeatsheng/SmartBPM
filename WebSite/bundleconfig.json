@@ -99,7 +99,7 @@
     "outputFileName": "YZSoft/forms/scripts/eForm/eform177.min.js",
     "inputFiles": [
       "YZSoft/forms/scripts/eForm/eform177.js"
-       ]
+    ]
   },
   {
     "outputFileName": "YZSoft/forms/scripts/eForm/eform123.min.js",
@@ -117,6 +117,12 @@
     "outputFileName": "YZSoft/forms/scripts/eForm/eform131.min.js",
     "inputFiles": [
       "YZSoft/forms/scripts/eForm/eform131.js"
+    ]
+  },
+  {
+    "outputFileName": "YZSoft/forms/scripts/eForm/eform004.min.js",
+    "inputFiles": [
+      "YZSoft/forms/scripts/eForm/eform004.js"
     ]
   }
 ]
