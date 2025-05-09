@@ -31,6 +31,7 @@
 
         hidCocode.Value = LoginUser.CoCode;
         hidCoName.Value = LoginUser.CoAbbv;
+        hidApplyEmpno.Value = LoginUser.UserID;
         hidEmpno.Value = LoginUser.UserID;
         hidEmpName.Value = LoginUser.UserName;
 
@@ -374,6 +375,7 @@
                 <input type="hidden" id="hidBpStation" runat="server">
                 <input type="hidden" id="hidCocode" runat="server">
                 <input type="hidden" id="hidCoName" runat="server">
+                <input type="hidden" id="hidApplyEmpno" runat="server">
                 <input type="hidden" id="hidEmpno" runat="server">
                 <input type="hidden" id="hidEmpName" runat="server">
             </div>
@@ -396,6 +398,7 @@
             $('#divIsAgent').hide();
             $('#divCancelRecords').hide();
 
+            var applyempno = $("#hidApplyEmpno").val();
             var empno = $('#hidEmpno').val();
             var empname = $('#hidEmpName').val();
             if ($('#hidTaskId').val() == '') {
@@ -403,8 +406,7 @@
                 $("#atcEmpNo_xtxt_Text input").val(empname);
             }
             SearchCancelForms();
-            var emp = $("#atcEmpNo_xtxt_Value input").val();
-            if (emp != empno) {
+            if (applyempno != empno) {
                 $('#divIsAgent').show();
             }
 
