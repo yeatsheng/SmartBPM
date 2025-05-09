@@ -596,98 +596,85 @@ public class FRM002Service
         }
 
 
-
-
-
-
-        //找無XPASS1欄位 或 XPASS1欄位內容為N或空或NULL，表示在試用期內簽核至「supers-0(董事長級)」+ 董事長(簽核角色：Chairman)
-        //if (XPASS1Val != "Y") {
-        //    bpChainId = "supers-0";
-        //    nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
-
-        //    // 簽核至「supers-0(董事長級)」+ 董事長(簽核角色：Chairman)
-        //    var Chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");
-        //    // 將 nextUsers 轉為 List 並檢查是否已包含 Chairman
+        //若表單公司別為J10(安永生活)，則跳過董事長(簽核角色：Chairman)並轉給集團董事長(簽核角色：GroupChairman)。
+        //if (cocodeVal == "J10")
+        //{
+        //    // 轉成列表進行操作
         //    var userList = nextUsers.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries).ToList();
-        //    if (!string.IsNullOrEmpty(Chairman) && !userList.Contains(Chairman))
+        //    // 如果不存在 groupChairman，則加入
+        //    if (!userList.Contains(groupChairman) && !string.IsNullOrEmpty(groupChairman))
         //    {
-        //        userList.Add(Chairman);
+        //        userList.Add(groupChairman);
         //    }
-        //    //// 處理 groupChairman：先移除，最後再加回
-        //    //if (!string.IsNullOrEmpty(groupChairman))
-        //    //{
-        //    //    userList.RemoveAll(u => u == groupChairman); // 移除所有重複的集團董事長
-        //    //    userList.Add(groupChairman); // 加到最後
-        //    //}
-
-        //    // 如果 userList 原本有 groupChairman，就把它移到最後
-        //    if (!string.IsNullOrEmpty(groupChairman) && userList.Contains(groupChairman))
+        //    // 如果存在 chairman，則移除
+        //    if (userList.Contains(chairman) && !string.IsNullOrEmpty(chairman))
         //    {
-        //        userList.RemoveAll(u => u == groupChairman); // 移除所有出現的 groupChairman
-        //        userList.Add(groupChairman); // 加到最後
+        //        userList.Remove(chairman);
         //    }
-
-        //    // 重組 nextUsers
+        //    // 排序列表，將 groupChairman 放在最後
+        //    userList.Remove(groupChairman); // 確保不重複
+        //    userList.Add(groupChairman);
+        //    // 重新組合為字串
         //    nextUsers = string.Join(";", userList);
-
-
-        //    //nextUsers += ";" + Chairman;
-
         //}
 
-
-        if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
-        //申請人職等低於 6，且直屬主管非 集團董事長，當簽核流程到達集團董事長時，自動跳過該關卡
-
-        var applyEmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo;
-        var checkGroupChairman = CheckSupervisorGCTest(formData, applyEmpNo); // 回傳 true 代表直屬主管有集團董事長
-
-        int gradeValue;
-        var dclass = formData.APP_EFORM_COMMON.Dclass;
-
-        if (int.TryParse(dclass, out gradeValue))
-        {
-            // 如果申請人職等低於 6 且直屬主管非集團董事長，則從 nextUsers 刪除 groupChairman
-            if (gradeValue < 6 && !checkGroupChairman)
-            {
-                var userList = nextUsers.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries).ToList();
-
-                // 移除 groupChairman
-                if (userList.Contains(groupChairman))
-                {
-                    userList.Remove(groupChairman);
-                }
-
-                // 重新組合成字串
-                nextUsers = string.Join(";", userList);
-            }
-        }
-
-
-
+        //規格調整字面意思=>若表單公司別為J10(安永生活)，如果有董事長(簽核角色：Chairman)則跳過董事長(簽核角色：Chairman)並轉給集團董事長(簽核角色：GroupChairman)。
         if (cocodeVal == "J10")
         {
             // 轉成列表進行操作
             var userList = nextUsers.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries).ToList();
-            // 如果不存在 groupChairman，則加入
-            if (!userList.Contains(groupChairman) && !string.IsNullOrEmpty(groupChairman))
-            {
-                userList.Add(groupChairman);
-            }
             // 如果存在 chairman，則移除
             if (userList.Contains(chairman) && !string.IsNullOrEmpty(chairman))
             {
                 userList.Remove(chairman);
+                // 如果不存在 groupChairman，則加入
+                if (!userList.Contains(groupChairman) && !string.IsNullOrEmpty(groupChairman))
+                {
+                    userList.Add(groupChairman);
+                }
             }
-            // 排序列表，將 groupChairman 放在最後
-            userList.Remove(groupChairman); // 確保不重複
-            userList.Add(groupChairman);
+
+            // 如果存在 groupChairman，將 groupChairman 放在最後
+            if (userList.Contains(groupChairman) && !string.IsNullOrEmpty(groupChairman)) {
+                userList.Remove(groupChairman); // 確保不重複
+                userList.Add(groupChairman);
+            }
+
+            
             // 重新組合為字串
             nextUsers = string.Join(";", userList);
         }
 
-        
-        
+
+        if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
+
+        ////規格移除
+        ////申請人職等低於 6，且直屬主管非 集團董事長，當簽核流程到達集團董事長時，自動跳過該關卡
+        //var applyEmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo;
+        //var checkGroupChairman = CheckSupervisorGCTest(formData, applyEmpNo); // 回傳 true 代表直屬主管有集團董事長
+
+        //int gradeValue;
+        //var dclass = formData.APP_EFORM_COMMON.Dclass;
+
+        //if (int.TryParse(dclass, out gradeValue))
+        //{
+        //    // 如果申請人職等低於 6 且直屬主管非集團董事長，則從 nextUsers 刪除 groupChairman
+        //    if (gradeValue < 6 && !checkGroupChairman)
+        //    {
+        //        var userList = nextUsers.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries).ToList();
+
+        //        // 移除 groupChairman
+        //        if (userList.Contains(groupChairman))
+        //        {
+        //            userList.Remove(groupChairman);
+        //        }
+
+        //        // 重新組合成字串
+        //        nextUsers = string.Join(";", userList);
+        //    }
+        //}
+
+
         return nextUsers;
     }
 
