@@ -303,7 +303,7 @@ select CoCode, EmpNo, SysID, BPID, SetFrom, DelegateCoCode, DelegateEmpNo, @star
 
         return table;
     }
-    private string GetWeekByDate(string date)
+    public string GetWeekByDate(string date)
     {
         if (!string.IsNullOrEmpty(date))
         {

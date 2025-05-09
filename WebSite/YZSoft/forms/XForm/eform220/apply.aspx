@@ -104,7 +104,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform220.js?20250509002"></script>
+    <script src="../../scripts/eForm/eform220.js?20250509003"></script>
     <style>
         .Title1 {
             background-color: #f0ffff;
@@ -413,7 +413,9 @@
             TOPCO.lockRejectForm(); //退件後會將所有欄位(BPM控件)設定為唯讀
         });
         Common = {
-            FormTitle: '<%= PageLangs.Get("eform220_formname", "銷假單") %>'
+            FormTitle: '<%= PageLangs.Get("eform220_formname", "銷假單") %>',
+            To: '<%= PageLangs.Get("eform220_To", "至") %>',
+            Cancel: '<%= PageLangs.Get("eform220_cancel", "取消") %>'
         };
         validateMsg = {
             empnoEmpty: '<%= PageLangs.Get("eform220_leave_emp_require","銷假員工為必填！") %>',

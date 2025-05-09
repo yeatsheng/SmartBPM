@@ -59,6 +59,17 @@ public class eForm220 : YZServiceHandler
                 break;
         }
 
+        if (formData.FRM220_D1.Any())
+        {
+            var dts = new List<DateTime>();
+            foreach (var model in formData.FRM220_D1)
+            {
+                dts.Add(DateTime.Parse(string.Format("{0} {1}:00", model.leave_date, model.begin_time)));
+            }
+            result.earliest_detail_date =  string.Format("{0}({1}) {2}", dts.Max().ToString("yyyy/MM/dd"), _frmSrv.GetWeekByDate(dts.Max().ToString("yyyy/MM/dd")), dts.Max().ToString("HH:mm"));
+            result.latest_detail_date = string.Format("{0}({1}) {2}", dts.Min().ToString("yyyy/MM/dd"), _frmSrv.GetWeekByDate(dts.Min().ToString("yyyy/MM/dd")), dts.Min().ToString("HH:mm"));
+        }
+
         //簽核
         if (bpStation == "A")
         {

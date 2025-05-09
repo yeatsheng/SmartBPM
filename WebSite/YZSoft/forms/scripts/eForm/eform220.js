@@ -8,7 +8,7 @@
     var resultData = TOPCO.ajax('../../Handlers/eForm220.ashx?method=DoTransaction', data['FormData']);
 
     var formType_Text = data.FormData.FRM220.FormName;
-    var period_Text = data.FormData.FRM220.leave_begin_date + ' 至 ' + data.FormData.FRM220.leave_end_date;
+    var period_Text = resultData.earliest_detail_date + ' ' + Common["To"] + ' ' + resultData.latest_detail_date;
 
     var warningMsg = '';
     if (formType_Text.indexOf('加班') > -1) {
@@ -22,7 +22,7 @@
     }
 
     TOPCO.setFormValue('FRM220', 'DestinationUserA', resultData.DestinationUserA);
-    TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', Common['FormTitle'] + '-' + data.FormData.APP_EFORM_COMMON.CoAbbv + ' ' + data.FormData.FRM220.EmpName + ' ' + '取消' + formType_Text + period_Text);
+    TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', Common['FormTitle'] + '-' + data.FormData.APP_EFORM_COMMON.CoAbbv + ' ' + data.FormData.FRM220.EmpName + ' ' + Common["Cancel"] + formType_Text + period_Text);
     if (resultData.DestinationUserA == '') {
         alert(validateMsg["noFormFlow"]);
         return false;
