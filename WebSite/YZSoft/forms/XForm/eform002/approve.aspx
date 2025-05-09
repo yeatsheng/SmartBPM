@@ -61,6 +61,8 @@
         //txtClassTime.XDataBind = txtClassTime.GetBPMBindingString(masterTable);
         //hidIsToHRAdmin.XDataBind = hidIsToHRAdmin.GetBPMBindingString(masterTable);
 
+
+
         #region BPM綁定明細表資料欄位
         tableD1.SetGridAttr(d1Table);
         lblSubClassName.XDataBind = lblSubClassName.GetBPMBindingString(d1Table);
@@ -167,7 +169,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform002.js?20250423005"></script>
+    <script src="../../scripts/eForm/eform002.js?20250423006"></script>
 
     <style>
         .TypeStyle { 
@@ -535,6 +537,24 @@
                 $(document).ready(function () {
 
                     formatNumberWithCommas("#lblYearSubsidy .yz-xform-field-label, #lblClassAmt .yz-xform-field-label, #lblApplySubsidy .yz-xform-field-label, #lblAccumulatedSubsidy .yz-xform-field-label, ApprovedSubsidyvalue");
+                });
+
+                //轉小數點兩位
+                function formatTwoDecimal(selector) {
+                    $(selector).each(function () {
+                        var value = $(this).text().trim();
+                        if ($.isNumeric(value)) {
+                            var formatted = parseFloat(value).toLocaleString(undefined, {
+                                minimumFractionDigits: 2,
+                                maximumFractionDigits: 2
+                            });
+                            $(this).text(formatted);
+                        }
+                    });
+                }
+                // 呼叫函式並傳入所有要轉成小數點兩位顯示的欄位
+                $(document).ready(function () {
+                    formatTwoDecimal("#lblClassTime .yz-xform-field-label, #lblCreditsEarned .yz-xform-field-label");
                 });
 
 
