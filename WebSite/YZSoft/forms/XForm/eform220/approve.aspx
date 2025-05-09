@@ -22,7 +22,7 @@
         var formData = GetFormData<Form220Data>();
         uceFormHeader.FormName = PageLangs.Get("eform220_formname", "銷假單");
                 
-        hidApplyEmpno.Value = LoginUser.UserID;
+        hidApplyEmpno.Value = formData.APP_EFORM_COMMON.ApplyEmpNo;
         hidEmpno.Value = formData.FRM220.EmpCode;
 
         var formType = string.Empty;
