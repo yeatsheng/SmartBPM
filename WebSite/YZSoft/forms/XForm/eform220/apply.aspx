@@ -89,6 +89,9 @@
             hidEssNo_Draft.Value = formData.FRM220.EssNo;
             hidDetailId_Draft.Value = detailIDs;
             hidLocked.Value = "Y";
+
+            hidEmpno.Value = formData.FRM220.EmpCode;
+            hidEmpName.Value = formData.FRM220.EmpName;
         }
     }
 </script>
