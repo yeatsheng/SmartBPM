@@ -27,8 +27,6 @@
         // 多國語處理
         InitializeLang();
 
- //XLabel2.Visible = false;
-
         if (Request["did"] != null)//草稿
         {
             //rblAreaId.Enabled = false;//出差地區
@@ -68,12 +66,9 @@
 
 
         txtApplySubsidy.XDataBind = txtApplySubsidy.GetBPMBindingString(masterTable);
-        //txtTempApplySubsidy.XDataBind = txtApplySubsidy.GetBPMBindingString(masterTable);
         txtTotalScore.XDataBind = txtTotalScore.GetBPMBindingString(masterTable);
         txtApprovedSubsidy.XDataBind = txtApprovedSubsidy.GetBPMBindingString(masterTable);
-        //txtTempApprovedSubsidy.XDataBind = txtApprovedSubsidy.GetBPMBindingString(masterTable);
         txtAccumulatedSubsidy.XDataBind = txtAccumulatedSubsidy.GetBPMBindingString(masterTable);
-        //txtTempAccumulatedSubsidy.XDataBind = txtAccumulatedSubsidy.GetBPMBindingString(masterTable);
 
 
         txtQuitScript.XDataBind = txtQuitScript.GetBPMBindingString(masterTable);
@@ -86,8 +81,6 @@
         tableD1.SetGridAttr(d1Table);
         txtSubClassName.XDataBind = txtSubClassName.GetBPMBindingString(d1Table);
         txtSubClassTime.XDataBind = txtSubClassTime.GetBPMBindingString(d1Table);
-        //lblSubClassName.XDataBind = lblSubClassName.GetBPMBindingString(d1Table);
-        //lblSubClassTime.XDataBind = lblSubClassTime.GetBPMBindingString(d1Table);
         #endregion
 
         hidCateName.HiddenExpress = string.Format("javascript('CateIDValueChange',{0})", ddlCateID.XDataBind);

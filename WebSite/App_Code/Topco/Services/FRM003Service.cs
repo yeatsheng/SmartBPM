@@ -164,7 +164,7 @@ var fallbackSql = "SELECT *, Year_Subsidy AS YearSubsidy, Subsidy1 AS ApplySubsi
 
         if (cocodeVal.StartsWith("G"))
         {
-            receiver = _procSrv.GetBPRoleUser("G", "G_HR_Assist3") + ";" +
+            receiver = _procSrv.GetBPRoleUser(cocodeVal, "G_HR_Assist3") + ";" +
                        _procSrv.GetBPRoleUser(cocodeVal, "HR_Assist3");
         }
         else
@@ -214,8 +214,12 @@ var fallbackSql = "SELECT *, Year_Subsidy AS YearSubsidy, Subsidy1 AS ApplySubsi
             {
                 ee.BeginTransaction();
 
-                string approvedSubsidy = !string.IsNullOrEmpty(formData.FRM003.ApprovedSubsidy)
-                    ? formData.FRM003.ApprovedSubsidy
+                //string approvedSubsidy = !string.IsNullOrEmpty(formData.FRM003.ApprovedSubsidy)
+                //    ? formData.FRM003.ApprovedSubsidy
+                //    : "0"; // 如果「實際申請費用」為空，則寫入 0
+
+                string ApplySubsidy = !string.IsNullOrEmpty(formData.FRM003.ApplySubsidy) //ApplySubsidy
+                    ? formData.FRM003.ApplySubsidy
                     : "0"; // 如果「實際申請費用」為空，則寫入 0
 
                 string docTime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
@@ -248,7 +252,7 @@ var fallbackSql = "SELECT *, Year_Subsidy AS YearSubsidy, Subsidy1 AS ApplySubsi
                 // 執行 SQL 語法並綁定參數
                 ee.Execute(sql, new
                 {
-                    fee4 = approvedSubsidy,
+                    fee4 = ApplySubsidy,
                     doc_time = docTime,
                     cocode = cocodeVal,
                     doc_no = docNo,
