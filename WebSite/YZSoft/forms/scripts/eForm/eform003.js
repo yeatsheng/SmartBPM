@@ -242,7 +242,7 @@ function ValidationApprove(data) {
     //核定總學分數TotalScore教育訓練承辦(A)和教育訓練主管(C)關卡：必填
     if (bpStation === 'A' || bpStation === 'C') {
 
-        if (frm003['TotalScore'] === '') {
+        if (frm003['TotalScore'] === '' || frm003['TotalScore'] === '0.00') {
             msg += validateMsg['TotalScoreValue'] + '\n';
             result = false;
         }
