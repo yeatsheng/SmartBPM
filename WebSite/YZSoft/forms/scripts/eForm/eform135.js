@@ -267,7 +267,7 @@ function excludeDeptChange() {
             grid.Blocks[i].Eles[53].setValue(item.ottype4_abs047);            // 補休結薪特殊(1+2)
 
 
-
+            //grid.Blocks[i].Eles[54].setValue(item.dclass);
 
         }
 

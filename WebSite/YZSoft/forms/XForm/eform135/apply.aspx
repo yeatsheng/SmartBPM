@@ -35,8 +35,8 @@
         txtSDATE.XDataBind = txtSDATE.GetBPMBindingString(masterTable);
         txtEDATE.XDataBind = txtEDATE.GetBPMBindingString(masterTable);
         txtRemark.XDataBind = txtRemark.GetBPMBindingString(masterTable);
-        
-            hidCoCodeName.XDataBind = hidCoCodeName.GetBPMBindingString(masterTable);
+
+        hidCoCodeName.XDataBind = hidCoCodeName.GetBPMBindingString(masterTable);
         //atcRemitDept.Columns.Add(new AutoCompleteColumn { BaseFieldName = "deptno", Title = PageLangs.Get("eform094_ExcludeDeptNo", "部門代號") });
         //atcRemitDept.Columns.Add(new AutoCompleteColumn { BaseFieldName = "deptabbv", Title = PageLangs.Get("eform094_ExcludeDept", "部門名稱") });
         //atcRemitDept.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empno", Title = PageLangs.Get("eform112_empno", "工號")});
@@ -104,6 +104,8 @@
         lblOTTYPE4_ABS045.XDataBind = lblOTTYPE4_ABS045.GetBPMBindingString(d1Table);
         lblOTTYPE4_ABS046.XDataBind = lblOTTYPE4_ABS046.GetBPMBindingString(d1Table);
         lblOTTYPE4_ABS047.XDataBind = lblOTTYPE4_ABS047.GetBPMBindingString(d1Table);
+
+        //lblDCLASS.XDataBind = lblDCLASS.GetBPMBindingString(d1Table);
 
         #endregion
 
@@ -449,6 +451,11 @@
     <aspxform:XLabel ID="lblOTTYPE4_ABS047" runat="server" />
 </td>
 
+
+
+<%--<td class="TBborder col-1 align-middle col-grid5" Visible="false">
+    <aspxform:XLabel ID="lblDCLASS" runat="server" />
+</td>--%>
 
                             </tr>
                         </tbody>
