@@ -50,7 +50,10 @@ public class FRM220Service
             {
                 foreach (DataRow dr in dt.Rows)
                 {
-                    listNextUsers.Add(dr["HandlerAccount"].ToString());
+                    if (!listNextUsers.Contains(dr["HandlerAccount"].ToString()))
+                    {
+                        listNextUsers.Add(dr["HandlerAccount"].ToString());
+                    }
                 }
             }
         }
