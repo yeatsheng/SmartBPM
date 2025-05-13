@@ -156,7 +156,7 @@
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
 
-    <script src="../../scripts/eForm/eform135.js?20250416017"></script>
+    <script src="../../scripts/eForm/eform135.js?20250416019"></script>
 <%--    <script src="https://unpkg.com/exceljs/dist/exceljs.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>--%>
@@ -536,7 +536,14 @@
 
         });
 		TOPCO.FnAfterPost = function (data) {
-			//送件提交後事件              
+			//送件提交後事件
+
+            return FinishHandle(TOPCO.tempData);
+
+            if (agent.StepName.split('-')[0] === 'FINISH') { //FINISH
+                //sendHR(data);
+                return FinishHandle(TOPCO.tempData);
+            }
         };
 		TOPCO.FnAfterRecedeApply = function (data) {
 			//退件給申請人事件  

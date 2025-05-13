@@ -18,23 +18,26 @@ function applyDoTransaction(data) {
 
     debugger;
     var resultData = TOPCO.ajax('../../Handlers/eForm135.ashx?method=DoTransaction', data['FormData']);
-    var frm135 = data['FormData']['FRM135'];
+    var FRM135 = data['FormData']['FRM135'];
     var frm135_D1 = data['FormData']['FRM135_D1'];
 
     
     //var totalValue = $('#lblTotal').text();
-    TOPCO.setFormValue('FRM135', 'DestinationUserD', resultData.DestinationUserD);
+    //TOPCO.setFormValue('FRM135', 'DestinationUserD', resultData.DestinationUserD);
 
 
     //EX. 日週報缺繳月統計表-202502 崇越科技
     var title = "月請假時數彙總表";
     //var SalaryKind = frm135['SalaryKind'];
-    var txtCalYM = frm135['CalYM'];
+    var txtCalYM = FRM135['CalYM'];
     var txtSalayrName = "公司中文";//公司名稱
+    var Issupervisor = "Y";
 
     var titleFolio = title + "-" + txtCalYM + " " + CoAbbvVal;
     TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', titleFolio);
+    TOPCO.setFormValue('FRM135', 'Issupervisor', Issupervisor);//預設Y
 
+    
     return true;
 }
 
@@ -55,9 +58,9 @@ function approveDoTransaction(data) {
 
     debugger;
     var resultData = TOPCO.ajax('../../Handlers/eForm135.ashx?method=DoTransaction', data['FormData']);
-    var frm135 = data['FormData']['FRM135'];
+    var FRM135 = data['FormData']['FRM135'];
     var frm135_D1 = data['FormData']['FRM135_D1'];
-    TOPCO.setFormValue('FRM135', 'DestinationUserD', resultData.DestinationUserD);
+    //TOPCO.setFormValue('FRM135', 'DestinationUserD', resultData.DestinationUserD);
 
 
 
@@ -165,15 +168,15 @@ function excludeDeptChange() {
     debugger;
 
     var cocode = "J07";
-    var year = "2024";
-    var month = "01";
+    //var year = "2024";
+    //var month = "01";
 
     var ym = $("#txtCalYM input").val()?.trim();
     var LoginUserCocode = $("#hfLoginUserCocode").val()?.trim();
     var LoginUserCoAbbv = $("#hfLoginUserCoAbbv").val()?.trim();
     //var cocode = LoginUserCocode;
-    //var year = ym.substring(0, 4);
-    //var month = ym.substring(4, 6);
+    var year = ym.substring(0, 4);
+    var month = ym.substring(4, 6);
     
 
 
@@ -421,4 +424,12 @@ function rblSalaryKindIdValueChange(val, e, target) {
     return true;
 }
 
+function FinishHandle(tempData) {
+    debugger;
+    var resultData = TOPCO.ajax('../../Handlers/eForm135.ashx?method=FinishHandle', tempData['FormData']);
+    if (resultData.DestinationFinish == "") {
+        return false;
+    }
+    return true;
+}
 

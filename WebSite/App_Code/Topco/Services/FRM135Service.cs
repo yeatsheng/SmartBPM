@@ -12,7 +12,7 @@ using Topco.Utility.Services;
 using System.Web.Script.Serialization;
 using System.IO;
 using System.Xml;
-
+using System.ServiceModel.Configuration;
 
 /// <summary>
 /// FRM135Service 的摘要描述
@@ -540,5 +540,285 @@ ORDER BY SORTNO
             var sqlParams = new { COCODE = cocode, DEPTNO = deptno };
             return ee.ExecuteDataTable(sql, sqlParams);
         }
+    }
+    /// <summary>
+    /// 呼叫WEBSERVICE寫入DHR211
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <param name="LoginUser"></param>
+    /// <param name="bpStation"></param>
+    /// <returns></returns>
+    public DataTable SetDataStationFinish(Form135Data formData)
+    {
+        // 建立 DataTable 並填入要送的欄位
+        var dt = new DataTable("Table");
+        var cols = new[] {
+        "COCODE","YM","EMPNO","DEPTNO","DUTYNO","DCLASS","DLEVEL",
+        "SIGNCODE","FULLABS","GENDER","EDUCODE","WORKYEARS","LOCATION","IO",
+        //... 其他 ABSxx 欄位 ...
+        "ABS098"
+    };
+        foreach (var c in cols)
+            dt.Columns.Add(c, typeof(string));
+
+        foreach (var item in formData.FRM135_D1)
+        {
+            var row = dt.NewRow();
+            row["COCODE"] = item.CoCode;
+            row["YM"] = item.YM;
+            row["EMPNO"] = item.EMPNO;
+            row["DEPTNO"] = item.DEPTNO;
+            row["DUTYNO"] = item.DUTYNO;
+            row["DCLASS"] = item.DCLASS;
+            row["DLEVEL"] = item.DLEVEL;
+            row["SIGNCODE"] = item.SIGNCODE;
+            row["FULLABS"] = item.FULLABS;
+            row["GENDER"] = item.GENDER;
+            row["EDUCODE"] = item.EDUCODE;
+            row["WORKYEARS"] = item.WORKYEARS;
+            row["LOCATION"] = item.LOCATION;
+            row["IO"] = item.IO;
+            row["ABS098"] = item.ABS098;
+            dt.Rows.Add(row);
+        }
+
+        // 組成 XML
+        var ds = new DataSet("NewDataSet");
+        ds.Tables.Add(dt);
+        var sw = new StringWriter();
+        ds.WriteXml(sw, XmlWriteMode.IgnoreSchema);
+        string pXmlParam = sw.ToString();
+
+        // 目標網址（非 SOAP，直接 POST）
+        string targetUrl = "http://10.129.130.131/EFNET/ERP_TEST_XML.aspX";
+
+        // 建立 POST 請求
+        var req = (HttpWebRequest)WebRequest.Create(targetUrl);
+        req.Method = "POST";
+        req.ContentType = "text/xml; charset=utf-8";
+
+        byte[] dataBytes = Encoding.UTF8.GetBytes(pXmlParam);
+        req.ContentLength = dataBytes.Length;
+
+        using (var stream = req.GetRequestStream())
+        {
+            stream.Write(dataBytes, 0, dataBytes.Length);
+        }
+
+        // 讀取回應
+        using (var resp = (HttpWebResponse)req.GetResponse())
+        using (var reader = new StreamReader(resp.GetResponseStream()))
+        {
+            string responseXml = reader.ReadToEnd();
+
+            // 解析回傳 XML（假設仍然是 DataSet 格式）
+            var dsRet = new DataSet();
+            using (var sr = new StringReader(responseXml))
+                dsRet.ReadXml(sr);
+
+            DataTable resultTable = dsRet.Tables.Count > 0 ? dsRet.Tables[0] : new DataTable();
+            HttpContext.Current.Items["tableExport"] = resultTable;
+            return resultTable;
+        }
+    }
+
+
+
+    //public DataTable SetDataStationFinish(Form135Data formData)
+    //{
+    //    // 建立 DataTable 並填入要送的欄位
+    //    var dt = new DataTable("Table");
+    //    var cols = new[] {
+    //    "COCODE","YM","EMPNO","DEPTNO","DUTYNO","DCLASS","DLEVEL",
+    //    "SIGNCODE","FULLABS","GENDER","EDUCODE","WORKYEARS","LOCATION","IO",
+    //    //... 其他 ABSxx 欄位 ...
+    //    "ABS098"
+    //};
+    //    foreach (var c in cols)
+    //        dt.Columns.Add(c, typeof(string));
+
+    //    foreach (var item in formData.FRM135_D1)
+    //    {
+    //        var row = dt.NewRow();
+    //        row["COCODE"] = item.CoCode;
+    //        row["YM"] = item.YM;
+    //        row["EMPNO"] = item.EMPNO;
+    //        row["DEPTNO"] = item.DEPTNO;
+    //        row["DUTYNO"] = item.DUTYNO;
+    //        row["DCLASS"] = item.DCLASS;
+    //        row["DLEVEL"] = item.DLEVEL;
+    //        row["SIGNCODE"] = item.SIGNCODE;
+    //        row["FULLABS"] = item.FULLABS;
+    //        row["GENDER"] = item.GENDER;
+    //        row["EDUCODE"] = item.EDUCODE;
+    //        row["WORKYEARS"] = item.WORKYEARS;
+    //        row["LOCATION"] = item.LOCATION;
+    //        row["IO"] = item.IO;
+    //        row["ABS098"] = item.ABS098;
+    //        dt.Rows.Add(row);
+    //    }
+
+    //    // 將 DataSet 轉為 XML 字串
+    //    var ds = new DataSet("NewDataSet");
+    //    ds.Tables.Add(dt);
+    //    var sw = new StringWriter();
+    //    ds.WriteXml(sw, XmlWriteMode.IgnoreSchema);
+    //    string pXmlParam = sw.ToString();
+
+    //    // 組 SOAP Body
+    //    string soapBody = string.Format(
+    //        "<?xml version=\"1.0\" encoding=\"utf-8\"?>" +
+    //        "<soap:Envelope xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" " +
+    //                       "xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" " +
+    //                       "xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">" +
+    //          "<soap:Body>" +
+    //            "<InsertMonthlyAttendanceSummary xmlns=\"http://tempuri.org/\">" +
+    //              "<pXmlParam>{0}</pXmlParam>" +
+    //            "</InsertMonthlyAttendanceSummary>" +
+    //          "</soap:Body>" +
+    //        "</soap:Envelope>", pXmlParam
+    //    );
+
+    //    // 判斷呼叫 URL
+    //    string apiUrl = "http://10.129.7.61/erpws/efIntegration_ERP.asmx";
+    //    string currentUrl = HttpContext.Current.Request.Url.ToString().ToLower();
+    //    if (currentUrl.Contains("portal.topco-global.com/bpm"))
+    //        apiUrl = "http://10.129.1.67/erpws/efIntegration_ERP.asmx";
+
+    //    var req = (HttpWebRequest)WebRequest.Create(apiUrl);
+    //    req.Method = "POST";
+    //    req.ContentType = "text/xml; charset=utf-8";
+    //    req.Headers.Add("SOAPAction", "\"http://tempuri.org/InsertMonthlyAttendanceSummary\"");
+
+    //    byte[] bytes = Encoding.UTF8.GetBytes(soapBody);
+    //    using (var stm = req.GetRequestStream())
+    //        stm.Write(bytes, 0, bytes.Length);
+
+    //    using (var resp = (HttpWebResponse)req.GetResponse())
+    //    using (var sr = new StreamReader(resp.GetResponseStream()))
+    //    {
+    //        string xmlRet = sr.ReadToEnd();
+    //        var dsRet = new DataSet();
+    //        using (var reader = new StringReader(xmlRet))
+    //            dsRet.ReadXml(reader);
+
+    //        DataTable resultTable = dsRet.Tables["Table"];
+    //        HttpContext.Current.Items["tableExport"] = resultTable;
+    //        return resultTable;
+    //    }
+    //}
+
+
+
+
+    //public DataTable SetDataStationFinish(Form135Data formData)
+    //{
+
+    //    var pXmlParam = "自己組";
+
+    //    // 應該先組好XML在呼叫WS
+    //    string apiUrl = string.Format("http://10.129.7.61/erpws/efIntegration_ERP.asmx?op=InsertMonthlyAttendanceSummary?pXmlParam={0}", pXmlParam);
+    //    string currentUrl = HttpContext.Current.Request.Url.ToString().ToLower();
+    //    if (currentUrl.Contains("portal.topco-global.com/bpm"))
+    //        apiUrl = string.Format("http://10.129.1.67/erpws/efIntegration_ERP.asmx?op=InsertMonthlyAttendanceSummary?pXmlParam={0}", pXmlParam);
+
+
+    //    // 建立 DataTable 並填入要送的欄位
+    //    var dt = new DataTable("Table");
+    //    var cols = new[] {
+    //    "COCODE","YM","EMPNO","DEPTNO","DUTYNO","DCLASS","DLEVEL",
+    //    "SIGNCODE","FULLABS","GENDER","EDUCODE","WORKYEARS","LOCATION","IO",
+    //    //... 其他 ABSxx 欄位 ...
+    //    "ABS098"
+    //};
+    //    foreach (var c in cols)
+    //        dt.Columns.Add(c, typeof(string));
+
+    //    // 假設 formData.Items 是要送的多筆紀錄
+    //    foreach (var item in formData.FRM135_D1)
+    //    {
+    //        var row = dt.NewRow();
+    //        row["COCODE"] = item.CoCode;
+    //        row["YM"] = item.YM;
+    //        row["EMPNO"] = item.EMPNO;
+    //        row["DEPTNO"] = item.DEPTNO;
+    //        row["DUTYNO"] = item.DUTYNO;
+    //        row["DCLASS"] = item.DCLASS;
+    //        row["DLEVEL"] = item.DLEVEL;
+    //        row["SIGNCODE"] = item.SIGNCODE;
+    //        row["FULLABS"] = item.FULLABS;
+    //        row["GENDER"] = item.GENDER;
+    //        row["EDUCODE"] = item.EDUCODE;
+    //        row["WORKYEARS"] = item.WORKYEARS;
+    //        row["LOCATION"] = item.LOCATION;
+    //        row["IO"] = item.IO;
+    //        // ... 其他 ABS 欄位賦值 ...
+    //        row["ABS098"] = item.ABS098;
+    //        dt.Rows.Add(row);
+    //    }
+
+    //    // 先把 DataSet 寫成 XML 字串（和前面一樣）
+    //    var ds = new DataSet("NewDataSet");
+    //    ds.Tables.Add(dt);
+    //    var sw = new StringWriter();
+    //    ds.WriteXml(sw, XmlWriteMode.IgnoreSchema);
+    //    string datasetXml = sw.ToString();
+
+    //    string escapedXml = EscapeXml(datasetXml);
+
+    //    string soapBody = string.Format(
+    //        "<?xml version=\"1.0\" encoding=\"utf-8\"?>" +
+    //        "<soap:Envelope xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" " +
+    //                       "xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" " +
+    //                       "xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">" +
+    //          "<soap:Body>" +
+    //            "<InsertMonthlyAttendanceSummary xmlns=\"http://tempuri.org/\">" +
+    //              "<ds>{0}</ds>" +
+    //            "</InsertMonthlyAttendanceSummary>" +
+    //          "</soap:Body>" +
+    //        "</soap:Envelope>",
+    //        escapedXml
+    //    );
+
+    //    // 接下來再把 soapBody 寫入 RequestStream，步驟同前面示範
+    //    var req = (HttpWebRequest)WebRequest.Create(apiUrl);
+    //    req.Method = "POST";
+    //    req.ContentType = "text/xml; charset=utf-8";
+    //    req.Headers.Add("SOAPAction", "\"http://tempuri.org/InsertMonthlyAttendanceSummary\"");
+
+    //    byte[] bytes = Encoding.UTF8.GetBytes(soapBody);
+    //    using (var stm = req.GetRequestStream())
+    //        stm.Write(bytes, 0, bytes.Length);
+
+    //    // 讀取回應也同前面做法
+    //    using (var resp = (HttpWebResponse)req.GetResponse())
+    //    using (var sr = new StreamReader(resp.GetResponseStream()))
+    //    {
+    //        string xmlRet = sr.ReadToEnd();
+    //        var dsRet = new DataSet();
+    //        using (var reader = new StringReader(xmlRet))
+    //            dsRet.ReadXml(reader);
+
+    //        DataTable resultTable = dsRet.Tables["Table"];
+    //        HttpContext.Current.Items["tableExport"] = resultTable;
+    //        return resultTable;
+    //    }
+
+    //}
+
+
+
+    /// <summary>
+    /// 將字串裡的特殊 XML 字元轉為 entity
+    /// </summary>
+    private string EscapeXml(string xml)
+    {
+        if (string.IsNullOrEmpty(xml)) return string.Empty;
+        return xml
+            .Replace("&", "&amp;")
+            .Replace("<", "&lt;")
+            .Replace(">", "&gt;")
+            .Replace("\"", "&quot;")
+            .Replace("'", "&apos;");
     }
 }

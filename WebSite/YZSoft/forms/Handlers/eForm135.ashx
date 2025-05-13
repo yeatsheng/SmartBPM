@@ -284,6 +284,19 @@ public class eForm135 : YZServiceHandler
     }
 
 
+    public object FinishHandle(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var formData = yzReq.GetFromPostData<Form135Data>();
+        var result = new FRM135DestinationUser();
+        //result.DestinationFinish=_frmSrv.SetDataStationFinish(formData);
 
+
+
+            DataTable dt = _frmSrv.SetDataStationFinish(formData);
+            return dt;
+
+        //return result;
+    }
 
 }
