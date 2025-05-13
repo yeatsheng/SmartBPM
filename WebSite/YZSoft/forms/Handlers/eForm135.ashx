@@ -177,7 +177,7 @@ public class eForm135 : YZServiceHandler
                 //ottype4_abs047 = ToDecimal(row["OTTYPE4_ABS047"]).ToString("0.00"),
                 ottype4_abs047 = "0.00",
 
-                //dclass = "03",     // ← 新增這行
+                dclass = "03",     // ← 新增這行
                 //dclass = row["DCLASS"].ToString().Trim(),     // ← 新增這行
             });
         }

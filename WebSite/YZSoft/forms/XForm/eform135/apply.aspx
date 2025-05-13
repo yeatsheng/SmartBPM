@@ -105,7 +105,7 @@
         lblOTTYPE4_ABS046.XDataBind = lblOTTYPE4_ABS046.GetBPMBindingString(d1Table);
         lblOTTYPE4_ABS047.XDataBind = lblOTTYPE4_ABS047.GetBPMBindingString(d1Table);
 
-        //lblDCLASS.XDataBind = lblDCLASS.GetBPMBindingString(d1Table);
+        lblDCLASS.XDataBind = lblDCLASS.GetBPMBindingString(d1Table);
 
         #endregion
 
@@ -453,9 +453,9 @@
 
 
 
-<%--<td class="TBborder col-1 align-middle col-grid5" Visible="false">
+<td class="TBborder col-1 align-middle col-grid5" Visible="false">
     <aspxform:XLabel ID="lblDCLASS" runat="server" />
-</td>--%>
+</td>
 
                             </tr>
                         </tbody>
