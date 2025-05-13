@@ -39,7 +39,7 @@ public class FRM220Service
         var listNextUsers = new List<string>();
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
-            var sql = @"select NodeName, HandlerAccount from TOPCO_BPM.dbo.APP_EFORM_COMMON c inner join BPMDB.dbo.BPMInstProcSteps s on c.TaskID = s.TaskID where c.FormInstID = @formInstID and s.HumanStep = 1";
+            var sql = @"select NodeName, HandlerAccount from TOPCO_BPM.dbo.APP_EFORM_COMMON c inner join BPMDB.dbo.BPMInstProcSteps s on c.TaskID = s.TaskID where c.FormInstID = @formInstID and s.HumanStep = 1 and AutoProcess = '0' and s.OwnerPositionID is not null";
             var sqlParas = new
             {
                 formInstID = formData.FRM220.EssNo,
