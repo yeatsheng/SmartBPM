@@ -102,7 +102,7 @@ public class FRM003Service
         // 若第一個查詢沒資料，則查另一個資料庫
         //var fallbackSql = "SELECT * FROM [TOPCO_EFORM].[dbo].[FRM002] WHERE CoCode = @cocode AND FormInstID = @FormInstID";
 
-var fallbackSql = "SELECT *, Year_Subsidy AS YearSubsidy, Subsidy1 AS ApplySubsidy, Subsidy2 AS ApprovedSubsidy, Subsidy3 AS AccumulatedSubsidy, Quit_Script AS QuitScript, Class_Type AS ClassType  " +
+var fallbackSql = "SELECT *, Year_Subsidy AS YearSubsidy, Subsidy1 AS ApplySubsidy, Subsidy2 AS ApprovedSubsidy, Subsidy3 AS AccumulatedSubsidy, Quit_Script AS QuitScript, Class_TypeID AS ClassType ,Class_Type AS ClassTypeOtherDesc, Class_Type AS ClassTypeDesc  " +
     "FROM [TOPCO_EFORM].[dbo].[FRM002] WHERE CoCode = @cocode AND FormInstID = @FormInstID";
 
         using (var ee2 = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
