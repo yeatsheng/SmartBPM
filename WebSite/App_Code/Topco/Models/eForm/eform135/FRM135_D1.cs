@@ -93,11 +93,16 @@
 	public string ABS098 { get; set; }
 
 
-	public string DeptName { get; set; }
-     	public string DeptNo { get; set; }
-    	public string Empnamec { get; set; }
-    	public string Empno { get; set; }
-    	public int Amt { get; set; }
+	public string EmployeeStateId { get; set; }
+	public string LastWorkDate { get; set; }
+	public string COMPANY { get; set; }
+	public string CREATOR { get; set; }
+	public string USR_GROUP { get; set; }
+	public string CREATE_DATE { get; set; }
+	public string MODIFIER { get; set; }
+	public string MODI_DATE { get; set; }
+	public string FLAG { get; set; }
+
 
 
 }

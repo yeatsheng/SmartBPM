@@ -266,8 +266,17 @@ function excludeDeptChange() {
             grid.Blocks[i].Eles[52].setValue(item.ottype4_abs046);            // 補休結薪休息日(2.67)
             grid.Blocks[i].Eles[53].setValue(item.ottype4_abs047);            // 補休結薪特殊(1+2)
 
-
-            grid.Blocks[i].Eles[54].setValue(item.dclass);
+            grid.Blocks[i].Eles[54].setValue(item.deptno);
+            grid.Blocks[i].Eles[55].setValue(item.dutyno);
+            grid.Blocks[i].Eles[56].setValue(item.dclass);
+            grid.Blocks[i].Eles[57].setValue(item.dlevel);
+            grid.Blocks[i].Eles[58].setValue(item.signcode);
+            grid.Blocks[i].Eles[59].setValue(item.fullabs);
+            grid.Blocks[i].Eles[60].setValue(item.gender);
+            grid.Blocks[i].Eles[61].setValue(item.educode);
+            grid.Blocks[i].Eles[62].setValue(item.workyears);
+            grid.Blocks[i].Eles[63].setValue(item.location);
+            grid.Blocks[i].Eles[64].setValue(item.io);
 
         }
 

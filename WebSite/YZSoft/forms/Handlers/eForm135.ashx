@@ -177,8 +177,18 @@ public class eForm135 : YZServiceHandler
                 //ottype4_abs047 = ToDecimal(row["OTTYPE4_ABS047"]).ToString("0.00"),
                 ottype4_abs047 = "0.00",
 
-                dclass = "03",     // ← 新增這行
-                //dclass = row["DCLASS"].ToString().Trim(),     // ← 新增這行
+                deptno = row["DEPTNO"].ToString().Trim(),
+                dutyno = row["DUTYNO"].ToString().Trim(),
+                dclass = row["DCLASS"].ToString().Trim(),
+                dlevel = row["DLEVEL"].ToString().Trim(),
+                signcode = row["SIGNCODE"].ToString().Trim(),
+                fullabs = row["FULLABS"].ToString().Trim(),
+                gender = row["GENDER"].ToString().Trim(),
+                educode = row["EDUCODE"].ToString().Trim(),
+                workyears = row["WORKYEARS"].ToString().Trim(),
+                location = row["LOCATION"].ToString().Trim(),
+                io = row["IO"].ToString().Trim(),
+
             });
         }
 
@@ -235,6 +245,15 @@ public class eForm135 : YZServiceHandler
         public string jobtypename { get; set; }
     }
 
+    //public object FinishHandle(HttpContext context)
+    //{
+    //    var yzReq   = new YZRequest(context);
+    //    var formData = yzReq.GetFromPostData<Form135Data>();
+    //    // 呼叫並取得 XML
+    //    string xmlResult = _frmSrv.SetDataStationFinish(formData);
+    //    return xmlResult;  // 或 return Content(xmlResult, "text/xml");
+    //}
+
 
     public object FinishHandle(HttpContext context)
     {
@@ -244,8 +263,9 @@ public class eForm135 : YZServiceHandler
         //result.DestinationFinish=_frmSrv.SetDataStationFinish(formData);
 
 
-
-        DataTable dt = _frmSrv.SetDataStationFinish(formData);
+        
+                DataTable dt = _frmSrv.FinishDHR211(formData);
+        //DataTable dt = _frmSrv.SetDataStationFinish(formData);
         return dt;
 
         //return result;
