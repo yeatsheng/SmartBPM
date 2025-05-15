@@ -128,6 +128,21 @@
         lblOTTYPE4_ABS045.XDataBind = lblOTTYPE4_ABS045.GetBPMBindingString(d1Table);
         lblOTTYPE4_ABS046.XDataBind = lblOTTYPE4_ABS046.GetBPMBindingString(d1Table);
         lblOTTYPE4_ABS047.XDataBind = lblOTTYPE4_ABS047.GetBPMBindingString(d1Table);
+        
+        //畫面隱藏
+        lblDEPTNO.XDataBind = lblDEPTNO.GetBPMBindingString(d1Table);
+        lblDUTYNO.XDataBind = lblDUTYNO.GetBPMBindingString(d1Table);
+        lblDCLASS.XDataBind = lblDCLASS.GetBPMBindingString(d1Table);
+        lblDLEVEL.XDataBind = lblDLEVEL.GetBPMBindingString(d1Table);
+        lblSIGNCODE.XDataBind = lblSIGNCODE.GetBPMBindingString(d1Table);
+        lblFULLABS.XDataBind = lblFULLABS.GetBPMBindingString(d1Table);
+        lblGENDER.XDataBind = lblGENDER.GetBPMBindingString(d1Table);
+        lblEDUCODE.XDataBind = lblEDUCODE.GetBPMBindingString(d1Table);
+        lblWORKYEARS.XDataBind = lblWORKYEARS.GetBPMBindingString(d1Table);
+        lblLOCATION.XDataBind = lblLOCATION.GetBPMBindingString(d1Table);
+        lblIO.XDataBind = lblIO.GetBPMBindingString(d1Table);
+        lblYM.XDataBind = lblYM.GetBPMBindingString(d1Table);
+
 
         #endregion
 
@@ -476,7 +491,20 @@
 <td class="TBborder col-1 align-middle col-grid5">
     <aspxform:XLabel ID="lblOTTYPE4_ABS047" runat="server" />
 </td>
-
+<td style="display: none;">
+    <aspxform:XLabel ID="lblDEPTNO" runat="server" />
+        <aspxform:XLabel ID="lblDUTYNO" runat="server" />
+        <aspxform:XLabel ID="lblDCLASS" runat="server" />
+        <aspxform:XLabel ID="lblDLEVEL" runat="server" />
+        <aspxform:XLabel ID="lblSIGNCODE" runat="server" />
+        <aspxform:XLabel ID="lblFULLABS" runat="server" />
+        <aspxform:XLabel ID="lblGENDER" runat="server" />
+        <aspxform:XLabel ID="lblEDUCODE" runat="server" />
+        <aspxform:XLabel ID="lblWORKYEARS" runat="server" />
+        <aspxform:XLabel ID="lblLOCATION" runat="server" />
+        <aspxform:XLabel ID="lblIO" runat="server" />
+    <aspxform:XLabel ID="lblYM" runat="server" />
+    </td>
 
                             </tr>
                         </tbody>
@@ -509,6 +537,7 @@
                 <input type="hidden" id="hfFolio" runat="server">
                 <input type="hidden" id="hidCoCodeName" runat="server" />
   <input type="hidden" id="hidCalYM" runat="server" />
+
             </div>
             <div>
             </div>

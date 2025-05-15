@@ -77,14 +77,14 @@ public class eForm135 : YZServiceHandler
         public bool success { get; set; }
         public string EmpName { get; set; }
     }
-    public object GetworkingAgeBeginDate(HttpContext context)
+    public object GetWSMonthlyLeaveDataSummary(HttpContext context)
     {
         var yz = new YZRequest(context);
         var cocode = yz.GetString("cocode", "");
         var year = yz.GetString("year", "");
         var month = yz.GetString("month", "");
 
-        var dt = _frmSrv.GetEmployType(cocode, year, month);
+        var dt = _frmSrv.GetMonthlyLeaveDataSUM(cocode, year, month);
 
         if (dt == null || dt.Rows.Count == 0)
         {
@@ -188,6 +188,7 @@ public class eForm135 : YZServiceHandler
                 workyears = row["WORKYEARS"].ToString().Trim(),
                 location = row["LOCATION"].ToString().Trim(),
                 io = row["IO"].ToString().Trim(),
+                //ym = row["YM"].ToString().Trim(),
 
             });
         }
@@ -244,17 +245,6 @@ public class eForm135 : YZServiceHandler
         public string jobtype { get; set; }
         public string jobtypename { get; set; }
     }
-
-    //public object FinishHandle(HttpContext context)
-    //{
-    //    var yzReq   = new YZRequest(context);
-    //    var formData = yzReq.GetFromPostData<Form135Data>();
-    //    // 呼叫並取得 XML
-    //    string xmlResult = _frmSrv.SetDataStationFinish(formData);
-    //    return xmlResult;  // 或 return Content(xmlResult, "text/xml");
-    //}
-
-
     public object FinishHandle(HttpContext context)
     {
         var yzReq = new YZRequest(context);
@@ -262,13 +252,8 @@ public class eForm135 : YZServiceHandler
         var result = new FRM135DestinationUser();
         //result.DestinationFinish=_frmSrv.SetDataStationFinish(formData);
 
-
-        
-                DataTable dt = _frmSrv.FinishDHR211(formData);
-        //DataTable dt = _frmSrv.SetDataStationFinish(formData);
+        DataTable dt = _frmSrv.FinishDHR211(formData);
         return dt;
-
-        //return result;
     }
 
 }

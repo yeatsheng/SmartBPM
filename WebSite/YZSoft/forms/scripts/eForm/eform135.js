@@ -195,9 +195,8 @@ function excludeDeptChange() {
     fillDateInfoByCalYM(); // 填入欄位值
 
 
-
     //範例
-    var resultValue = TOPCO.ajax('../../Handlers/eForm135.ashx?method=GetworkingAgeBeginDate&cocode=' + cocode + '&year=' + year + '&month=' + month );
+    var resultValue = TOPCO.ajax('../../Handlers/eForm135.ashx?method=GetWSMonthlyLeaveDataSummary&cocode=' + cocode + '&year=' + year + '&month=' + month );
     if (resultValue && resultValue.success && Array.isArray(resultValue.data)) {
         var grid = agent.findGridFromTableName('', 'FRM135_D1'); // 取得 BPM 明細物件
         grid.clearBlocks();
@@ -266,7 +265,8 @@ function excludeDeptChange() {
             grid.Blocks[i].Eles[52].setValue(item.ottype4_abs046);            // 補休結薪休息日(2.67)
             grid.Blocks[i].Eles[53].setValue(item.ottype4_abs047);            // 補休結薪特殊(1+2)
 
-            grid.Blocks[i].Eles[54].setValue(item.deptno);
+            //grid.Blocks[i].Eles[54].setValue(item.deptno);
+            grid.Blocks[i].Eles[54].setValue(item.deptno.slice(-5));
             grid.Blocks[i].Eles[55].setValue(item.dutyno);
             grid.Blocks[i].Eles[56].setValue(item.dclass);
             grid.Blocks[i].Eles[57].setValue(item.dlevel);
@@ -277,7 +277,7 @@ function excludeDeptChange() {
             grid.Blocks[i].Eles[62].setValue(item.workyears);
             grid.Blocks[i].Eles[63].setValue(item.location);
             grid.Blocks[i].Eles[64].setValue(item.io);
-
+            //grid.Blocks[i].Eles[65].setValue(item.ym);
         }
 
 

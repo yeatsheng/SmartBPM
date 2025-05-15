@@ -16,6 +16,7 @@ using System.ServiceModel.Configuration;
 using System.Web.Services;
 using System.Web.Script.Services;
 using Topco.Utility.Extends;
+using System.Text.RegularExpressions;
 
 /// <summary>
 /// FRM135Service 的摘要描述
@@ -101,7 +102,7 @@ public class FRM135Service
     }
 
 
-    public DataTable GetEmployType(string cocode, string year, string month)
+    public DataTable GetMonthlyLeaveDataSUM(string cocode, string year, string month)
     {
         string resultStatus = "", errorMessage = "", url = "";
         DataTable dt = new DataTable();
@@ -275,6 +276,8 @@ public class FRM135Service
             dt.Columns.Add("less_cnts");
             dt.Columns.Add("lacklist");
             dt.Columns.Add("report_type");
+
+            
 
 
             if (obj != null && obj.ResponseData != null && obj.ResponseData.Length > 0)
@@ -792,302 +795,193 @@ ORDER BY SORTNO
     /// <returns></returns>
     public DataTable FinishDHR211(Form135Data formData)
     {
-        string resultStatus = "", errorMessage = "", url = "";
-        DataTable dt = new DataTable();
 
-        var pXmlParam = @"<?xml version=""1.0"" encoding=""utf-8""?>
-<DataSet>
-    <xs:schema id=""NewDataSet"" xmlns=""http://tempuri.org/"" xmlns:xs=""http://www.w3.org/2001/XMLSchema"" xmlns:msdata=""urn:schemas-microsoft-com:xml-msdata"">
-        <xs:element name=""NewDataSet"" msdata:IsDataSet=""true"" msdata:MainDataTable=""Table"" msdata:UseCurrentLocale=""true"">
-            <xs:complexType>
-                <xs:choice minOccurs=""0"" maxOccurs=""unbounded"">
-                    <xs:element name=""Table"">
-                        <xs:complexType>
-                            <xs:sequence>
-                                <xs:element name=""COCODE"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""YM"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""EMPNO"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""DEPTNO"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""DUTYNO"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""DCLASS"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""DLEVEL"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""SIGNCODE"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""FULLABS"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""GENDER"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""EDUCODE"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""WORKYEARS"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""LOCATION"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""IO"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""ABS01"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""ABS02"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""ABS03"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""ABS04"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""ABS05"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""ABS06"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""ABS07"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""ABS08"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""ABS09"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""ABS10"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""ABS11"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""ABS12"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""ABS13"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""ABS14"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""ABS15"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""ABS16"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""ABS17"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""ABS18"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""ABS19"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""XDATE"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""XTIME"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""XUSER"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""G_DEPTNO"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""ABS020"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""ABS021"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""ABS022"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""ABS023"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""ABS024"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""ABS025"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""ABS026"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""EFORM156_NO"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""EFORM156_ACTION"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""SENDFORM"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""ABS033"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""ABS034"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""ABS035"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""ABS036"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""ABS028"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""ABS029"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""ABS037"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""ABS038"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""ABS039"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""ABS040"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""ABS041"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""ABS042"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""ABS043"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""ABS032"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""LESSMIN"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""LESSPAY"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""GETFULLABS"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""PTWORKHR"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""PTDPAYHR"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""NEW_PAY_HRS"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""ABS044"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""ABS045"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""ABS046"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""ABS047"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""OTTYPE4_ABS014"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""OTTYPE4_ABS015"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""OTTYPE4_ABS016"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""OTTYPE4_ABS044"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""OTTYPE4_ABS045"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""OTTYPE4_ABS046"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""OTTYPE4_ABS047"" type=""xs:string"" minOccurs=""0"" />
-                                <xs:element name=""ABS048"" type=""xs:string"" minOccurs=""0"" />
-<xs:element name=""ABS049"" type=""xs:string"" minOccurs=""0"" />
-<xs:element name=""ABS050"" type=""xs:string"" minOccurs=""0"" />
-<xs:element name=""ABS051"" type=""xs:string"" minOccurs=""0"" />
-<xs:element name=""OTTYPE4_ABS052"" type=""xs:string"" minOccurs=""0"" />
-<xs:element name=""OTTYPE4_ABS053"" type=""xs:string"" minOccurs=""0"" />
-<xs:element name=""ABS057"" type=""xs:string"" minOccurs=""0"" />
-<xs:element name=""ABS058"" type=""xs:string"" minOccurs=""0"" />
-<xs:element name=""ABS059"" type=""xs:string"" minOccurs=""0"" />
-<xs:element name=""ABS061"" type=""xs:string"" minOccurs=""0"" />
-<xs:element name=""ABS098"" type=""xs:string"" minOccurs=""0"" />
-                            </xs:sequence>
-                        </xs:complexType>
-                    </xs:element>
-                </xs:choice>
-            </xs:complexType>
-        </xs:element>
-    </xs:schema>
-    <diffgr:diffgram xmlns:msdata=""urn:schemas-microsoft-com:xml-msdata"" xmlns:diffgr=""urn:schemas-microsoft-com:xml-diffgram-v1"">
-        <NewDataSet>
-            <Table diffgr:id=""Table1"" msdata:rowOrder=""0"">
-                <COCODE>A</COCODE>
-                <YM>202505</YM>
-                <EMPNO>03052</EMPNO>
-                <DEPTNO>06400</DEPTNO>
-                <DUTYNO>045</DUTYNO>
-                <DCLASS>01</DCLASS>
-                <DLEVEL>000</DLEVEL>
-                <SIGNCODE>Y</SIGNCODE>
-                <FULLABS>N</FULLABS>
-                <GENDER>M</GENDER>
-                <EDUCODE>3</EDUCODE>
-                <WORKYEARS>0.0</WORKYEARS>
-                <LOCATION>173</LOCATION>
-                <IO>1</IO>
-                <ABS01>0</ABS01>
-                <ABS02>0</ABS02>
-                <ABS03>0</ABS03>
-                <ABS04>0</ABS04>
-                <ABS05>0</ABS05>
-                <ABS06>0</ABS06>
-                <ABS07>0</ABS07>
-                <ABS08>0</ABS08>
-                <ABS09>0</ABS09>
-                <ABS10>0</ABS10>
-                <ABS11>0</ABS11>
-                <ABS12>0</ABS12>
-                <ABS13>0</ABS13>
-                <ABS14>0</ABS14>
-                <ABS15>0</ABS15>
-                <ABS16>0</ABS16>
-                <ABS17>0</ABS17>
-                <ABS18>0</ABS18>
-                <ABS19>0</ABS19>
-                <XDATE>20250422</XDATE>
-                <XTIME>17:22:18</XTIME>
-                <XUSER>03052</XUSER>
-                <G_DEPTNO>00252</G_DEPTNO>
-                <ABS020>0</ABS020>
-                <ABS021>0</ABS021>
-                <ABS022>0</ABS022>
-                <ABS023>0</ABS023>
-                <ABS024>0</ABS024>
-                <ABS025>0</ABS025>
-                <ABS026>0</ABS026>
-                <EFORM156_NO></EFORM156_NO>
-                <EFORM156_ACTION></EFORM156_ACTION>
-                <SENDFORM></SENDFORM>
-                <ABS033>0</ABS033>
-                <ABS034>0</ABS034>
-                <ABS035>0</ABS035>
-                <ABS036>0</ABS036>
-                <ABS028>0</ABS028>
-                <ABS029>0</ABS029>
-                <ABS037>0</ABS037>
-                <ABS038>0</ABS038>
-                <ABS039>0</ABS039>
-                <ABS040>0</ABS040>
-                <ABS041>0</ABS041>
-                <ABS042>0</ABS042>
-                <ABS043>0</ABS043>
-                <ABS032>0</ABS032>
-                <LESSMIN></LESSMIN>
-                <LESSPAY></LESSPAY>
-                <GETFULLABS></GETFULLABS>
-                <PTWORKHR></PTWORKHR>
-                <PTDPAYHR></PTDPAYHR>
-                <NEW_PAY_HRS>0.00</NEW_PAY_HRS>
-                <ABS044>0</ABS044>
-                <ABS045>0</ABS045>
-                <ABS046>0</ABS046>
-                <ABS047>0</ABS047>
-                <OTTYPE4_ABS014>0</OTTYPE4_ABS014>
-                <OTTYPE4_ABS015>0</OTTYPE4_ABS015>
-                <OTTYPE4_ABS016>0</OTTYPE4_ABS016>
-                <OTTYPE4_ABS044>0</OTTYPE4_ABS044>
-                <OTTYPE4_ABS045>0</OTTYPE4_ABS045>
-                <OTTYPE4_ABS046>0</OTTYPE4_ABS046>
-                <OTTYPE4_ABS047>0</OTTYPE4_ABS047>
-                <ABS048>0</ABS048>
-                <ABS049>0</ABS049>
-                <ABS050>0</ABS050>
-                <ABS051>0</ABS051>
-                <OTTYPE4_ABS052>0</OTTYPE4_ABS052>
-                <OTTYPE4_ABS053>0</OTTYPE4_ABS053>
-                <ABS057>0</ABS057>
-                <ABS058>0</ABS058>
-                <ABS059>0</ABS059>
-                <ABS061>0</ABS061>
-                <ABS098>0</ABS098>
-            </Table>
-            <!-- 第二筆資料 -->
-            <Table diffgr:id=""Table2"" msdata:rowOrder=""1"">
-                <COCODE>A</COCODE>
-                <YM>202505</YM>
-                <EMPNO>05060</EMPNO>
-                <DEPTNO>06400</DEPTNO>
-                <DUTYNO>045</DUTYNO>
-                <DCLASS>01</DCLASS>
-                <DLEVEL>000</DLEVEL>
-                <SIGNCODE>Y</SIGNCODE>
-                <FULLABS>N</FULLABS>
-                <GENDER>M</GENDER>
-                <EDUCODE>3</EDUCODE>
-                <WORKYEARS>0.0</WORKYEARS>
-                <LOCATION>173</LOCATION>
-                <IO>1</IO>
-                <ABS01>0</ABS01>
-                <ABS02>0</ABS02>
-                <ABS03>0</ABS03>
-                <ABS04>0</ABS04>
-                <ABS05>0</ABS05>
-                <ABS06>0</ABS06>
-                <ABS07>0</ABS07>
-                <ABS08>0</ABS08>
-                <ABS09>0</ABS09>
-                <ABS10>0</ABS10>
-                <ABS11>0</ABS11>
-                <ABS12>0</ABS12>
-                <ABS13>0</ABS13>
-                <ABS14>0</ABS14>
-                <ABS15>0</ABS15>
-                <ABS16>0</ABS16>
-                <ABS17>0</ABS17>
-                <ABS18>0</ABS18>
-                <ABS19>0</ABS19>
-                <XDATE>20250422</XDATE>
-                <XTIME>17:22:18</XTIME>
-                <XUSER>03052</XUSER>
-                <G_DEPTNO>00252</G_DEPTNO>
-                <ABS020>0</ABS020>
-                <ABS021>0</ABS021>
-                <ABS022>0</ABS022>
-                <ABS023>0</ABS023>
-                <ABS024>0</ABS024>
-                <ABS025>0</ABS025>
-                <ABS026>0</ABS026>
-                <EFORM156_NO></EFORM156_NO>
-                <EFORM156_ACTION></EFORM156_ACTION>
-                <SENDFORM></SENDFORM>
-                <ABS033>0</ABS033>
-                <ABS034>0</ABS034>
-                <ABS035>0</ABS035>
-                <ABS036>0</ABS036>
-                <ABS028>0</ABS028>
-                <ABS029>0</ABS029>
-                <ABS037>0</ABS037>
-                <ABS038>0</ABS038>
-                <ABS039>0</ABS039>
-                <ABS040>0</ABS040>
-                <ABS041>0</ABS041>
-                <ABS042>0</ABS042>
-                <ABS043>0</ABS043>
-                <ABS032>0</ABS032>
-                <LESSMIN></LESSMIN>
-                <LESSPAY></LESSPAY>
-                <GETFULLABS></GETFULLABS>
-                <PTWORKHR></PTWORKHR>
-                <PTDPAYHR></PTDPAYHR>
-                <NEW_PAY_HRS>0.00</NEW_PAY_HRS>
-                <ABS044>0</ABS044>
-                <ABS045>0</ABS045>
-                <ABS046>0</ABS046>
-                <ABS047>0</ABS047>
-                <OTTYPE4_ABS014>0</OTTYPE4_ABS014>
-                <OTTYPE4_ABS015>0</OTTYPE4_ABS015>
-                <OTTYPE4_ABS016>0</OTTYPE4_ABS016>
-                <OTTYPE4_ABS044>0</OTTYPE4_ABS044>
-                <OTTYPE4_ABS045>0</OTTYPE4_ABS045>
-                <OTTYPE4_ABS046>0</OTTYPE4_ABS046>
-                <OTTYPE4_ABS047>0</OTTYPE4_ABS047>
-                <ABS048>0</ABS048>
-                <ABS049>0</ABS049>
-                <ABS050>0</ABS050>
-                <ABS051>0</ABS051>
-                <OTTYPE4_ABS052>0</OTTYPE4_ABS052>
-                <OTTYPE4_ABS053>0</OTTYPE4_ABS053>
-                <ABS057>0</ABS057>
-                <ABS058>0</ABS058>
-                <ABS059>0</ABS059>
-                <ABS061>0</ABS061>
-                <ABS098>0</ABS098>
-            </Table>
-        </NewDataSet>
-    </diffgr:diffgram>
-</DataSet>";
+        var YM = formData.FRM135.CalYM;
+        var COCODE = formData.APP_EFORM_COMMON.Cocode;
+        string resultStatus = "", errorMessage = "", url = "";
+        //DataTable dt = new DataTable();
+        // 建立 DataTable 並填入要送的欄位
+        var dt = new DataTable("Table");
+        var cols = new[] {
+        "COCODE", "YM", "EMPNO", "DEPTNO", "DUTYNO", "DCLASS", "DLEVEL",
+        "SIGNCODE", "FULLABS", "GENDER", "EDUCODE", "WORKYEARS", "LOCATION", "IO",
+        "ABS01", "ABS02", "ABS03", "ABS04", "ABS05", "ABS06", "ABS07",
+        "ABS08", "ABS09", "ABS10", "ABS11", "ABS12", "ABS13", "ABS14",
+        "ABS15", "ABS16", "ABS17", "ABS18", "ABS19", "ABS020", "ABS021",
+        "ABS022", "ABS023", "ABS024", "ABS025", "ABS026", "ABS028", "ABS029",
+        "ABS032", "ABS033", "ABS034", "ABS035", "ABS036", "ABS037", "ABS038",
+        "ABS039", "ABS040", "ABS041", "ABS042", "ABS043", "ABS044", "ABS045",
+        "ABS046", "ABS047", "ABS048", "ABS049", "ABS050", "ABS051", "ABS057",
+        "ABS058", "ABS059", "ABS061", "ABS098",
+        "OTTYPE4_ABS014", "OTTYPE4_ABS015", "OTTYPE4_ABS016",
+        "OTTYPE4_ABS044", "OTTYPE4_ABS045", "OTTYPE4_ABS046", "OTTYPE4_ABS047",
+        "OTTYPE4_ABS052", "OTTYPE4_ABS053",
+        "XDATE", "XTIME", "XUSER", "G_DEPTNO",
+        "EFORM156_NO", "EFORM156_ACTION", "SENDFORM",
+        "LESSMIN", "LESSPAY", "GETFULLABS",
+        "PTWORKHR", "PTDPAYHR", "NEW_PAY_HRS",
+        "EmployeeStateId", "LastWorkDate", "COMPANY",
+        "CREATOR", "USR_GROUP", "CREATE_DATE", "MODIFIER", "MODI_DATE",
+        "FLAG"
+    };
+        foreach (var c in cols)
+            dt.Columns.Add(c, typeof(string));
+
+        foreach (var item in formData.FRM135_D1)
+        {
+            var row = dt.NewRow();
+            // 基本欄位
+            row["COCODE"] = COCODE;
+            row["YM"] = YM;
+            row["EMPNO"] = item.EMPNO;
+            row["DEPTNO"] = item.DEPTNO;
+            Console.WriteLine(string.Format("EMPNO={0}, DEPTNO={1}", item.EMPNO, item.DEPTNO));
+
+
+            row["DUTYNO"] = item.DUTYNO;
+            row["DCLASS"] = item.DCLASS;
+            row["DLEVEL"] = item.DLEVEL;
+            row["SIGNCODE"] = item.SIGNCODE;
+            row["FULLABS"] = item.FULLABS;
+            row["GENDER"] = item.GENDER;
+            row["EDUCODE"] = item.EDUCODE;
+            row["WORKYEARS"] = item.WORKYEARS;
+            row["LOCATION"] = item.LOCATION;
+            row["IO"] = item.IO;
+
+            // ABS 系列
+            foreach (var num in new[] {
+    "01","02","03","04","05","06","07","08","09","10","11","12","13","14",
+    "15","16","17","18","19","020","021","022","023","024","025","026",
+    "028","029","032","033","034","035","036","037","038","039","040",
+    "041","042","043","044","045","046","047","048","049","050","051",
+    "057","058","059","061","098"
+})
+            {
+                var key = "ABS" + num;
+                var prop = typeof(FRM135_D1).GetProperty(key);
+                if (prop != null)
+                {
+                    object val = prop.GetValue(item, null);
+                    row[key] = val != null ? val.ToString() : "";
+                }
+                else
+                {
+                    row[key] = "";
+                }
+            }
+
+            // OTTYPE4_ABS 系列
+            foreach (var key in new[] {
+    "OTTYPE4_ABS014","OTTYPE4_ABS015","OTTYPE4_ABS016",
+    "OTTYPE4_ABS044","OTTYPE4_ABS045","OTTYPE4_ABS046",
+    "OTTYPE4_ABS047","OTTYPE4_ABS052","OTTYPE4_ABS053"
+})
+            {
+                var prop = typeof(FRM135_D1).GetProperty(key);
+                if (prop != null)
+                {
+                    object val = prop.GetValue(item, null);
+                    row[key] = val != null ? val.ToString() : "";
+                }
+                else
+                {
+                    row[key] = "";
+                }
+            }
+
+
+
+            // 其他欄位
+            row["XDATE"] = item.XDATE;
+            row["XTIME"] = item.XTIME;
+            row["XUSER"] = item.XUSER;
+            row["G_DEPTNO"] = item.G_DEPTNO;
+            row["EFORM156_NO"] = item.EFORM156_NO;
+            row["EFORM156_ACTION"] = item.EFORM156_ACTION;
+            row["SENDFORM"] = item.SENDFORM;
+            row["LESSMIN"] = item.LESSMIN;
+            row["LESSPAY"] = item.LESSPAY;
+            row["GETFULLABS"] = item.GETFULLABS;
+            row["PTWORKHR"] = item.PTWORKHR;
+            row["PTDPAYHR"] = item.PTDPAYHR;
+            row["NEW_PAY_HRS"] = item.NEW_PAY_HRS;
+            row["EmployeeStateId"] = item.EmployeeStateId;
+            row["LastWorkDate"] = item.LastWorkDate;
+            row["COMPANY"] = item.COMPANY;
+            row["CREATOR"] = item.CREATOR;
+            row["USR_GROUP"] = item.USR_GROUP;
+            row["CREATE_DATE"] = item.CREATE_DATE;
+            row["MODIFIER"] = item.MODIFIER;
+            row["MODI_DATE"] = item.MODI_DATE;
+            row["FLAG"] = item.FLAG;
+
+            dt.Rows.Add(row);
+        }
+
+
+        // 1. 建立一個 DataSet，並把 dt 加進去
+        var ds = new DataSet("NewDataSet");
+        ds.Tables.Add(dt);
+
+        // 2. 用 StringWriter + XmlWriter 把 DataSet 序列化成 XML（含 schema）
+        string pXmlParam;
+        var settings = new XmlWriterSettings
+        {
+            Encoding = Encoding.UTF8,
+            Indent = true,
+            OmitXmlDeclaration = false,   // 要輸出 <?xml version="1.0" encoding="utf-8"?>
+            //ConformanceLevel = ConformanceLevel.Fragment    // ← 這裡改成 Fragment
+        };
+
+        using (var sw = new StringWriter())
+        using (var xw = XmlWriter.Create(sw, settings))
+        {
+            // 寫入宣告
+            xw.WriteStartDocument();
+
+            // ---- 這裡是重點：把最外層改成 DataSet ----
+            xw.WriteStartElement("DataSet");
+
+            // 2. 輸出 schema（會產生 <xs:schema>…</xs:schema>）
+            ds.WriteXmlSchema(xw);
+
+            // 3. 輸出 diff‑gram（會產生 <diffgr:diffgram>，內含 <NewDataSet>…</NewDataSet>）
+            ds.WriteXml(xw, XmlWriteMode.DiffGram);
+
+            // 4. 關閉最外層 DataSet
+            xw.WriteEndElement();   // </DataSet>
+
+            xw.Flush();
+            pXmlParam = sw.ToString();
+        }
+        //using (var xw = XmlWriter.Create(sw, settings))
+        //{
+        //    // 1. 輸出 schema（會產生 <xs:schema>…</xs:schema>）
+        //    ds.WriteXml(xw, XmlWriteMode.WriteSchema);
+
+        //    // 2. 緊接著輸出 diffgram（會產生 <diffgr:diffgram>…</diffgr:diffgram>，其中每個 Table row 都會有 diffgr:id/MSdata:rowOrder）
+        //    ds.WriteXml(xw, XmlWriteMode.DiffGram);
+
+        //    xw.Flush();
+        //    pXmlParam = sw.ToString();
+        //}
+
+        //using (var xw = XmlWriter.Create(sw, settings))
+        //{
+        //    // XmlWriteMode.WriteSchema 會同時輸出 schema + data
+        //    ds.WriteXml(xw, XmlWriteMode.WriteSchema);
+        //    xw.Flush();
+        //    pXmlParam = sw.ToString();
+        //}
+
+
+        // 將所有 diffgr:hasChanges="inserted" （或 inserted 以外也一併移除）刪掉
+        pXmlParam = Regex.Replace(
+            pXmlParam,
+            @"\s*diffgr:hasChanges=""inserted""",
+            "",
+            RegexOptions.IgnoreCase);
 
         // 2. 包裝成 SOAP Envelope
         var escapedParam = System.Security.SecurityElement.Escape(pXmlParam);
@@ -1149,12 +1043,12 @@ ORDER BY SORTNO
             using (var response = (HttpWebResponse)request.GetResponse())
             using (var reader = new StreamReader(response.GetResponseStream()))
             {
-                responseXml = reader.ReadToEnd();
+                responseXml = reader.ReadToEnd(); 
             }
 
             // 7. responseXml 就是 WebService 回傳的完整 SOAP Envelope
-            //Console.WriteLine("回傳的 SOAP：");
-            //Console.WriteLine(responseXml);
+            Console.WriteLine("回傳的 SOAP：");
+            Console.WriteLine(responseXml);
 
         }
         catch (Exception ex)

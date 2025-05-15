@@ -105,6 +105,8 @@
         lblOTTYPE4_ABS046.XDataBind = lblOTTYPE4_ABS046.GetBPMBindingString(d1Table);
         lblOTTYPE4_ABS047.XDataBind = lblOTTYPE4_ABS047.GetBPMBindingString(d1Table);
 
+        //畫面隱藏
+        lblDEPTNO.XDataBind = lblDEPTNO.GetBPMBindingString(d1Table);
         lblDUTYNO.XDataBind = lblDUTYNO.GetBPMBindingString(d1Table);
         lblDCLASS.XDataBind = lblDCLASS.GetBPMBindingString(d1Table);
         lblDLEVEL.XDataBind = lblDLEVEL.GetBPMBindingString(d1Table);
@@ -115,6 +117,7 @@
         lblWORKYEARS.XDataBind = lblWORKYEARS.GetBPMBindingString(d1Table);
         lblLOCATION.XDataBind = lblLOCATION.GetBPMBindingString(d1Table);
         lblIO.XDataBind = lblIO.GetBPMBindingString(d1Table);
+        lblYM.XDataBind = lblYM.GetBPMBindingString(d1Table);
         #endregion
 
         //hidSalaryKind.HiddenExpress = string.Format("javascript('rblSalaryKindIdValueChange',{0})", rblSalaryKindId.XDataBind);
@@ -147,7 +150,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624002"></script>
-    <script src="../../scripts/eForm/eform135.js?20250416039"></script>
+    <script src="../../scripts/eForm/eform135.js?20250416041"></script>
 
 
 
@@ -471,6 +474,7 @@
         <aspxform:XLabel ID="lblWORKYEARS" runat="server" />
         <aspxform:XLabel ID="lblLOCATION" runat="server" />
         <aspxform:XLabel ID="lblIO" runat="server" />
+    <aspxform:XLabel ID="lblYM" runat="server" />
     </td>
 
 
