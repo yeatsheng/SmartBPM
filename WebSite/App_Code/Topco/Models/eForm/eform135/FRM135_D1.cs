@@ -17,8 +17,10 @@
 	public string WORKYEARS { get; set; }
 	public string LOCATION { get; set; }
 	public string IO { get; set; }
-	public decimal ABS01 { get; set; }
-	public decimal ABS02 { get; set; }
+	//public decimal ABS01 { get; set; }
+	public decimal? ABS01 { get; set; }
+	public decimal? ABS02 { get; set; }
+	//public decimal ABS02 { get; set; }
 	public string ABS03 { get; set; }
 	public string ABS04 { get; set; }
 	public string ABS05 { get; set; }

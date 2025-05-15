@@ -19,7 +19,7 @@ function applyDoTransaction(data) {
     debugger;
     var resultData = TOPCO.ajax('../../Handlers/eForm135.ashx?method=DoTransaction', data['FormData']);
     var FRM135 = data['FormData']['FRM135'];
-    var frm135_D1 = data['FormData']['FRM135_D1'];
+    var FRM135_D1 = data['FormData']['FRM135_D1'];
 
     
     //var totalValue = $('#lblTotal').text();
@@ -37,7 +37,18 @@ function applyDoTransaction(data) {
     TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', titleFolio);
     TOPCO.setFormValue('FRM135', 'Issupervisor', Issupervisor);//預設Y
 
-    
+
+
+    var EMPNO = FRM135_D1[0].EMPNO;
+    //若月請假時數彙總無資料，請將Issupervisor欄位寫入N
+    if (FRM135_D1[0].EMPNO) {
+
+        TOPCO.setFormValue('FRM135', 'Issupervisor', 'Y');
+    }
+    else {
+        TOPCO.setFormValue('FRM135', 'Issupervisor', 'N');
+    }
+
     return true;
 }
 
@@ -80,25 +91,56 @@ function validation(data) {
     var msg = '';
     var frm135 = data['FormData']['FRM135'];
     var frm135d1row = data['FormData']['FRM135_D1'].length;
-    //if (frm135['Ym'] == '') {
-    //    msg += (validateMsg['txtYMValue'] + '\n');
-    //    result = false;
-    //}
-    //else {
-    //    // 使用正則表達式檢查是否符合 YYYYMM 格式
-    //    var regex = /^(19|20)\d{2}(0[1-9]|1[0-2])$/;
 
-    //    if (!regex.test(frm135['Ym'])) {
-    //        //msg += ('請輸入有效的YYYYMM格式\n');
-    //        msg += (validateMsg['txtYMERROR'] + '\n');
-    //        result = false;
-    //    }
+    var attachmentsContainer = document.getElementById("uceFormFileUpload_attAttachFiles");
+    var attachmentItems = attachmentsContainer.getElementsByClassName("yz-xform-field-attachments-item");
+    // 計算數量
+    var attachmentCount = attachmentItems.length;
 
-    //}
+
+    //計薪年月CalYM、考勤區間SDATE、附加檔案、附加表單、會簽人員
+    if (frm135['CalYM'] == '') {
+        msg += (validateMsg['txtYMValue'] + '\n');
+        result = false;
+    }
+    else {
+        // 使用正則表達式檢查是否符合 YYYYMM 格式
+        var regex = /^(19|20)\d{2}(0[1-9]|1[0-2])$/;
+
+        if (!regex.test(frm135['CalYM'])) {
+            //msg += ('請輸入有效的YYYYMM格式\n');
+            msg += (validateMsg['txtYMERROR'] + '\n');
+            result = false;
+        }
+
+    }
    
+    if (frm135['SDATE'] == '') {
+        msg += (validateMsg['txtSDATEValue'] + '\n');
+        result = false;
+    }
+    if (attachmentCount < 1) {//附件數量
+        msg += (validateMsg['attachmentCountValue'] + '\n');
+        result = false;
+    }
+    //附加表單
+    var attachFormInput = document.getElementById("ucUsereFormHistory_atcAttachForm_txt_Text");
+    var attachFormValue = attachFormInput?.value?.trim();  // 用 null-safe 寫法避免錯誤
+    if (!attachFormValue) {
+        msg += (validateMsg['attachFormValueValue'] + '\n');
+        result = false;
+    }
+    //會簽人員
+    var coSignTextarea = document.getElementById("ucSelectCoSign_macCoSign");
+    var coSignValue = coSignTextarea?.value?.trim();
+    if (!coSignValue) {
+        msg += (validateMsg['coSignTextareaValue'] + '\n');
+        result = false;
+    }
 
-   
-    
+    ucSelectCoSign_macCoSign
+
+
     //for (var i = 0; i < frm135d1row; i++) {
     //    debugger;
     //    var frm135D1 = data['FormData']['FRM135_D1'][i];
@@ -167,14 +209,14 @@ function fillDateInfoByCalYM() {
 function excludeDeptChange() {
     debugger;
 
-    var cocode = "J07";
+    //var cocode = "J07";
     //var year = "2024";
     //var month = "01";
 
     var ym = $("#txtCalYM input").val()?.trim();
     var LoginUserCocode = $("#hfLoginUserCocode").val()?.trim();
     var LoginUserCoAbbv = $("#hfLoginUserCoAbbv").val()?.trim();
-    //var cocode = LoginUserCocode;
+    var cocode = LoginUserCocode;
     var year = ym.substring(0, 4);
     var month = ym.substring(4, 6);
     
