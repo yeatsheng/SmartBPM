@@ -550,244 +550,6 @@ ORDER BY SORTNO
     }
 
 
-    //欄位範例
-    //    public string SetDataStationFinish(Form135Data formData)
-    //    {
-    //        // 建立 DataTable 並填入要送的欄位
-    //        var dt = new DataTable("Table");
-    //        var cols = new[] {
-    //        "COCODE", "YM", "EMPNO", "DEPTNO", "DUTYNO", "DCLASS", "DLEVEL",
-    //        "SIGNCODE", "FULLABS", "GENDER", "EDUCODE", "WORKYEARS", "LOCATION", "IO",
-    //        "ABS01", "ABS02", "ABS03", "ABS04", "ABS05", "ABS06", "ABS07",
-    //        "ABS08", "ABS09", "ABS10", "ABS11", "ABS12", "ABS13", "ABS14",
-    //        "ABS15", "ABS16", "ABS17", "ABS18", "ABS19", "ABS020", "ABS021",
-    //        "ABS022", "ABS023", "ABS024", "ABS025", "ABS026", "ABS028", "ABS029",
-    //        "ABS032", "ABS033", "ABS034", "ABS035", "ABS036", "ABS037", "ABS038",
-    //        "ABS039", "ABS040", "ABS041", "ABS042", "ABS043", "ABS044", "ABS045",
-    //        "ABS046", "ABS047", "ABS048", "ABS049", "ABS050", "ABS051", "ABS057",
-    //        "ABS058", "ABS059", "ABS061", "ABS098",
-    //        "OTTYPE4_ABS014", "OTTYPE4_ABS015", "OTTYPE4_ABS016",
-    //        "OTTYPE4_ABS044", "OTTYPE4_ABS045", "OTTYPE4_ABS046", "OTTYPE4_ABS047",
-    //        "OTTYPE4_ABS052", "OTTYPE4_ABS053",
-    //        "XDATE", "XTIME", "XUSER", "G_DEPTNO",
-    //        "EFORM156_NO", "EFORM156_ACTION", "SENDFORM",
-    //        "LESSMIN", "LESSPAY", "GETFULLABS",
-    //        "PTWORKHR", "PTDPAYHR", "NEW_PAY_HRS",
-    //        "EmployeeStateId", "LastWorkDate", "COMPANY",
-    //        "CREATOR", "USR_GROUP", "CREATE_DATE", "MODIFIER", "MODI_DATE",
-    //        "FLAG"
-    //    };
-    //        foreach (var c in cols)
-    //            dt.Columns.Add(c, typeof(string));
-
-    //        foreach (var item in formData.FRM135_D1)
-    //        {
-    //            var row = dt.NewRow();
-    //            // 基本欄位
-    //            row["COCODE"] = item.CoCode;
-    //            row["YM"] = item.YM;
-    //            row["EMPNO"] = item.EMPNO;
-    //            row["DEPTNO"] = item.DEPTNO;
-    //            row["DUTYNO"] = item.DUTYNO;
-    //            row["DCLASS"] = item.DCLASS;
-    //            row["DLEVEL"] = item.DLEVEL;
-    //            row["SIGNCODE"] = item.SIGNCODE;
-    //            row["FULLABS"] = item.FULLABS;
-    //            row["GENDER"] = item.GENDER;
-    //            row["EDUCODE"] = item.EDUCODE;
-    //            row["WORKYEARS"] = item.WORKYEARS;
-    //            row["LOCATION"] = item.LOCATION;
-    //            row["IO"] = item.IO;
-
-    //            // ABS 系列
-    //            foreach (var num in new[] {
-    //    "01","02","03","04","05","06","07","08","09","10","11","12","13","14",
-    //    "15","16","17","18","19","020","021","022","023","024","025","026",
-    //    "028","029","032","033","034","035","036","037","038","039","040",
-    //    "041","042","043","044","045","046","047","048","049","050","051",
-    //    "057","058","059","061","098"
-    //})
-    //            {
-    //                var key = "ABS" + num;
-    //                var prop = typeof(FRM135_D1).GetProperty(key);
-    //                if (prop != null)
-    //                {
-    //                    object val = prop.GetValue(item, null);
-    //                    row[key] = val != null ? val.ToString() : "";
-    //                }
-    //                else
-    //                {
-    //                    row[key] = "";
-    //                }
-    //            }
-
-    //            // OTTYPE4_ABS 系列
-    //            foreach (var key in new[] {
-    //    "OTTYPE4_ABS014","OTTYPE4_ABS015","OTTYPE4_ABS016",
-    //    "OTTYPE4_ABS044","OTTYPE4_ABS045","OTTYPE4_ABS046",
-    //    "OTTYPE4_ABS047","OTTYPE4_ABS052","OTTYPE4_ABS053"
-    //})
-    //            {
-    //                var prop = typeof(FRM135_D1).GetProperty(key);
-    //                if (prop != null)
-    //                {
-    //                    object val = prop.GetValue(item, null);
-    //                    row[key] = val != null ? val.ToString() : "";
-    //                }
-    //                else
-    //                {
-    //                    row[key] = "";
-    //                }
-    //            }
-
-
-
-    //            // 其他欄位
-    //            row["XDATE"] = item.XDATE;
-    //            row["XTIME"] = item.XTIME;
-    //            row["XUSER"] = item.XUSER;
-    //            row["G_DEPTNO"] = item.G_DEPTNO;
-    //            row["EFORM156_NO"] = item.EFORM156_NO;
-    //            row["EFORM156_ACTION"] = item.EFORM156_ACTION;
-    //            row["SENDFORM"] = item.SENDFORM;
-    //            row["LESSMIN"] = item.LESSMIN;
-    //            row["LESSPAY"] = item.LESSPAY;
-    //            row["GETFULLABS"] = item.GETFULLABS;
-    //            row["PTWORKHR"] = item.PTWORKHR;
-    //            row["PTDPAYHR"] = item.PTDPAYHR;
-    //            row["NEW_PAY_HRS"] = item.NEW_PAY_HRS;
-    //            row["EmployeeStateId"] = item.EmployeeStateId;
-    //            row["LastWorkDate"] = item.LastWorkDate;
-    //            row["COMPANY"] = item.COMPANY;
-    //            row["CREATOR"] = item.CREATOR;
-    //            row["USR_GROUP"] = item.USR_GROUP;
-    //            row["CREATE_DATE"] = item.CREATE_DATE;
-    //            row["MODIFIER"] = item.MODIFIER;
-    //            row["MODI_DATE"] = item.MODI_DATE;
-    //            row["FLAG"] = item.FLAG;
-
-    //            dt.Rows.Add(row);
-    //        }
-
-
-
-
-    //        //// 將 DataSet 轉為 XML 字串
-    //        //var ds = new DataSet("NewDataSet");
-    //        //ds.Tables.Add(dt);
-    //        //var sw = new StringWriter();
-    //        //ds.WriteXml(sw, XmlWriteMode.IgnoreSchema);
-    //        //string pXmlParam = sw.ToString();
-
-    //        //// 組 SOAP Body
-    //        //string soapBody = string.Format(
-    //        //    "<?xml version=\"1.0\" encoding=\"utf-8\"?>" +
-    //        //    "<soap:Envelope xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" " +
-    //        //                   "xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" " +
-    //        //                   "xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">" +
-    //        //      "<soap:Body>" +
-    //        //        "<InsertMonthlyAttendanceSummary xmlns=\"http://tempuri.org/\">" +
-    //        //          "<pXmlParam>{0}</pXmlParam>" +
-    //        //        "</InsertMonthlyAttendanceSummary>" +
-    //        //      "</soap:Body>" +
-    //        //    "</soap:Envelope>", pXmlParam
-    //        //);
-
-
-    //        // 準備 DataSet
-    //        DataSet ds = new DataSet("NewDataSet");
-    //        ds.Namespace = "http://tempuri.org/";
-    //        dataTable.TableName = "Table";
-    //        ds.Tables.Add(dataTable);
-
-    //        // 1. 產生 DataSet 的 XML（省略宣告）
-    //        string xmlData;
-    //        using (var ms = new MemoryStream())
-    //        using (var writer = XmlWriter.Create(ms, new XmlWriterSettings
-    //        {
-    //            OmitXmlDeclaration = true,
-    //            Encoding = Encoding.UTF8,
-    //            Indent = false
-    //        }))
-    //        {
-    //            ds.WriteXml(writer, XmlWriteMode.DiffGram);
-    //            writer.Flush();
-    //            ms.Position = 0;
-    //            xmlData = new StreamReader(ms, Encoding.UTF8).ReadToEnd();
-    //        }
-
-    //        // 2. 用 CDATA 包裹
-    //        string cdataXml = string.Format("<![CDATA[{0}]]>", xmlData);
-
-    //        // 3. 組 SOAP Envelope（避免字串插值）
-    //        string soapBody = string.Format(
-    //            "<soap:Envelope xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" " +
-    //            "xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" " +
-    //            "xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">" +
-    //            "<soap:Body>" +
-    //            "<InsertMonthlyAttendanceSummary xmlns=\"http://tempuri.org/\">" +
-    //            "<pXmlParam>{0}</pXmlParam>" +
-    //            "</InsertMonthlyAttendanceSummary>" +
-    //            "</soap:Body>" +
-    //            "</soap:Envelope>", cdataXml
-    //        );
-
-    //        // 4. 發送 HTTP POST 請求
-    //        var req = (HttpWebRequest)WebRequest.Create(serviceUrl);
-    //        req.Method = "POST";
-    //        req.ContentType = "text/xml; charset=utf-8";
-    //        req.Headers.Add("SOAPAction", "\"http://tempuri.org/InsertMonthlyAttendanceSummary\"");
-
-    //        using (var reqStream = req.GetRequestStream())
-    //        using (var sw = new StreamWriter(reqStream, Encoding.UTF8))
-    //        {
-    //            sw.Write(soapBody);
-    //        }
-
-    //        // 5. 取得並回傳結果
-    //        using (var resp = (HttpWebResponse)req.GetResponse())
-    //        using (var sr = new StreamReader(resp.GetResponseStream(), Encoding.UTF8))
-    //        {
-    //            return sr.ReadToEnd();
-    //        }
-
-
-
-    //        //// 判斷呼叫 URL
-    //        //string apiUrl = "http://10.129.7.61/erpws/efIntegration_ERP.asmx";
-    //        //string currentUrl = HttpContext.Current.Request.Url.ToString().ToLower();
-    //        //if (currentUrl.Contains("portal.topco-global.com/bpm"))
-    //        //    apiUrl = "http://10.129.1.67/erpws/efIntegration_ERP.asmx";
-
-    //        //var req = (HttpWebRequest)WebRequest.Create(apiUrl);
-    //        //req.Method = "POST";
-    //        //req.ContentType = "text/xml; charset=utf-8";
-    //        //req.Headers.Add("SOAPAction", "\"http://tempuri.org/InsertMonthlyAttendanceSummary\"");
-
-    //        //byte[] bytes = Encoding.UTF8.GetBytes(soapBody);
-    //        //using (var stm = req.GetRequestStream())
-    //        //    stm.Write(bytes, 0, bytes.Length);
-
-    //        //using (var resp = (HttpWebResponse)req.GetResponse())
-    //        //using (var sr = new StreamReader(resp.GetResponseStream()))
-    //        //{
-    //        //    string xmlRet = sr.ReadToEnd();
-    //        //    var dsRet = new DataSet();
-    //        //    using (var reader = new StringReader(xmlRet))
-    //        //        dsRet.ReadXml(reader);
-
-    //        //    DataTable resultTable = dsRet.Tables["Table"];
-    //        //    HttpContext.Current.Items["tableExport"] = resultTable;
-    //        //    return resultTable;
-    //        //}
-    //    }
-
-
-
-
-
-
-
     /// <summary>
     /// 呼叫WEBSERVICE寫入DHR211
     /// </summary>
@@ -796,6 +558,7 @@ ORDER BY SORTNO
     public DataTable FinishDHR211(Form135Data formData)
     {
 
+        var FormInstID = formData.APP_EFORM_COMMON.FormInstID;
         var YM = formData.FRM135.CalYM;
         var COCODE = formData.APP_EFORM_COMMON.Cocode;
         string resultStatus = "", errorMessage = "", url = "";
@@ -835,7 +598,7 @@ ORDER BY SORTNO
             row["YM"] = YM;
             row["EMPNO"] = item.EMPNO;
             row["DEPTNO"] = item.DEPTNO;
-            Console.WriteLine(string.Format("EMPNO={0}, DEPTNO={1}", item.EMPNO, item.DEPTNO));
+            //Console.WriteLine(string.Format("EMPNO={0}, DEPTNO={1}", item.EMPNO, item.DEPTNO));
 
 
             row["DUTYNO"] = item.DUTYNO;
@@ -955,27 +718,6 @@ ORDER BY SORTNO
             xw.Flush();
             pXmlParam = sw.ToString();
         }
-        //using (var xw = XmlWriter.Create(sw, settings))
-        //{
-        //    // 1. 輸出 schema（會產生 <xs:schema>…</xs:schema>）
-        //    ds.WriteXml(xw, XmlWriteMode.WriteSchema);
-
-        //    // 2. 緊接著輸出 diffgram（會產生 <diffgr:diffgram>…</diffgr:diffgram>，其中每個 Table row 都會有 diffgr:id/MSdata:rowOrder）
-        //    ds.WriteXml(xw, XmlWriteMode.DiffGram);
-
-        //    xw.Flush();
-        //    pXmlParam = sw.ToString();
-        //}
-
-        //using (var xw = XmlWriter.Create(sw, settings))
-        //{
-        //    // XmlWriteMode.WriteSchema 會同時輸出 schema + data
-        //    ds.WriteXml(xw, XmlWriteMode.WriteSchema);
-        //    xw.Flush();
-        //    pXmlParam = sw.ToString();
-        //}
-
-
         // 將所有 diffgr:hasChanges="inserted" （或 inserted 以外也一併移除）刪掉
         pXmlParam = Regex.Replace(
             pXmlParam,
@@ -1046,6 +788,13 @@ ORDER BY SORTNO
                 responseXml = reader.ReadToEnd(); 
             }
 
+
+            // 把結果寫入 BPM 表單欄位
+
+                string dhr211Result = "";
+            dhr211Result = responseXml;
+            var insval = Insfrm135DHR211Status(FormInstID, dhr211Result);
+
             // 7. responseXml 就是 WebService 回傳的完整 SOAP Envelope
             Console.WriteLine("回傳的 SOAP：");
             Console.WriteLine(responseXml);
@@ -1071,4 +820,32 @@ ORDER BY SORTNO
             .Replace("\"", "&quot;")
             .Replace("'", "&apos;");
     }
+
+
+    /// <summary>
+    /// 寫入responseXml到DHR211Status
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <param name="responseXml"></param>
+    /// <returns></returns>
+    public string Insfrm135DHR211Status(string FormInstID, string responseXml)
+    {
+        string safeXml = responseXml.Replace("'", "''");
+        string safeFormInstID = FormInstID.Replace("'", "''");
+        //後續可以新增整串xml要取出甚麼存入欄位<string>N</string>、
+        //<string>InsertMonthlyAttendanceSummary 例外錯誤:ORA-01400: cannot insert NULL into ("TOPCO"."DHR211"."DEPTNO")</string>
+
+        string sql = string.Format(@"
+        UPDATE FRM135
+        SET DHR211Status = N'{0}'
+        WHERE FormInstID = '{1}'
+    ", safeXml, safeFormInstID);
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var data = ee.ExecuteDataTable(sql); // 有些架構這樣執行 update 也會生效
+            return "OK";
+        }
+    }
+
 }
