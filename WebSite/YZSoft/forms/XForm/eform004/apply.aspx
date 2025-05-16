@@ -19,8 +19,23 @@
         var srv = new FRM004Service(_dbSrv);
         var formData = GetFormData<Form004Data>();
         uceFormHeader.FormName = PageLangs.Get("eform004_FormName", "請假卡");
+        lblEmpTitle.Text = PageLangs.Get("eform004_Emp", "員工");
 
+        var projdata = srv.GetProject(LoginUser.UserID);
+        if (projdata.Any())
+        {
+            ddlProject_id.DataSource = projdata;
+            ddlProject_id.DataBind();
+            ddlProject_id.Items.Insert(0, PageLangs.Get("eform004_ProjectSelect", "請依需要選擇專案..."));
+        }
+        else
+        {
+            divproj.Visible = false;
+            divsmepme.Visible = false;
+        }
 
+        ddlProject_id.XDataBind = ddlProject_id.GetBPMBindingString(masterTable);
+        lblSmempname.HiddenExpress = string.Format("javascript('ProjectValueChange',{0})", ddlProject_id.XDataBind);
     }
 
 </script>
@@ -47,15 +62,48 @@
             </header>
             <section class="main-box">
                 <div class="container-fluid">
-                    <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
-                    <!-- 各表單內容 -->
-                    <uc3:ucSelectCoSign id="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>
-                    <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>
-                    <uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
-                    <uc3:uceSignHistory id="uceSignHistory" runat="server"></uc3:uceSignHistory>
-                    <uc3:uceFormComment id="uceFormComment" runat="server"></uc3:uceFormComment>
-                    <uc3:ucFlowMetro id="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
-                    <uc3:uceFormApply id="uceFormApply" runat="server"></uc3:uceFormApply>
+                    <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" DisplayStyle="A"></uc3:uceFormApplyInfoHR>
+                    <div class="row TBborder mt-4">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <aspxform:XLabel ID="lblEmpTitle" runat="server"></aspxform:XLabel>
+                        </div>
+                        <div class="col-10 ContentB">
+                        </div>
+                    </div>
+                    <div class="row TBborder" id="divproj" runat="server">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm004_Project", "專案資訊")%>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XDropDownList ID="ddlProject_id" DataValueField="PROJNO" DataTextField="PROJNAME" runat="server" CssClass="w-75"></aspxform:XDropDownList>
+                            <aspxform:XTextBox ID="hidProject_idc" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                        </div>
+                    </div>
+                    <div class="row TBborder" id="divsmepme" runat="server">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm004_Smemp", "工地主任")%>
+                        </div>
+                        <div class="col-4 ContentB">
+                            <aspxform:XLabel ID="lblSmempname" runat="server"></aspxform:XLabel>
+                            <aspxform:XTextBox ID="hidSmempno" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                        </div>
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm004_Pmemp", "專案經理")%>
+                        </div>
+                        <div class="col-4 ContentB">
+                            <aspxform:XLabel ID="lblPmempname" runat="server"></aspxform:XLabel>
+                            <aspxform:XTextBox ID="hidPmempno" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>
+                        <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
+                        <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
+                        <uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>
+                        <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
+                        <uc3:uceFormApply ID="uceFormApply" runat="server"></uc3:uceFormApply>
+                    </div>
                 </div>
             </section>
             <footer>
