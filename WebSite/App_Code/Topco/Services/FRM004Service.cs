@@ -1,4 +1,5 @@
 ﻿using Newtonsoft.Json;
+using Org.BouncyCastle.Ocsp;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -7,6 +8,7 @@ using System.Web;
 using System.Xml.Linq;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Service.Authentication;
+using ZXing.OneD;
 
 /// <summary>
 /// FRM004Service 的摘要描述
@@ -49,8 +51,21 @@ public class FRM004Service
     /// <returns></returns> 
     public string GetAllUsersInStationD(Form004Data formData)
     {
-        //TO DO
         var nextUsers = "";
+        var projid = "";
+        var LeaderList = new List<string>();
+        if (formData.FRM004.Project_id.Length >= 4)
+            projid = formData.FRM004.Project_id.Substring(3, 1);
+        if (new List<string> { "H", "H01" }.Any(x => formData.FRM004.CoCode == x) && new List<string> { "D", "Q" }.Any(x => projid == x))
+        {
+            nextUsers = "";
+        }
+        else
+        {
+            LeaderList.Add(formData.FRM004.Smempno);
+            LeaderList.Add(formData.FRM004.Pmempno);
+            nextUsers = string.Join(";", LeaderList.ToArray());
+        }
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
@@ -75,15 +90,23 @@ public class FRM004Service
     /// </summary>
     /// <param name="empno"></param>
     /// <returns></returns> 
-    public string getCoWorkList(string empno)
+    public IEnumerable<WorkList> getCoWorkList(string empno)
     {
+        var worklist = new List<WorkList>();
         var respContent = string.Empty;
         var listInputData = new List<GetCoWorkList>();
         var getCoWorkList = new GetCoWorkList { pEmpno = empno };
         listInputData.Add(getCoWorkList);
         var hRMWebService = new HRMWebService();
         var result = hRMWebService.GetCoWorkList(listInputData, out respContent);
-        return respContent;
+        dynamic data = JsonConvert.DeserializeObject(respContent);
+        var obj = data[0].@string[1];
+        var list = obj["Result"];
+        foreach(var item in list)
+        {
+            worklist.Add(new WorkList { code = item["code"].ToString(), cnName = item["cnName"].ToString() });
+        }
+        return worklist;
     }
     /// <summary>
     /// 依員工編號取得員工基本資料
@@ -156,5 +179,28 @@ public class FRM004Service
             result = ee.Query<ProjLeader>(sql, sqlParams);
             return result;
         }
+    }
+    /// <summary>
+    /// 取得ESS可使用的假別資料
+    /// </summary>
+    /// <param name="empno"></param>
+    /// <returns></returns> 
+    public IEnumerable<LeaveTypeList> getLeaveType(string empno)
+    {
+        var leavetypelist = new List<LeaveTypeList>();
+        var respContent = string.Empty;
+        var listInputData = new List<GetLeaveType>();
+        var getLeaveType = new GetLeaveType { pEmployeeCode = empno };
+        listInputData.Add(getLeaveType);
+        var hRMWebService = new HRMWebService();
+        var result = hRMWebService.GetLeaveType(listInputData, out respContent);
+        dynamic data = JsonConvert.DeserializeObject(respContent);
+        var obj = data[0].@string[1];
+        var list = obj["LeaveTypeData"];
+        foreach (var item in list)
+        {
+            leavetypelist.Add(new LeaveTypeList { Code = item["Code"].ToString(), Name = item["Name"].ToString() });
+        }
+        return leavetypelist;
     }
 }

@@ -20,6 +20,17 @@
         var formData = GetFormData<Form004Data>();
         uceFormHeader.FormName = PageLangs.Get("eform004_FormName", "請假卡");
         lblEmpTitle.Text = PageLangs.Get("eform004_Emp", "員工");
+        lblReplaceEmpTitle.Text=PageLangs.Get("eform004_ReplaceEmp", "【代填】");
+
+        var CoWorkdata = srv.getCoWorkList(LoginUser.UserID);
+        ddlEmpno.DataSource = CoWorkdata;
+        ddlEmpno.DataBind();
+
+        var LeaveTypeData = srv.getLeaveType(LoginUser.UserID);
+        ddlLeaveType.DataSource = LeaveTypeData;
+        ddlLeaveType.DataBind();
+        ddlLeaveType.Items.Insert(0, "");
+
 
         var projdata = srv.GetProject(LoginUser.UserID);
         if (projdata.Any())
@@ -35,7 +46,9 @@
         }
 
         ddlProject_id.XDataBind = ddlProject_id.GetBPMBindingString(masterTable);
+        ddlEmpno.XDataBind = ddlEmpno.GetBPMBindingString(masterTable);
         lblSmempname.HiddenExpress = string.Format("javascript('ProjectValueChange',{0})", ddlProject_id.XDataBind);
+        lblReplaceEmpTitle.HiddenExpress = string.Format("javascript('ReplaceEmpValueChange',{0})", ddlEmpno.XDataBind);
     }
 
 </script>
@@ -69,6 +82,9 @@
                             <aspxform:XLabel ID="lblEmpTitle" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-10 ContentB">
+                            <aspxform:XDropDownList ID="ddlEmpno" DataValueField="code" DataTextField="cnName" runat="server" CssClass="w-15"></aspxform:XDropDownList>
+                            <aspxform:XLabel ID="lblReplaceEmpTitle" runat="server" CssClass="font-red"></aspxform:XLabel>
+                            <aspxform:XTextBox ID="hidEmpnamec" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder" id="divproj" runat="server">
@@ -94,6 +110,14 @@
                         <div class="col-4 ContentB">
                             <aspxform:XLabel ID="lblPmempname" runat="server"></aspxform:XLabel>
                             <aspxform:XTextBox ID="hidPmempno" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                        </div>
+                    </div>
+                    <div class="row TBborder" runat="server">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm004_LeaveType", "假別")%>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XDropDownList ID="ddlLeaveType" DataValueField="Code" DataTextField="Name" runat="server" CssClass="w-50"></aspxform:XDropDownList>
                         </div>
                     </div>
                     <div class="mt-4">
@@ -122,9 +146,9 @@
 		}
 		
 		TOPCO.FnsReady.push(function () {
-			//表單載入後事件
+            $('#ddlEmpno select').val(YZSoft.LoginUser.Account);
         });
-    </script>
+        </script>
     </form>
 </body>
 </html>

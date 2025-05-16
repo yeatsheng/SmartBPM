@@ -28,3 +28,8 @@ function ProjectValueChange(val, e, target) {
     $(target).parent().parent().find('#hidPmempno input').val(pmempdata[0].EMPNO);
     return false;
 }
+function ReplaceEmpValueChange(val, e, target) {
+    if (val === YZSoft.LoginUser.Account)
+        return true;
+    else return false;
+}
