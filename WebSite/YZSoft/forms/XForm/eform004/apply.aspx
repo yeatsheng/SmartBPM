@@ -25,6 +25,7 @@
         var CoWorkdata = srv.getCoWorkList(LoginUser.UserID);
         ddlEmpno.DataSource = CoWorkdata;
         ddlEmpno.DataBind();
+        ddlEmpno.SelectedValue = LoginUser.UserID;
 
         var LeaveTypeData = srv.getLeaveType(LoginUser.UserID);
         ddlLeaveType.DataSource = LeaveTypeData;
@@ -32,23 +33,10 @@
         ddlLeaveType.Items.Insert(0, "");
 
 
-        var projdata = srv.GetProject(LoginUser.UserID);
-        if (projdata.Any())
-        {
-            ddlProject_id.DataSource = projdata;
-            ddlProject_id.DataBind();
-            ddlProject_id.Items.Insert(0, PageLangs.Get("eform004_ProjectSelect", "請依需要選擇專案..."));
-        }
-        else
-        {
-            divproj.Visible = false;
-            divsmepme.Visible = false;
-        }
-
-        ddlProject_id.XDataBind = ddlProject_id.GetBPMBindingString(masterTable);
         ddlEmpno.XDataBind = ddlEmpno.GetBPMBindingString(masterTable);
-        lblSmempname.HiddenExpress = string.Format("javascript('ProjectValueChange',{0})", ddlProject_id.XDataBind);
+        ddlProject_id.XDataBind = ddlProject_id.GetBPMBindingString(masterTable);
         lblReplaceEmpTitle.HiddenExpress = string.Format("javascript('ReplaceEmpValueChange',{0})", ddlEmpno.XDataBind);
+        lblSmempname.HiddenExpress = string.Format("javascript('ProjectValueChange',{0})", ddlProject_id.XDataBind);
     }
 
 </script>
@@ -65,7 +53,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform004.min.js?20250509001"></script>
+    <script src="../../scripts/eForm/eform004.js?20250519001"></script>
 </head>
 <body>
     <form runat="server">
@@ -116,8 +104,9 @@
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm004_LeaveType", "假別")%>
                         </div>
-                        <div class="col-10 ContentB">
+                        <div class="col-10 ContentB d-flex justify-content-between align-items-center">
                             <aspxform:XDropDownList ID="ddlLeaveType" DataValueField="Code" DataTextField="Name" runat="server" CssClass="w-50"></aspxform:XDropDownList>
+                            <a href=""><%=PageLangs.Get("EForm004_LeaveRegular", "請假相關規定")%></a>
                         </div>
                     </div>
                     <div class="mt-4">
@@ -145,9 +134,12 @@
 			//送件前事件
 		}
 		
-		TOPCO.FnsReady.push(function () {
-            $('#ddlEmpno select').val(YZSoft.LoginUser.Account);
+        TOPCO.FnsReady.push(function () {
+
         });
+            validateMsg = {
+                ChooseProj: '<%= PageLangs.Get("eform004_validate_chooseproj","請依需要選擇專案...") %>',
+            };
         </script>
     </form>
 </body>

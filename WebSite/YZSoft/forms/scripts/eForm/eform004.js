@@ -16,8 +16,8 @@ function validation(data) {
 
     return msg == '';
 }
-
 function ProjectValueChange(val, e, target) {
+    if (val === undefined || val === '') return;
     var smempdata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getSmemp&ProjNo=' + val);
     if (smempdata.length === 0) return;
     $(target).parent().find('#lblSmempname span').text(smempdata[0].EMPNAMEC);
@@ -29,7 +29,25 @@ function ProjectValueChange(val, e, target) {
     return false;
 }
 function ReplaceEmpValueChange(val, e, target) {
+    GetProjects(val);
     if (val === YZSoft.LoginUser.Account)
         return true;
     else return false;
+}
+function GetProjects(val) {
+    var data = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getProject&EmpNo=' + val);
+    $('#ddlProject_id select').empty();
+    if (data.length === 0) {
+        $('#divproj').hide();
+        $('#divsmepme').hide();
+        return;
+    }
+    else {
+        $('#divproj').show();
+        $('#divsmepme').show();
+        $('#ddlProject_id select').append($('<option>').val('').text(validateMsg['ChooseProj']));
+        for (var i = 0; i < data.length; i++) {
+            $('#ddlProject_id select').append($('<option>').val(data[i].PROJNO).text(data[i].PROJNAME));
+        }
+    }
 }
