@@ -84,7 +84,7 @@
         else {
 
         }
-
+        hidClassTypeDesc.HiddenExpress = string.Format("javascript('ClassTypeDescValue',{0})", rblClassType.XDataBind);
         rblClassCategory.HiddenExpress = string.Format("javascript('ClassCategoryLoad',{0})", rblClassCategory.XDataBind);
         //rblClassCategory.Express = string.Format("javascript('ClassCategoryChange',{0})", rblClassCategory.XDataBind);
         hidAreaName.HiddenExpress = string.Format("javascript('AreaNameValueChange',{0})", rblArea.XDataBind);
@@ -155,7 +155,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform002.js?20250423001"></script>
+    <script src="../../scripts/eForm/eform002.js?20250519003"></script>
     <style>
     .w-10 {
             width: 11.6% !important;
@@ -217,13 +217,7 @@
                                 <asp:ListItem Value="M" id="rblClassCategory_2" type="radio" name="ClassCategoryOptions" Text="系列課程" ></asp:ListItem>
                             </aspxform:XRadioButtonList>
                         </div>
-                        <div class="col-2 Title bg-gray">
-    
-
-                        </div>
-                        <div class="col-4 ContentA AlignL">
-
-                        </div>
+                       
                     </div>
 
                     <div class="row TBborder" id ="div_addbtn">
@@ -393,9 +387,9 @@
                             <aspxform:XRadioButtonList ID="rblClassType" runat="server" RepeatDirection="Horizontal" Enabled="false">
                                 <asp:ListItem Value="1" id="rblClassType_1" type="radio" name="ClassTypeOptions" Text="一般短期外訓" ></asp:ListItem>
                                 <asp:ListItem Value="2" id="rblClassType_2" type="radio" name="ClassTypeOptions" Text="出國受訓" ></asp:ListItem>
-                                <asp:ListItem Value="1" id="rblClassType_3" type="radio" name="ClassTypeOptions" Text="長期進修" ></asp:ListItem>
-                                <asp:ListItem Value="2" id="rblClassType_4" type="radio" name="ClassTypeOptions" Text="專案培訓" ></asp:ListItem>
-                                <asp:ListItem Value="2" id="rblClassType_5" type="radio" name="ClassTypeOptions" Text="其他" ></asp:ListItem>
+                                <asp:ListItem Value="3" id="rblClassType_3" type="radio" name="ClassTypeOptions" Text="長期進修" ></asp:ListItem>
+                                <asp:ListItem Value="4" id="rblClassType_4" type="radio" name="ClassTypeOptions" Text="專案培訓" ></asp:ListItem>
+                                <asp:ListItem Value="5" id="rblClassType_5" type="radio" name="ClassTypeOptions" Text="其他" ></asp:ListItem>
 
                             </aspxform:XRadioButtonList>
                         </div>
@@ -511,7 +505,7 @@
                 debugger;
                 //表單載入後事件
                 ApplyShowUI();
-                //TOPCO.lockRejectForm();
+                TOPCO.lockRejectForm();//20250519不開放修改
 
                 var $applySubsidy = $('#txtApplySubsidy input[type="text"]');
                 var $tempApplySubsidy = $('#txtTempApplySubsidy input[type="text"]');
@@ -536,7 +530,7 @@
                         $tempClassAmt.val(formattedValue);
                     }
                 }
-
+                
 
                 //if ($("#hfTempDataDid").val() != "" && $("#hfTempDataDid").val() != undefined) {
                 //    var val22 = $('#txtClassAmt input[type="text"]');
@@ -566,6 +560,7 @@
                 confirm10: '<%= PageLangs.Get("EForm002_confirm10","「您的申請金額加上累計補助金額，已超過當年度可用總金額；若有補助額度上問題請通知人資承辦.」") %>',
                 txtSubClassNameValue: '<%= PageLangs.Get("EForm002_txtSubClassNameValue","系列課程名稱為必填!") %>',
                 txtSubClassTimeValue: '<%= PageLangs.Get("EForm002_txtSubClassTimeValue","時數為必填!") %>',
+                NoClassLocationValue: "<%= PageLangs.Get("eform002_NoClassLocation","上課地點為必填！") %>",
             };
 
 

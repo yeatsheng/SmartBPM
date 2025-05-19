@@ -131,12 +131,20 @@ public class FRM002Service
         {
             var year = "2025";
 
+            //20250519改規格
             var sql = string.Format(@"
-            SELECT SUM(FEE4) AS COST FROM Edureport
+            SELECT COALESCE(SUM(FEE4),0) AS COST FROM Edureport
             WHERE cocode = '{0}'
             AND CONVERT(VARCHAR(20),DATE1,112) LIKE '%{1}%'
             AND EMPNO = '{2}'
 ", cocode, year1, empno);
+
+            //            var sql = string.Format(@"
+            //            SELECT SUM(FEE4) AS COST FROM Edureport
+            //            WHERE cocode = '{0}'
+            //            AND CONVERT(VARCHAR(20),DATE1,112) LIKE '%{1}%'
+            //            AND EMPNO = '{2}'
+            //", cocode, year1, empno);
 
             var result = ee.ExecuteScalar(sql);
             return result != null ? result.ToString() : string.Empty;

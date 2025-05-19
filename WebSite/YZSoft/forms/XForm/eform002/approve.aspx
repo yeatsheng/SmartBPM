@@ -74,8 +74,8 @@
 
         hidEClassDate.HiddenExpress = string.Format("javascript('genBuisnessTripDate',{0})", hidEClassDate.XDataBind);
 
-        hidClassTypeDesc.HiddenExpress = string.Format("javascript('ClassTypeDescValueChange',{0})", rblClassType.XDataBind);
-
+        hidClassTypeDesc.Express = string.Format("javascript('ClassTypeDescValueChange',{0})", rblClassType.XDataBind);
+        hidClassTypeDesc.HiddenExpress = string.Format("javascript('ClassTypeDescValue',{0})", rblClassType.XDataBind);
         if (Request["did"] != null)//草稿
         {
 
@@ -169,7 +169,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform002.js?20250423006"></script>
+    <script src="../../scripts/eForm/eform002.js?20250519003"></script>
 
     <style>
         .TypeStyle { 
@@ -565,7 +565,8 @@
                     var applySubsidyText = document.querySelector('#lblApplySubsidy .yz-xform-field-label').innerText;//申請補助金額
                     var applySubsidy = parseInt(applySubsidyText.replace(/,/g, ''), 10) || 0;
 
-                    setQuitScriptText(applySubsidy);//離職扣款說明
+                    
+                    //setQuitScriptText(applySubsidy);//離職扣款說明
                 }
                 else {
                     $('#rblClassType_1 input').attr('disabled', true);//禁用
