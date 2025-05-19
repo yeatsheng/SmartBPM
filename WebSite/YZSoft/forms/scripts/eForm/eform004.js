@@ -30,6 +30,7 @@ function ProjectValueChange(val, e, target) {
 }
 function ReplaceEmpValueChange(val, e, target) {
     GetProjects(val);
+    LeaveType(val);
     if (val === YZSoft.LoginUser.Account)
         return true;
     else return false;
@@ -49,5 +50,13 @@ function GetProjects(val) {
         for (var i = 0; i < data.length; i++) {
             $('#ddlProject_id select').append($('<option>').val(data[i].PROJNO).text(data[i].PROJNAME));
         }
+    }
+}
+function LeaveType(val) {
+    var data = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getLeaveType&EmpNo=' + val);
+    $('#ddlLeaveType select').empty();
+    $('#ddlLeaveType select').append($('<option>').val('').text(''));
+    for (var i = 0; i < data.length; i++) {
+        $('#ddlLeaveType select').append($('<option>').val(data[i].Code).text(data[i].Name));
     }
 }

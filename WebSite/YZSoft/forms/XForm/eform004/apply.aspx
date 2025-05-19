@@ -27,12 +27,6 @@
         ddlEmpno.DataBind();
         ddlEmpno.SelectedValue = LoginUser.UserID;
 
-        var LeaveTypeData = srv.getLeaveType(LoginUser.UserID);
-        ddlLeaveType.DataSource = LeaveTypeData;
-        ddlLeaveType.DataBind();
-        ddlLeaveType.Items.Insert(0, "");
-
-
         ddlEmpno.XDataBind = ddlEmpno.GetBPMBindingString(masterTable);
         ddlProject_id.XDataBind = ddlProject_id.GetBPMBindingString(masterTable);
         lblReplaceEmpTitle.HiddenExpress = string.Format("javascript('ReplaceEmpValueChange',{0})", ddlEmpno.XDataBind);

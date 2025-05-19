@@ -52,6 +52,13 @@ public class eForm004 : YZServiceHandler
         var result = _frmSrv.GetProject(Empno);
         return result;
     }
+    public object getLeaveType(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var Empno = yz.GetString("EmpNo");
+        var result = _frmSrv.getLeaveType(Empno);
+        return result;
+    }
     public object getSmemp(HttpContext context)
     {
         var yz = new YZRequest(context);
