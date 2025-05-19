@@ -466,6 +466,7 @@
             debugger;
             
             //表單載入後事件
+            TOPCO.lockRejectForm();//20250519
             document.querySelector('#txtClassTypeDesc .yz-xform-field-wrap').style.border = 'none';
             document.querySelector('#txtClassName .yz-xform-field-wrap').style.border = 'none';
             document.querySelector('#txtTempApprovedSubsidy .yz-xform-field-wrap').style.border = 'none';
