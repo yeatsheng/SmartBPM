@@ -324,7 +324,8 @@ function excludeDeptChange() {
 
 
         //$('#Detail1D1').show();
-
+        // 預設載入時顯示基本資料
+        showColumnGroup('col-basic');
     }
 
 
