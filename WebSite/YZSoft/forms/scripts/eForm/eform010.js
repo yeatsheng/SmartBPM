@@ -1011,50 +1011,38 @@ function formSelectedValueChanged(obj, selectedRow, selectedText) {
                     TOPCO.appendCosignUsers("" + LSID + ';' + SalesID + ';' + extractNumbers(str) + "");
                 }
 
-                // 全面鎖定 macCoSign 控件，防止任何方式的編輯
+                $('#hidLegalEmpNo input').val(LSID);
+                
                 var $macCoSign = $('#ucSelectCoSign_macCoSign');
-                
-                // 1. 使用多種屬性禁用
-                $macCoSign.attr('readonly', true);
-                $macCoSign.prop('disabled', true);
-                
-                // 2. 禁用所有可能的編輯事件
-                $macCoSign.off(); // 先移除所有已綁定的事件
-                $macCoSign.on('keydown keypress keyup input paste cut copy drop dragstart contextmenu selectstart select mousedown mouseup', function(e) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    return false;
-                });
-                
-                // 3. 使用 CSS 設置為不可交互狀態
-                $macCoSign.css({
-                    'user-select': 'none',
-                    '-webkit-user-select': 'none',
-                    '-moz-user-select': 'none',
-                    '-ms-user-select': 'none',
-                    'pointer-events': 'none',
-                    'background-color': '#f5f5f5'
-                });
-                
-                // 4. 保存原始值並定期檢查還原
-                var originalValue = $macCoSign.val();
-                var checkInterval = setInterval(function() {
-                    if ($macCoSign.val() !== originalValue) {
-                        $macCoSign.val(originalValue);
-                    }
-                }, 300);
+                 // 保存原始值並定期檢查還原
+                 //var originalValue = $macCoSign.val();
+                 //var checkInterval = setInterval(function() {
+                 //    if ($macCoSign.val() !== originalValue) {
+                 //        $macCoSign.val(originalValue);
+                 //    }
+                 // }, 300);
 
-                var match = atcAttachForm.match(/(\d+)\.[^.]*\.[^.]*$/);
-                if (match && match[1]) {
-                    targetresult = match[1];
-                } else {
-                    // 如果沒有匹配到，嘗試匹配任意開頭
-                    match = atcAttachForm.match(/.*\.(\d+)\.[^.]*$/);
-                    targetresult = match ? match[1] : ""; 
-                }
+                 //使用 CSS 設置為不可交互狀態
+                 $macCoSign.css({
+                 'user-select': 'none',
+                 '-webkit-user-select': 'none',
+                 '-moz-user-select': 'none',
+                 '-ms-user-select': 'none',
+                 'pointer-events': 'none',
+                 'background-color': '#f5f5f5'
+                 });
 
                 if (ChecklatestContract != "" && ChecklatestContract != undefined && ChecklatestContract == atcAttachForm) {
                                      
+                    var match = atcAttachForm.match(/(\d+)\.[^.]*\.[^.]*$/);
+
+                    if (match && match[1]) {
+                        targetresult = match[1];
+                    } else {
+                        // 如果沒有匹配到，嘗試匹配任意開頭
+                        match = atcAttachForm.match(/.*\.(\d+)\.[^.]*$/);
+                        targetresult = match ? match[1] : ""; 
+                    }
 
                   
                     if (targetresult == '106' && ContractCode != '' && ContractCode != undefined) {
