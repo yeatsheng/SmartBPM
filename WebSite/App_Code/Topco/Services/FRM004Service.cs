@@ -90,7 +90,7 @@ public class FRM004Service
     /// </summary>
     /// <param name="empno"></param>
     /// <returns></returns> 
-    public IEnumerable<WorkList> getCoWorkList(string empno)
+    public IEnumerable<WorkList> getCoWorkList(string empno,string empnamec)
     {
         var worklist = new List<WorkList>();
         var respContent = string.Empty;
@@ -100,12 +100,18 @@ public class FRM004Service
         var hRMWebService = new HRMWebService();
         var result = hRMWebService.GetCoWorkList(listInputData, out respContent);
         dynamic data = JsonConvert.DeserializeObject(respContent);
-        var obj = data[0].@string[1];
-        var list = obj["Result"];
-        foreach(var item in list)
+        string issuccess = data[0].@string[0].ToString();
+        if (issuccess.Equals("Y"))
         {
-            worklist.Add(new WorkList { code = item["code"].ToString(), cnName = item["cnName"].ToString() });
+            var obj = data[0].@string[1];
+            var list = obj["Result"];
+            foreach (var item in list)
+            {
+                worklist.Add(new WorkList { code = item["code"].ToString(), cnName = item["cnName"].ToString() });
+            }
         }
+        else
+            worklist.Add(new WorkList { code = empno, cnName = empnamec });
         return worklist;
     }
     /// <summary>
@@ -195,12 +201,31 @@ public class FRM004Service
         var hRMWebService = new HRMWebService();
         var result = hRMWebService.GetLeaveType(listInputData, out respContent);
         dynamic data = JsonConvert.DeserializeObject(respContent);
-        var obj = data[0].@string[1];
-        var list = obj["LeaveTypeData"];
-        foreach (var item in list)
+        string issuccess = data[0].@string[0].ToString();
+        if (issuccess.Equals("Y"))
         {
-            leavetypelist.Add(new LeaveTypeList { Code = item["Code"].ToString(), Name = item["Name"].ToString() });
+            var obj = data[0].@string[1];
+            var list = obj["LeaveTypeData"];
+            foreach (var item in list)
+            {
+                leavetypelist.Add(new LeaveTypeList { Code = item["Code"].ToString(), Name = item["Name"].ToString() });
+            }
         }
         return leavetypelist;
+    }
+    public IEnumerable<EmpTscList> getTSC(string cocode)
+    {
+        var emptsclist = new List<EmpTscList>();
+        var empno = _procSrv.GetBPRoleUser(cocode, "HR_Assist2");
+        var respContent = string.Empty;
+        var listInputData = new List<GetEmployeeModel>();
+        var getEmployee = new GetEmployeeModel { pEmployeeCode = empno, pStrWhere = "" };
+        listInputData.Add(getEmployee);
+        var hRMWebService = new HRMWebService();
+        var result = hRMWebService.GetEmployee(listInputData, out respContent);
+        dynamic data = JsonConvert.DeserializeObject(respContent);
+        var obj = data[0].@string[1]["diffgr:diffgram"]["NewDataSet"]["EmployeeData"];
+        emptsclist.Add(new EmpTscList { CnName = obj["CnName"].ToString(), Telephone = obj["Telephone"].ToString() });
+        return emptsclist;
     }
 }

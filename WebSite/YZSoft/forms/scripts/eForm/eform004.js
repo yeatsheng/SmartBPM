@@ -38,7 +38,7 @@ function ReplaceEmpValueChange(val, e, target) {
 function GetProjects(val) {
     var data = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getProject&EmpNo=' + val);
     $('#ddlProject_id select').empty();
-    if (data.length === 0) {
+    if (data === null || data.length === 0) {
         $('#divproj').hide();
         $('#divsmepme').hide();
         return;
@@ -56,6 +56,7 @@ function LeaveType(val) {
     var data = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getLeaveType&EmpNo=' + val);
     $('#ddlLeaveType select').empty();
     $('#ddlLeaveType select').append($('<option>').val('').text(''));
+    if (data===null || data.length === 0) return;
     for (var i = 0; i < data.length; i++) {
         $('#ddlLeaveType select').append($('<option>').val(data[i].Code).text(data[i].Name));
     }

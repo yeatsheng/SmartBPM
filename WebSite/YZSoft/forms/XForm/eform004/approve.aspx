@@ -18,14 +18,14 @@
         var masterTable = "FRM004";
         var srv = new FRM004Service(_dbSrv);
         var formData = GetFormData<Form004Data>();
-        uceFormHeader.FormName = PageLangs.Get("eform004_FormName", "請假卡");
+        uceFormHeader.FormName = PageLangs.Get("eform004_FormName", "請假單");
     }
 
 </script>
 <!DOCTYPE html>
 <html lang="en" xmlns:xform="xmlns:xform">
 <head runat="server">
-    <title><%=PageLangs.Get("eform004_FormName", "請假卡")%></title>
+    <title><%=PageLangs.Get("eform004_FormName", "請假單")%></title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1, maximum-scale=0.5" />
     <link rel="stylesheet" href="../../style/eForm/style.css">
