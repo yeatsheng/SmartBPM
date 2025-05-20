@@ -78,8 +78,7 @@ public class FRM004Service
     public string GetAllUsersInStationF(Form004Data formData)
     {
         var empdata = getEmployeeData(formData.APP_EFORM_COMMON.ApplyEmpNo);
-        dynamic data = JsonConvert.DeserializeObject(empdata);
-        var admrank = data[0].@string[1].EmployeeData.adm_rank.ToString();
+        var admrank = empdata.FirstOrDefault().admrank;
 
         var nextUsers = "";
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
@@ -119,15 +118,23 @@ public class FRM004Service
     /// </summary>
     /// <param name="empno"></param>
     /// <returns></returns> 
-    public string getEmployeeData(string empno)
+    public IEnumerable<EmpDataList> getEmployeeData(string empno)
     {
+        var empdatalist = new List<EmpDataList>();
         var respContent = string.Empty;
         var listInputData = new List<GetEmployeeData>();
         var getEmployeeData = new GetEmployeeData { pEmployeeCode = empno };
         listInputData.Add(getEmployeeData);
         var hRMWebService = new HRMWebService();
         var result = hRMWebService.GetEmployeeData(listInputData, out respContent);
-        return respContent;
+        dynamic data = JsonConvert.DeserializeObject(respContent);
+        string issuccess = data[0].@string[0].ToString();
+        if (issuccess.Equals("Y"))
+        {
+            var obj = data[0].@string[1]["EmployeeData"];
+            empdatalist.Add(new EmpDataList { admrank = obj["adm_rank"].ToString(), empguid = obj["EmployeeId"].ToString() });
+        }
+        return empdatalist;
     }
     /// <summary>
     /// 撈取專案案號
@@ -213,6 +220,11 @@ public class FRM004Service
         }
         return leavetypelist;
     }
+    /// <summary>
+    /// 撈取人事姓名及分機
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <returns></returns> 
     public IEnumerable<EmpTscList> getTSC(string cocode)
     {
         var emptsclist = new List<EmpTscList>();
@@ -227,5 +239,15 @@ public class FRM004Service
         var obj = data[0].@string[1]["diffgr:diffgram"]["NewDataSet"]["EmployeeData"];
         emptsclist.Add(new EmpTscList { CnName = obj["CnName"].ToString(), Telephone = obj["Telephone"].ToString() });
         return emptsclist;
+    }
+    public string getRecentBusinessDay(string employeeId)
+    {
+        var respContent = string.Empty; 
+        var listInputData = new List<GetRecentBusinessDay>();
+        var getRecentBusinessDay = new GetRecentBusinessDay { pEmployeeId = employeeId, pDate = DateTime.Now.ToString("yyyy/MM/dd") };
+        listInputData.Add(getRecentBusinessDay);
+        var hRMWebService = new HRMWebService();
+        var result = hRMWebService.GetRecentBusinessDay(listInputData, out respContent);
+        return respContent;
     }
 }

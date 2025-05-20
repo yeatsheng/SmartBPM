@@ -29,6 +29,7 @@ function ProjectValueChange(val, e, target) {
     return false;
 }
 function ReplaceEmpValueChange(val, e, target) {
+    EmpData(val);
     GetProjects(val);
     LeaveType(val);
     if (val === YZSoft.LoginUser.Account)
@@ -60,4 +61,18 @@ function LeaveType(val) {
     for (var i = 0; i < data.length; i++) {
         $('#ddlLeaveType select').append($('<option>').val(data[i].Code).text(data[i].Name));
     }
+}
+function EmpData(val) {
+    var data = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getEmpData&EmpNo=' + val);
+    if (data === null || data.length === 0) return;
+    var empguid = data[0].empguid;
+    $('#hidEmpGUID input').val(empguid);
+    GetRecentBusinessDay(empguid);
+}
+function GetRecentBusinessDay(guid) {
+    var data = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getRecentBusinessDay&EmployeeId=' + guid);
+    if (data === null || data.length === 0) return;
+    var result = data[0]['string'][1]
+    $('#dtpStartDate input').val(result);
+    $('#dtpEndDate input').val(result);
 }

@@ -56,6 +56,19 @@
             HRDescData.InnerText = PageLangs.Get("eform004_Exp3_1", "3.累計時數請假區為及時紀錄，若您要申請婚假/喪假，請先聯絡 人事: ") + TscData.FirstOrDefault().CnName + PageLangs.Get("eform004_Exp3_2", " ， 分機: ") + TscData.FirstOrDefault().Telephone + PageLangs.Get("eform004_Exp3_3", " 設定。");
         }
 
+        ddlStartH.Items.Add(new ListItem("",""));
+        ddlStartM.Items.Add(new ListItem("",""));
+        for(var i=0;i<24;i++)
+            ddlStartH.Items.Add(new ListItem(i.ToString("00"),i.ToString()));
+        for(var i=0;i<60;i++)
+            ddlStartM.Items.Add(new ListItem(i.ToString("00"),i.ToString()));
+        ddlEndH.Items.Add(new ListItem("", ""));
+        ddlEndM.Items.Add(new ListItem("",""));
+        for(var i=0;i<24;i++)
+            ddlEndH.Items.Add(new ListItem(i.ToString("00"),i.ToString()));
+        for(var i=0;i<60;i++)
+            ddlEndM.Items.Add(new ListItem(i.ToString("00"),i.ToString()));
+
 
         var CoWorkdata = srv.getCoWorkList(LoginUser.UserID, LoginUser.UserName);
         ddlEmpno.DataSource = CoWorkdata;
@@ -102,6 +115,7 @@
                             <aspxform:XDropDownList ID="ddlEmpno" DataValueField="code" DataTextField="cnName" runat="server" CssClass="w-15"></aspxform:XDropDownList>
                             <aspxform:XLabel ID="lblReplaceEmpTitle" runat="server" CssClass="font-red"></aspxform:XLabel>
                             <aspxform:XTextBox ID="hidEmpnamec" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="hidEmpGUID" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder" id="divproj" runat="server">
@@ -129,13 +143,55 @@
                             <aspxform:XTextBox ID="hidPmempno" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
-                    <div class="row TBborder" runat="server">
+                    <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm004_LeaveType", "假別")%>
                         </div>
                         <div class="col-10 ContentB d-flex justify-content-between align-items-center">
                             <aspxform:XDropDownList ID="ddlLeaveType" DataValueField="Code" DataTextField="Name" runat="server" CssClass="w-50"></aspxform:XDropDownList>
                             <a href=""><%=PageLangs.Get("EForm004_LeaveRegular", "請假相關規定")%></a>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm004_Start", "開始日期時間")%>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XDateTimePicker ID="dtpStartDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                            <aspxform:XRadioButtonList ID="rblStartTime" runat="server" RepeatDirection="Horizontal">
+                                <asp:ListItem Value="1" Text="全天"></asp:ListItem>
+                                <asp:ListItem Value="2" Text="上午"></asp:ListItem>
+                                <asp:ListItem Value="3" Text="下午"></asp:ListItem>
+                                <asp:ListItem Value="4" Text="其他"></asp:ListItem>
+                            </aspxform:XRadioButtonList>
+                            <div style="width: 5%">
+                                <aspxform:XDropDownList ID="ddlStartH" runat="server" CssClass="w-10"></aspxform:XDropDownList>
+                            </div>
+                            ：
+                            <div style="width: 5%">
+                                <aspxform:XDropDownList ID="ddlStartM" runat="server" CssClass="w-10"></aspxform:XDropDownList>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm004_End", "結束日期時間")%>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XDateTimePicker ID="dtpEndDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                            <aspxform:XRadioButtonList ID="rblEndTime" runat="server" RepeatDirection="Horizontal">
+                                <asp:ListItem Value="1" Text="全天"></asp:ListItem>
+                                <asp:ListItem Value="2" Text="上午"></asp:ListItem>
+                                <asp:ListItem Value="3" Text="下午"></asp:ListItem>
+                                <asp:ListItem Value="4" Text="其他"></asp:ListItem>
+                            </aspxform:XRadioButtonList>
+                            <div style="width: 5%">
+                                <aspxform:XDropDownList ID="ddlEndH" runat="server" CssClass="w-10"></aspxform:XDropDownList>
+                            </div>
+                            ：
+                            <div style="width: 5%">
+                                <aspxform:XDropDownList ID="ddlEndM" runat="server" CssClass="w-10"></aspxform:XDropDownList>
+                            </div>
                         </div>
                     </div>
                     <div class="mt-4">
