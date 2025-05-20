@@ -1,4 +1,4 @@
-﻿function DoTransaction(data, action) {
+function DoTransaction(data, action) {
 
     TOPCO.tempData = data;
     if (!validation(data)) return false;
@@ -1010,6 +1010,13 @@ function formSelectedValueChanged(obj, selectedRow, selectedText) {
                    
                     TOPCO.appendCosignUsers("" + LSID + ';' + SalesID + ';' + extractNumbers(str) + "");
                 }
+
+                $('#ucSelectCoSign_macCoSign').attr('readonly', true);
+                // 通過禁用鍵盤事件來防止刪除
+                $('#ucSelectCoSign_macCoSign').on('keydown keypress', function(e) {
+                    e.preventDefault();
+                    return false;
+                });
 
                 $('#hidLegalEmpNo input').val(LSID);
 
