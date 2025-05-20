@@ -10,6 +10,11 @@
 function applyDoTransaction(data) {   
     TimeUpdate(data);
     AreaRadioUpdate(data);
+    debugger;
+    var subsidy = numeral($("#lblSubsidy span")[0].innerText).value();
+    if (isNaN(subsidy)) subsidy = 0;
+    
+
     TrainAmtUpdate(data);
 
     if (!validation(data)) return false;
@@ -27,6 +32,9 @@ function applyDoTransaction(data) {
             TOPCO.setFormValue('FRM130', key, val);
         }
     }
+
+    TOPCO.setFormValue('FRM130', 'subsidy', subsidy);
+
     return true;
 }
 function approveDoTransaction(data) {

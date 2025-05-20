@@ -117,7 +117,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform130.js?20150117001"></script>
+    <script src="../../scripts/eForm/eform130.min.js?20250520001"></script>
     <style>
     .w-10 {
             width: 11.6% !important;
@@ -430,7 +430,7 @@
 		TOPCO.FnsReady.push(function () {
 			//表單載入後事件
             ApplyShowUI();
-            TOPCO.lockRejectForm();
+            //TOPCO.lockRejectForm();
         });
             validateMsg = {
                NumberOfPeopleValue: "<%= PageLangs.Get("eform130_NumberOfPeople","人") %>",
