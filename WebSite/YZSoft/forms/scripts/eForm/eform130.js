@@ -283,6 +283,7 @@ function ApproveShowUI() {
     for (var i = 0; i < d1length; i++) {
         $("div[name='lblTrainAmt']").find('span')[i].innerText = numeral(agent.FormTablesByName.FRM130.Rows[0].Subsidy).format('0,0');
     }
+    debugger;
     $("#lblClassAmt span")[0].innerText = numeral($("#lblClassAmt span")[0].innerText).format('0,0');
     $("#lblSubsidy span")[0].innerText = numeral($("#lblSubsidy span")[0].innerText).format('0,0');
     $("input[name='rdoClassAttribute']").removeAttr("disabled");
@@ -386,6 +387,7 @@ function delD1Row(obj) {
     if (count < 1) {
         $("#D1_UI").hide();
     }
+    debugger;
     CalNumberOfPeople();//計算受訓總人數
     calSubsidy();
 }
@@ -418,6 +420,7 @@ function ClassAmtChange(val, str, el) {
     calSubsidy();
 }
 function calSubsidy() {
+    debugger;
     if ($("#txtClassAmt input").val() != '') {
         var realval = Number($("#txtClassAmt input").val());
         if (isNaN(realval) == true || realval < 0 ) {          
@@ -463,6 +466,7 @@ function ClassAttributeRadioUpdate(data) {
     }
 }
 function TrainAmtUpdate(data) {
+    debugger;
     var count = data.FormData.FRM130_D1.length;
     for (var i = 0; i < count; i++) {
         data.FormData.FRM130_D1[i].TrainAmt = numeral($("#lblSubsidy span")[0].innerText).value();
