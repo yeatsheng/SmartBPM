@@ -1014,15 +1014,7 @@ function formSelectedValueChanged(obj, selectedRow, selectedText) {
                 $('#hidLegalEmpNo input').val(LSID);
                 
                 var $macCoSign = $('#ucSelectCoSign_macCoSign');
-                 // 保存原始值並定期檢查還原
-                 //var originalValue = $macCoSign.val();
-                 //var checkInterval = setInterval(function() {
-                 //    if ($macCoSign.val() !== originalValue) {
-                 //        $macCoSign.val(originalValue);
-                 //    }
-                 // }, 300);
-
-                 //使用 CSS 設置為不可交互狀態
+                
                  $macCoSign.css({
                  'user-select': 'none',
                  '-webkit-user-select': 'none',
