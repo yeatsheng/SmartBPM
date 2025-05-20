@@ -854,12 +854,12 @@ function stationGchangeClassType(ClassTypeCheck) {
         var yyyy = date.getFullYear();
         var mm = ('0' + (date.getMonth() + 1)).slice(-2);
         var dd = ('0' + date.getDate()).slice(-2);
-        return yyyy + '/' + mm + '/' + dd;
+        return yyyy + '年' + mm + '月' + dd;
     }
 
 
     if (ClassTypeCheck !== "1") {
-
+        $('#txtQuitScript textarea').val('');
     }
     else if (ClassTypeCheck == "1" && ApplySubsidyVal == 0) {
         // 無補助款的情況
