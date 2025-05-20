@@ -74,6 +74,7 @@
         {
             PageInit(srv);
         }
+            GetDHRDetail(srv);
     }
     protected void PageInit(FRM057Service srv)
     {
@@ -109,6 +110,10 @@
             rptSupervisorsOnlyComment.DataSource = dtD1;
             rptSupervisorsOnlyComment.DataBind();
         }
+    }
+    protected void GetDHRDetail(FRM057Service srv)
+    {
+        var formData = GetFormData<Form057Data>();        
 
         System.Data.DataTable dtMBOFaceC = srv.GetDHR623Rewards(formData.FRM057.Obj_year, formData.FRM057.Obj_ver, formData.FRM057.CoCode, formData.FRM057.EmpNo);
         if (dtMBOFaceC.Rows.Count > 0)
@@ -240,7 +245,7 @@
             {
                 showItemScore.Visible = false;
                 inputItemScore.Attributes["title"] = "inputItemScore";
-                inputItemScore.Attributes["onkeyup"] = "checkItemScore();changeItemScore();";
+                inputItemScore.Attributes["onkeyup"] = "checkItemScore(this);changeItemScore(this);";
                 inputItemScore.Attributes["value"] = score;
             }
             else
@@ -285,7 +290,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform057.js?20250121001"></script>
+    <script src="../../scripts/eForm/eform057.js?20240517010"></script>
     <script src="../../scripts/numeral.min.js"></script>
 
 </head>
