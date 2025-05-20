@@ -101,6 +101,12 @@ function validation(data) {
         return false;
     }
 
+    //檢核[員工]所屬公司別
+    if (validResult.MathchedCorp != "Y") {
+        alert(validateMsg["corpNotMatched"].replace('{0}', validResult.apply_corp).replace('{1}', validResult.form_corp));
+        return false;
+    }
+
     return true;
 }
 function empnoChange(e, row, val) {

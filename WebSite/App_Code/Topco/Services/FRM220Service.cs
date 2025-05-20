@@ -241,6 +241,12 @@ select CoCode, EmpNo, SysID, BPID, SetFrom, DelegateCoCode, DelegateEmpNo, @star
     {
         return _hrmSrv.CheckATMonthClosed(empno, startdate, enddate);
     }
+    public bool IsMatcheCorp(string cocode, string empno, out string empCorpAbbv)
+    {
+        var hrmEmpData = _hrmSrv.GetEmployeeData(empno);
+        empCorpAbbv = hrmEmpData.CorporationName;
+        return cocode == hrmEmpData.CorporationCode.Replace("XX", "");
+    }
     public IEnumerable<FRM220_D1> GetFRM220_D1ByEssNo(string formtype, string essNo)
     {
         switch (formtype)

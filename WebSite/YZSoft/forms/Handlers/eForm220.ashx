@@ -212,6 +212,17 @@ public class eForm220 : YZServiceHandler
             }
         }
 
+        //檢核[員工]所屬公司別
+        var formCorp = string.Empty;
+        if (_frmSrv.IsMatcheCorp(cocode, empno, out formCorp))
+        {
+            result.MathchedCorp = "Y";
+        }
+        else
+        {
+            result.MathchedCorp = "N";
+        }
+
 
         return result;
     }

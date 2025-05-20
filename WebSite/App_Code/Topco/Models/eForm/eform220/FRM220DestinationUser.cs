@@ -6,4 +6,5 @@ public class FRM220DestinationUser
     public string DestinationUserA { get; set; }
     public string earliest_detail_date { get; set; }
     public string latest_detail_date { get; set; }
+    public string MathchedCorp { get; set; }
 }

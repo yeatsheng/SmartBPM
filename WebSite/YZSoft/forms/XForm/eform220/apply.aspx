@@ -428,6 +428,7 @@
             noFormFlow: '<%= PageLangs.Get("eform220_no_form_flow","查無原表單簽核歷程, 不可送審!") %>',
             overtimeWarning: '<%= PageLangs.Get("eform220_overtime_waring","取消加班若重新申請, 仍需依公司規定發單期限內送審, 否則無法送出!") %>',
             attendanceClosed: '<%= PageLangs.Get("eform220_attendance_closed","考勤期間已關帳, 不可送審或歸檔!") %>',
+            corpNotMatched: '<%= PageLangs.Get("eform220_validate_corpNotMatched", "您所屬公司別{0}與表單公司{1}不符, 請切換公司！")%>',
         };
     </script>
 </body>
