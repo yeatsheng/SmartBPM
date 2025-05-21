@@ -723,9 +723,10 @@
                     }
                 }
 
-//大於等於16小時：事假(ABS01)D、無薪病假(ABS18)F、無薪颱風假(ABS048)I、一般病假(ABS03)Q
-//大於0小時：事假(ABS01)D、半薪產假(ABS19)S、產假(ABS10)Y、產假(ABS033)Z、婚假(ABS09)X、喪假(ABS11)W
-
+                //大於等於16小時：事假(ABS01)D、無薪病假(ABS18)F、無薪颱風假(ABS048)I、一般病假(ABS03)Q
+                //大於0小時：事假(ABS01)D、半薪產假(ABS19)N、產假(ABS10)T、產假(ABS033)U、婚假(ABS09)S、喪假(ABS11)R
+                //ABS08 (特休)P >= 24小時時，標示為紅色(特休欄位有兩個注意代號)
+                //>= 3小時時，標示為紅色ABS05 (忘刷卡)AA、ABS06 (遲到早退)AB
 
                 //// 把 A1 設成紅色粗體
                 //sheet.getCell('A1').font = {
@@ -733,17 +734,53 @@
                 //    bold: true
                 //};
 
-                // 調整 D 欄（第4欄）從第2列開始，如果數值 > 1，就讓文字變紅
-                for (let row = 2; row <= sheet.rowCount; row++) {
-                    const cell = sheet.getCell(row, 4); // 第4欄是D欄
+                // 1. 定義一組條件規則：欄位索引（1-based）、門檻值、比較方式
+                const rules = [
+                    { cols: [6, 9, 17], test: v => v > 16 },   // F,I,Q > 16
+                    { cols: [4, 14, 18, 19, 20, 21], test: v => v > 0 }, // D,N,T,U,S,R >0
+                    { cols: [16], test: v => v >= 24 },  // P >= 24
+                    { cols: [27, 28], test: v => v >= 3 }   // AA, AB >= 3
+                ];
 
-                    const val = parseFloat(cell.value);
-                    if (!isNaN(val) && val > 1) {
-                        cell.font = {
-                            color: { argb: 'FFFF0000' } // 紅色字
-                        };
-                    }
+                // 2. 一次跑完整個表格
+                for (let row = 2; row <= sheet.rowCount; row++) {
+                    rules.forEach(rule => {
+                        rule.cols.forEach(col => {
+                            const cell = sheet.getCell(row, col);
+                            const v = parseFloat(cell.value);
+                            if (!isNaN(v) && rule.test(v)) {
+                                cell.font = { color: { argb: 'FFFF0000' } };
+                            }
+                        });
+                    });
                 }
+
+
+                //// 調整 D 欄（第4欄）從第2列開始，如果數值 > 1，就讓文字變紅
+                //for (let row = 2; row <= sheet.rowCount; row++) {
+                //    const cell = sheet.getCell(row, 4); // 第4欄是D欄
+
+                //    const val = parseFloat(cell.value);
+                //    if (!isNaN(val) && val > 1) {
+                //        cell.font = {
+                //            color: { argb: 'FFFF0000' } // 紅色字
+                //        };
+                //    }
+                //}
+                //// 調整 F、I、Q 欄，從第2列開始，如果數值 > 16，就讓文字變紅
+                //const highlightCols = [6, 9, 17]; // F, I, Q 欄的索引（1-based）
+                //for (let row = 2; row <= sheet.rowCount; row++) {
+                //    highlightCols.forEach(col => {
+                //        const cell = sheet.getCell(row, col);
+                //        const val = parseFloat(cell.value);
+                //        if (!isNaN(val) && val > 16) {
+                //            cell.font = {
+                //                color: { argb: 'FFFF0000' } // 紅色字
+                //            };
+                //        }
+                //    });
+                //}
+
 
 
                 // 匯出下載
