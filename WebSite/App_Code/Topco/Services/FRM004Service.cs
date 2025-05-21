@@ -215,7 +215,7 @@ public class FRM004Service
             var list = obj["LeaveTypeData"];
             foreach (var item in list)
             {
-                leavetypelist.Add(new LeaveTypeList { Code = item["Code"].ToString(), Name = item["Name"].ToString() });
+                leavetypelist.Add(new LeaveTypeList { AttendanceTypeId = item["AttendanceTypeId"] ,Code = item["Code"].ToString(), Name = item["Name"].ToString() });
             }
         }
         return leavetypelist;

@@ -59,7 +59,7 @@ function LeaveType(val) {
     $('#ddlLeaveType select').append($('<option>').val('').text(''));
     if (data===null || data.length === 0) return;
     for (var i = 0; i < data.length; i++) {
-        $('#ddlLeaveType select').append($('<option>').val(data[i].Code).text(data[i].Name));
+        $('#ddlLeaveType select').append($('<option>').val(data[i].Code).text(data[i].Name).attr('atid', data[i].AttendanceTypeId));
     }
 }
 function EmpData(val) {
@@ -73,6 +73,23 @@ function GetRecentBusinessDay(guid) {
     var data = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getRecentBusinessDay&EmployeeId=' + guid);
     if (data === null || data.length === 0) return;
     var result = data[0]['string'][1]
-    $('#dtpStartDate input').val(result);
+    $('#dtpBeginDate input').val(result);
     $('#dtpEndDate input').val(result);
 }
+function addD1Row() {
+    var grid = agent.findGridFromTableName('', 'FRM004_D1');
+    var length = grid.getBlockCountDom();//獲取當前明細表總行數
+    grid.appendBlock(0);//增加一行明細  
+    $("div[id=lblleave_type_name]").eq(length).find('span').text($('#ddlLeaveType select').find('option:selected').text());
+    $("div[id=hidleave_type_Id]").eq(length).find('input').val($('#ddlLeaveType select').find('option:selected').attr('atid'));
+    $("div[id=hidleave_type_code]").eq(length).find('input').val($('#ddlLeaveType select').find('option:selected').val());
+    $("div[id=lblbegin_date]").eq(length).find('span').text($('#dtpBeginDate input').val());
+    $("div[id=lblend_date]").eq(length).find('span').text($('#dtpEndDate input').val());
+}
+function delD1Row(obj) {
+    var grid = agent.findGridFromTableName('', 'FRM004_D1');
+    var index = parseInt($(obj).parent().parent().find('td span').first().html());
+    if (isNaN(index)) return;
+    grid.deleteBlocks(index - 1, 1);
+}
+

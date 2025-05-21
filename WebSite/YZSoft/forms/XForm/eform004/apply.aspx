@@ -16,6 +16,7 @@
     protected void Page_Load(object sender, EventArgs e)
     {
         var masterTable = "FRM004";
+        var d1Table = "FRM004_D1";
         var srv = new FRM004Service(_dbSrv);
         var formData = GetFormData<Form004Data>();
         uceFormHeader.FormName = PageLangs.Get("eform004_FormName", "請假單");
@@ -56,12 +57,12 @@
             HRDescData.InnerText = PageLangs.Get("eform004_Exp3_1", "3.累計時數請假區為及時紀錄，若您要申請婚假/喪假，請先聯絡 人事: ") + TscData.FirstOrDefault().CnName + PageLangs.Get("eform004_Exp3_2", " ， 分機: ") + TscData.FirstOrDefault().Telephone + PageLangs.Get("eform004_Exp3_3", " 設定。");
         }
 
-        ddlStartH.Items.Add(new ListItem("",""));
-        ddlStartM.Items.Add(new ListItem("",""));
+        ddlBeginH.Items.Add(new ListItem("",""));
+        ddlBeginM.Items.Add(new ListItem("",""));
         for(var i=0;i<24;i++)
-            ddlStartH.Items.Add(new ListItem(i.ToString("00"),i.ToString()));
+            ddlBeginH.Items.Add(new ListItem(i.ToString("00"),i.ToString()));
         for(var i=0;i<60;i++)
-            ddlStartM.Items.Add(new ListItem(i.ToString("00"),i.ToString()));
+            ddlBeginM.Items.Add(new ListItem(i.ToString("00"),i.ToString()));
         ddlEndH.Items.Add(new ListItem("", ""));
         ddlEndM.Items.Add(new ListItem("",""));
         for(var i=0;i<24;i++)
@@ -77,6 +78,17 @@
 
         ddlEmpno.XDataBind = ddlEmpno.GetBPMBindingString(masterTable);
         ddlProject_id.XDataBind = ddlProject_id.GetBPMBindingString(masterTable);
+
+        tableD1.SetGridAttr(d1Table);
+        lblleave_type_name.XDataBind = lblleave_type_name.GetBPMBindingString(d1Table);
+        hidleave_type_Id.XDataBind = hidleave_type_Id.GetBPMBindingString(d1Table);
+        hidleave_type_code.XDataBind = hidleave_type_code.GetBPMBindingString(d1Table);
+        lblbegin_date.XDataBind = lblbegin_date.GetBPMBindingString(d1Table);
+        lblbegin_time.XDataBind = lblbegin_time.GetBPMBindingString(d1Table);
+        lblend_date.XDataBind = lblend_date.GetBPMBindingString(d1Table);
+        lblend_time.XDataBind = lblend_time.GetBPMBindingString(d1Table);
+        lblhours.XDataBind = lblhours.GetBPMBindingString(d1Table);
+
         lblReplaceEmpTitle.HiddenExpress = string.Format("javascript('ReplaceEmpValueChange',{0})", ddlEmpno.XDataBind);
         lblSmempname.HiddenExpress = string.Format("javascript('ProjectValueChange',{0})", ddlProject_id.XDataBind);
     }
@@ -157,19 +169,19 @@
                             <%=PageLangs.Get("EForm004_Start", "開始日期時間")%>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XDateTimePicker ID="dtpStartDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
-                            <aspxform:XRadioButtonList ID="rblStartTime" runat="server" RepeatDirection="Horizontal">
+                            <aspxform:XDateTimePicker ID="dtpBeginDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                            <aspxform:XRadioButtonList ID="rblBeginTime" runat="server" RepeatDirection="Horizontal">
                                 <asp:ListItem Value="1" Text="全天"></asp:ListItem>
                                 <asp:ListItem Value="2" Text="上午"></asp:ListItem>
                                 <asp:ListItem Value="3" Text="下午"></asp:ListItem>
                                 <asp:ListItem Value="4" Text="其他"></asp:ListItem>
                             </aspxform:XRadioButtonList>
                             <div style="width: 5%">
-                                <aspxform:XDropDownList ID="ddlStartH" runat="server" CssClass="w-10"></aspxform:XDropDownList>
+                                <aspxform:XDropDownList ID="ddlBeginH" runat="server" CssClass="w-10"></aspxform:XDropDownList>
                             </div>
                             ：
                             <div style="width: 5%">
-                                <aspxform:XDropDownList ID="ddlStartM" runat="server" CssClass="w-10"></aspxform:XDropDownList>
+                                <aspxform:XDropDownList ID="ddlBeginM" runat="server" CssClass="w-10"></aspxform:XDropDownList>
                             </div>
                         </div>
                     </div>
@@ -194,6 +206,61 @@
                             </div>
                         </div>
                     </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm004_LeaveHours", "請假時數")%>
+                        </div>
+                        <div class="col-10 ContentB d-flex align-items-center">
+                            <aspxform:XLabel ID="lblLeave_hours" runat="server" CssClass="me-3"></aspxform:XLabel>
+                            <button class="btn btn-secondary mx-auto" type="button" onclick="addD1Row()"><%=PageLangs.Get("EForm004_Add", "新增")%></button>
+                        </div>
+                    </div>
+                    <table id="tableD1" runat="server" class="table table-bordered mt-4" emptygrid="keepempty">
+                        <thead class="table-secondary">
+                            <tr>
+                                <th class="d-none"></th>
+                                <th class="TBborder bg-gray align-middle col-2"><%= PageLangs.Get("EForm004_", "假別") %></th>
+                                <th class="TBborder bg-gray align-middle col-2"><%= PageLangs.Get("EForm004_", "開始日期") %></th>
+                                <th class="TBborder bg-gray align-middle col-2"><%= PageLangs.Get("EForm004_", "開始時間") %></th>
+                                <th class="TBborder bg-gray align-middle col-2"><%= PageLangs.Get("EForm004_", "結束日期") %></th>
+                                <th class="TBborder bg-gray align-middle col-2"><%= PageLangs.Get("EForm004_", "結束時間") %></th>
+                                <th class="TBborder bg-gray align-middle col-1"><%= PageLangs.Get("EForm004_", "請假時數") %></th>
+                                <th class="TBborder bg-gray align-middle col-1"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr id="rowD1" class="bg-white text-center">
+                                <td class="Tb-middle TBborder" style="display: none">
+                                    <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo>
+                                </td>
+                                <td class="align-middle TBborder col-2">
+                                    <aspxform:XLabel ID="lblleave_type_name" runat="server"></aspxform:XLabel>
+                                    <aspxform:XTextBox ID="hidleave_type_Id" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                    <aspxform:XTextBox ID="hidleave_type_code" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                </td>
+                                <td class="align-middle TBborder col-2">
+                                    <aspxform:XLabel ID="lblbegin_date" runat="server"></aspxform:XLabel>
+                                </td>
+                                <td class="align-middle TBborder col-2">
+                                    <aspxform:XLabel ID="lblbegin_time" runat="server"></aspxform:XLabel>
+                                </td>
+                                <td class="align-middle TBborder col-2">
+                                    <aspxform:XLabel ID="lblend_date" runat="server"></aspxform:XLabel>
+                                </td>
+                                <td class="align-middle TBborder col-2">
+                                    <aspxform:XLabel ID="lblend_time" runat="server"></aspxform:XLabel>
+                                </td>
+                                <td class="align-middle TBborder col-1">
+                                    <aspxform:XLabel ID="lblhours" runat="server"></aspxform:XLabel>
+                                </td>
+                                <td class="align-middle TBborder col-1">
+                                    <a onclick="delD1Row(this);" style="cursor: pointer;">
+                                        <img src="../../images/eform/trash.gif" style="border-width: 0px;">
+                                    </a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
                     <div class="mt-4">
                         <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>
                         <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
