@@ -35,8 +35,8 @@
         txtSDATE.XDataBind = txtSDATE.GetBPMBindingString(masterTable);
         txtEDATE.XDataBind = txtEDATE.GetBPMBindingString(masterTable);
         txtRemark.XDataBind = txtRemark.GetBPMBindingString(masterTable);
-
-        hidCoCodeName.XDataBind = hidCoCodeName.GetBPMBindingString(masterTable);
+        
+            hidCoCodeName.XDataBind = hidCoCodeName.GetBPMBindingString(masterTable);
         //atcRemitDept.Columns.Add(new AutoCompleteColumn { BaseFieldName = "deptno", Title = PageLangs.Get("eform094_ExcludeDeptNo", "部門代號") });
         //atcRemitDept.Columns.Add(new AutoCompleteColumn { BaseFieldName = "deptabbv", Title = PageLangs.Get("eform094_ExcludeDept", "部門名稱") });
         //atcRemitDept.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empno", Title = PageLangs.Get("eform112_empno", "工號")});
@@ -105,19 +105,6 @@
         lblOTTYPE4_ABS046.XDataBind = lblOTTYPE4_ABS046.GetBPMBindingString(d1Table);
         lblOTTYPE4_ABS047.XDataBind = lblOTTYPE4_ABS047.GetBPMBindingString(d1Table);
 
-        //畫面隱藏
-        lblDEPTNO.XDataBind = lblDEPTNO.GetBPMBindingString(d1Table);
-        lblDUTYNO.XDataBind = lblDUTYNO.GetBPMBindingString(d1Table);
-        lblDCLASS.XDataBind = lblDCLASS.GetBPMBindingString(d1Table);
-        lblDLEVEL.XDataBind = lblDLEVEL.GetBPMBindingString(d1Table);
-        lblSIGNCODE.XDataBind = lblSIGNCODE.GetBPMBindingString(d1Table);
-        lblFULLABS.XDataBind = lblFULLABS.GetBPMBindingString(d1Table);
-        lblGENDER.XDataBind = lblGENDER.GetBPMBindingString(d1Table);
-        lblEDUCODE.XDataBind = lblEDUCODE.GetBPMBindingString(d1Table);
-        lblWORKYEARS.XDataBind = lblWORKYEARS.GetBPMBindingString(d1Table);
-        lblLOCATION.XDataBind = lblLOCATION.GetBPMBindingString(d1Table);
-        lblIO.XDataBind = lblIO.GetBPMBindingString(d1Table);
-        lblYM.XDataBind = lblYM.GetBPMBindingString(d1Table);
         #endregion
 
         //hidSalaryKind.HiddenExpress = string.Format("javascript('rblSalaryKindIdValueChange',{0})", rblSalaryKindId.XDataBind);
@@ -150,7 +137,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624002"></script>
-    <script src="../../scripts/eForm/eform135.js?20250416063"></script>
+    <script src="../../scripts/eForm/eform135.js?20250416033"></script>
 
 
 
@@ -181,7 +168,7 @@
                                 </div>
                             <div class="col-2 Title bg-gray">
                                 <span class="font-red">*</span>
-                                <%=PageLangs.Get("EForm135_ATYM", "考勤月度")%>
+                                <%=PageLangs.Get("EForm135_ym", "考勤月度")%>
                             </div>
                             <div class="col-4 ContentA AlignL">
                                 <aspxform:XTextBox ID="txtATYM" runat="server" BorderColor="#DCDCDC" ></aspxform:XTextBox>
@@ -462,22 +449,6 @@
     <aspxform:XLabel ID="lblOTTYPE4_ABS047" runat="server" />
 </td>
 
-<td style="display: none;">
-    <aspxform:XLabel ID="lblDEPTNO" runat="server" />
-        <aspxform:XLabel ID="lblDUTYNO" runat="server" />
-        <aspxform:XLabel ID="lblDCLASS" runat="server" />
-        <aspxform:XLabel ID="lblDLEVEL" runat="server" />
-        <aspxform:XLabel ID="lblSIGNCODE" runat="server" />
-        <aspxform:XLabel ID="lblFULLABS" runat="server" />
-        <aspxform:XLabel ID="lblGENDER" runat="server" />
-        <aspxform:XLabel ID="lblEDUCODE" runat="server" />
-        <aspxform:XLabel ID="lblWORKYEARS" runat="server" />
-        <aspxform:XLabel ID="lblLOCATION" runat="server" />
-        <aspxform:XLabel ID="lblIO" runat="server" />
-    <aspxform:XLabel ID="lblYM" runat="server" />
-    </td>
-
-
 
                             </tr>
                         </tbody>
@@ -490,7 +461,6 @@
 
 
                     <div class="mt-4">
-                        <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" HasOption="true"></uc3:ucSelectCoSign>
                         <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" IsShowUploader="true"></uc3:uceFormFileUpload>
                         <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
                         <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
@@ -551,16 +521,10 @@
 
     <script type="text/javascript">
         $(document).ready(function () {
-            $("#txtSEdate").css("width", "191px");
             //必填欄位
             validateMsg = {
-                txtYMValue: '<%= PageLangs.Get("eform135_YMValue","計薪年月必填") %>',
+                txtYMValue: '<%= PageLangs.Get("eform135_YMValue","計算年月必填") %>',
                 txtYMERROR: '<%= PageLangs.Get("eform135_txtYMERROR","請輸入有效的YYYYMM格式") %>',
-
-                txtSDATEValue: '<%= PageLangs.Get("eform135_txtSDATEValue","考勤區間必填") %>',
-                attachmentCountValue: '<%= PageLangs.Get("eform135_attachmentCountValue","請附加檔案") %>',
-                attachFormValueValue: '<%= PageLangs.Get("eform135_attachFormValueValue","請附加表單") %>',
-                coSignTextareaValue: '<%= PageLangs.Get("eform135_coSignTextareaValue","請選擇會簽人員") %>',
             };
 
             var today = new Date();

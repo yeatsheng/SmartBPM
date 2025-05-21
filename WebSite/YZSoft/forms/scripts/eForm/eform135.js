@@ -9,7 +9,7 @@ function applyDoTransaction(data) {
     var msg = '';
     var cocodeVal = data['FormData']['APP_EFORM_COMMON']['Cocode'];
     var CoAbbvVal = $("#hfLoginUserCoAbbv").val();
-        
+
 
     if (msg != '') {
         alert(msg);
@@ -18,36 +18,22 @@ function applyDoTransaction(data) {
 
     debugger;
     var resultData = TOPCO.ajax('../../Handlers/eForm135.ashx?method=DoTransaction', data['FormData']);
-    var FRM135 = data['FormData']['FRM135'];
-    var FRM135_D1 = data['FormData']['FRM135_D1'];
+    var frm135 = data['FormData']['FRM135'];
+    var frm135_D1 = data['FormData']['FRM135_D1'];
 
-    
+
     //var totalValue = $('#lblTotal').text();
-    //TOPCO.setFormValue('FRM135', 'DestinationUserD', resultData.DestinationUserD);
+    TOPCO.setFormValue('FRM135', 'DestinationUserD', resultData.DestinationUserD);
 
 
     //EX. 日週報缺繳月統計表-202502 崇越科技
     var title = "月請假時數彙總表";
     //var SalaryKind = frm135['SalaryKind'];
-    var txtCalYM = FRM135['CalYM'];
+    var txtCalYM = frm135['CalYM'];
     var txtSalayrName = "公司中文";//公司名稱
-    var Issupervisor = "Y";
 
     var titleFolio = title + "-" + txtCalYM + " " + CoAbbvVal;
     TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', titleFolio);
-    TOPCO.setFormValue('FRM135', 'Issupervisor', Issupervisor);//預設Y
-
-
-
-    var EMPNO = FRM135_D1[0].EMPNO;
-    //若月請假時數彙總無資料，請將Issupervisor欄位寫入N
-    if (FRM135_D1[0].EMPNO) {
-
-        TOPCO.setFormValue('FRM135', 'Issupervisor', 'Y');
-    }
-    else {
-        TOPCO.setFormValue('FRM135', 'Issupervisor', 'N');
-    }
 
     return true;
 }
@@ -69,9 +55,9 @@ function approveDoTransaction(data) {
 
     debugger;
     var resultData = TOPCO.ajax('../../Handlers/eForm135.ashx?method=DoTransaction', data['FormData']);
-    var FRM135 = data['FormData']['FRM135'];
+    var frm135 = data['FormData']['FRM135'];
     var frm135_D1 = data['FormData']['FRM135_D1'];
-    //TOPCO.setFormValue('FRM135', 'DestinationUserD', resultData.DestinationUserD);
+    TOPCO.setFormValue('FRM135', 'DestinationUserD', resultData.DestinationUserD);
 
 
 
@@ -91,54 +77,23 @@ function validation(data) {
     var msg = '';
     var frm135 = data['FormData']['FRM135'];
     var frm135d1row = data['FormData']['FRM135_D1'].length;
+    //if (frm135['Ym'] == '') {
+    //    msg += (validateMsg['txtYMValue'] + '\n');
+    //    result = false;
+    //}
+    //else {
+    //    // 使用正則表達式檢查是否符合 YYYYMM 格式
+    //    var regex = /^(19|20)\d{2}(0[1-9]|1[0-2])$/;
 
-    var attachmentsContainer = document.getElementById("uceFormFileUpload_attAttachFiles");
-    var attachmentItems = attachmentsContainer.getElementsByClassName("yz-xform-field-attachments-item");
-    // 計算數量
-    var attachmentCount = attachmentItems.length;
+    //    if (!regex.test(frm135['Ym'])) {
+    //        //msg += ('請輸入有效的YYYYMM格式\n');
+    //        msg += (validateMsg['txtYMERROR'] + '\n');
+    //        result = false;
+    //    }
+
+    //}
 
 
-    //計薪年月CalYM、考勤區間SDATE、附加檔案、附加表單、會簽人員
-    if (frm135['CalYM'] == '') {
-        msg += (validateMsg['txtYMValue'] + '\n');
-        result = false;
-    }
-    else {
-        // 使用正則表達式檢查是否符合 YYYYMM 格式
-        var regex = /^(19|20)\d{2}(0[1-9]|1[0-2])$/;
-
-        if (!regex.test(frm135['CalYM'])) {
-            //msg += ('請輸入有效的YYYYMM格式\n');
-            msg += (validateMsg['txtYMERROR'] + '\n');
-            result = false;
-        }
-
-    }
-   
-    if (frm135['SDATE'] == '') {
-        msg += (validateMsg['txtSDATEValue'] + '\n');
-        result = false;
-    }
-    if (attachmentCount < 1) {//附件數量
-        msg += (validateMsg['attachmentCountValue'] + '\n');
-        result = false;
-    }
-    //附加表單
-    var attachFormInput = document.getElementById("ucUsereFormHistory_atcAttachForm_txt_Text");
-    var attachFormValue = attachFormInput?.value?.trim();  // 用 null-safe 寫法避免錯誤
-    if (!attachFormValue) {
-        msg += (validateMsg['attachFormValueValue'] + '\n');
-        result = false;
-    }
-    //會簽人員
-    var coSignTextarea = document.getElementById("ucSelectCoSign_macCoSign");
-    var coSignValue = coSignTextarea?.value?.trim();
-    if (!coSignValue) {
-        msg += (validateMsg['coSignTextareaValue'] + '\n');
-        result = false;
-    }
-
-    ucSelectCoSign_macCoSign
 
 
     //for (var i = 0; i < frm135d1row; i++) {
@@ -151,7 +106,7 @@ function validation(data) {
     //        result = false;
     //    }
 
-        
+
     //}
 
     //msg += ("測試d1" + '\n');
@@ -175,7 +130,6 @@ function displayErrorMessages(msg) {
 }
 
 function fillDateInfoByCalYM() {
-    debugger;
     var ym = $("#txtCalYM input").val()?.trim();
     if (!ym) return;
 
@@ -209,17 +163,13 @@ function fillDateInfoByCalYM() {
 function excludeDeptChange() {
     debugger;
 
-    //var cocode = "J07";
-    //var year = "2024";
-    //var month = "01";
+    var cocode = "J07";
+    var year = "2024";
+    var month = "01";
 
     var ym = $("#txtCalYM input").val()?.trim();
     var LoginUserCocode = $("#hfLoginUserCocode").val()?.trim();
     var LoginUserCoAbbv = $("#hfLoginUserCoAbbv").val()?.trim();
-    var cocode = LoginUserCocode;
-    var year = ym.substring(0, 4);
-    var month = ym.substring(4, 6);
-    
 
 
     if (!ym) {
@@ -237,8 +187,9 @@ function excludeDeptChange() {
     fillDateInfoByCalYM(); // 填入欄位值
 
 
+
     //範例
-    var resultValue = TOPCO.ajax('../../Handlers/eForm135.ashx?method=GetWSMonthlyLeaveDataSummary&cocode=' + cocode + '&year=' + year + '&month=' + month );
+    var resultValue = TOPCO.ajax('../../Handlers/eForm135.ashx?method=GetworkingAgeBeginDate&cocode=' + cocode + '&year=' + year + '&month=' + month);
     if (resultValue && resultValue.success && Array.isArray(resultValue.data)) {
         var grid = agent.findGridFromTableName('', 'FRM135_D1'); // 取得 BPM 明細物件
         grid.clearBlocks();
@@ -307,25 +258,14 @@ function excludeDeptChange() {
             grid.Blocks[i].Eles[52].setValue(item.ottype4_abs046);            // 補休結薪休息日(2.67)
             grid.Blocks[i].Eles[53].setValue(item.ottype4_abs047);            // 補休結薪特殊(1+2)
 
-            //grid.Blocks[i].Eles[54].setValue(item.deptno);
-            grid.Blocks[i].Eles[54].setValue(item.deptno.slice(-5));
-            grid.Blocks[i].Eles[55].setValue(item.dutyno);
-            grid.Blocks[i].Eles[56].setValue(item.dclass);
-            grid.Blocks[i].Eles[57].setValue(item.dlevel);
-            grid.Blocks[i].Eles[58].setValue(item.signcode);
-            grid.Blocks[i].Eles[59].setValue(item.fullabs);
-            grid.Blocks[i].Eles[60].setValue(item.gender);
-            grid.Blocks[i].Eles[61].setValue(item.educode);
-            grid.Blocks[i].Eles[62].setValue(item.workyears);
-            grid.Blocks[i].Eles[63].setValue(item.location);
-            grid.Blocks[i].Eles[64].setValue(item.io);
-            //grid.Blocks[i].Eles[65].setValue(item.ym);
+
+
+
         }
 
 
         //$('#Detail1D1').show();
-        // 預設載入時顯示基本資料
-        showColumnGroup('col-basic');
+
     }
 
 
@@ -337,16 +277,8 @@ function excludeDeptChange() {
 
 }
 function applyRed() {
-//大於等於16小時：無薪病假(ABS18)F、無薪颱風假(ABS048)I、一般病假(ABS03)Q
-//大於0小時：事假(ABS01)D、半薪產假(ABS19)N、產假(ABS10)T、產假(ABS033)U、婚假(ABS09)S、喪假(ABS11)R
-//ABS08 (特休)P >= 24小時時，標示為紅色(特休欄位有兩個注意代號)
-//>= 3小時時，標示為紅色ABS05 (忘刷卡)AA、ABS06 (遲到早退)AB
-
-    var ge16 = ['ABS18', 'ABS048', 'ABS03'];
+    var ge16 = ['ABS01', 'ABS18', 'ABS048', 'ABS03'];
     var gt0 = ['ABS01', 'ABS19', 'ABS10', 'ABS033', 'ABS09', 'ABS11'];
-    var gt24 = ['ABS08'];
-    var gt3 = ['ABS05', 'ABS06'];
-
 
     // 1. 先抓所有 id^="lblABS" 底下的 span
     $("div[id^='lblABS'] span.yz-xform-field-label").each(function () {
@@ -361,9 +293,7 @@ function applyRed() {
 
         // 3. 套規則：ge16 群大於等於16、gt0 群大於0
         if ((ge16.indexOf(code) >= 0 && val >= 16) ||
-            (gt0.indexOf(code) >= 0 && val > 0) ||
-            (gt24.indexOf(code) >= 0 && val > 24) ||
-            (gt3.indexOf(code) >= 0 && val >= 3)) {
+            (gt0.indexOf(code) >= 0 && val > 0)) {
             $span.css("color", "red");
         }
     });
@@ -409,7 +339,7 @@ function applyRed() {
 
 function showColumnGroup(group) {
     debugger;
-    const allGroups = ['col-basic', 'col-leave', 'col-grid3', 'col-grid4','col-grid5'];
+    const allGroups = ['col-basic', 'col-leave', 'col-grid3', 'col-grid4', 'col-grid5'];
 
     // 隱藏所有群組
     allGroups.forEach(g => {
@@ -476,12 +406,4 @@ function rblSalaryKindIdValueChange(val, e, target) {
     return true;
 }
 
-function FinishHandle(tempData) {
-    debugger;
-    var resultData = TOPCO.ajax('../../Handlers/eForm135.ashx?method=FinishHandle', tempData['FormData']);
-    if (resultData.DestinationFinish == "") {
-        return false;
-    }
-    return true;
-}
 

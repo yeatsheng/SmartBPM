@@ -77,14 +77,14 @@ public class eForm135 : YZServiceHandler
         public bool success { get; set; }
         public string EmpName { get; set; }
     }
-    public object GetWSMonthlyLeaveDataSummary(HttpContext context)
+    public object GetworkingAgeBeginDate(HttpContext context)
     {
         var yz = new YZRequest(context);
         var cocode = yz.GetString("cocode", "");
         var year = yz.GetString("year", "");
         var month = yz.GetString("month", "");
 
-        var dt = _frmSrv.GetMonthlyLeaveDataSUM(cocode, year, month);
+        var dt = _frmSrv.GetEmployType(cocode, year, month);
 
         if (dt == null || dt.Rows.Count == 0)
         {
@@ -177,20 +177,57 @@ public class eForm135 : YZServiceHandler
                 //ottype4_abs047 = ToDecimal(row["OTTYPE4_ABS047"]).ToString("0.00"),
                 ottype4_abs047 = "0.00",
 
-                deptno = row["DEPTNO"].ToString().Trim(),
-                dutyno = row["DUTYNO"].ToString().Trim(),
-                dclass = row["DCLASS"].ToString().Trim(),
-                dlevel = row["DLEVEL"].ToString().Trim(),
-                signcode = row["SIGNCODE"].ToString().Trim(),
-                fullabs = row["FULLABS"].ToString().Trim(),
-                gender = row["GENDER"].ToString().Trim(),
-                educode = row["EDUCODE"].ToString().Trim(),
-                workyears = row["WORKYEARS"].ToString().Trim(),
-                location = row["LOCATION"].ToString().Trim(),
-                io = row["IO"].ToString().Trim(),
-                //ym = row["YM"].ToString().Trim(),
-
             });
+
+
+            //list.Add(new
+            //{
+            //    deptabbv = row["DEPTABBV"].ToString().Trim(),
+            //    empno = row["EMPNO"].ToString().Trim(),
+            //    empnamec = row["EMPNAMEC"].ToString().Trim(),
+            //    abs01 = row["ABS01"].ToString().Trim(),
+            //    abs02 = row["ABS02"].ToString().Trim(),
+            //    abs18 = row["ABS18"].ToString().Trim(),
+            //    abs040 = row["ABS040"].ToString().Trim(),
+            //    abs028 = row["ABS028"].ToString().Trim(),
+            //    abs048 = row["ABS048"].ToString().Trim(),
+            //    // MaternityWithoutSalary 是合計：abs042 + abs043 + abs034 + abs035
+            //    maternityWithoutSalary = (
+            //        ToDecimal(row["ABS042"]) +
+            //        ToDecimal(row["ABS043"]) +
+            //        ToDecimal(row["ABS034"]) +
+            //        ToDecimal(row["ABS035"])
+            //    ).ToString("0.##"),
+            //    abs07 = row["ABS07"].ToString().Trim(),
+            //    abs057 = row["ABS057"].ToString().Trim(),
+            //    abs058 = row["ABS058"].ToString().Trim(),
+            //    abs059 = row["ABS059"].ToString().Trim(),
+            //    abs061 = row["ABS061"].ToString().Trim(),
+            //    abs098 = row["ABS098"].ToString().Trim(),
+            //    abs03 = row["ABS03"].ToString().Trim(),
+            //    abs04 = row["ABS04"].ToString().Trim(),
+            //    abs19 = row["ABS19"].ToString().Trim(),
+            //    abs041 = row["ABS041"].ToString().Trim(),
+
+
+
+            //    abs08 = (
+            //        ToDecimal(row["ABS11"]) +
+            //        ToDecimal(row["ABS037"]) +
+            //        ToDecimal(row["ABS038"]) +
+            //        ToDecimal(row["ABS039"])
+            //    ).ToString("0.##"),
+            //    abs024 = row["ABS024"].ToString().Trim(),
+            //    abs11 = row["ABS11"].ToString().Trim(),
+            //    abs09 = row["ABS09"].ToString().Trim(),
+            //    abs10 = row["ABS10"].ToString().Trim(),
+            //    abs033 = row["ABS033"].ToString().Trim(),
+            //    abs029 = row["ABS029"].ToString().Trim(),
+            //    abs12 = row["ABS12"].ToString().Trim(),
+            //    abs032 = row["ABS032"].ToString().Trim(),
+            //    abs026 = row["ABS026"].ToString().Trim(),
+            //    abs049 = row["ABS049"].ToString().Trim()
+            //});
         }
 
         return new
@@ -245,16 +282,8 @@ public class eForm135 : YZServiceHandler
         public string jobtype { get; set; }
         public string jobtypename { get; set; }
     }
-    public object FinishHandle(HttpContext context)
-    {
-        var yzReq = new YZRequest(context);
-        var formData = yzReq.GetFromPostData<Form135Data>();
-        var result = new FRM135DestinationUser();
-        //result.DestinationFinish=_frmSrv.SetDataStationFinish(formData);
 
-        DataTable dt = _frmSrv.FinishDHR211(formData);
 
-        return dt;
-    }
+
 
 }
