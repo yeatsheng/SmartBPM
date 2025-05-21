@@ -190,10 +190,6 @@ function validation(data) {
 
     }
 
-
-
-
-
     if ($("#hfDataTid").val() != "" && $("#hfDataTid").val() != undefined) { //退件
         var val66 = "111";
     }
@@ -251,12 +247,13 @@ function validation(data) {
             if (msg != '') alert(msg);
             return false;
         }
-        //已有顯示"上課總時數為必填！NoClassTime"=>請移除"上課時數為必填! NoClassTimeNumberValue"
-        //if (frm002['SClassTime'] == '' || frm002['SClassTime'].trim().length == 0 || frm002['EClassTime'] == '' || frm002['EClassTime'].trim().length == 0) {
-        //    msg += validateMsg['NoClassTimeNumberValue'] + '\n'; 
-        //    if (msg != '') alert(msg);
-        //    return false;
-        //}
+        //已有顯示"上課總時數為必填！NoClassTime"=>請移除"上課時數為必填! NoClassTimeNumberValue" //20250515再加回來
+        if (frm002['SClassTime'] == '' || frm002['SClassTime'].trim().length == 0 || frm002['EClassTime'] == '' || frm002['EClassTime'].trim().length == 0) {
+            msg += validateMsg['NoClassTimeNumberValue'] + '\n';
+            if (msg != '') alert(msg);
+            return false;
+        }
+
         if (SClassDate.getTime() == EClassDate.getTime()) {//處理同一天不同時間的大小
             let STimeArr = frm002['SClassTime'].split(':');
             let ETimeArr = frm002['EClassTime'].split(':');
@@ -270,6 +267,10 @@ function validation(data) {
             }
         }
 
+        if (frm002['ClassLocation'] == '') {
+            msg += (validateMsg['NoClassLocationValue'] + '\n');
+            result = false;
+        }
         if (frm002['ClassCategory'] == 'M') {
             var frm002d1row = '';
             for (var i = 0; i < 1000; i++) {
@@ -453,7 +454,23 @@ function AreaNameValueChange(val, e, target) {
     return true;
 }
 function ClassTypeDescValueChange(val, e, target) {//訓練類別
+    debugger;
+    if (val == "5") {
 
+        $('#txtClassTypeOtherDesc input').attr('disabled', false);
+    }
+    else {
+        $('#txtClassTypeOtherDesc input').attr('disabled', true);
+        $('#txtClassTypeOtherDesc input').val('');
+    }
+
+    stationGchangeClassType(val); //20250519新增
+    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
+    return true;
+}
+
+function ClassTypeDescValue(val, e, target) {//訓練類別pageload
+    debugger;
     if (val == "5") {
 
         $('#txtClassTypeOtherDesc input').attr('disabled', false);
@@ -464,9 +481,7 @@ function ClassTypeDescValueChange(val, e, target) {//訓練類別
     }
 
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
-    return true;
 }
-
 
 function ShowSealTypeTable() {
     var table = document.getElementById("tbSealType");
@@ -809,6 +824,73 @@ function setQuitScriptText(applySubsidy) {
     }
 }
 
+//離職扣款說明
+function stationGchangeClassType(ClassTypeCheck) {
+
+//訓練類別」非選擇一般短期外訓：內容為空
+//訓練類別」選擇一般短期外訓 且 總費用為0：自動帶入「無申請費用。」
+//訓練類別」選擇一般短期外訓 且 總費用不為0 且 表單公司別為光宇(J23)：
+//    上課截止日一年內離職，扣回輔助款100 %。
+//    自動帶入格式為「yyyy年MM月dd日內離職，扣回輔助款100 %
+
+    debugger;
+    var cocodeVal = $("#hidCocode").val();
+    var ApplySubsidyVal = $('#lblApplySubsidy .yz-xform-field-label').text();
+    // 取得hidEClassDate的上課截止日
+    var classEndDateStr = $('#hidEClassDate input').val();
+    if (!classEndDateStr) {
+        console.warn('無法取得上課截止日期');
+        classEndDateStr = '2025/03/06'; // 預設值，防止空值出錯
+    }
+    // 解析日期（yyyy/MM/dd格式為主），防止某些情況變成yyyy-MM-dd
+    var classEndDate = new Date(classEndDateStr.replace(/-/g, '/'));
+    // 計算1年後、3年後
+    var oneYearLater = new Date(classEndDate);
+    oneYearLater.setFullYear(oneYearLater.getFullYear() + 1);
+    var threeYearsLater = new Date(classEndDate);
+    threeYearsLater.setFullYear(threeYearsLater.getFullYear() + 3);
+    // 格式化日期 (yyyy/MM/dd)
+    function formatDate(date) {
+        var yyyy = date.getFullYear();
+        var mm = ('0' + (date.getMonth() + 1)).slice(-2);
+        var dd = ('0' + date.getDate()).slice(-2);
+        return yyyy + '年' + mm + '月' + dd;
+    }
+
+
+    if (ClassTypeCheck !== "1") {
+        $('#txtQuitScript textarea').val('');
+    }
+    else if (ClassTypeCheck == "1" && ApplySubsidyVal == 0) {
+        // 無補助款的情況
+        $('#txtQuitScript textarea').val("「無申請費用。」");
+    }
+    else if (ClassTypeCheck == "1" && ApplySubsidyVal !== 0 && cocodeVal === "J23") {
+        //上課截止日一年內離職，扣回輔助款100 %。
+        //自動帶入格式為「yyyy年MM月dd日內離職，扣回輔助款100 %
+        var areaVal = formatDate(oneYearLater) + "日內離職，扣回輔助款100 %;";
+
+        // 塞進txtQuitScript的textarea
+        $('#txtQuitScript textarea').val(areaVal);
+
+    } else if (ClassTypeCheck == "1" && ApplySubsidyVal !== 0 && cocodeVal !== "J23") {
+        //上課截止日一年內離職，扣回輔助款100 %；三年內離職，扣回輔助款50 %。
+        //自動帶入格式為「yyyy年MM月dd日內離職，扣回輔助款100 % <br />
+        //yyyy年MM月dd日內離職，扣回輔助款50 %」，如下圖所示
+        // 分兩行文字
+        var areaVal = formatDate(oneYearLater) + "日內離職，扣回輔助款100 %；\n" +
+            formatDate(threeYearsLater) + "日內離職，扣回輔助款50 %。";
+
+        // 塞進txtQuitScript的textarea
+        $('#txtQuitScript textarea').val(areaVal);
+
+    }
+    else {
+        $('#txtQuitScript textarea').val('');
+    }
+
+   
+}
 function getWorkingAgeBeginDate(ApplyEmpNo) {
     var workingAgeBeginDate = null;
 
