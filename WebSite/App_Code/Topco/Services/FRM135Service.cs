@@ -550,6 +550,7 @@ ORDER BY SORTNO
     }
 
 
+
     /// <summary>
     /// 呼叫WEBSERVICE寫入DHR211
     /// </summary>
@@ -566,27 +567,27 @@ ORDER BY SORTNO
         // 建立 DataTable 並填入要送的欄位
         var dt = new DataTable("Table");
         var cols = new[] {
-        "COCODE", "YM", "EMPNO", "DEPTNO", "DUTYNO", "DCLASS", "DLEVEL",
-        "SIGNCODE", "FULLABS", "GENDER", "EDUCODE", "WORKYEARS", "LOCATION", "IO",
-        "ABS01", "ABS02", "ABS03", "ABS04", "ABS05", "ABS06", "ABS07",
-        "ABS08", "ABS09", "ABS10", "ABS11", "ABS12", "ABS13", "ABS14",
-        "ABS15", "ABS16", "ABS17", "ABS18", "ABS19", "ABS020", "ABS021",
-        "ABS022", "ABS023", "ABS024", "ABS025", "ABS026", "ABS028", "ABS029",
-        "ABS032", "ABS033", "ABS034", "ABS035", "ABS036", "ABS037", "ABS038",
-        "ABS039", "ABS040", "ABS041", "ABS042", "ABS043", "ABS044", "ABS045",
-        "ABS046", "ABS047", "ABS048", "ABS049", "ABS050", "ABS051", "ABS057",
-        "ABS058", "ABS059", "ABS061", "ABS098",
-        "OTTYPE4_ABS014", "OTTYPE4_ABS015", "OTTYPE4_ABS016",
-        "OTTYPE4_ABS044", "OTTYPE4_ABS045", "OTTYPE4_ABS046", "OTTYPE4_ABS047",
-        "OTTYPE4_ABS052", "OTTYPE4_ABS053",
-        "XDATE", "XTIME", "XUSER", "G_DEPTNO",
-        "EFORM156_NO", "EFORM156_ACTION", "SENDFORM",
-        "LESSMIN", "LESSPAY", "GETFULLABS",
-        "PTWORKHR", "PTDPAYHR", "NEW_PAY_HRS",
-        "EmployeeStateId", "LastWorkDate", "COMPANY",
-        "CREATOR", "USR_GROUP", "CREATE_DATE", "MODIFIER", "MODI_DATE",
-        "FLAG"
-    };
+            "COCODE", "YM", "EMPNO", "DEPTNO", "DUTYNO", "DCLASS", "DLEVEL",
+            "SIGNCODE", "FULLABS", "GENDER", "EDUCODE", "WORKYEARS", "LOCATION", "IO",
+            "ABS01", "ABS02", "ABS03", "ABS04", "ABS05", "ABS06", "ABS07",
+            "ABS08", "ABS09", "ABS10", "ABS11", "ABS12", "ABS13", "ABS14",
+            "ABS15", "ABS16", "ABS17", "ABS18", "ABS19", "ABS020", "ABS021",
+            "ABS022", "ABS023", "ABS024", "ABS025", "ABS026", "ABS028", "ABS029",
+            "ABS032", "ABS033", "ABS034", "ABS035", "ABS036", "ABS037", "ABS038",
+            "ABS039", "ABS040", "ABS041", "ABS042", "ABS043", "ABS044", "ABS045",
+            "ABS046", "ABS047", "ABS048", "ABS049", "ABS050", "ABS051", "ABS057",
+            "ABS058", "ABS059", "ABS061", "ABS098",
+            "OTTYPE4_ABS014", "OTTYPE4_ABS015", "OTTYPE4_ABS016",
+            "OTTYPE4_ABS044", "OTTYPE4_ABS045", "OTTYPE4_ABS046", "OTTYPE4_ABS047",
+            "OTTYPE4_ABS052", "OTTYPE4_ABS053",
+            "XDATE", "XTIME", "XUSER", "G_DEPTNO",
+            "EFORM156_NO", "EFORM156_ACTION", "SENDFORM",
+            "LESSMIN", "LESSPAY", "GETFULLABS",
+            "PTWORKHR", "PTDPAYHR", "NEW_PAY_HRS",
+            "EmployeeStateId", "LastWorkDate", "COMPANY",
+            "CREATOR", "USR_GROUP", "CREATE_DATE", "MODIFIER", "MODI_DATE",
+            "FLAG"
+        };
         foreach (var c in cols)
             dt.Columns.Add(c, typeof(string));
 
@@ -614,12 +615,12 @@ ORDER BY SORTNO
 
             // ABS 系列
             foreach (var num in new[] {
-    "01","02","03","04","05","06","07","08","09","10","11","12","13","14",
-    "15","16","17","18","19","020","021","022","023","024","025","026",
-    "028","029","032","033","034","035","036","037","038","039","040",
-    "041","042","043","044","045","046","047","048","049","050","051",
-    "057","058","059","061","098"
-})
+        "01","02","03","04","05","06","07","08","09","10","11","12","13","14",
+        "15","16","17","18","19","020","021","022","023","024","025","026",
+        "028","029","032","033","034","035","036","037","038","039","040",
+        "041","042","043","044","045","046","047","048","049","050","051",
+        "057","058","059","061","098"
+    })
             {
                 var key = "ABS" + num;
                 var prop = typeof(FRM135_D1).GetProperty(key);
@@ -636,10 +637,10 @@ ORDER BY SORTNO
 
             // OTTYPE4_ABS 系列
             foreach (var key in new[] {
-    "OTTYPE4_ABS014","OTTYPE4_ABS015","OTTYPE4_ABS016",
-    "OTTYPE4_ABS044","OTTYPE4_ABS045","OTTYPE4_ABS046",
-    "OTTYPE4_ABS047","OTTYPE4_ABS052","OTTYPE4_ABS053"
-})
+        "OTTYPE4_ABS014","OTTYPE4_ABS015","OTTYPE4_ABS016",
+        "OTTYPE4_ABS044","OTTYPE4_ABS045","OTTYPE4_ABS046",
+        "OTTYPE4_ABS047","OTTYPE4_ABS052","OTTYPE4_ABS053"
+    })
             {
                 var prop = typeof(FRM135_D1).GetProperty(key);
                 if (prop != null)
@@ -694,7 +695,7 @@ ORDER BY SORTNO
             Encoding = Encoding.UTF8,
             Indent = true,
             OmitXmlDeclaration = false,   // 要輸出 <?xml version="1.0" encoding="utf-8"?>
-            //ConformanceLevel = ConformanceLevel.Fragment    // ← 這裡改成 Fragment
+                                          //ConformanceLevel = ConformanceLevel.Fragment    // ← 這裡改成 Fragment
         };
 
         using (var sw = new StringWriter())
@@ -785,13 +786,13 @@ ORDER BY SORTNO
             using (var response = (HttpWebResponse)request.GetResponse())
             using (var reader = new StreamReader(response.GetResponseStream()))
             {
-                responseXml = reader.ReadToEnd(); 
+                responseXml = reader.ReadToEnd();
             }
 
 
             // 把結果寫入 BPM 表單欄位
 
-                string dhr211Result = "";
+            string dhr211Result = "";
             dhr211Result = responseXml;
             var insval = Insfrm135DHR211Status(FormInstID, dhr211Result);
 

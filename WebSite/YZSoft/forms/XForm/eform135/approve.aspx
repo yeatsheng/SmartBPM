@@ -129,6 +129,20 @@
         lblOTTYPE4_ABS046.XDataBind = lblOTTYPE4_ABS046.GetBPMBindingString(d1Table);
         lblOTTYPE4_ABS047.XDataBind = lblOTTYPE4_ABS047.GetBPMBindingString(d1Table);
 
+        //畫面隱藏
+        txtdeptno.XDataBind = txtdeptno.GetBPMBindingString(d1Table);
+        txtDUTYNO.XDataBind = txtDUTYNO.GetBPMBindingString(d1Table);
+        txtDCLASS.XDataBind = txtDCLASS.GetBPMBindingString(d1Table);
+        txtDLEVEL.XDataBind = txtDLEVEL.GetBPMBindingString(d1Table);
+        txtSIGNCODE.XDataBind = txtSIGNCODE.GetBPMBindingString(d1Table);
+        txtFULLABS.XDataBind = txtFULLABS.GetBPMBindingString(d1Table);
+        txtGENDER.XDataBind = txtGENDER.GetBPMBindingString(d1Table);
+        txtEDUCODE.XDataBind = txtEDUCODE.GetBPMBindingString(d1Table);
+        txtWORKYEARS.XDataBind = txtWORKYEARS.GetBPMBindingString(d1Table);
+        txtLOCATION.XDataBind = txtLOCATION.GetBPMBindingString(d1Table);
+        txtIO.XDataBind = txtIO.GetBPMBindingString(d1Table);
+
+
         #endregion
 
 
@@ -156,7 +170,7 @@
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
 
-    <script src="../../scripts/eForm/eform135.js?20250416018"></script>
+    <script src="../../scripts/eForm/eform135.js?20250416021"></script>
 <%--    <script src="https://unpkg.com/exceljs/dist/exceljs.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>--%>
@@ -239,7 +253,7 @@
                         <thead class="table-secondary">
                             <tr>
                                 <%-- <th class="d-none" style="width: 100px;" id="thGno" runat="server"/>--%>
-                
+     <th class="tg-0pky table-warning col-fixed" style="display: none"><%= PageLangs.Get("eform135_Dele","刪除欄位") %></th>           
 <th class="tg-0pky table-warning col-fixed" ><%= PageLangs.Get("eform135_DeptNo","部門名稱") %></th>
 <th class="tg-0pky table-warning col-fixed" ><%= PageLangs.Get("eform135_Dept","工號") %></th>
 <th class="tg-0pky table-warning col-fixed" ><%= PageLangs.Get("eform135_EmpNo","姓名") %></th>
@@ -311,6 +325,23 @@
                                         <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo>
                                     </div>
                                 </td>--%>
+
+<td style="display: none">
+    <aspxform:XTextBox ID="txtdeptno" runat="server" style="display: none"></aspxform:XTextBox>
+    <aspxform:XTextBox ID="txtDUTYNO" runat="server" style="display: none"></aspxform:XTextBox>
+    <aspxform:XTextBox ID="txtDCLASS" runat="server" style="display: none"></aspxform:XTextBox>
+    <aspxform:XTextBox ID="txtDLEVEL" runat="server" style="display: none"></aspxform:XTextBox>
+    <aspxform:XTextBox ID="txtSIGNCODE" runat="server" style="display: none"></aspxform:XTextBox>
+    <aspxform:XTextBox ID="txtFULLABS" runat="server" style="display: none"></aspxform:XTextBox>
+    <aspxform:XTextBox ID="txtGENDER" runat="server" style="display: none"></aspxform:XTextBox>
+
+    <aspxform:XTextBox ID="txtEDUCODE" runat="server" style="display: none"></aspxform:XTextBox>
+    <aspxform:XTextBox ID="txtWORKYEARS" runat="server" style="display: none"></aspxform:XTextBox>
+    <aspxform:XTextBox ID="txtLOCATION" runat="server" style="display: none"></aspxform:XTextBox>
+    <aspxform:XTextBox ID="txtIO" runat="server" style="display: none"></aspxform:XTextBox>
+
+</td>
+
                                 <td class="TBborder col-1 align-middle col-fixed">
                                     <aspxform:XLabel ID="lbldeptabbv" runat="server" />
                                 </td>
@@ -480,12 +511,16 @@
                             </tr>
                         </tbody>
                     </table>
-
+       
 
 </div>
 
-                    <div >
-                        </div>
+<div >
+    
+    
+
+
+</div>
                                       
                     
                     <div class="mt-4">
@@ -535,7 +570,13 @@
 
         });
 		TOPCO.FnAfterPost = function (data) {
-			//送件提交後事件              
+			//送件提交後事件  
+            return FinishHandle(TOPCO.tempData);
+
+            if (agent.StepName.split('-')[0] === 'FINISH') { //FINISH
+                //sendHR(data);
+                return FinishHandle(TOPCO.tempData);
+            }
         };
 		TOPCO.FnAfterRecedeApply = function (data) {
 			//退件給申請人事件  
@@ -656,6 +697,10 @@
                     .replace(/[\]\\\/\?\*\[\]]/g, '');    // 過濾非法字元
                 const sheet = workbook.addWorksheet(sheetName);
 
+                // ⛔ 先刪除 HTML 表格的 A 欄（每列的第 0 欄）：
+                for (let row of tbl.rows) {
+                    row.deleteCell(0);
+                }
 
                 // 合併 A1 到 H1，寫上 coName（公司名稱）
                 sheet.mergeCells('A1:H1');

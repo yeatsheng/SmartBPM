@@ -18,22 +18,36 @@ function applyDoTransaction(data) {
 
     debugger;
     var resultData = TOPCO.ajax('../../Handlers/eForm135.ashx?method=DoTransaction', data['FormData']);
-    var frm135 = data['FormData']['FRM135'];
-    var frm135_D1 = data['FormData']['FRM135_D1'];
+    var FRM135 = data['FormData']['FRM135'];
+    var FRM135_D1 = data['FormData']['FRM135_D1'];
 
 
     //var totalValue = $('#lblTotal').text();
-    TOPCO.setFormValue('FRM135', 'DestinationUserD', resultData.DestinationUserD);
+    //TOPCO.setFormValue('FRM135', 'DestinationUserD', resultData.DestinationUserD);
 
 
     //EX. 日週報缺繳月統計表-202502 崇越科技
     var title = "月請假時數彙總表";
     //var SalaryKind = frm135['SalaryKind'];
-    var txtCalYM = frm135['CalYM'];
+    var txtCalYM = FRM135['CalYM'];
     var txtSalayrName = "公司中文";//公司名稱
+    var Issupervisor = "Y";
 
     var titleFolio = title + "-" + txtCalYM + " " + CoAbbvVal;
     TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', titleFolio);
+    TOPCO.setFormValue('FRM135', 'Issupervisor', Issupervisor);//預設Y
+
+
+
+    var EMPNO = FRM135_D1[0].EMPNO;
+    //若月請假時數彙總無資料，請將Issupervisor欄位寫入N
+    if (FRM135_D1[0].EMPNO) {
+
+        TOPCO.setFormValue('FRM135', 'Issupervisor', 'Y');
+    }
+    else {
+        TOPCO.setFormValue('FRM135', 'Issupervisor', 'N');
+    }
 
     return true;
 }
@@ -42,7 +56,7 @@ function approveDoTransaction(data) {
     debugger;
     TOPCO.tempData = data;
 
-    if (!validation(data)) return false;
+    //if (!validation(data)) return false;
     var msg = '';
     var cocodeVal = data['FormData']['APP_EFORM_COMMON']['Cocode'];
     var CoAbbvVal = $("#hfLoginUserCoAbbv").val();
@@ -57,7 +71,7 @@ function approveDoTransaction(data) {
     var resultData = TOPCO.ajax('../../Handlers/eForm135.ashx?method=DoTransaction', data['FormData']);
     var frm135 = data['FormData']['FRM135'];
     var frm135_D1 = data['FormData']['FRM135_D1'];
-    TOPCO.setFormValue('FRM135', 'DestinationUserD', resultData.DestinationUserD);
+    
 
 
 
