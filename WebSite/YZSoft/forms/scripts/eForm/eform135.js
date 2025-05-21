@@ -77,23 +77,52 @@ function validation(data) {
     var msg = '';
     var frm135 = data['FormData']['FRM135'];
     var frm135d1row = data['FormData']['FRM135_D1'].length;
-    //if (frm135['Ym'] == '') {
-    //    msg += (validateMsg['txtYMValue'] + '\n');
-    //    result = false;
-    //}
-    //else {
-    //    // 使用正則表達式檢查是否符合 YYYYMM 格式
-    //    var regex = /^(19|20)\d{2}(0[1-9]|1[0-2])$/;
 
-    //    if (!regex.test(frm135['Ym'])) {
-    //        //msg += ('請輸入有效的YYYYMM格式\n');
-    //        msg += (validateMsg['txtYMERROR'] + '\n');
-    //        result = false;
-    //    }
-
-    //}
+    var attachmentsContainer = document.getElementById("uceFormFileUpload_attAttachFiles");
+    var attachmentItems = attachmentsContainer.getElementsByClassName("yz-xform-field-attachments-item");
+    // 計算數量
+    var attachmentCount = attachmentItems.length;
 
 
+    //計薪年月CalYM、考勤區間SDATE、附加檔案、附加表單、會簽人員
+    if (frm135['CalYM'] == '') {
+        msg += (validateMsg['txtYMValue'] + '\n');
+        result = false;
+    }
+    else {
+        // 使用正則表達式檢查是否符合 YYYYMM 格式
+        var regex = /^(19|20)\d{2}(0[1-9]|1[0-2])$/;
+
+        if (!regex.test(frm135['CalYM'])) {
+            //msg += ('請輸入有效的YYYYMM格式\n');
+            msg += (validateMsg['txtYMERROR'] + '\n');
+            result = false;
+        }
+
+    }
+
+    if (frm135['SDATE'] == '') {
+        msg += (validateMsg['txtSDATEValue'] + '\n');
+        result = false;
+    }
+    if (attachmentCount < 1) {//附件數量
+        msg += (validateMsg['attachmentCountValue'] + '\n');
+        result = false;
+    }
+    //附加表單
+    var attachFormInput = document.getElementById("ucUsereFormHistory_atcAttachForm_txt_Text");
+    var attachFormValue = attachFormInput?.value?.trim();  // 用 null-safe 寫法避免錯誤
+    if (!attachFormValue) {
+        msg += (validateMsg['attachFormValueValue'] + '\n');
+        result = false;
+    }
+    //會簽人員
+    var coSignTextarea = document.getElementById("ucSelectCoSign_macCoSign");
+    var coSignValue = coSignTextarea?.value?.trim();
+    if (!coSignValue) {
+        msg += (validateMsg['coSignTextareaValue'] + '\n');
+        result = false;
+    }
 
 
     //for (var i = 0; i < frm135d1row; i++) {
@@ -118,7 +147,6 @@ function validation(data) {
 
     return result;
 }
-
 function formatErrorMessage(serialNumber, msg) {
     debugger;
     return '序號:' + serialNumber + ' ' + msg + '\n';
@@ -163,13 +191,17 @@ function fillDateInfoByCalYM() {
 function excludeDeptChange() {
     debugger;
 
-    var cocode = "J07";
-    var year = "2024";
-    var month = "01";
+    //var cocode = "J07";
+    //var year = "2024";
+    //var month = "01";
 
     var ym = $("#txtCalYM input").val()?.trim();
     var LoginUserCocode = $("#hfLoginUserCocode").val()?.trim();
     var LoginUserCoAbbv = $("#hfLoginUserCoAbbv").val()?.trim();
+    var cocode = LoginUserCocode;
+    var year = ym.substring(0, 4);
+    var month = ym.substring(4, 6);
+
 
 
     if (!ym) {
@@ -187,9 +219,8 @@ function excludeDeptChange() {
     fillDateInfoByCalYM(); // 填入欄位值
 
 
-
     //範例
-    var resultValue = TOPCO.ajax('../../Handlers/eForm135.ashx?method=GetworkingAgeBeginDate&cocode=' + cocode + '&year=' + year + '&month=' + month);
+    var resultValue = TOPCO.ajax('../../Handlers/eForm135.ashx?method=GetWSMonthlyLeaveDataSummary&cocode=' + cocode + '&year=' + year + '&month=' + month);
     if (resultValue && resultValue.success && Array.isArray(resultValue.data)) {
         var grid = agent.findGridFromTableName('', 'FRM135_D1'); // 取得 BPM 明細物件
         grid.clearBlocks();
@@ -258,14 +289,25 @@ function excludeDeptChange() {
             grid.Blocks[i].Eles[52].setValue(item.ottype4_abs046);            // 補休結薪休息日(2.67)
             grid.Blocks[i].Eles[53].setValue(item.ottype4_abs047);            // 補休結薪特殊(1+2)
 
-
-
-
+            //grid.Blocks[i].Eles[54].setValue(item.deptno);
+            grid.Blocks[i].Eles[54].setValue(item.deptno.slice(-5));
+            grid.Blocks[i].Eles[55].setValue(item.dutyno);
+            grid.Blocks[i].Eles[56].setValue(item.dclass);
+            grid.Blocks[i].Eles[57].setValue(item.dlevel);
+            grid.Blocks[i].Eles[58].setValue(item.signcode);
+            grid.Blocks[i].Eles[59].setValue(item.fullabs);
+            grid.Blocks[i].Eles[60].setValue(item.gender);
+            grid.Blocks[i].Eles[61].setValue(item.educode);
+            grid.Blocks[i].Eles[62].setValue(item.workyears);
+            grid.Blocks[i].Eles[63].setValue(item.location);
+            grid.Blocks[i].Eles[64].setValue(item.io);
+            //grid.Blocks[i].Eles[65].setValue(item.ym);
         }
 
 
         //$('#Detail1D1').show();
-
+        // 預設載入時顯示基本資料
+        showColumnGroup('col-basic');
     }
 
 
@@ -403,6 +445,15 @@ function removeD1(obj) {
 }
 function rblSalaryKindIdValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
+    return true;
+}
+
+function FinishHandle(tempData) {
+    debugger;
+    var resultData = TOPCO.ajax('../../Handlers/eForm135.ashx?method=FinishHandle', tempData['FormData']);
+    if (resultData.DestinationFinish == "") {
+        return false;
+    }
     return true;
 }
 
