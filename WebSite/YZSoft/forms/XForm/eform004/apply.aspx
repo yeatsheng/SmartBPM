@@ -60,15 +60,15 @@
         ddlBeginH.Items.Add(new ListItem("", ""));
         ddlBeginM.Items.Add(new ListItem("", ""));
         for (var i = 0; i < 24; i++)
-            ddlBeginH.Items.Add(new ListItem(i.ToString("00"), i.ToString()));
+            ddlBeginH.Items.Add(new ListItem(i.ToString("00"), i.ToString("00")));
         for (var i = 0; i < 60; i++)
-            ddlBeginM.Items.Add(new ListItem(i.ToString("00"), i.ToString()));
+            ddlBeginM.Items.Add(new ListItem(i.ToString("00"), i.ToString("00")));
         ddlEndH.Items.Add(new ListItem("", ""));
         ddlEndM.Items.Add(new ListItem("", ""));
         for (var i = 0; i < 24; i++)
-            ddlEndH.Items.Add(new ListItem(i.ToString("00"), i.ToString()));
+            ddlEndH.Items.Add(new ListItem(i.ToString("00"), i.ToString("00")));
         for (var i = 0; i < 60; i++)
-            ddlEndM.Items.Add(new ListItem(i.ToString("00"), i.ToString()));
+            ddlEndM.Items.Add(new ListItem(i.ToString("00"), i.ToString("00")));
 
 
         var CoWorkdata = srv.getCoWorkList(LoginUser.UserID, LoginUser.UserName);

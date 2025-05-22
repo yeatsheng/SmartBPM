@@ -95,6 +95,15 @@ function GetRecentBusinessDay(guid) {
     $('#dtpEndDate input').val(result);
 }
 function addD1Row() {
+    var attrankdata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getEmployeeAttendanceRank&EmployeeId=' + $('#hidEmpGUID input').val() + '&Date=' + $('#dtpBeginDate input').val());
+    var attrankresult = attrankdata[0]['string'];
+    var begintime = attrankresult[1];
+    var endtime = attrankresult[2];
+    var attrankrestdata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getEmployeeAttendanceRankRest&EmployeeId=' + $('#hidEmpGUID input').val() + '&Date=' + $('#dtpBeginDate input').val());
+    var attrankrestresult = attrankrestdata[0]['string'][1]['diffgr:diffgram']['NewDataSet']['Table1'];
+    var attarr = Array.isArray(attrankrestresult) ? attrankrestresult : [attrankrestresult];
+    var restbegintime = attarr.length === 1 ? attrankrestresult['RestBeginTime'] : attrankrestresult[2]['RestBeginTime'];
+    var restendtime = attarr.length === 1 ? attrankrestresult['RestEndTime'] : attrankrestresult[0]['RestEndTime'];
     var begintimetype = $("input:radio[name='rblBeginTime']:checked").val();
     var endtimetype = $("input:radio[name='rblEndTime']:checked").val();
     var leavetype = $('#ddlLeaveType select').find('option:selected').text();
@@ -128,6 +137,12 @@ function addD1Row() {
         $("div[id=hidleave_type_code]").eq(length).find('input').val($('#ddlLeaveType select').find('option:selected').val());
         $("div[id=lblbegin_date]").eq(length).find('span').text($('#dtpBeginDate input').val());
         $("div[id=lblend_date]").eq(length).find('span').text($('#dtpEndDate input').val());
+        if (begintimetype === '1' || begintimetype === '2') $("div[id=lblbegin_time]").eq(length).find('span').text(begintime);
+        if (begintimetype === '3') $("div[id=lblbegin_time]").eq(length).find('span').text(restbegintime);
+        if (begintimetype === '4') $("div[id=lblbegin_time]").eq(length).find('span').text($('#ddlBeginH select').val() + ':' + $('#ddlBeginM select').val());
+        if (endtimetype === '1' || endtimetype === '3') $("div[id=lblend_time]").eq(length).find('span').text(endtime);
+        if (endtimetype === '2') $("div[id=lblend_time]").eq(length).find('span').text(restendtime);
+        if (endtimetype === '4') $("div[id=lblend_time]").eq(length).find('span').text($('#ddlEndH select').val() + ':' + $('#ddlEndM select').val());
         $('#ddlLeaveType select').val('');
     }
     else {

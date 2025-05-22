@@ -237,7 +237,7 @@ public class FRM004Service
         var result = hRMWebService.GetEmployee(listInputData, out respContent);
         dynamic data = JsonConvert.DeserializeObject(respContent);
         var obj = data[0].@string[1]["diffgr:diffgram"]["NewDataSet"]["EmployeeData"];
-        emptsclist.Add(new EmpTscList { CnName = obj["CnName"].ToString(), Telephone = obj["Telephone"].ToString() });
+        emptsclist.Add(new EmpTscList { CnName = Convert.ToString(obj["CnName"]), Telephone = Convert.ToString(obj["Telephone"]) });
         return emptsclist;
     }
     /// <summary>
@@ -260,11 +260,11 @@ public class FRM004Service
     /// </summary>
     /// <param name="empno"></param>
     /// <returns></returns> 
-    public string getEmployeeAttendanceRank(string employeeId)
+    public string getEmployeeAttendanceRank(string employeeId,string date)
     {
         var respContent = string.Empty;
         var listInputData = new List<GetEmployeeAttendance>();
-        var getEmployeeAttendanceRank = new GetEmployeeAttendance { pEmployeeId = employeeId, pDate = DateTime.Now.ToString("yyyy/MM/dd") };
+        var getEmployeeAttendanceRank = new GetEmployeeAttendance { pEmployeeId = employeeId, pDate = date };
         listInputData.Add(getEmployeeAttendanceRank);
         var hRMWebService = new HRMWebService();
         var result = hRMWebService.GetEmployeeAttendanceRank(listInputData, out respContent);
@@ -275,11 +275,11 @@ public class FRM004Service
     /// </summary>
     /// <param name="empno"></param>
     /// <returns></returns> 
-    public string getEmployeeAttendanceRankRest(string employeeId)
+    public string getEmployeeAttendanceRankRest(string employeeId,string date)
     {
         var respContent = string.Empty;
         var listInputData = new List<GetEmployeeAttendance>();
-        var getEmployeeAttendanceRankRest = new GetEmployeeAttendance { pEmployeeId = employeeId, pDate = DateTime.Now.ToString("yyyy/MM/dd") };
+        var getEmployeeAttendanceRankRest = new GetEmployeeAttendance { pEmployeeId = employeeId, pDate = date };
         listInputData.Add(getEmployeeAttendanceRankRest);
         var hRMWebService = new HRMWebService();
         var result = hRMWebService.GetEmployeeAttendanceRankRest(listInputData, out respContent);

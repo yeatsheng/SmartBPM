@@ -73,6 +73,22 @@ public class eForm004 : YZServiceHandler
         var result = _frmSrv.getRecentBusinessDay(EmployeeId);
         return result;
     }
+    public object getEmployeeAttendanceRank(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var EmployeeId = yz.GetString("EmployeeId");
+        var Date = yz.GetString("Date");
+        var result = _frmSrv.getEmployeeAttendanceRank(EmployeeId, Date);
+        return result;
+    }
+    public object getEmployeeAttendanceRankRest(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var EmployeeId = yz.GetString("EmployeeId");
+        var Date = yz.GetString("Date");
+        var result = _frmSrv.getEmployeeAttendanceRankRest(EmployeeId,Date);
+        return result;
+    }
     public object getSmemp(HttpContext context)
     {
         var yz = new YZRequest(context);
