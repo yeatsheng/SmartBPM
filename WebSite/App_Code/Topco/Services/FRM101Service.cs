@@ -143,7 +143,7 @@ public class FRM101Service
             dt.Columns.Add("lacklist");
             dt.Columns.Add("report_type");
 
-
+            //將 ResponseData 填入 DataTable
             if (obj != null && obj.ResponseData != null && obj.ResponseData.Length > 0)
             {
                 foreach (var item in obj.ResponseData)
@@ -156,7 +156,11 @@ public class FRM101Service
                     row["deptno"] = item.deptno;
                     row["deptabbv"] = item.deptabbv;
                     row["empno"] = item.empno;
-                    row["empnamec"] = item.empnamec;
+                    //row["empnamec"] = item.empnamec;
+
+                    var empname = GetEmpName(item.empno, item.cocode);
+                    row["empnamec"] = string.IsNullOrEmpty(empname) ? item.empnamec : empname;
+
                     row["less_cnts"] = item.less_cnts;
                     row["lacklist"] = item.lacklist;
                     row["report_type"] = item.report_type;
@@ -219,6 +223,47 @@ public class FRM101Service
         if (string.IsNullOrEmpty(nextUser)) return string.Empty;
         return nextUser;
     }
+    /// <summary>
+    /// 取得員工姓名
+    /// </summary>
+    /// <returns>人員資料</returns>
+    public string GetEmpName(string empno, string cocode)
+    {
+        // 為避免 SQL Injection，要手動處理參數
+        // 特別是 empno 或 cocode 中若包含單引號，要替換成兩個單引號
+        empno = empno.Replace("'", "''");
+        cocode = cocode.Replace("'", "''");
+
+        var sql = string.Format(@"
+        SELECT 
+            CASE 
+                WHEN QUITDATE IS NOT NULL 
+                THEN empnamec || '(' || QUITDATE || ' 離職)' 
+                ELSE empnamec 
+            END AS empnamec
+        FROM dcd003$master
+        WHERE cocode = '{0}' AND empno = '{1}'", cocode, empno);
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
+        {
+            try
+            {
+                var result = ee.ExecuteScalar(sql);
+                if (result != null)
+                    return result.ToString();
+                else
+                    return null;
+            }
+            catch (Exception ex)
+            {
+                // 可加 log
+                return null;
+            }
+        }
+    }
+
+
+
 
     /// <summary>
     /// 取得人員資料
