@@ -23,7 +23,7 @@ function applyDoTransaction(data) {
 
 
     //var totalValue = $('#lblTotal').text();
-    //TOPCO.setFormValue('FRM135', 'DestinationUserD', resultData.DestinationUserD);
+    TOPCO.setFormValue('FRM135', 'DestinationUserA', resultData.DestinationUserA);
 
 
     //EX. 日週報缺繳月統計表-202502 崇越科技
