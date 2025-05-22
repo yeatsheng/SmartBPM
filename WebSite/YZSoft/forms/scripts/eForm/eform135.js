@@ -340,7 +340,18 @@ function applyRed() {
     $("div[id^='lblABS'] span.yz-xform-field-label").each(function () {
         var $span = $(this);
         var txt = $span.text().trim();
-        var val = parseFloat(txt) || 0;
+        //var val = parseFloat(txt) || 0;
+        // 嘗試轉為數字
+        var val = parseFloat(txt);
+
+        // 格式化為小數點兩位（只有當是數字時）
+        if (!isNaN(val)) {
+            $span.text(val.toFixed(2));
+        } else {
+            val = 0; // 若不是有效數字則視為 0
+        }
+
+
 
         // 2. 往上找到那個真正有 id 的 div[id^='lblABS']
         var $container = $span.closest("div[id^='lblABS']");    // :contentReference[oaicite:0]{index=0}
