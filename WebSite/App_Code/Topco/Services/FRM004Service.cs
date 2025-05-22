@@ -240,14 +240,49 @@ public class FRM004Service
         emptsclist.Add(new EmpTscList { CnName = obj["CnName"].ToString(), Telephone = obj["Telephone"].ToString() });
         return emptsclist;
     }
+    /// <summary>
+    /// 預設帶請假日期時呼叫
+    /// </summary>
+    /// <param name="empno"></param>
+    /// <returns></returns> 
     public string getRecentBusinessDay(string employeeId)
     {
         var respContent = string.Empty; 
-        var listInputData = new List<GetRecentBusinessDay>();
-        var getRecentBusinessDay = new GetRecentBusinessDay { pEmployeeId = employeeId, pDate = DateTime.Now.ToString("yyyy/MM/dd") };
+        var listInputData = new List<GetEmployeeAttendance>();
+        var getRecentBusinessDay = new GetEmployeeAttendance { pEmployeeId = employeeId, pDate = DateTime.Now.ToString("yyyy/MM/dd") };
         listInputData.Add(getRecentBusinessDay);
         var hRMWebService = new HRMWebService();
         var result = hRMWebService.GetRecentBusinessDay(listInputData, out respContent);
+        return respContent;
+    }
+    /// <summary>
+    /// 取得員工班次資料
+    /// </summary>
+    /// <param name="empno"></param>
+    /// <returns></returns> 
+    public string getEmployeeAttendanceRank(string employeeId)
+    {
+        var respContent = string.Empty;
+        var listInputData = new List<GetEmployeeAttendance>();
+        var getEmployeeAttendanceRank = new GetEmployeeAttendance { pEmployeeId = employeeId, pDate = DateTime.Now.ToString("yyyy/MM/dd") };
+        listInputData.Add(getEmployeeAttendanceRank);
+        var hRMWebService = new HRMWebService();
+        var result = hRMWebService.GetEmployeeAttendanceRank(listInputData, out respContent);
+        return respContent;
+    }
+    /// <summary>
+    /// 取得員工班段資料
+    /// </summary>
+    /// <param name="empno"></param>
+    /// <returns></returns> 
+    public string getEmployeeAttendanceRankRest(string employeeId)
+    {
+        var respContent = string.Empty;
+        var listInputData = new List<GetEmployeeAttendance>();
+        var getEmployeeAttendanceRankRest = new GetEmployeeAttendance { pEmployeeId = employeeId, pDate = DateTime.Now.ToString("yyyy/MM/dd") };
+        listInputData.Add(getEmployeeAttendanceRankRest);
+        var hRMWebService = new HRMWebService();
+        var result = hRMWebService.GetEmployeeAttendanceRankRest(listInputData, out respContent);
         return respContent;
     }
 }

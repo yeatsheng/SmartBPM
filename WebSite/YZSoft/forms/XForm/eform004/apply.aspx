@@ -319,6 +319,9 @@
         });
             validateMsg = {
                 ChooseProj: '<%= PageLangs.Get("eform004_validate_chooseproj","請依需要選擇專案...") %>',
+                LeaveTypeExistsValue: '<%= PageLangs.Get("eform004_validate_existleavetype","此假別已存在！") %>',
+                NoLeaveTypeValue: '<%= PageLangs.Get("eform004_validate_noleavetype","沒選擇假別不能新增！") %>',
+                DateValue: '<%= PageLangs.Get("eform004_validate_date","請假日期的開始日期需小於結束日期！") %>',
             };
         </script>
     </form>

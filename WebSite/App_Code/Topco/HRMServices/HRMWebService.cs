@@ -208,12 +208,12 @@ public class HRMWebService
         return jsonType;
     }
     /// <summary>
-    /// GetLeaveType
+    /// GetRecentBusinessDay
     /// </summary>
     /// <param name="inputData"></param>
     /// <param name="jsonResult"></param>
     /// <returns></returns>
-    public bool GetRecentBusinessDay(List<GetRecentBusinessDay> inputData, out string jsonResult)
+    public bool GetRecentBusinessDay(List<GetEmployeeAttendance> inputData, out string jsonResult)
     {
         jsonResult = string.Empty;
         List<Dictionary<string, object>> input = new List<Dictionary<string, object>>();
@@ -228,6 +228,54 @@ public class HRMWebService
         //呼叫WebService取得資料
         bool jsonType = _commonSrv.CallWebService(Url, "GetRecentBusinessDay", input, SoapVersion.Ver12, out jsonResult);
         if (!jsonType) { _logSrv.Log(LogLevel.Warning, string.Format("{0}：{1}：{2}：", "HRMWebService", "GetRecentBusinessDay", "取得JSON失敗!!")); jsonResult = string.Empty; return false; }
+
+        return jsonType;
+    }
+    /// <summary>
+    /// GetEmployeeAttendanceRank
+    /// </summary>
+    /// <param name="inputData"></param>
+    /// <param name="jsonResult"></param>
+    /// <returns></returns>
+    public bool GetEmployeeAttendanceRank(List<GetEmployeeAttendance> inputData, out string jsonResult)
+    {
+        jsonResult = string.Empty;
+        List<Dictionary<string, object>> input = new List<Dictionary<string, object>>();
+        var Url = string.Format("{0}/{1}", _configSrv.GetSetting("HRWebServiceUrl"), "Efintegration.asmx");
+        input = inputData.Select(x =>
+        new Dictionary<string, object>
+        {
+            { "pEmployeeId",x.pEmployeeId },
+            { "pDate",x.pDate}
+        }).ToList();
+
+        //呼叫WebService取得資料
+        bool jsonType = _commonSrv.CallWebService(Url, "GetEmployeeAttendanceRank", input, SoapVersion.Ver12, out jsonResult);
+        if (!jsonType) { _logSrv.Log(LogLevel.Warning, string.Format("{0}：{1}：{2}：", "HRMWebService", "GetEmployeeAttendanceRank", "取得JSON失敗!!")); jsonResult = string.Empty; return false; }
+
+        return jsonType;
+    }
+    /// <summary>
+    /// GetEmployeeAttendanceRank
+    /// </summary>
+    /// <param name="inputData"></param>
+    /// <param name="jsonResult"></param>
+    /// <returns></returns>
+    public bool GetEmployeeAttendanceRankRest(List<GetEmployeeAttendance> inputData, out string jsonResult)
+    {
+        jsonResult = string.Empty;
+        List<Dictionary<string, object>> input = new List<Dictionary<string, object>>();
+        var Url = string.Format("{0}/{1}", _configSrv.GetSetting("HRWebServiceUrl"), "Efintegration.asmx");
+        input = inputData.Select(x =>
+        new Dictionary<string, object>
+        {
+            { "pEmployeeId",x.pEmployeeId },
+            { "pDate",x.pDate}
+        }).ToList();
+
+        //呼叫WebService取得資料
+        bool jsonType = _commonSrv.CallWebService(Url, "GetEmployeeAttendanceRankRest", input, SoapVersion.Ver12, out jsonResult);
+        if (!jsonType) { _logSrv.Log(LogLevel.Warning, string.Format("{0}：{1}：{2}：", "HRMWebService", "GetEmployeeAttendanceRankRest", "取得JSON失敗!!")); jsonResult = string.Empty; return false; }
 
         return jsonType;
     }

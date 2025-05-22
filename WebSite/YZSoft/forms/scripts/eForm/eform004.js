@@ -77,14 +77,31 @@ function GetRecentBusinessDay(guid) {
     $('#dtpEndDate input').val(result);
 }
 function addD1Row() {
-    var grid = agent.findGridFromTableName('', 'FRM004_D1');
-    var length = grid.getBlockCountDom();//獲取當前明細表總行數
-    grid.appendBlock(0);//增加一行明細  
-    $("div[id=lblleave_type_name]").eq(length).find('span').text($('#ddlLeaveType select').find('option:selected').text());
-    $("div[id=hidleave_type_Id]").eq(length).find('input').val($('#ddlLeaveType select').find('option:selected').attr('atid'));
-    $("div[id=hidleave_type_code]").eq(length).find('input').val($('#ddlLeaveType select').find('option:selected').val());
-    $("div[id=lblbegin_date]").eq(length).find('span').text($('#dtpBeginDate input').val());
-    $("div[id=lblend_date]").eq(length).find('span').text($('#dtpEndDate input').val());
+    var leavetype = $('#ddlLeaveType select').find('option:selected').text();
+    if (leavetype !== '') {
+        if ($("#tableD1 td:contains('" + leavetype + "')").length > 0) {
+            alert(validateMsg["LeaveTypeExistsValue"]);
+            $('#ddlLeaveType select').val('');
+            return;
+        }
+        if ($('#dtpBeginDate input').val() > $('#dtpEndDate input').val()) {
+            alert(validateMsg["DateValue"]);
+            return;
+        }
+        var grid = agent.findGridFromTableName('', 'FRM004_D1');
+        var length = grid.getBlockCountDom();//獲取當前明細表總行數
+        grid.appendBlock(0);//增加一行明細  
+        $("div[id=lblleave_type_name]").eq(length).find('span').text($('#ddlLeaveType select').find('option:selected').text());
+        $("div[id=hidleave_type_Id]").eq(length).find('input').val($('#ddlLeaveType select').find('option:selected').attr('atid'));
+        $("div[id=hidleave_type_code]").eq(length).find('input').val($('#ddlLeaveType select').find('option:selected').val());
+        $("div[id=lblbegin_date]").eq(length).find('span').text($('#dtpBeginDate input').val());
+        $("div[id=lblend_date]").eq(length).find('span').text($('#dtpEndDate input').val());
+        $('#ddlLeaveType select').val('');
+    }
+    else {
+        alert(validateMsg["NoLeaveTypeValue"]);
+        return;
+    }    
 }
 function delD1Row(obj) {
     var grid = agent.findGridFromTableName('', 'FRM004_D1');
