@@ -10,7 +10,12 @@ using Topco.DAL.Services.DB;
 using Topco.Utility.Service.Authentication;
 using System.Web.Script.Serialization;
 using System.IO;
-
+using System.Xml;
+using System.ServiceModel.Configuration;
+using System.Web.Services;
+using System.Web.Script.Services;
+using Topco.Utility.Extends;
+using System.Text.RegularExpressions;
 
 
 /// <summary>
@@ -81,15 +86,26 @@ public class FRM101Service
         }
     }
 
-    public DataTable GetReportInformation(string ym, string pCocode)
+    public DataTable GetReportInformation(string ym, string pCocode, string pSendEmpCode)
     {
-        string apiUrl = "https://portaldev.topco-global.com/CommonApi/MyReport/SelectMyReportLackList";
+
+        string apiUrl = "https://portaldev.topco-global.com/CommonApi/MyReport/SelectMyReportLackList_1";
+
+        string strWhere = "IsSend='1' and LastWorkDate >= GETDATE()";
+        string urlEncodedWhere = HttpUtility.UrlEncode(strWhere);
+        string Hrwsurl = "http://10.129.1.153/Hrws_test/TSCIntegrationService.asmx/GetEmployee?pEmployeeCode=&pStrWhere=" + urlEncodedWhere;
+
+        var pSendEmpCodeNew = "";
+        pSendEmpCodeNew = GetSendEmployee(Hrwsurl);
+
+        //string apiUrl = "https://portaldev.topco-global.com/CommonApi/Help/Api/POST-MyReport-SelectMyReportLackList_1";
         string currentUrl = HttpContext.Current.Request.Url.ToString().ToLower();
         string userID = "ap_admin";
         string userPWD = "ap_admin";
 
         // 先取得登入 cookies
         var cookieContainer = SetHttpClientLogin(userID, userPWD);
+        //apiRequest.CookieContainer = cookieContainer;
         if (cookieContainer == null)
         {
             throw new Exception("登入失敗，無法取得 Cookie。");
@@ -98,12 +114,18 @@ public class FRM101Service
         if (currentUrl.Contains("portal.topco-global.com/bpm"))
         {
             // 正式區
-            apiUrl = "https://portal.topco-global.com/CommonApi/MyReport/SelectMyReportLackList";
+            apiUrl = "https://portal.topco-global.com/CommonApi/MyReport/SelectMyReportLackList_1";
+            
+            string strWhere1 = "IsSend='1' and LastWorkDate >= GETDATE()";
+            string urlEncodedWhere1 = HttpUtility.UrlEncode(strWhere1);
+            string Hrwsurl1 = "http://10.129.1.153/Hrws/TSCIntegrationService.asmx/GetEmployee?pEmployeeCode=&pStrWhere=" + urlEncodedWhere1;
+            pSendEmpCodeNew = GetSendEmployee(Hrwsurl1);
         }
         else if (currentUrl.Contains("portaluat.topco-global.com/bpm"))
         {
             // 驗證區
-            apiUrl = "https://portaluat.topco-global.com/CommonApi/MyReport/SelectMyReportLackList";
+            apiUrl = "https://portaluat.topco-global.com/CommonApi/MyReport/SelectMyReportLackList_1";
+
         }
 
         // 準備 API 請求
@@ -111,13 +133,15 @@ public class FRM101Service
         apiRequest.Method = "POST";
         apiRequest.ContentType = "application/json";
         apiRequest.CookieContainer = cookieContainer;
-        //呼叫TSCIntegrationService 取得pSendEmpCode
 
+        //呼叫TSCIntegrationService 取得pSendEmpCode
+        //var pSendEmpCodeNew = GetSendEmployee(Hrwsurl);
 
         var payload = new
         {
             pCocode = pCocode,
-            ym = ym
+            pYM = ym,
+            pSendEmpCode = pSendEmpCodeNew,
         };
         string jsonPayload = new JavaScriptSerializer().Serialize(payload);
         byte[] apiBytes = Encoding.UTF8.GetBytes(jsonPayload);
@@ -132,7 +156,14 @@ public class FRM101Service
         {
             string result = reader.ReadToEnd();
 
+            if (!result.TrimStart().StartsWith("{") && !result.TrimStart().StartsWith("["))
+            {
+                throw new Exception("API 回傳非 JSON 格式，實際回傳：" + result);
+            }
             var obj = new JavaScriptSerializer().Deserialize<ReportResponse>(result);
+           
+
+
 
             DataTable dt = new DataTable();
             dt.Columns.Add("cocode");
@@ -156,10 +187,14 @@ public class FRM101Service
                     row["cocode"] = item.cocode;
                     row["ym"] = item.ym;
                     row["deptno"] = item.deptno;
-                    row["deptabbv"] = item.deptabbv;
+                    //row["deptabbv"] = item.deptabbv;
+
+                    var deptName = GetDeptName(item.deptno, item.cocode);
+                    row["deptabbv"] = string.IsNullOrEmpty(deptName) ? item.deptabbv : deptName;
+  
+
                     row["empno"] = item.empno;
                     //row["empnamec"] = item.empnamec;
-
                     var empname = GetEmpName(item.empno, item.cocode);
                     row["empnamec"] = string.IsNullOrEmpty(empname) ? item.empnamec : empname;
 
@@ -199,6 +234,95 @@ public class FRM101Service
         public string report_type { get; set; }
         
         
+    }
+    /// <summary>
+    /// 取得海外人員編號清單（以 ',' 分隔）
+    /// </summary>
+    private string GetSendEmployee(string Hrwsurl)
+    {
+        string result = string.Empty;
+        string resultStatus = "";
+        string errorMessage = "";
+
+        // 假設這是你封裝的呼叫 WebService 並解析成 DataTable 的方法
+        DataTable dt = GetServiceResult(Hrwsurl, out resultStatus, out errorMessage);
+
+        for (int i = 0; i < dt.Rows.Count; i++)
+        {
+            result += dt.Rows[i]["Code"].ToString() + "','";
+        }
+
+        // 移除最後多餘的 "','"
+        if (result.Length > 0)
+            result = result.Substring(0, result.Length - 3);
+
+        return result;
+    }
+    public DataTable GetServiceResult(string url, out string status, out string errorMsg)
+    {
+        status = "OK";
+        errorMsg = "";
+        DataTable dt = new DataTable();
+
+        try
+        {
+            // 呼叫 WebService，回傳 XML 結果
+            HttpWebRequest request = (HttpWebRequest)WebRequest.Create(url);
+            request.Method = "GET";
+
+            using (HttpWebResponse response = (HttpWebResponse)request.GetResponse())
+            using (StreamReader reader = new StreamReader(response.GetResponseStream()))
+            {
+                string resultXml = reader.ReadToEnd();
+
+                // 載入原始結果為 XmlDocument
+                XmlDocument outerXml = new XmlDocument();
+                outerXml.LoadXml(resultXml);
+
+                XmlNodeList stringNodes = outerXml.GetElementsByTagName("string");
+
+                if (stringNodes.Count >= 2 && stringNodes[0].InnerText == "Y")
+                {
+                    string innerXml = stringNodes[1].InnerText;
+
+                    // 處理 innerXml 中多餘的 XML 宣告
+                    if (innerXml.Contains("<?xml"))
+                    {
+                        int index = innerXml.IndexOf("<?xml");
+                        int endIndex = innerXml.IndexOf("?>", index);
+                        if (endIndex != -1)
+                        {
+                            innerXml = innerXml.Substring(endIndex + 2).Trim();
+                        }
+                    }
+
+                    // 將第二段 string 當作 XML 解析成 DataSet
+                    DataSet ds = new DataSet();
+                    using (StringReader sr = new StringReader(innerXml))
+                    {
+                        ds.ReadXml(sr);
+                    }
+
+                    if (ds != null && ds.Tables.Count > 0)
+                        dt = ds.Tables[0];
+                }
+                else
+                {
+                    status = "Error";
+                    errorMsg = "WebService 回傳格式錯誤或狀態為 N。";
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            status = "Error";
+            //errorMsg = $"Exception: {ex.Message}\nURL: {url}";
+            errorMsg = "Exception: " + ex.Message + "\nURL: " + url;
+
+        }
+
+
+        return dt;
     }
 
     /// <summary>
@@ -263,7 +387,38 @@ public class FRM101Service
             }
         }
     }
+    /// <summary>
+    /// 取得部門名稱
+    /// </summary>
+    /// <returns>部門中文</returns>
+    public string GetDeptName(string deptno, string cocode)
+    {
+        // 防止 SQL Injection
+        deptno = deptno.Replace("'", "''");
+        cocode = cocode.Replace("'", "''");
 
+        var sql = string.Format(@"
+        SELECT deptnamec 
+        FROM dcd002 
+        WHERE cocode = '{0}' AND deptno = '{1}'", cocode, deptno);
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
+        {
+            try
+            {
+                var result = ee.ExecuteScalar(sql);
+                if (result != null)
+                    return result.ToString();
+                else
+                    return null;
+            }
+            catch (Exception ex)
+            {
+                // 可以記錄 log
+                return null;
+            }
+        }
+    }
 
 
 

@@ -87,11 +87,12 @@ public class eForm101 : YZServiceHandler
         var ym = yz.GetString("ym", "");
         var pCocode = yz.GetString("pCocode", "");
 
+        var pSendEmpCode = "00568,10737";
         try
         {
             _frmSrv.SetHttpClientLogin("ap_admin", "ap_admin");
-            var dt = _frmSrv.GetReportInformation(ym, pCocode);
-                // 關鍵：把 DataTable 存到 HttpContext 給匯出按鈕使用
+            var dt = _frmSrv.GetReportInformation(ym, pCocode,pSendEmpCode);
+            // 關鍵：把 DataTable 存到 HttpContext 給匯出按鈕使用
             //HttpContext.Current.Items["tableExport"] = dt;
 
 
@@ -103,7 +104,7 @@ public class eForm101 : YZServiceHandler
                 {
                     detailList.Add(new d1MyReportDetail
                     {
-        
+
                         deptabbv = row["deptabbv"].ToString(),
                         deptno = row["deptno"].ToString(),
                         empno = row["empno"].ToString(),
@@ -150,8 +151,8 @@ public class eForm101 : YZServiceHandler
         public string less_cnts { get; set; }
         public string lacklist { get; set; }
         public string report_type { get; set; }
-            public string YearM { get; set; }
-            
+        public string YearM { get; set; }
+
     }
     class d1MyReportDetailResult
     {

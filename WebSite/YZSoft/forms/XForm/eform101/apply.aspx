@@ -162,7 +162,7 @@
                                       <aspxform:XLabel ID="lblDeptno" runat="server"></aspxform:XLabel>
                                   
                                 </td>
-                                <td class="TBborder col-1 align-middle">
+                                <td class="TBborder col-3 align-middle">
                                    
                                        <aspxform:XLabel ID="lblDeptNamec" runat="server"></aspxform:XLabel>
                                    
@@ -180,7 +180,7 @@
                                     
                                           <aspxform:XLabel ID="lblLessCnts" name="ProductPrice" runat="server"></aspxform:XLabel>
                                  </td>
-                                <td class="TBborder col-6 align-middle">
+                                <td class="TBborder col-4 align-middle">
                                     
                                           <aspxform:XLabel ID="lblLackList" name="ProductPrice" runat="server"></aspxform:XLabel>
                                  </td>
@@ -202,7 +202,7 @@
 
                     <div class="mt-4">
                         <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" IsShowUploader="true"></uc3:uceFormFileUpload>
-                        <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
+<%--                        <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>--%>
                         <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
                         <uc3:uceFormApply ID="uceFormApply" runat="server"></uc3:uceFormApply>
                         </div>

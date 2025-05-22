@@ -188,7 +188,7 @@
                         <aspxform:XLabel ID="lblDeptno" runat="server"></aspxform:XLabel>
                                   
                 </td>
-                <td class="TBborder col-1 align-middle">
+                <td class="TBborder col-3 align-middle">
                                    
                         <aspxform:XLabel ID="lblDeptNamec" runat="server"></aspxform:XLabel>
                                    
@@ -206,7 +206,7 @@
                                     
                             <aspxform:XLabel ID="lblLessCnts" name="ProductPrice" runat="server"></aspxform:XLabel>
                     </td>
-                <td class="TBborder col-6 align-middle">
+                <td class="TBborder col-4 align-middle">
                                     
                             <aspxform:XLabel ID="lblLackList" name="ProductPrice" runat="server"></aspxform:XLabel>
                     </td>
