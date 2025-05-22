@@ -57,18 +57,18 @@
             HRDescData.InnerText = PageLangs.Get("eform004_Exp3_1", "3.累計時數請假區為及時紀錄，若您要申請婚假/喪假，請先聯絡 人事: ") + TscData.FirstOrDefault().CnName + PageLangs.Get("eform004_Exp3_2", " ， 分機: ") + TscData.FirstOrDefault().Telephone + PageLangs.Get("eform004_Exp3_3", " 設定。");
         }
 
-        ddlBeginH.Items.Add(new ListItem("",""));
-        ddlBeginM.Items.Add(new ListItem("",""));
-        for(var i=0;i<24;i++)
-            ddlBeginH.Items.Add(new ListItem(i.ToString("00"),i.ToString()));
-        for(var i=0;i<60;i++)
-            ddlBeginM.Items.Add(new ListItem(i.ToString("00"),i.ToString()));
+        ddlBeginH.Items.Add(new ListItem("", ""));
+        ddlBeginM.Items.Add(new ListItem("", ""));
+        for (var i = 0; i < 24; i++)
+            ddlBeginH.Items.Add(new ListItem(i.ToString("00"), i.ToString()));
+        for (var i = 0; i < 60; i++)
+            ddlBeginM.Items.Add(new ListItem(i.ToString("00"), i.ToString()));
         ddlEndH.Items.Add(new ListItem("", ""));
-        ddlEndM.Items.Add(new ListItem("",""));
-        for(var i=0;i<24;i++)
-            ddlEndH.Items.Add(new ListItem(i.ToString("00"),i.ToString()));
-        for(var i=0;i<60;i++)
-            ddlEndM.Items.Add(new ListItem(i.ToString("00"),i.ToString()));
+        ddlEndM.Items.Add(new ListItem("", ""));
+        for (var i = 0; i < 24; i++)
+            ddlEndH.Items.Add(new ListItem(i.ToString("00"), i.ToString()));
+        for (var i = 0; i < 60; i++)
+            ddlEndM.Items.Add(new ListItem(i.ToString("00"), i.ToString()));
 
 
         var CoWorkdata = srv.getCoWorkList(LoginUser.UserID, LoginUser.UserName);
@@ -78,6 +78,8 @@
 
         ddlEmpno.XDataBind = ddlEmpno.GetBPMBindingString(masterTable);
         ddlProject_id.XDataBind = ddlProject_id.GetBPMBindingString(masterTable);
+        rblBeginTime.XDataBind = rblBeginTime.GetBPMBindingString(masterTable);
+        rblEndTime.XDataBind = rblEndTime.GetBPMBindingString(masterTable);
 
         tableD1.SetGridAttr(d1Table);
         lblleave_type_name.XDataBind = lblleave_type_name.GetBPMBindingString(d1Table);
@@ -91,6 +93,10 @@
 
         lblReplaceEmpTitle.HiddenExpress = string.Format("javascript('ReplaceEmpValueChange',{0})", ddlEmpno.XDataBind);
         lblSmempname.HiddenExpress = string.Format("javascript('ProjectValueChange',{0})", ddlProject_id.XDataBind);
+        ddlBeginH.DisableExpress = string.Format("javascript('BeginTimeValueChange',{0})", rblBeginTime.XDataBind);
+        ddlBeginM.DisableExpress = string.Format("javascript('BeginTimeValueChange',{0})", rblBeginTime.XDataBind);
+        ddlEndH.DisableExpress = string.Format("javascript('EndTimeValueChange',{0})", rblEndTime.XDataBind);
+        ddlEndM.DisableExpress = string.Format("javascript('EndTimeValueChange',{0})", rblEndTime.XDataBind);
     }
 
 </script>
@@ -322,6 +328,8 @@
                 LeaveTypeExistsValue: '<%= PageLangs.Get("eform004_validate_existleavetype","此假別已存在！") %>',
                 NoLeaveTypeValue: '<%= PageLangs.Get("eform004_validate_noleavetype","沒選擇假別不能新增！") %>',
                 DateValue: '<%= PageLangs.Get("eform004_validate_date","請假日期的開始日期需小於結束日期！") %>',
+                BeginTimeValue: '<%= PageLangs.Get("eform004_validate_begintime","上班時間不完整，請確認！") %>',
+                EndTimeValue: '<%= PageLangs.Get("eform004_validate_endtime","下班時間不完整，請確認！") %>',
             };
         </script>
     </form>

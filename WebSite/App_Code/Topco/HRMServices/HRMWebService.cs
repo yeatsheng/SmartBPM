@@ -190,7 +190,7 @@ public class HRMWebService
     /// <param name="inputData"></param>
     /// <param name="jsonResult"></param>
     /// <returns></returns>
-    public bool GetLeaveType(List<GetLeaveType> inputData, out string jsonResult)
+    public bool GetLeaveType(List<GetEmployeeData> inputData, out string jsonResult)
     {
         jsonResult = string.Empty;
         List<Dictionary<string, object>> input = new List<Dictionary<string, object>>();

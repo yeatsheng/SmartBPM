@@ -36,6 +36,24 @@ function ReplaceEmpValueChange(val, e, target) {
         return true;
     else return false;
 }
+function BeginTimeValueChange(val, e, target) {
+    if (val === 4)
+        return false;
+    else {
+        $('#ddlBeginH select').val('');
+        $('#ddlBeginM select').val('');
+        return true;
+    }
+}
+function EndTimeValueChange(val, e, target) {
+    if (val === 4)
+        return false;
+    else {
+        $('#ddlEndH select').val('');
+        $('#ddlEndM select').val('');
+        return true;
+    }
+}
 function GetProjects(val) {
     var data = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getProject&EmpNo=' + val);
     $('#ddlProject_id select').empty();
@@ -77,6 +95,8 @@ function GetRecentBusinessDay(guid) {
     $('#dtpEndDate input').val(result);
 }
 function addD1Row() {
+    var begintimetype = $("input:radio[name='rblBeginTime']:checked").val();
+    var endtimetype = $("input:radio[name='rblEndTime']:checked").val();
     var leavetype = $('#ddlLeaveType select').find('option:selected').text();
     if (leavetype !== '') {
         if ($("#tableD1 td:contains('" + leavetype + "')").length > 0) {
@@ -87,6 +107,18 @@ function addD1Row() {
         if ($('#dtpBeginDate input').val() > $('#dtpEndDate input').val()) {
             alert(validateMsg["DateValue"]);
             return;
+        }
+        if (begintimetype === '4') {
+            if (($('#ddlBeginH select').val() === '' && $('#ddlBeginM select').val() === '') || ($('#ddlBeginH select').val() === '' && $('#ddlBeginM select').val() !== '') || ($('#ddlBeginH select').val() !== '' && $('#ddlBeginM select').val() === '')) {
+                alert(validateMsg["BeginTimeValue"]);
+                return;
+            }
+        }
+        if (endtimetype === '4') {
+            if (($('#ddlEndH select').val() === '' && $('#ddlEndM select').val() === '') || ($('#ddlEndH select').val() === '' && $('#ddlEndM select').val() !== '') || ($('#ddlEndH select').val() !== '' && $('#ddlEndM select').val() === '')) {
+                alert(validateMsg["EndTimeValue"]);
+                return;
+            }
         }
         var grid = agent.findGridFromTableName('', 'FRM004_D1');
         var length = grid.getBlockCountDom();//獲取當前明細表總行數

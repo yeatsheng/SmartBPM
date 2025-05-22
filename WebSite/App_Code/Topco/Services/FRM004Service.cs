@@ -202,8 +202,8 @@ public class FRM004Service
     {
         var leavetypelist = new List<LeaveTypeList>();
         var respContent = string.Empty;
-        var listInputData = new List<GetLeaveType>();
-        var getLeaveType = new GetLeaveType { pEmployeeCode = empno };
+        var listInputData = new List<GetEmployeeData>();
+        var getLeaveType = new GetEmployeeData { pEmployeeCode = empno };
         listInputData.Add(getLeaveType);
         var hRMWebService = new HRMWebService();
         var result = hRMWebService.GetLeaveType(listInputData, out respContent);
