@@ -111,6 +111,8 @@ public class FRM101Service
         apiRequest.Method = "POST";
         apiRequest.ContentType = "application/json";
         apiRequest.CookieContainer = cookieContainer;
+        //呼叫TSCIntegrationService 取得pSendEmpCode
+
 
         var payload = new
         {

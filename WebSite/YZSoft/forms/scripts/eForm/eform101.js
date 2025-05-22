@@ -152,7 +152,7 @@ function excludeDeptChangeTEST() {
 
 
 
-
+    //20250522改用SelectMyReportLackList_1 多加一個參數傳遞pSendEmpCode海外人員員工編號
     var resultData = TOPCO.ajax('../../Handlers/eForm101.ashx?method=GetDetailVal&ym=' + ym + '&pCocode=' + LoginUserCocode);
     if (resultData && resultData.success && Array.isArray(resultData.data)) {
         var grid = agent.findGridFromTableName('', 'FRM101_D1'); // 取得 BPM 明細物件
