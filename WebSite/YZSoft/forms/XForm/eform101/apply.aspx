@@ -156,40 +156,29 @@
                                         <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo>
                                     </div>
                                 </td>
-                                <td class="TBborder col-1 align-middle">
-                                   
-                            
-                                      <aspxform:XLabel ID="lblDeptno" runat="server"></aspxform:XLabel>
-                                  
+                                <td class="TBborder align-middle">
+                                    <aspxform:XLabel ID="lblDeptno" runat="server"></aspxform:XLabel>
                                 </td>
-                                <td class="TBborder col-3 align-middle">
-                                   
-                                       <aspxform:XLabel ID="lblDeptNamec" runat="server"></aspxform:XLabel>
-                                   
+                                <td class="TBborder align-middle">
+                                    <aspxform:XLabel ID="lblDeptNamec" runat="server"></aspxform:XLabel>
                                 </td>
-                                <td class="TBborder col-1 align-middle">
-                                   
-                                    <aspxform:XLabel ID="lblEmpno" name="ProductPrice" runat="server"></aspxform:XLabel>
-                                   
+                                <td class="TBborder align-middle">
+                                    <aspxform:XLabel ID="lblEmpno" runat="server"></aspxform:XLabel>
                                 </td>
-                                 <td class="TBborder col-1 align-middle">
-                                    
-                                          <aspxform:XLabel ID="lblEmpNamec" name="ProductPrice" runat="server"></aspxform:XLabel>
-                                 </td>
-                                 <td class="TBborder col-1 align-middle">
-                                    
-                                          <aspxform:XLabel ID="lblLessCnts" name="ProductPrice" runat="server"></aspxform:XLabel>
-                                 </td>
-                                <td class="TBborder col-4 align-middle">
-                                    
-                                          <aspxform:XLabel ID="lblLackList" name="ProductPrice" runat="server"></aspxform:XLabel>
-                                 </td>
-                                <td class="TBborder col-1 align-middle">
-                                    
-                                     <aspxform:XLabel ID="lblReport_Type" name="ProductPrice" runat="server"></aspxform:XLabel>
+                                <td class="TBborder align-middle">
+                                    <aspxform:XLabel ID="lblEmpNamec" runat="server"></aspxform:XLabel>
+                                </td>
+                                <td class="TBborder align-middle">
+                                    <aspxform:XLabel ID="lblLessCnts" runat="server"></aspxform:XLabel>
+                                </td>
+                                <td class="TBborder align-middle">
+                                    <aspxform:XLabel ID="lblLackList" runat="server"></aspxform:XLabel>
+                                </td>
+                                <td class="TBborder align-middle">
+                                    <aspxform:XLabel ID="lblReport_Type" runat="server"></aspxform:XLabel>
                                     <aspxform:XTextBox ID="hidYearM" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                     <aspxform:XTextBox ID="hidCoAbbv" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                 </td>
+                                </td>
                             </tr>
                         </tbody>
                     </table>
