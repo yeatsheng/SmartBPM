@@ -178,9 +178,10 @@ function validation(data) {
         }
     }
 
+    
 
     //4. 「申請補助金額」+「累計補助金額」超過(不含)：提示「您的申請金額加上累計補助金額，已超過當年度可用總金額；若有補助額度上問題請通知人資承辦.」，允許送單
-    if (frm002['ApplySubsidy'] + frm002['AccumulatedSubsidy'] > frm002['YearSubsidy']) {
+    if (parseFloat(frm002['ApplySubsidy']) + parseFloat(frm002['AccumulatedSubsidy']) > parseFloat(frm002['YearSubsidy'])) {
         if (confirm(validateMsg['confirm10'])) {
 
         } else {
@@ -585,8 +586,12 @@ function calculateTotal() {
     // 更新總和欄位的值到 txtClassTime
     //$('#txtClassTime').text(totalAmt);
     //$('#txtClassTime').val(totalAmt);
-    $('#txtClassTime').find('input').val(totalAmt);
+    //$('#txtClassTime').find('input').val(totalAmt);
 
+    // 將 totalAmt 四捨五入並轉成小數點後一位
+    var formattedAmt = totalAmt.toFixed(1);
+    // 更新總和欄位的值到 txtClassTime（含小數一位）
+    $('#txtClassTime').find('input').val(formattedAmt);
 
 }
 
@@ -651,7 +656,12 @@ function ApplyShowUI() {
         }
     }
 
-    
+            //小數點一位
+            const input = $('#txtClassTime input');
+            const val = parseFloat(input.val());
+            if (!isNaN(val)) {
+                input.val(val.toFixed(1));
+            }
 }
 function ApproveShowUI() {
 
