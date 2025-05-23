@@ -98,7 +98,16 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 
     <script src="../../scripts/eForm/eform101.js?20250416001"></script>
-    
+        <style>
+        .dynamic-width {
+  min-width: 100px;      /* 最小寬度 */
+  max-width: 300px;      /* 最大寬度 */
+  white-space: nowrap;   /* 防止換行 */
+  overflow: hidden;      /* 超出隱藏 */
+  text-overflow: ellipsis; /* 超出以 ... 顯示 */
+}
+
+</style>
 </head>
 <body id="table1">
     <form runat="server">
@@ -181,26 +190,26 @@
                 <td class="Tb-middle TBborder" style="display: none">
                     <aspxform:XTextBox ID="lblYearM" runat="server" HiddenInput="true"></aspxform:XTextBox>
                     </td>
-                    <td class="TBborder align-middle">
+                    <td class="TBborder align-middle dynamic-width">
                         <aspxform:XLabel ID="lblDeptno" runat="server"></aspxform:XLabel>
                     </td>
-                    <td class="TBborder align-middle">
+                    <td class="TBborder align-middle dynamic-width">
                         <aspxform:XLabel ID="lblDeptNamec" runat="server"></aspxform:XLabel>
                     </td>
-                    <td class="TBborder align-middle">
+                    <td class="TBborder align-middle dynamic-width">
                         <aspxform:XLabel ID="lblEmpno" runat="server"></aspxform:XLabel>
                     </td>
-                    <td class="TBborder align-middle">
+                    <td class="TBborder align-middle dynamic-width">
                         <aspxform:XLabel ID="lblEmpNamec" runat="server"></aspxform:XLabel>
                     </td>
-                    <td class="TBborder align-middle">
+                    <td class="TBborder align-middle dynamic-width">
                         <aspxform:XLabel ID="lblLessCnts" runat="server"></aspxform:XLabel>
                     </td>
-                    <td class="TBborder align-middle">
+                    <td class="TBborder align-middle dynamic-width">
                         <aspxform:XLabel ID="lblLackList" runat="server"></aspxform:XLabel>
                     </td>
 
-                    <td class="TBborder align-middle">
+                    <td class="TBborder align-middle dynamic-width">
                         <aspxform:XLabel ID="lblReport_Type" name="ProductPrice" runat="server"></aspxform:XLabel>
                     </td>
             </tr>
