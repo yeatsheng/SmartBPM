@@ -318,6 +318,12 @@ function ApproveShowUI() {
             $("#hidClassTypeDesc").removeClass('d-none');
         }
     }
+    //小數點一位
+    const span = $('#lblClassTime .yz-xform-field-label');
+    const num = parseFloat(span.text());
+    if (!isNaN(num)) {
+        span.text(num.toFixed(1));
+    }
     IsShowDeferNote();
 }
 function IsShowDeferNote() {
