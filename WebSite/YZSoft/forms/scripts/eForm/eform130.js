@@ -270,6 +270,13 @@ function ApplyShowUI() {
     if (TOPCO.RecedeStep != '') {//針對退件
         $("a[name='DelD1Link']").removeAttr('onclick');
     }
+
+    //小數點一位
+    const input = $('#txtClassTime input');
+    const val = parseFloat(input.val());
+    if (!isNaN(val)) {
+        input.val(val.toFixed(1));
+    }
 }
 function ApproveShowUI() {
     var bpStation = $("#hidBpStation").val();
