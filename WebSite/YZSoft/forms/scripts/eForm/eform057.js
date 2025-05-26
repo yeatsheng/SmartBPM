@@ -116,12 +116,18 @@ function GetGradeByScore(score) {
     return grade;
 }
 function fixedNumber(value) {
-    if (!/^\d+[.]?[1-9]?$/.test(value)) {
-        value = /\d+[.]?[1-9]?/.exec(value);
+    if (value.trim() === '') {
+        return value;
     }
+
+    if (!/^\d+[.]?[0-9]?$/.test(value)) {
+        value = /\d+[.]?[0-9]?/.exec(value);
+    }
+
     if (value > 100) {
         value = '100';
     }
+
     return value;
 }
 function checkScore(trigger) {
@@ -129,31 +135,38 @@ function checkScore(trigger) {
     trigger.querySelector('input').value = value;
 }
 //檢查評分項分數
-function checkItemScore(trigger) {
-    var score = fixedNumber($('#' + trigger.id).val());
-    $('#' + trigger.id).val(score);
+function checkItemScore() {
+    var inputItems = $('input[title=inputItemScore]')
+    for (var i = 0; i < inputItems.length; i++) {
+        var inputItem = inputItems[i];
+        var score = fixedNumber($('#' + inputItem.id).val());
+        $('#' + inputItem.id).val(score);
+    }
 }
 //評分項分數變更
-function changeItemScore(trigger) {
-    debugger;
-    var thisSignuser = trigger.parentElement.getAttribute('name');
-    var thisItemNo = trigger.parentElement.parentElement.parentElement.getAttribute('name').split('_')[1];
-    var score = numeral($('#' + trigger.id).val())._value;
-    var weight = numeral(trigger.parentElement.parentElement.parentElement.querySelectorAll('div')[2].innerHTML.replace('%', ''))._value;
-    var iScore = numeral(score * (weight / 100)).format('0.0');
-    trigger.parentElement.parentElement.parentElement.querySelector('span[name=itemScoreFinal]').innerHTML = iScore;
-        
-
-    //各項評分寫入FRM057_D2
+function changeItemScore() {
     var gridD2 = agent.findGridFromTableName('', 'FRM057_D2');
     var d2Count = gridD2.getBlockCountDom();
-    for (var i = 0; i < d2Count; i++) {
-        var supervisor = gridD2.Blocks[i].Eles[2].getValue();
-        var item_no = gridD2.Blocks[i].Eles[3].getValue();
-        if (supervisor == thisSignuser && item_no == thisItemNo) {
-            gridD2.Blocks[i].Eles[4].setValue(score);
+
+    var inputItems = $('input[title=inputItemScore]')
+    for (var i = 0; i < inputItems.length; i++) {
+        var inputItem = inputItems[i];
+        var thisSignuser = inputItem.parentElement.getAttribute('name');
+        var thisItemNo = inputItem.parentElement.parentElement.parentElement.getAttribute('name').split('_')[1];
+        var score = numeral($('#' + inputItem.id).val())._value;
+        var weight = numeral(inputItem.parentElement.parentElement.parentElement.querySelectorAll('div')[2].innerHTML.replace('%', ''))._value;
+        var iScore = numeral(score * (weight / 100)).format('0.0');
+        inputItem.parentElement.parentElement.parentElement.querySelector('span[name=itemScoreFinal]').innerHTML = iScore;
+
+        //各項評分寫入FRM057_D2
+        for (var j = 0; j < d2Count; j++) {
+            var supervisor = gridD2.Blocks[j].Eles[2].getValue();
+            var item_no = gridD2.Blocks[j].Eles[3].getValue();
+            if (supervisor == thisSignuser && item_no == thisItemNo) {
+                gridD2.Blocks[j].Eles[4].setValue(score);
+            }
         }
-    }
+    }        
 
     //顯示總分與評等
     var itemScores = $('span[name=itemScoreFinal]');
