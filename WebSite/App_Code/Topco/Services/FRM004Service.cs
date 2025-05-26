@@ -1,4 +1,5 @@
 ﻿using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using Org.BouncyCastle.Ocsp;
 using System;
 using System.Collections.Generic;
@@ -83,6 +84,63 @@ public class FRM004Service
         var nextUsers = "";
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
+    }
+    /// <summary>
+    /// 取得員工年度特休及調休及特殊假及一般假的剩餘時數
+    /// </summary>
+    /// <param name="empguid"></param>
+    /// <returns></returns> 
+    public IEnumerable<EmployeeLeave> getEmployeeLeaveInfo(string empguid)
+    {
+        var empleave = new List<EmployeeLeave>();
+        var respContent = string.Empty;
+        var listInputData = new List<GetEmployeeLeave>();
+        var getEmployeeLeave = new GetEmployeeLeave { pEmployeeId = empguid, pDate = DateTime.Now.ToString("yyyy/MM/dd") };
+        listInputData.Add(getEmployeeLeave);
+        var hRMWebService = new HRMWebService();
+        var result = hRMWebService.GetEmployeeLeaveInfo_forBPM004(listInputData, out respContent);
+        dynamic data = JsonConvert.DeserializeObject(respContent);
+        string issuccess = data[0].@string[0].ToString();
+        if (issuccess.Equals("Y"))
+        {
+            var obj = data[0].@string[1];
+            var list = obj["Result"];
+            foreach (var item in list)
+            {
+                string begindate = item["BeginDate"] == null ? "" : item["BeginDate"].ToString();
+                string enddate = item["EndDate"] == null ? "" : item["EndDate"].ToString();
+                empleave.Add(new EmployeeLeave { LeaveTypeId = item["LeaveTypeId"].ToString(), LeaveTypeName = item["LeaveTypeName"].ToString(), BeginDate = begindate, EndDate = enddate, TotalAmount = item["TotalAmount_"].ToString(), RemainAmount = item["RemainAmount_"].ToString(), ActualAmount = item["ActualAmount_"].ToString() });
+            }
+        }
+        return empleave;
+    }
+    /// <summary>
+    /// 取得員工目前可用調休明細
+    /// </summary>
+    /// <param name="empno"></param>
+    /// <returns></returns> 
+    public IEnumerable<EmpAttendanceOTAdjust> getAttendanceOTAdjust(string empno)
+    {
+        var attotajust = new List<EmpAttendanceOTAdjust>();
+        var respContent = string.Empty;
+        var listInputData = new List<GetHighEducation>();
+        var getattotajust = new GetHighEducation { pEmpCode = empno };
+        listInputData.Add(getattotajust);
+        var hRMWebService = new HRMWebService();
+        var result = hRMWebService.GetAttendanceOTAdjust(listInputData, out respContent);
+        dynamic data = JsonConvert.DeserializeObject(respContent);
+        string issuccess = data[0].@string[0].ToString();
+        if (issuccess.Equals("Y"))
+        {
+            var obj = data[0].@string[1];
+            var list = obj["Result"];
+            JArray array = list is JArray ? (JArray)list : new JArray(list);
+            foreach (var item in array)
+            {
+                attotajust.Add(new EmpAttendanceOTAdjust { AdjustBeginDate = item["AdjustBeginDate"].ToString(), AdjustDate = item["AdjustDate"].ToString(), AdjustHours = item["AdjustHours"].ToString(), Remain = item["Remain"].ToString(), ActualAdjustHours = item["ActualAdjustHours"].ToString() });
+            }
+        }
+        return attotajust;
     }
     /// <summary>
     /// 抓同部門或自己下屬

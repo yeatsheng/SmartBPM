@@ -85,7 +85,63 @@ function EmpData(val) {
     if (data === null || data.length === 0) return;
     var empguid = data[0].empguid;
     $('#hidEmpGUID input').val(empguid);
+    GetEmpLeaveInfo(empguid,val);
     GetRecentBusinessDay(empguid);
+}
+function GetEmpLeaveInfo(guid,empno) {
+    var data = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getEmployeeLeaveInfo&EmployeeId=' + guid);
+    if (data === null || data.length === 0) return;
+
+    $('#empleaveinfo').empty();
+    for (var i = 0; i < data.length; i++) {
+        var detailId = data[i]['LeaveTypeId'];
+        $('#empleaveinfo').append(`
+    <tr class="bg-white text-center" data-bs-toggle="collapse" data-bs-target="#detailRow${detailId}" aria-expanded="false" style="cursor:pointer;">
+      <td class="align-middle TBborder col-2">`+ data[i]['LeaveTypeName'] +`</td>
+      <td class="align-middle TBborder col-2">`+ data[i]['BeginDate'] +`</td>
+      <td class="align-middle TBborder col-2">`+ data[i]['EndDate'] +`</td>
+      <td class="align-middle TBborder col-2">`+ data[i]['TotalAmount'] +`</td>
+      <td class="align-middle TBborder col-2">`+ data[i]['RemainAmount'] +`</td>
+      <td class="align-middle TBborder col-2">`+ data[i]['ActualAmount'] +`</td>
+    </tr>
+  `);
+        if (detailId === '406' && data[i]['TotalAmount'] > 0) {
+            var detaildata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getAttendanceOTAdjust&EmpNo=' + empno);
+            $('#empleaveinfo').append(`
+            <tr id="detailRow${detailId}" class="collapse">
+                <td colspan="6">
+                    <div class="p-3 bg-light rounded">
+                        <table class="table table-bordered">
+                            <thead class="table-secondary">
+                                <tr>
+                                    <th class="TBborder bg-gray align-middle col-2">起始日期</th>
+                                    <th class="TBborder bg-gray align-middle col-2">截止日期</th>
+                                    <th class="TBborder bg-gray align-middle col-2">可休時數</th>
+                                    <th class="TBborder bg-gray align-middle col-2">剩餘時數</th>
+                                    <th class="TBborder bg-gray align-middle col-2">已休時數</th>
+                                </tr>
+                            </thead>
+                            <tbody id='attotajust'>                                    
+                            </tbody>
+                        </table>
+                    </div>
+                </td>
+            </tr>
+            `);
+            $('#attotajust').empty();
+            for (var j = 0; j < detaildata.length; j++) {
+                $('#attotajust').append(`
+                <tr class="bg-white text-center">
+                    <td class="align-middle TBborder col-2">`+ detaildata[j]['AdjustBeginDate'] + `</td>
+                    <td class="align-middle TBborder col-2">`+ detaildata[j]['AdjustDate'] + `</td>
+                    <td class="align-middle TBborder col-2">`+ detaildata[j]['AdjustHours'] + `</td>
+                    <td class="align-middle TBborder col-2">`+ detaildata[j]['Remain'] + `</td>
+                    <td class="align-middle TBborder col-2">`+ detaildata[j]['ActualAdjustHours'] + `</td>
+                </tr>
+                `);
+            }
+        }
+    }      
 }
 function GetRecentBusinessDay(guid) {
     var data = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getRecentBusinessDay&EmployeeId=' + guid);

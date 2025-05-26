@@ -125,6 +125,25 @@
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" DisplayStyle="A"></uc3:uceFormApplyInfoHR>
                     <div class="row TBborder mt-4">
+                        <table class="table table-bordered">
+                            <thead class="table-secondary">
+                                <tr >
+                                    <th colspan="6" class="TBborder bg-gray text-left"><%= PageLangs.Get("EForm004_", "累計請假時數") %></th>
+                                </tr>
+                                <tr>
+                                    <th class="TBborder bg-gray align-middle col-2"><%= PageLangs.Get("EForm004_", "假別") %></th>
+                                    <th class="TBborder bg-gray align-middle col-2"><%= PageLangs.Get("EForm004_", "起始日期") %></th>
+                                    <th class="TBborder bg-gray align-middle col-2"><%= PageLangs.Get("EForm004_", "截止日期") %></th>
+                                    <th class="TBborder bg-gray align-middle col-2"><%= PageLangs.Get("EForm004_", "可休時數") %></th>
+                                    <th class="TBborder bg-gray align-middle col-2"><%= PageLangs.Get("EForm004_", "剩餘時數") %></th>
+                                    <th class="TBborder bg-gray align-middle col-2"><%= PageLangs.Get("EForm004_", "已休時數") %><br /><%= PageLangs.Get("EForm004_", "(含申請中)") %></th>
+                                </tr>
+                            </thead>
+                            <tbody id="empleaveinfo">
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="row TBborder mt-4">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
                             <aspxform:XLabel ID="lblEmpTitle" runat="server"></aspxform:XLabel>
