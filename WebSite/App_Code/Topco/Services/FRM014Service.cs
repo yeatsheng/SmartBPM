@@ -1156,7 +1156,7 @@ order by duty_type,dutyno
         var r6Status = FRM014R6(cocodeVal);
         if (r6Status == null || r6Status.Rows.Count == 0)
         {
-            return null;
+            return "true"; //直接跳出
         }
 
         int empType;
