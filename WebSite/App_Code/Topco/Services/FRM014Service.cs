@@ -1145,6 +1145,7 @@ order by duty_type,dutyno
         //欄位調整中20250212OK
         var val2 = formData.FRM014.JobScript;
         var cocodeVal = formData.APP_EFORM_COMMON.Cocode;
+        var deptno = formData.APP_EFORM_COMMON.ApplyDeptNO;
         var Creator = formData.APP_EFORM_COMMON.ApplyEmpNo;
         var requiredSpecialities = (formData.FRM014.OtherScript ?? "").Replace("\r\n", "")
     .Replace("\n", "")
@@ -1310,16 +1311,54 @@ order by duty_type,dutyno
         System.Net.ServicePointManager.SecurityProtocol = (System.Net.SecurityProtocolType)3072;
 
         string url = "";
+        var cocodeDept = cocodeVal + deptno;
         string currentUrl = HttpContext.Current.Request.Url.ToString().ToLower();
         if (currentUrl.Contains("portal.topco-global.com/bpm"))
         {
+            //var url = "";
             // 正式區網址
-            url = "https://app.talentonline.io/tsc/talent-server/extension/requisitions";
+            //url = "https://app.talentonline.io/tsc/talent-server/extension/requisitions";
+            
+            if (cocodeVal == "J18" || cocodeVal == "A01" || cocodeVal == "J18" || cocodeDept == "AXX00G50")
+            {
+                url = "https://app.talentonline.io/xports/talent-server/extension/requisitions";
+            }
+            else if (cocodeVal == "J10" || cocodeVal == "J17" || cocodeVal == "J07")
+            {
+                url = "https://app.talentonline.io/anyo/talent-server/extension/requisitions";
+            }
+            else if (cocodeVal == "H" || cocodeVal == "HXX" || cocodeVal == "P" || cocodeVal == "PXX" || cocodeVal == "J23" || cocodeVal == "J24" || cocodeVal == "J27")
+            {
+                url = "https://app.talentonline.io/eco/talent-server/extension/requisitions";
+            }
+            else {
+                url = "https://app.talentonline.io/tsc/talent-server/extension/requisitions";
+            }
+
         }
         else
         {
             // 測試區網址
             url = "https://uatapp.talentonline.io/tsc/talent-server/extension/requisitions";
+
+            ////測試
+            //if (cocodeVal == "J18" || cocodeVal == "A01" || cocodeVal == "J18" || cocodeDept == "AXX00G50")
+            //{
+            //    url = "https://uatapp.talentonline.io/tsc/talent-server/extension/requisitions";
+            //}
+            //else if (cocodeVal == "J10" || cocodeVal == "J17" || cocodeVal == "J07")
+            //{
+            //    url = "https://uatapp.talentonline.io/tsc/talent-server/extension/requisitions";
+            //}
+            //else if (cocodeVal == "H" || cocodeVal == "HXX" || cocodeVal == "P" || cocodeVal == "PXX" || cocodeVal == "J23" || cocodeVal == "J24" || cocodeVal == "J27")
+            //{
+            //    url = "https://uatapp.talentonline.io/tsc/talent-server/extension/requisitions";
+            //}
+            //else
+            //{
+            //    url = "https://uatapp.talentonline.io/tsc/talent-server/extension/requisitions";
+            //}
+
         }
 
 
