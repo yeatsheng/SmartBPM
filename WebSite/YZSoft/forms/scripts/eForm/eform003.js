@@ -430,7 +430,16 @@ function atcAttachListOnChange(e, row, text) {
 
     $('#txtClassName input').val(ClassName);
 
-    $('#txtClassTime input').val(ClassTime);
+    
+    //$('#txtClassTime input').val(ClassTime);
+    //只顯示小數點後一位
+    if (!isNaN(ClassTime)) {
+        $('#txtClassTime input').val(parseFloat(ClassTime).toFixed(1));
+    } else {
+        $('#txtClassTime input').val('');
+    }
+
+
     //$('#txtClassTypeDesc input').val(ClassType);
 
     $('#txtClassTypeDesc input').val(ClassTypeDesc);
