@@ -430,7 +430,7 @@
 		TOPCO.FnsReady.push(function () {
 			//表單載入後事件
             ApplyShowUI();
-            //TOPCO.lockRejectForm();
+            TOPCO.lockRejectForm();
         });
             validateMsg = {
                NumberOfPeopleValue: "<%= PageLangs.Get("eform130_NumberOfPeople","人") %>",
