@@ -66,6 +66,11 @@
         tableD1.SetGridAttr(d1Table);
         lblSubClassName.XDataBind = lblSubClassName.GetBPMBindingString(d1Table);
         lblSubClassTime.XDataBind = lblSubClassTime.GetBPMBindingString(d1Table);
+     
+        
+  
+
+
         #endregion
 
         hidEClassDate.HiddenExpress = string.Format("javascript('genBuisnessTripDate',{0})", hidEClassDate.XDataBind);
@@ -533,7 +538,19 @@
 
                 formatToTwoDecimal("#txtClassTime");
                 formatToTwoDecimal("#txtTotalScore");
+
             });
+
+            // 找出所有 ID 為 lblSubClassTime 的 div，處理其內部的值
+            $('div[id="lblSubClassTime"]').each(function () {
+                const $label = $(this).find('.yz-xform-field-label');
+                const val = parseFloat($label.text().trim());
+
+                if (!isNaN(val)) {
+                    $label.text(val.toFixed(1)); // 保留一位小數
+                }
+            });
+
 
         });
 
@@ -584,8 +601,7 @@
                 alerttODAYValue: '<%= PageLangs.Get("EForm002_alerttODAYValue","所選日期必須在今天之後！") %>',
 
         };
-
-
+        
 
     </script>
 </body>
