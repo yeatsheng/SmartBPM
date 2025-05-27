@@ -92,7 +92,9 @@
         hidFormName.Express = string.Format("javascript('FormNameValueChange',{0})", ddlForm.XDataBind);
         hidFormUrl.Express = string.Format("javascript('FormUrlValueChange',{0})", ddlForm.XDataBind);
         hidCalClassAmt.Express = string.Format("javascript('ClassAmtChange',{0})", txtClassAmt.XDataBind);
-        hidTempClassTime.Express = string.Format("javascript('ClassTimeChange',{0})", txtClassTime.XDataBind);
+        //hidTempClassTime.Express = string.Format("javascript('ClassTimeChange',{0})", txtClassTime.XDataBind);
+        hidTempClassTime.Express = string.Format("javascript('ClassTimeChange','{0}')", txtClassTime.XDataBind);
+
         FormBind(srv);
         UserBind(srv);
     }
@@ -146,7 +148,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform131.min.js?20150305"></script>
+    <script src="../../scripts/eForm/eform131.min.js?20250527001"></script>
 
 </head>
 <body>
@@ -518,6 +520,7 @@
                 NoClassTimeNumberValue: "<%= PageLangs.Get("eform131_NoClassTimeNumber","實際訓練時數為必填！") %>",
                 NoQuitScriptValue: "<%= PageLangs.Get("eform131_NoQuitScript","離職扣款說明為必填！") %>", 
             };
+
         </script>
     </form>
 </body>
