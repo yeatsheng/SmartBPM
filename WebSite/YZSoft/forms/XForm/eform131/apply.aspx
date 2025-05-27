@@ -520,7 +520,15 @@
                 NoClassTimeNumberValue: "<%= PageLangs.Get("eform131_NoClassTimeNumber","實際訓練時數為必填！") %>",
                 NoQuitScriptValue: "<%= PageLangs.Get("eform131_NoQuitScript","離職扣款說明為必填！") %>", 
             };
-
+            $(document).ready(function () {
+                // 綁定 change 和 blur 事件
+                $('#txtClassTime input').on('change blur', function () {
+                    let val = parseFloat($(this).val());
+                    if (!isNaN(val)) {
+                        $(this).val(val.toFixed(1));
+                    }
+                });
+            });
         </script>
     </form>
 </body>
