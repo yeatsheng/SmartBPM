@@ -525,9 +525,9 @@
                     var $input = $(selector + " input");
                     var value = parseFloat($input.val());
                     if (!isNaN(value)) {
-                        $input.val(value.toFixed(2));
+                        $input.val(value.toFixed(1));
                     } else {
-                        $input.val("0.00");
+                        $input.val("0.0");
                     }
                 }
 
