@@ -54,6 +54,15 @@ function EndTimeValueChange(val, e, target) {
         return true;
     }
 }
+function SetagentValueChange(val, e, target) {
+    if (val === 'Y')
+        return false;
+    else {
+        $('#chkSetagent_0').prop('checked', false);
+        $('#chkSetagent_1').prop('checked', false);
+        return true;
+    }     
+}
 function GetProjects(val) {
     var data = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getProject&EmpNo=' + val);
     $('#ddlProject_id select').empty();
@@ -149,9 +158,18 @@ function GetEmpLeaveInfo(guid, empno) {
 function GetRecentBusinessDay(guid) {
     var data = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getRecentBusinessDay&EmployeeId=' + guid);
     if (data === null || data.length === 0) return;
-    var result = data[0]['string'][1]
-    $('#dtpBeginDate input').val(result);
-    $('#dtpEndDate input').val(result);
+    var issuccess = data[0]['string'][0];
+    var result = data[0]['string'][1];
+    if (issuccess === 'Y') {
+        $('#dtpBeginDate input').val(result);
+        $('#dtpEndDate input').val(result);
+    }
+    else {
+        var now = new Date(); //當前日期
+        var today = formatInputDate(now);
+        $('#dtpBeginDate input').val(today);
+        $('#dtpEndDate input').val(today);
+    }
 }
 function addD1Row() {
     var attrankdata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getEmployeeAttendanceRank&EmployeeId=' + $('#hidEmpGUID input').val() + '&Date=' + $('#dtpBeginDate input').val());
@@ -215,4 +233,11 @@ function delD1Row(obj) {
     if (isNaN(index)) return;
     grid.deleteBlocks(index - 1, 1);
 }
+//格式化日期字串為yyyy/MM/dd
+function formatInputDate(date) {
+    var year = date.getFullYear();
+    var mon = date.getMonth() + 1;
+    var day = date.getDate();
 
+    return year + "/" + (mon < 10 ? ('0' + mon) : mon) + "/" + (day < 10 ? ('0' + day) : day);
+}

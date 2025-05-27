@@ -22,6 +22,7 @@
         uceFormHeader.FormName = PageLangs.Get("eform004_FormName", "請假單");
         lblEmpTitle.Text = PageLangs.Get("eform004_Emp", "員工");
         lblReplaceEmpTitle.Text = PageLangs.Get("eform004_ReplaceEmp", "【代填】");
+        ucSelectCoSign.TitleName= PageLangs.Get("eform004_Notificaobj", "通知對象");
 
         if (LoginUser.CoCode.StartsWith("T") || LoginUser.CoCode.StartsWith("Z"))
         {
@@ -80,6 +81,7 @@
         ddlProject_id.XDataBind = ddlProject_id.GetBPMBindingString(masterTable);
         rblBeginTime.XDataBind = rblBeginTime.GetBPMBindingString(masterTable);
         rblEndTime.XDataBind = rblEndTime.GetBPMBindingString(masterTable);
+        rblSetagent.XDataBind = rblSetagent.GetBPMBindingString(masterTable);
 
         tableD1.SetGridAttr(d1Table);
         lblleave_type_name.XDataBind = lblleave_type_name.GetBPMBindingString(d1Table);
@@ -97,6 +99,7 @@
         ddlBeginM.DisableExpress = string.Format("javascript('BeginTimeValueChange',{0})", rblBeginTime.XDataBind);
         ddlEndH.DisableExpress = string.Format("javascript('EndTimeValueChange',{0})", rblEndTime.XDataBind);
         ddlEndM.DisableExpress = string.Format("javascript('EndTimeValueChange',{0})", rblEndTime.XDataBind);
+        chkSetagent.DisableExpress = string.Format("javascript('SetagentValueChange',{0})", rblSetagent.XDataBind);
     }
 
 </script>
@@ -306,6 +309,51 @@
                             </tr>
                         </tbody>
                     </table>
+                    <div class="row TBborder mt-4">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm004_Remarks", "事由")%>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XTextBox ID="txtRemarks" runat="server" Rows="3" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm004_Agent", "職務代理人")%>
+                        </div>
+                        <div class="col-10 ContentB">
+                            
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm004_efAgent", "電子代理流程")%>
+                        </div>
+                        <div class="col-10">
+                            <div class="row">
+                                <div class="col-2">
+                                    <aspxform:XRadioButtonList ID="rblSetagent" runat="server" RepeatDirection="Horizontal">
+                                        <asp:ListItem Value="N" Text="不需要"></asp:ListItem>
+                                        <asp:ListItem Value="Y" Text="需要"></asp:ListItem>
+                                    </aspxform:XRadioButtonList>
+                                </div>
+                                <div class="col-2">
+                                    <aspxform:XCheckBoxList ID="chkSetagent" runat="server" RepeatDirection="Horizontal">
+                                        <asp:ListItem Value="1" Text="電子表單"></asp:ListItem>
+                                        <asp:ListItem Value="2" Text="WebERP"></asp:ListItem>
+                                    </aspxform:XCheckBoxList>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-12 text-start ml-2">
+                                    <span class="text-primary"><%=PageLangs.Get("EForm004_SetagentText", "(若需要電子代理時,請選擇代理項目)")%></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server"/>
+                    </div>
                     <div class="mt-4">
                         <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>
                         <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
