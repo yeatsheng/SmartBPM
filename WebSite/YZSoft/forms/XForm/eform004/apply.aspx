@@ -114,6 +114,26 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
     <script src="../../scripts/eForm/eform004.js?20250519001"></script>
+
+    <style>
+        /* 預設顯示右箭頭 ⯈ */
+        [data-bs-target="#detailRow406"][aria-expanded="false"] .icon-expand {
+            display: inline;
+        }
+
+        [data-bs-target="#detailRow406"][aria-expanded="false"] .icon-collapse {
+            display: none;
+        }
+
+        /* 展開時顯示下箭頭 ⯆ */
+        [data-bs-target="#detailRow406"][aria-expanded="true"] .icon-expand {
+            display: none;
+        }
+
+        [data-bs-target="#detailRow406"][aria-expanded="true"] .icon-collapse {
+            display: inline;
+        }
+    </style>
 </head>
 <body>
     <form runat="server">
@@ -139,7 +159,7 @@
                                     <th class="TBborder bg-gray align-middle col-2"><%= PageLangs.Get("EForm004_", "已休時數") %><br /><%= PageLangs.Get("EForm004_", "(含申請中)") %></th>
                                 </tr>
                             </thead>
-                            <tbody id="empleaveinfo">
+                            <tbody id="empleaveinfo" style="border-top: none;">
                             </tbody>
                         </table>
                     </div>

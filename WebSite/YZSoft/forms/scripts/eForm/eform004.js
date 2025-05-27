@@ -88,16 +88,18 @@ function EmpData(val) {
     GetEmpLeaveInfo(empguid,val);
     GetRecentBusinessDay(empguid);
 }
-function GetEmpLeaveInfo(guid,empno) {
+function GetEmpLeaveInfo(guid, empno) {
+    TOPCO.showLoading();
     var data = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getEmployeeLeaveInfo&EmployeeId=' + guid);
     if (data === null || data.length === 0) return;
 
     $('#empleaveinfo').empty();
     for (var i = 0; i < data.length; i++) {
         var detailId = data[i]['LeaveTypeId'];
+        var leavetypename = (detailId === '406' && data[i]['TotalAmount'] > 0) ? data[i]['LeaveTypeName'] + `<span class="icon-expand">⯈</span><span class="icon-collapse" >⯆</span>` : data[i]['LeaveTypeName'];
         $('#empleaveinfo').append(`
     <tr class="bg-white text-center" data-bs-toggle="collapse" data-bs-target="#detailRow${detailId}" aria-expanded="false" style="cursor:pointer;">
-      <td class="align-middle TBborder col-2">`+ data[i]['LeaveTypeName'] +`</td>
+      <td class="align-middle TBborder col-2">`+ leavetypename +`</td>
       <td class="align-middle TBborder col-2">`+ data[i]['BeginDate'] +`</td>
       <td class="align-middle TBborder col-2">`+ data[i]['EndDate'] +`</td>
       <td class="align-middle TBborder col-2">`+ data[i]['TotalAmount'] +`</td>
@@ -121,7 +123,7 @@ function GetEmpLeaveInfo(guid,empno) {
                                     <th class="TBborder bg-gray align-middle col-2">已休時數</th>
                                 </tr>
                             </thead>
-                            <tbody id='attotajust'>                                    
+                            <tbody id='attotajust' style="border-top: none;">                                    
                             </tbody>
                         </table>
                     </div>
@@ -141,7 +143,8 @@ function GetEmpLeaveInfo(guid,empno) {
                 `);
             }
         }
-    }      
+    }
+    TOPCO.showLoading(false);
 }
 function GetRecentBusinessDay(guid) {
     var data = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getRecentBusinessDay&EmployeeId=' + guid);
