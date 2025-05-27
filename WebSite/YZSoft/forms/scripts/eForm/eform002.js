@@ -568,8 +568,22 @@ function delD1Row(obj) {
 
 // 綁定在父層，支援動態新增行
 $(document).on('input', 'div[id="txtSubClassTime"] .yz-xform-field-ele-input', function () {
-    calculateTotal(); // 立即重新計算總和
+    let val = $(this).val();
+
+    // 只保留數字與一個小數點
+    val = val.replace(/[^0-9.]/g, ''); // 移除非數字與小數點
+    val = val.replace(/(\..*)\./g, '$1'); // 僅允許一個小數點
+
+    // 若有小數點，限制小數點後最多一位
+    if (val.indexOf('.') >= 0) {
+        val = val.substring(0, val.indexOf('.') + 2); // 小數點 + 1位
+    }
+
+    $(this).val(val); // 更新輸入值
+    calculateTotal(); // 重新計算總和
 });
+
+
 
 // 計算總時數的函數
 function calculateTotal() {
