@@ -117,7 +117,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform130.min.js?20250520001"></script>
+    <script src="../../scripts/eForm/eform130.min.js?20250523001"></script>
     <style>
     .w-10 {
             width: 11.6% !important;
@@ -430,7 +430,7 @@
 		TOPCO.FnsReady.push(function () {
 			//表單載入後事件
             ApplyShowUI();
-            //TOPCO.lockRejectForm();
+            TOPCO.lockRejectForm();
         });
             validateMsg = {
                NumberOfPeopleValue: "<%= PageLangs.Get("eform130_NumberOfPeople","人") %>",
@@ -450,7 +450,17 @@
                 NoTeacherValue: "<%= PageLangs.Get("eform130_NoTeacher","講師姓名為必填！") %>",
                 NoTotalEmpnoValue: "<%= PageLangs.Get("eform130_NoTotalEmpno","請選擇受訓學員名單！") %>",
                 NoClassAmtValue: "<%= PageLangs.Get("eform130_NoClassAmt","預計訓練總費用為必填！") %>",
-           };
+            };
+            $(document).ready(function () {
+                // 綁定 change 和 blur 事件
+                $('#txtClassTime input').on('change blur', function () {
+                    let val = parseFloat($(this).val());
+                    if (!isNaN(val)) {
+                        $(this).val(val.toFixed(1));
+                    }
+                });
+            });
+
         </script>
     </form>
 </body>
