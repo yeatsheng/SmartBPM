@@ -114,6 +114,14 @@ function applyDoTransaction(data) {
     titleFolioAll = titleFolio + SClassDate + '-' + EClassDate;
     TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', titleFolioAll);
 
+    if (frm003['ClassCategory'] != 'M') {
+        var frm003D1List = data['FormData']['FRM003_D1'];
+        var cleanedD1List = [];
+
+        // 將過濾後的資料回存回原本結構中
+        data['FormData']['FRM003_D1'] = cleanedD1List;
+    }
+
     if (!validation(data)) return false;
 
     return true;
