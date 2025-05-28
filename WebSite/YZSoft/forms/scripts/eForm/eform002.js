@@ -74,6 +74,30 @@ function applyDoTransaction(data) {
     titleFolioAll = titleFolio + SClassDate + '-' + EClassDate;
     TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', titleFolioAll);
 
+    if (frm002['ClassCategory'] != 'M') {
+        var frm002D1List = data['FormData']['FRM002_D1'];
+        var cleanedD1List = [];
+
+        for (var i = 0; i < frm002D1List.length; i++) {
+            var row = frm002D1List[i];
+
+            if (row != undefined) {
+                var subClassName = (row['SubClassName'] || '').trim();
+                var subClassTime = (row['SubClassTime'] || '').trim();
+
+                // ✅ 如果任一欄位有值，才保留這筆資料
+                if (subClassName !== '' || subClassTime !== '') {
+                    cleanedD1List.push(row);
+                }
+            }
+        }
+        //無效
+        //agent.findGridFromTableName('', 'FRM002_D1').clearBlocks();
+
+        // 將過濾後的資料回存回原本結構中
+        data['FormData']['FRM002_D1'] = cleanedD1List;
+    }
+
 
 
 
