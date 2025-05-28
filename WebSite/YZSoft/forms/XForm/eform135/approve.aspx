@@ -683,6 +683,17 @@
         <script>
             document.getElementById('btnExport').addEventListener('click', async function () {
                 debugger;
+                // 如果 ExcelJS 尚未載入，先載入必要 script
+                if (typeof ExcelJS === 'undefined') {
+                    await loadScript('https://unpkg.com/exceljs/dist/exceljs.min.js');
+                }
+
+                if (typeof saveAs === 'undefined') {
+                    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js');
+                }
+
+
+
                 const tbl = document.getElementById('tableD1');
 
                 //var coName = document.getElementById('hidCoCodeName').value;
