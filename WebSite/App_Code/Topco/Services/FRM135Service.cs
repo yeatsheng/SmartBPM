@@ -756,7 +756,7 @@ ORDER BY SORTNO
             string currentUrl = HttpContext.Current.Request.Url.ToString().ToLower();
             if (currentUrl.Contains("portal.topco-global.com/bpm"))
             {
-                url = string.Format("http://10.129.7.61/erpws/efIntegration_ERP.asmx");
+                url = string.Format("http://10.129.7.67/erpws/efIntegration_ERP.asmx");
             }
             else
             {

@@ -123,20 +123,20 @@ function validation(data) {
         msg += (validateMsg['attachmentCountValue'] + '\n');
         result = false;
     }
-    //附加表單
-    var attachFormInput = document.getElementById("ucUsereFormHistory_atcAttachForm_txt_Text");
-    var attachFormValue = attachFormInput?.value?.trim();  // 用 null-safe 寫法避免錯誤
-    if (!attachFormValue) {
-        msg += (validateMsg['attachFormValueValue'] + '\n');
-        result = false;
-    }
-    //會簽人員
-    var coSignTextarea = document.getElementById("ucSelectCoSign_macCoSign");
-    var coSignValue = coSignTextarea?.value?.trim();
-    if (!coSignValue) {
-        msg += (validateMsg['coSignTextareaValue'] + '\n');
-        result = false;
-    }
+    ////附加表單
+    //var attachFormInput = document.getElementById("ucUsereFormHistory_atcAttachForm_txt_Text");
+    //var attachFormValue = attachFormInput?.value?.trim();  // 用 null-safe 寫法避免錯誤
+    //if (!attachFormValue) {
+    //    msg += (validateMsg['attachFormValueValue'] + '\n');
+    //    result = false;
+    //}
+    ////會簽人員
+    //var coSignTextarea = document.getElementById("ucSelectCoSign_macCoSign");
+    //var coSignValue = coSignTextarea?.value?.trim();
+    //if (!coSignValue) {
+    //    msg += (validateMsg['coSignTextareaValue'] + '\n');
+    //    result = false;
+    //}
 
 
     //for (var i = 0; i < frm135d1row; i++) {

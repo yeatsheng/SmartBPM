@@ -150,7 +150,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624002"></script>
-    <script src="../../scripts/eForm/eform135.js?20250416072"></script>
+    <script src="../../scripts/eForm/eform135.js?202505280001"></script>
 
 
 
@@ -492,7 +492,7 @@
                     <div class="mt-4">
                         <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" HasOption="true"></uc3:ucSelectCoSign>
                         <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" IsShowUploader="true"></uc3:uceFormFileUpload>
-                        <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
+                        <%--<uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>--%>
                         <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
                         <uc3:uceFormApply ID="uceFormApply" runat="server"></uc3:uceFormApply>
                         </div>
@@ -558,9 +558,9 @@
                 txtYMERROR: '<%= PageLangs.Get("eform135_txtYMERROR","請輸入有效的YYYYMM格式") %>',
 
                 txtSDATEValue: '<%= PageLangs.Get("eform135_txtSDATEValue","考勤區間必填") %>',
-                attachmentCountValue: '<%= PageLangs.Get("eform135_attachmentCountValue","請附加檔案") %>',
-                attachFormValueValue: '<%= PageLangs.Get("eform135_attachFormValueValue","請附加表單") %>',
-                coSignTextareaValue: '<%= PageLangs.Get("eform135_coSignTextareaValue","請選擇會簽人員") %>',
+                //attachmentCountValue: '<%= PageLangs.Get("eform135_attachmentCountValue","請附加檔案") %>',
+                //attachFormValueValue: '<%= PageLangs.Get("eform135_attachFormValueValue","請附加表單") %>',
+                //coSignTextareaValue: '<%= PageLangs.Get("eform135_coSignTextareaValue","請選擇會簽人員") %>',
             };
 
             var today = new Date();
