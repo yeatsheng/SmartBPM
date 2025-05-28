@@ -222,7 +222,7 @@ function CalSelf_Score() {
 
     let score = $("div[name=score] input");
     let sWeights = $("div[name=weight] span");
-    let memo = $("div[name=memo] input");
+    let memo = $("div[name=memo] textarea");
 
     var rows = score.length;
     var Total = numeral(0);
@@ -262,7 +262,7 @@ function CalManager_Score() {
     let score = $("div[name=score] input");
    
     let sWeights = $("div[name=weight] span");
-    let memo = $("div[name=memo] input");
+    let memo = $("div[name=memo] textarea");
     var rows = score.length;
     var Total = numeral(0);
     if (Station.value() > 1) {      

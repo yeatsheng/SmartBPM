@@ -151,8 +151,8 @@
 
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
-    <script src="../../scripts/eForm/Base.min.js?20250117001"></script>
-    <script src="../../scripts/eForm/eform048.js?20250117001"></script>
+    <script src="../../scripts/eForm/Base.min.js"></script>
+    <script src="../../scripts/eForm/eform048.js?20250528002"></script>
      <script src="../../scripts/numeral.min.js"></script>
 
     <style type="text/css">
@@ -290,7 +290,7 @@
                                                                  <td class="tg-0pky bg-yellow Tb-middle" style="width:15%;"><%=PageLangs.Get("eform048_Self_assessment_instructions", "自評說明")%>
                                                                     </td>
                                                                  <td class="tg-0pky TableText" colspan="3">
-                                                                         <aspxform:XTextBox ID="txtDescName" Name="memo" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Text='<%#Eval("self_memo") %>' onchange="CalSelf_Score()" MaxLength="400"></aspxform:XTextBox>
+                                                                         <aspxform:XTextBox ID="txtDescName" Name="memo" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Text='<%#Eval("self_memo") %>' onchange="CalSelf_Score()" MaxLength="400" TextMode="MultiLine"></aspxform:XTextBox>
                                                                  </td>
                                                              </tr>
                                                              <tr>
@@ -395,7 +395,7 @@
                                                                     <%=PageLangs.Get("eform048_Self_assessment_instructions", "自評說明")%>
                                                                 </td>
                                                                 <td class="tg-0pky TableText" colspan="3">
-                                                                     <aspxform:XTextBox ID="txtDescName" Name="memo" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Text='<%#Eval("self_memo") %>' onchange="CalSelf_Score()" MaxLength="400"></aspxform:XTextBox>
+                                                                     <aspxform:XTextBox ID="txtDescName" Name="memo" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Text='<%#Eval("self_memo") %>' onchange="CalSelf_Score()" MaxLength="400" TextMode="MultiLine"></aspxform:XTextBox>
                                                                 </td>
                                                             </tr>
                                                             <tr>

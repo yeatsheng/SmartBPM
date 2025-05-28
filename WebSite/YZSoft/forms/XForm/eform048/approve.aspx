@@ -165,8 +165,8 @@
 
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
-    <script src="../../scripts/eForm/Base.min.js?20250117001"></script>
-    <script src="../../scripts/eForm/eform048.js?20250117001"></script>
+    <script src="../../scripts/eForm/Base.min.js"></script>
+    <script src="../../scripts/eForm/eform048.js?20250528002"></script>
     <script src="../../scripts/numeral.min.js"></script>
     <style type="text/css">
         .b-btn1 {
@@ -315,7 +315,7 @@
                                                                     </td>
                                                                     <td class="tg-0pky TableText" colspan="3">
                                                                         <label name="lblmemo" runat="server" style="word-break: break-all; word-wrap: break-word"><%#Eval("manager_memo") %></label>
-                                                                        <aspxform:XTextBox ID="txtDescName" Name="memo" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Text='<%#Eval("manager_memo") %>' onchange="CalManager_Score()" MaxLength="400"></aspxform:XTextBox>
+                                                                        <aspxform:XTextBox ID="txtDescName" Name="memo" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Text='<%#Eval("manager_memo") %>' onchange="CalManager_Score()" MaxLength="400" TextMode="MultiLine"></aspxform:XTextBox>
 
                                                                     </td>
                                                                 </tr>
@@ -427,7 +427,7 @@
                                                                     </td>
                                                                     <td class="tg-0pky TableText" colspan="3">
                                                                         <label name="lblmemo" runat="server" style="word-break: break-all; word-wrap: break-word"><%#Eval("manager_memo") %></label>
-                                                                        <aspxform:XTextBox ID="txtDescName" Name="memo" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Text='<%#Eval("manager_memo") %>' onchange="CalManager_Score()" MaxLength="400"></aspxform:XTextBox>
+                                                                        <aspxform:XTextBox ID="txtDescName" Name="memo" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Text='<%#Eval("manager_memo") %>' onchange="CalManager_Score()" MaxLength="400" TextMode="MultiLine"></aspxform:XTextBox>
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
