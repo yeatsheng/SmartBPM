@@ -251,6 +251,7 @@ function CalSelf_Score() {
     }
     var Totalscore = Math.round(Number(Total.value()) * 100) / 100;
     $("div[id=lblObj_score]").eq(0).find('span')[0].innerText = Totalscore;
+    $("div[id=txtObj_score]").eq(0).find('input')[0].value= Totalscore;
     $("div[id=hidObj_score]").eq(0).find('input')[0].value= Totalscore;
 
     $("div[id=lblObj_class]").eq(0).find('span')[0].innerText = CalClass(Totalscore);
@@ -301,6 +302,7 @@ function CalManager_Score() {
         var Totalscore = Math.round(Number(Total.value()) * 100) / 100;
 
         $("div[id=lblObj_score]").eq(Station.value()).find('span')[0].innerText = Totalscore;
+        $("div[id=txtObj_score]").eq(Station.value()).find('input')[0].value = Totalscore;
         $("div[id=hidObj_score]").eq(Station.value()).find('input')[0].value = Totalscore;
 
         $("div[id=lblObj_class]").eq(Station.value()).find('span')[0].innerText = CalClass(Totalscore);
