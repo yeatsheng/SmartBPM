@@ -198,6 +198,7 @@ public class FRM101Service
                     var empname = GetEmpName(item.empno, item.cocode);
                     row["empnamec"] = string.IsNullOrEmpty(empname) ? item.empnamec : empname;
 
+               
                     row["less_cnts"] = item.less_cnts;
                     row["lacklist"] = item.lacklist;
                     row["report_type"] = item.report_type;
@@ -370,7 +371,7 @@ public class FRM101Service
         FROM dcd003$master
         WHERE cocode = '{0}' AND empno = '{1}'", cocode, empno);
 
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
         {
             try
             {
@@ -398,7 +399,7 @@ public class FRM101Service
         cocode = cocode.Replace("'", "''");
 
         var sql = string.Format(@"
-        SELECT deptnamec 
+        SELECT DEPTABBV 
         FROM dcd002 
         WHERE cocode = '{0}' AND deptno = '{1}'", cocode, deptno);
 

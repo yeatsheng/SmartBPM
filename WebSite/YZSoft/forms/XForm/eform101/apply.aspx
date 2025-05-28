@@ -91,12 +91,21 @@
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/eform101.js?20250416001"></script>
     <style>
-        .dynamic-width {
-  min-width: 100px;      /* 最小寬度 */
-  max-width: 300px;      /* 最大寬度 */
-  white-space: nowrap;   /* 防止換行 */
-  overflow: hidden;      /* 超出隱藏 */
-  text-overflow: ellipsis; /* 超出以 ... 顯示 */
+        /*.dynamic-width {
+  min-width: 100px;*/      /* 最小寬度 */
+  /*max-width: 300px;*/      /* 最大寬度 */
+  /*white-space: nowrap;*/   /* 防止換行 */
+  /*overflow: hidden;*/      /* 超出隱藏 */
+  /*text-overflow: ellipsis;*/ /* 超出以 ... 顯示 */
+/*}*/
+
+
+.dynamic-width {
+    min-width: 100px;
+    max-width: none;          /* 不限制最大寬度 */
+    white-space: normal;      /* 允許換行 */
+    overflow: visible;        /* 顯示全部內容 */
+    text-overflow: initial;   /* 取消省略號 */
 }
 
 </style>
