@@ -27,6 +27,15 @@
         lblReplaceEmpTitle.Text = PageLangs.Get("eform004_ReplaceEmp", "【代填】");
         ucSelectCoSign.TitleName= PageLangs.Get("eform004_Notificaobj", "通知對象");
 
+        if (new List<string> { "J07", "J10", "J17" }.Any(x => LoginUser.CoCode == x))
+        {
+            var classAttr = divEmp.Attributes["class"] ?? "";
+            var classes = classAttr.Split(' ');
+            var newClasses = string.Join(" ",
+            classes.Where(c => !string.IsNullOrEmpty(c) && c != "d-none"));
+            divEmp.Attributes["class"] = newClasses;
+        }
+
         if (LoginUser.CoCode.StartsWith("T") || LoginUser.CoCode.StartsWith("Z"))
         {
             T1.Visible = true;
@@ -85,6 +94,7 @@
         rblBeginTime.XDataBind = rblBeginTime.GetBPMBindingString(masterTable);
         rblEndTime.XDataBind = rblEndTime.GetBPMBindingString(masterTable);
         rblSetagent.XDataBind = rblSetagent.GetBPMBindingString(masterTable);
+        hidRemotecreate_Serino.XDataBind = hidRemotecreate_Serino.GetBPMBindingString(masterTable);
 
         tableD1.SetGridAttr(d1Table);
         lblleave_type_name.XDataBind = lblleave_type_name.GetBPMBindingString(d1Table);
@@ -98,6 +108,12 @@
 
         lblReplaceEmpTitle.HiddenExpress = string.Format("javascript('ReplaceEmpValueChange',{0})", ddlEmpno.XDataBind);
         lblSmempname.HiddenExpress = string.Format("javascript('ProjectValueChange',{0})", ddlProject_id.XDataBind);
+
+        ddlProject_id.DisableExpress = string.Format("javascript('IsAutoValueChange',{0})", hidRemotecreate_Serino.XDataBind);
+        txtRemarks.DisableExpress = string.Format("javascript('IsAutoValueChange',{0})", hidRemotecreate_Serino.XDataBind);
+        rblSetagent.DisableExpress = string.Format("javascript('IsAutoValueChange',{0})", hidRemotecreate_Serino.XDataBind);
+        if (!string.IsNullOrEmpty(hidRemotecreate_Serino.Text)) ucSelectCoSign.ReadOnly = true;
+
         ddlBeginH.DisableExpress = string.Format("javascript('BeginTimeValueChange',{0})", rblBeginTime.XDataBind);
         ddlBeginM.DisableExpress = string.Format("javascript('BeginTimeValueChange',{0})", rblBeginTime.XDataBind);
         ddlEndH.DisableExpress = string.Format("javascript('EndTimeValueChange',{0})", rblEndTime.XDataBind);
@@ -169,103 +185,106 @@
                             </tbody>
                         </table>
                     </div>
-                    <div class="row TBborder mt-4">
-                        <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
-                            <aspxform:XLabel ID="lblEmpTitle" runat="server"></aspxform:XLabel>
-                        </div>
-                        <div class="col-10 ContentB">
-                            <aspxform:XDropDownList ID="ddlEmpno" DataValueField="code" DataTextField="cnName" runat="server" CssClass="w-15"></aspxform:XDropDownList>
-                            <aspxform:XLabel ID="lblReplaceEmpTitle" runat="server" CssClass="font-red"></aspxform:XLabel>
-                            <aspxform:XTextBox ID="hidEmpnamec" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                            <aspxform:XTextBox ID="hidEmpGUID" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                        </div>
-                    </div>
-                    <div class="row TBborder" id="divproj" runat="server">
-                        <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm004_Project", "專案資訊")%>
-                        </div>
-                        <div class="col-10 ContentB">
-                            <aspxform:XDropDownList ID="ddlProject_id" DataValueField="PROJNO" DataTextField="PROJNAME" runat="server" CssClass="w-75"></aspxform:XDropDownList>
-                            <aspxform:XTextBox ID="hidProject_idc" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                        </div>
-                    </div>
-                    <div class="row TBborder" id="divsmepme" runat="server">
-                        <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm004_Smemp", "工地主任")%>
-                        </div>
-                        <div class="col-4 ContentB">
-                            <aspxform:XLabel ID="lblSmempname" runat="server"></aspxform:XLabel>
-                            <aspxform:XTextBox ID="hidSmempno" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                        </div>
-                        <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm004_Pmemp", "專案經理")%>
-                        </div>
-                        <div class="col-4 ContentB">
-                            <aspxform:XLabel ID="lblPmempname" runat="server"></aspxform:XLabel>
-                            <aspxform:XTextBox ID="hidPmempno" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                        </div>
-                    </div>
-                    <div class="row TBborder">
-                        <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm004_LeaveType", "假別")%>
-                        </div>
-                        <div class="col-10 ContentB d-flex justify-content-between align-items-center">
-                            <aspxform:XDropDownList ID="ddlLeaveType" DataValueField="Code" DataTextField="Name" runat="server" CssClass="w-50"></aspxform:XDropDownList>
-                            <a href=""><%=PageLangs.Get("EForm004_LeaveRegular", "請假相關規定")%></a>
-                        </div>
-                    </div>
-                    <div class="row TBborder">
-                        <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm004_Start", "開始日期時間")%>
-                        </div>
-                        <div class="col-10 ContentB">
-                            <aspxform:XDateTimePicker ID="dtpBeginDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
-                            <aspxform:XRadioButtonList ID="rblBeginTime" runat="server" RepeatDirection="Horizontal">
-                                <asp:ListItem Value="1" Text="全天"></asp:ListItem>
-                                <asp:ListItem Value="2" Text="上午"></asp:ListItem>
-                                <asp:ListItem Value="3" Text="下午"></asp:ListItem>
-                                <asp:ListItem Value="4" Text="其他"></asp:ListItem>
-                            </aspxform:XRadioButtonList>
-                            <div style="width: 5%">
-                                <aspxform:XDropDownList ID="ddlBeginH" runat="server" CssClass="w-10"></aspxform:XDropDownList>
+                    <div class="mt-4">
+                        <div id="divEmp" class="row TBborder d-none" runat="server">
+                            <div class="col-2 Title bg-gray">
+                                <span class="font-red">*</span>
+                                <aspxform:XLabel ID="lblEmpTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            ：
-                            <div style="width: 5%">
-                                <aspxform:XDropDownList ID="ddlBeginM" runat="server" CssClass="w-10"></aspxform:XDropDownList>
+                            <div class="col-10 ContentB">
+                                <aspxform:XDropDownList ID="ddlEmpno" DataValueField="code" DataTextField="cnName" runat="server" CssClass="w-15"></aspxform:XDropDownList>
+                                <aspxform:XLabel ID="lblReplaceEmpTitle" runat="server" CssClass="font-red"></aspxform:XLabel>
+                                <aspxform:XTextBox ID="hidEmpnamec" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidEmpGUID" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
-                    </div>
-                    <div class="row TBborder">
-                        <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm004_End", "結束日期時間")%>
-                        </div>
-                        <div class="col-10 ContentB">
-                            <aspxform:XDateTimePicker ID="dtpEndDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
-                            <aspxform:XRadioButtonList ID="rblEndTime" runat="server" RepeatDirection="Horizontal">
-                                <asp:ListItem Value="1" Text="全天"></asp:ListItem>
-                                <asp:ListItem Value="2" Text="上午"></asp:ListItem>
-                                <asp:ListItem Value="3" Text="下午"></asp:ListItem>
-                                <asp:ListItem Value="4" Text="其他"></asp:ListItem>
-                            </aspxform:XRadioButtonList>
-                            <div style="width: 5%">
-                                <aspxform:XDropDownList ID="ddlEndH" runat="server" CssClass="w-10"></aspxform:XDropDownList>
+                        <div class="row TBborder" id="divproj" runat="server">
+                            <div class="col-2 Title bg-gray">
+                                <%=PageLangs.Get("EForm004_Project", "專案資訊")%>
                             </div>
-                            ：
-                            <div style="width: 5%">
-                                <aspxform:XDropDownList ID="ddlEndM" runat="server" CssClass="w-10"></aspxform:XDropDownList>
+                            <div class="col-10 ContentB">
+                                <aspxform:XDropDownList ID="ddlProject_id" DataValueField="PROJNO" DataTextField="PROJNAME" runat="server" CssClass="w-75"></aspxform:XDropDownList>
+                                <aspxform:XTextBox ID="hidProject_idc" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
-                    </div>
-                    <div class="row TBborder">
-                        <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm004_LeaveHours", "請假時數")%>
+                        <div class="row TBborder" id="divsmepme" runat="server">
+                            <div class="col-2 Title bg-gray">
+                                <%=PageLangs.Get("EForm004_Smemp", "工地主任")%>
+                            </div>
+                            <div class="col-4 ContentB">
+                                <aspxform:XLabel ID="lblSmempname" runat="server"></aspxform:XLabel>
+                                <aspxform:XTextBox ID="hidSmempno" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            </div>
+                            <div class="col-2 Title bg-gray">
+                                <%=PageLangs.Get("EForm004_Pmemp", "專案經理")%>
+                            </div>
+                            <div class="col-4 ContentB">
+                                <aspxform:XLabel ID="lblPmempname" runat="server"></aspxform:XLabel>
+                                <aspxform:XTextBox ID="hidPmempno" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            </div>
                         </div>
-                        <div class="col-10 ContentB d-flex align-items-center">
-                            <aspxform:XLabel ID="lblLeave_hours" runat="server" CssClass="me-3"></aspxform:XLabel>
-                            <button class="btn btn-secondary mx-auto" type="button" onclick="addD1Row()"><%=PageLangs.Get("EForm004_Add", "新增")%></button>
+                        <div class="row TBborder">
+                            <div class="col-2 Title bg-gray">
+                                <%=PageLangs.Get("EForm004_LeaveType", "假別")%>
+                            </div>
+                            <div class="col-10 ContentB d-flex justify-content-between align-items-center">
+                                <aspxform:XDropDownList ID="ddlLeaveType" DataValueField="Code" DataTextField="Name" runat="server" CssClass="w-50"></aspxform:XDropDownList>
+                                <a href=""><%=PageLangs.Get("EForm004_LeaveRegular", "請假相關規定")%></a>
+                                <aspxform:XTextBox ID="hidRemotecreate_Serino" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            </div>
                         </div>
-                    </div>
+                        <div class="row TBborder">
+                            <div class="col-2 Title bg-gray">
+                                <%=PageLangs.Get("EForm004_Start", "開始日期時間")%>
+                            </div>
+                            <div class="col-10 ContentB">
+                                <aspxform:XDateTimePicker ID="dtpBeginDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                                <aspxform:XRadioButtonList ID="rblBeginTime" runat="server" RepeatDirection="Horizontal">
+                                    <asp:ListItem Value="1" Text="全天"></asp:ListItem>
+                                    <asp:ListItem Value="2" Text="上午"></asp:ListItem>
+                                    <asp:ListItem Value="3" Text="下午"></asp:ListItem>
+                                    <asp:ListItem Value="4" Text="其他"></asp:ListItem>
+                                </aspxform:XRadioButtonList>
+                                <div style="width: 5%">
+                                    <aspxform:XDropDownList ID="ddlBeginH" runat="server" CssClass="w-10"></aspxform:XDropDownList>
+                                </div>
+                                ：
+                                <div style="width: 5%">
+                                 <aspxform:XDropDownList ID="ddlBeginM" runat="server" CssClass="w-10"></aspxform:XDropDownList>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row TBborder">
+                            <div class="col-2 Title bg-gray">
+                                <%=PageLangs.Get("EForm004_End", "結束日期時間")%>
+                            </div>
+                            <div class="col-10 ContentB">
+                                <aspxform:XDateTimePicker ID="dtpEndDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                                <aspxform:XRadioButtonList ID="rblEndTime" runat="server" RepeatDirection="Horizontal">
+                                    <asp:ListItem Value="1" Text="全天"></asp:ListItem>
+                                    <asp:ListItem Value="2" Text="上午"></asp:ListItem>
+                                    <asp:ListItem Value="3" Text="下午"></asp:ListItem>
+                                    <asp:ListItem Value="4" Text="其他"></asp:ListItem>
+                                </aspxform:XRadioButtonList>
+                                <div style="width: 5%">
+                                    <aspxform:XDropDownList ID="ddlEndH" runat="server" CssClass="w-10"></aspxform:XDropDownList>
+                                </div>
+                                ：
+                                <div style="width: 5%">
+                                 <aspxform:XDropDownList ID="ddlEndM" runat="server" CssClass="w-10"></aspxform:XDropDownList>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row TBborder">
+                            <div class="col-2 Title bg-gray">
+                                <%=PageLangs.Get("EForm004_LeaveHours", "請假時數")%>
+                            </div>
+                            <div class="col-10 ContentB d-flex align-items-center">
+                                <aspxform:XLabel ID="lblLeave_hours" runat="server" CssClass="me-3"></aspxform:XLabel>
+                                <button class="btn btn-secondary mx-auto" type="button" onclick="addD1Row()"><%=PageLangs.Get("EForm004_Add", "新增")%></button>
+                            </div>
+                        </div>
+                    </div>                    
                     <table id="tableD1" runat="server" class="table table-bordered mt-4" emptygrid="keepempty">
                         <thead class="table-secondary">
                             <tr>
@@ -406,15 +425,15 @@
         <uc3:loading id="ucLoading" runat="server"></uc3:loading>
         <script type="text/javascript">
 		TOPCO.FnBeforeDraft = function (data) {
-			//暫存前事件
+            return applyDoTransaction(data);
 		}
 
 		TOPCO.FnBeforeSubmit = function (data) {
-			//送件前事件
+            return applyDoTransaction(data);
 		}
 		
         TOPCO.FnsReady.push(function () {
-
+            TOPCO.lockRejectForm();
         });
             validateMsg = {
                 AdjustBeginDateTitle: '<%= PageLangs.Get("eform004_title_adjustbegindate","起始日期") %>',
@@ -428,6 +447,7 @@
                 DateValue: '<%= PageLangs.Get("eform004_validate_date","請假日期的開始日期需小於結束日期！") %>',
                 BeginTimeValue: '<%= PageLangs.Get("eform004_validate_begintime","上班時間不完整，請確認！") %>',
                 EndTimeValue: '<%= PageLangs.Get("eform004_validate_endtime","下班時間不完整，請確認！") %>',
+                RemarksValue: '<%= PageLangs.Get("eform004_validate_remarks","請填寫事由！") %>',
             };
         </script>
     </form>

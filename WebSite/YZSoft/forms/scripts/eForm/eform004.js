@@ -4,13 +4,41 @@
 
     if (!validation(data)) return false;
 
+    var resultData = TOPCO.ajax('../../Handlers/eForm004.ashx?method=DoTransaction', data['FormData']);
+
+    if (resultData == null) {
+        return false;
+    }
+    //將要寫入的資料補充進去
+    for (var i = 0; i < Object.keys(resultData).length; i++) {
+        var key = Object.keys(resultData)[i];
+        var val = resultData[key];
+
+        if (val !== null)
+            TOPCO.setFormValue('FRM004', key, val);
+    }
+
     
 
     return true;
 }
 function validation(data) {
     var msg = '';
-    
+    var frm004 = data['FormData']['FRM004'];
+    var frm004_d1 = data['FormData']['FRM004_D1'];
+    $("div[id=lblEmpTitle]").find('span').removeClass('font-red');
+    $("div[id=lblRemarksTitle]").find('span').removeClass('font-red');
+    $("div[id=lblAgentTitle]").find('span').removeClass('font-red');
+    $("div[id=lblefAgentTitle]").find('span').removeClass('font-red');
+    $("div[id=lblReplaceEmpTitle]").find('span').removeClass('font-red');
+    if (frm004['Remarks'] == '' || frm004['Remarks'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
+        msg += (validateMsg['RemarksValue'] + '\n');
+        result = false;
+        $("div[id=lblRemarksTitle]").find('span').addClass('font-red');
+        if (msg != '') alert(msg);
+        return false;
+    }
+
 
     if (msg != '') alert(msg);
 
@@ -35,6 +63,10 @@ function ReplaceEmpValueChange(val, e, target) {
     if (val === YZSoft.LoginUser.Account)
         return true;
     else return false;
+}
+function IsAutoValueChange(val, e, target) {
+    if (val === '' || val === undefined) return false;
+    else return true;
 }
 function BeginTimeValueChange(val, e, target) {
     if (val === 4)
