@@ -315,7 +315,7 @@
                                                                     </td>
                                                                     <td class="tg-0pky TableText" colspan="3">
                                                                         <label name="lblmemo" runat="server" style="word-break: break-all; word-wrap: break-word"><%#Eval("manager_memo") %></label>
-                                                                        <aspxform:XTextBox ID="txtDescName" Name="memo" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Text='<%#Eval("manager_memo") %>' onchange="CalManager_Score()" MaxLength="400" TextMode="MultiLine"></aspxform:XTextBox>
+                                                                        <aspxform:XTextBox ID="txtDescName" Name="memo" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Text='<%#Eval("manager_memo") %>' onchange="CalManager_Score()" MaxLength="400" TextMode="MultiLine" Rows="3"></aspxform:XTextBox>
 
                                                                     </td>
                                                                 </tr>
@@ -427,7 +427,7 @@
                                                                     </td>
                                                                     <td class="tg-0pky TableText" colspan="3">
                                                                         <label name="lblmemo" runat="server" style="word-break: break-all; word-wrap: break-word"><%#Eval("manager_memo") %></label>
-                                                                        <aspxform:XTextBox ID="txtDescName" Name="memo" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Text='<%#Eval("manager_memo") %>' onchange="CalManager_Score()" MaxLength="400" TextMode="MultiLine"></aspxform:XTextBox>
+                                                                        <aspxform:XTextBox ID="txtDescName" Name="memo" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Text='<%#Eval("manager_memo") %>' onchange="CalManager_Score()" MaxLength="400" TextMode="MultiLine" Rows="3"></aspxform:XTextBox>
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
