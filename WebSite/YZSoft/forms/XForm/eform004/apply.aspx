@@ -21,6 +21,9 @@
         var formData = GetFormData<Form004Data>();
         uceFormHeader.FormName = PageLangs.Get("eform004_FormName", "請假單");
         lblEmpTitle.Text = PageLangs.Get("eform004_Emp", "員工");
+        lblRemarksTitle.Text = PageLangs.Get("EForm004_Remarks", "事由");
+        lblAgentTitle.Text = PageLangs.Get("EForm004_Agent", "職務代理人");
+        lblefAgentTitle.Text = PageLangs.Get("EForm004_efAgent", "電子代理流程");
         lblReplaceEmpTitle.Text = PageLangs.Get("eform004_ReplaceEmp", "【代填】");
         ucSelectCoSign.TitleName= PageLangs.Get("eform004_Notificaobj", "通知對象");
 
@@ -311,7 +314,8 @@
                     </table>
                     <div class="row TBborder mt-4">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm004_Remarks", "事由")%>
+                            <span class="font-red">*</span>
+                            <aspxform:XLabel ID="lblRemarksTitle" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="txtRemarks" runat="server" Rows="3" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -319,7 +323,8 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm004_Agent", "職務代理人")%>
+                            <span class="font-red">*</span>
+                            <aspxform:XLabel ID="lblAgentTitle" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-10 ContentB">
                             
@@ -327,9 +332,10 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm004_efAgent", "電子代理流程")%>
+                            <span class="font-red">*</span>
+                            <aspxform:XLabel ID="lblefAgentTitle" runat="server"></aspxform:XLabel>
                         </div>
-                        <div class="col-10">
+                        <div class="col-10 pt-2 pb-2">
                             <div class="row">
                                 <div class="col-2">
                                     <aspxform:XRadioButtonList ID="rblSetagent" runat="server" RepeatDirection="Horizontal">
@@ -411,6 +417,11 @@
 
         });
             validateMsg = {
+                AdjustBeginDateTitle: '<%= PageLangs.Get("eform004_title_adjustbegindate","起始日期") %>',
+                AdjustDateTitle: '<%= PageLangs.Get("eform004_title_adjustdate","截止日期") %>',
+                AdjustHoursTitle: '<%= PageLangs.Get("eform004_title_adjusthours","可休時數") %>',
+                RemainTitle: '<%= PageLangs.Get("eform004_title_remain","剩餘時數") %>',
+                ActualAdjustHoursTitle: '<%= PageLangs.Get("eform004_title_actualadjusthours","已休時數") %>',
                 ChooseProj: '<%= PageLangs.Get("eform004_validate_chooseproj","請依需要選擇專案...") %>',
                 LeaveTypeExistsValue: '<%= PageLangs.Get("eform004_validate_existleavetype","此假別已存在！") %>',
                 NoLeaveTypeValue: '<%= PageLangs.Get("eform004_validate_noleavetype","沒選擇假別不能新增！") %>',

@@ -109,7 +109,7 @@ public class FRM004Service
             {
                 string begindate = item["BeginDate"] == null ? "" : item["BeginDate"].ToString();
                 string enddate = item["EndDate"] == null ? "" : item["EndDate"].ToString();
-                empleave.Add(new EmployeeLeave { LeaveTypeId = item["LeaveTypeId"].ToString(), LeaveTypeName = item["LeaveTypeName"].ToString(), BeginDate = begindate, EndDate = enddate, TotalAmount = item["TotalAmount_"].ToString(), RemainAmount = item["RemainAmount_"].ToString(), ActualAmount = item["ActualAmount_"].ToString() });
+                empleave.Add(new EmployeeLeave { LeaveTypeId = item["LeaveTypeId"].ToString(), LeaveTypeName = item["LeaveTypeName"].ToString(), BeginDate = begindate, EndDate = enddate, TotalAmount = item["TotalAmount"].ToString(), RemainAmount = item["RemainAmount"].ToString(), ActualAmount = item["ActualAmount"].ToString() });
             }
         }
         return empleave;

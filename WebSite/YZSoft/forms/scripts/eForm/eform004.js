@@ -125,11 +125,11 @@ function GetEmpLeaveInfo(guid, empno) {
                         <table class="table table-bordered">
                             <thead class="table-secondary">
                                 <tr>
-                                    <th class="TBborder bg-gray align-middle col-2">起始日期</th>
-                                    <th class="TBborder bg-gray align-middle col-2">截止日期</th>
-                                    <th class="TBborder bg-gray align-middle col-2">可休時數</th>
-                                    <th class="TBborder bg-gray align-middle col-2">剩餘時數</th>
-                                    <th class="TBborder bg-gray align-middle col-2">已休時數</th>
+                                    <th class="TBborder bg-gray align-middle col-2">`+ validateMsg['AdjustBeginDateTitle']+`</th>
+                                    <th class="TBborder bg-gray align-middle col-2">`+ validateMsg['AdjustDateTitle'] +`</th>
+                                    <th class="TBborder bg-gray align-middle col-2">`+ validateMsg['AdjustHoursTitle'] +`</th>
+                                    <th class="TBborder bg-gray align-middle col-2">`+ validateMsg['RemainTitle'] +`</th>
+                                    <th class="TBborder bg-gray align-middle col-2">`+ validateMsg['ActualAdjustHoursTitle'] +`</th>
                                 </tr>
                             </thead>
                             <tbody id='attotajust' style="border-top: none;">                                    
@@ -238,6 +238,5 @@ function formatInputDate(date) {
     var year = date.getFullYear();
     var mon = date.getMonth() + 1;
     var day = date.getDate();
-
     return year + "/" + (mon < 10 ? ('0' + mon) : mon) + "/" + (day < 10 ? ('0' + day) : day);
 }
