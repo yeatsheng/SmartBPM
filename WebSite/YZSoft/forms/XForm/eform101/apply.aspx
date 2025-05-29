@@ -106,6 +106,10 @@
     white-space: normal;      /* 允許換行 */
     overflow: visible;        /* 顯示全部內容 */
     text-overflow: initial;   /* 取消省略號 */
+    white-space: normal;
+    word-break: break-word;
+    overflow-wrap: break-word;
+
 }
 
 </style>
@@ -148,7 +152,8 @@
 
                     </br>
 
-                    <table id="tableD1" runat="server" style="table-layout: auto; width: 100%;">
+
+                    <table id="tableD1" runat="server" style="table-layout: fixed; width: 100%;">
 
                         <thead class="table-secondary">
             <tr>

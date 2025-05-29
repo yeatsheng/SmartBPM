@@ -99,12 +99,16 @@
 
     <script src="../../scripts/eForm/eform101.js?20250416001"></script>
         <style>
-        .dynamic-width {
-  min-width: 100px;      /* 最小寬度 */
-  max-width: 300px;      /* 最大寬度 */
-  white-space: nowrap;   /* 防止換行 */
-  overflow: hidden;      /* 超出隱藏 */
-  text-overflow: ellipsis; /* 超出以 ... 顯示 */
+.dynamic-width {
+    min-width: 100px;
+    max-width: none;          /* 不限制最大寬度 */
+    white-space: normal;      /* 允許換行 */
+    overflow: visible;        /* 顯示全部內容 */
+    text-overflow: initial;   /* 取消省略號 */
+    white-space: normal;
+    word-break: break-word;
+    overflow-wrap: break-word;
+
 }
 
 </style>
@@ -161,7 +165,7 @@
                     </br>
 
    <div >
-    <table class="table table-bordered" id="tableD1" runat="server">
+    <table id="tableD1" runat="server" style="table-layout: fixed; width: 100%;">
         <thead class="table-secondary">
             <tr>
                 <th class="d-none" style="width: 100px;" id="thGno" runat="server" />
