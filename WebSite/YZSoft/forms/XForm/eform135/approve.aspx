@@ -177,8 +177,8 @@
 
 
     <!-- 保留 exceljs + FileSaver -->
-<script src="https://unpkg.com/exceljs/dist/exceljs.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+<%--<script src="https://unpkg.com/exceljs/dist/exceljs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>--%>
 
     
 
