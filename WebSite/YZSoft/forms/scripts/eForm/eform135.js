@@ -481,5 +481,14 @@ function FinishHandle(tempData) {
     }
     return true;
 }
-
+function loadScript(url) {
+    debugger;
+    return new Promise(function (resolve, reject) {
+        const script = document.createElement('script');
+        script.src = url;
+        script.onload = resolve;
+        script.onerror = reject;
+        document.head.appendChild(script);
+    });
+}
 
