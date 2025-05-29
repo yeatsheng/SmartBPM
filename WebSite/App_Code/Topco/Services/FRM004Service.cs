@@ -343,4 +343,56 @@ public class FRM004Service
         var result = hRMWebService.GetEmployeeAttendanceRankRest(listInputData, out respContent);
         return respContent;
     }
+    public IEnumerable<WorkList> getAllagentList(string empno, string cocode, string deptno)
+    {
+        var agentlist = getAgentList(empno, cocode, deptno);
+        var odmeslist = getodmes007(empno);
+        var result = agentlist.Union(odmeslist);
+        return result;
+    }
+    /// <summary>
+    /// 取得預設代理人清單
+    /// </summary>
+    /// <param name="empno"></param>
+    /// <returns></returns> 
+    public IEnumerable<WorkList> getAgentList(string empno, string cocode,string deptno)
+    {
+        var agentlist = new List<WorkList>();
+        var respContent = string.Empty;
+        var listInputData = new List<GetAgentList>();
+        var getAgentList = new GetAgentList { pEmpCode = empno, pCoCode = cocode, pDeptNo = deptno };
+        listInputData.Add(getAgentList);
+        var hRMWebService = new HRMWebService();
+        var result = hRMWebService.GetAgentList(listInputData, out respContent);
+        dynamic data = JsonConvert.DeserializeObject(respContent);
+        string issuccess = data[0].@string[0].ToString();
+        if (issuccess.Equals("Y"))
+        {
+            var obj = data[0].@string[1];
+            var list = obj["Result"];
+            foreach (var item in list)
+            {
+                agentlist.Add(new WorkList { code = item["code"].ToString(), cnName = item["cnName"].ToString() });
+            }
+        }
+
+        return agentlist;
+    }
+    /// <summary>
+    /// 取得代理人設定檔清單
+    /// </summary>
+    /// <param name="empno"></param>
+    /// <returns></returns> 
+    public IEnumerable<WorkList> getodmes007(string empno)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
+        {
+            var sql = string.Format(@"select agent_id code,agent_idC cnName
+            from odmes007_r4d01 where employee_id=@empno");
+            var sqlParams = new { empno = empno };
+            var result = new List<WorkList>().AsEnumerable();
+            result = ee.Query<WorkList>(sql, sqlParams);
+            return result;
+        }
+    }
 }

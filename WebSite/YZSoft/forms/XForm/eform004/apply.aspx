@@ -346,7 +346,7 @@
                             <aspxform:XLabel ID="lblAgentTitle" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-10 ContentB">
-                            
+                            <aspxform:XDropDownList ID="ddlAgentid" DataValueField="code" DataTextField="cnName" runat="server" CssClass="w-15"></aspxform:XDropDownList>
                         </div>
                     </div>
                     <div class="row TBborder">

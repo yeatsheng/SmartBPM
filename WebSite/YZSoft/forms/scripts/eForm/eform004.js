@@ -128,6 +128,16 @@ function EmpData(val) {
     $('#hidEmpGUID input').val(empguid);
     GetEmpLeaveInfo(empguid,val);
     GetRecentBusinessDay(empguid);
+    GetAgentList(val);
+}
+function GetAgentList(empno) {
+    var data = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getAgentList&EmpNo=' + empno);
+    $('#ddlAgentid select').empty();
+    $('#ddlAgentid select').append($('<option>').val('').text(''));
+    if (data === null || data.length === 0) return;
+    for (var i = 0; i < data.length; i++) {
+        $('#ddlAgentid select').append($('<option>').val(data[i].code).text(data[i].cnName));
+    }
 }
 function GetEmpLeaveInfo(guid, empno) {
     TOPCO.showLoading();
