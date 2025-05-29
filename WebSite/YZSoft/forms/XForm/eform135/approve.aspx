@@ -593,111 +593,19 @@
         };
             debugger;
 
-
-            //document.getElementById('btnExport').addEventListener('click', function (e) {
-            //    e.preventDefault();
-
-            //    // 1. 抓到 tableD1
-            //    var tbl = document.getElementById('tableD1');
-            //    var coName = document.getElementById('hidCoCodeName').value;
-            //    var calYM = document.getElementById('hidCalYM').value;
-
-            //    // 2. 轉成 workbook
-            //    var sheetName = (coName + '-' + calYM)
-            //        .substring(0, 31)
-            //        .replace(/[\]\\\/\?\*\[\]]/g, '');
-            //    //var wb = XLSX.utils.table_to_book(tbl, { sheet: sheetName });
-            //    var wb = XLSX.utils.table_to_book(tbl, {
-            //        sheet: sheetName,
-            //        raw: true
-            //    });
-
-
-            //    // 3. 找到剛剛產出的 worksheet
-            //    var ws = wb.Sheets[sheetName];
-            //    var range = XLSX.utils.decode_range(ws['!ref']);
-
-                
-
-            //    // 4. 動態偵測標題列「工號」在哪一欄
-            //    var gonghaoCol = -1;
-            //    for (var C = range.s.c; C <= range.e.c; ++C) {
-            //        var hdr = ws[XLSX.utils.encode_cell({ c: C, r: range.s.r })];
-            //        if (hdr && hdr.v && hdr.v.toString().trim() === '工號') {
-            //            gonghaoCol = C;
-            //            break;
-            //        }
-            //    }
-
-            //    // 5. 如果找到，就把從第2列開始整欄都設成文字型別
-            //    if (gonghaoCol >= 0) {
-            //        // （也可以設定整欄格式讓 Excel 顯示為文字）
-            //        ws['!cols'] = ws['!cols'] || [];
-            //        ws['!cols'][gonghaoCol] = { z: '@' };
-
-            //        // 再把每個儲存格的 type 也設成 string
-            //        for (var R = range.s.r + 1; R <= range.e.r; ++R) {
-            //            var addr = XLSX.utils.encode_cell({ c: gonghaoCol, r: R });
-            //            var cell = ws[addr];
-            //            if (cell != null) {
-            //                cell.t = 's';
-            //                cell.v = cell.v.toString();
-            //            }
-            //        }
-            //    }
-
-            //    //// 建一個 cols 陣列，如果之前沒有就 new 一個
-            //    //ws['!cols'] = ws['!cols'] || [];
-            //    //// 把 B 欄(索引1) 寬度設為 15 個字元寬 (wch = character width)
-            //    //ws['!cols'][1] = { wch: 15 };
-
-
-            //    // 一次設定整個 cols 陣列
-            //    ws['!cols'] = [];
-            //    for (var C = 0; C <= 47; C++) {
-            //        ws['!cols'][C] = { wch: 12 }; // 全欄預設12字元寬
-            //    }
-            //    // 然後特別把工號那一欄加寬
-            //    ws['!cols'][1].wch = 15;
-
-
-            //    // 6. 寫檔下載
-            //    var fileName = ("月請假時數彙總表-" + calYM)
-            //        .substring(0, 31)
-            //        .replace(/[\]\\\/\?\*\[\]]/g, '');
-            //    //XLSX.writeFile(wb, fileName + '.xlsx');
-
-
-            //    const ExcelJS = require('exceljs');
-
-            //    const workbook = new ExcelJS.Workbook();
-            //    const sheet = workbook.addWorksheet('Sheet1');
-
-            //    sheet.getCell('A1').value = 'Hello';
-            //    sheet.getCell('A1').font = {
-            //        color: { argb: 'FFFF0000' }, // 紅色
-            //        bold: true,
-            //    };
-
-            //    workbook.xlsx.writeFile('styled.xlsx');
-
-            //});
-
-
-
             applyRed();
         </script>
         <script>
             document.getElementById('btnExport').addEventListener('click', async function () {
-                debugger;
-                // 如果 ExcelJS 尚未載入，先載入必要 script
-                if (typeof ExcelJS === 'undefined') {
-                    await loadScript('https://unpkg.com/exceljs/dist/exceljs.min.js');
-                }
+                //debugger;
+                //// 如果 ExcelJS 尚未載入，先載入必要 script
+                //if (typeof ExcelJS === 'undefined') {
+                //    await loadScript('https://unpkg.com/exceljs/dist/exceljs.min.js');
+                //}
 
-                if (typeof saveAs === 'undefined') {
-                    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js');
-                }
+                //if (typeof saveAs === 'undefined') {
+                //    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js');
+                //}
 
 
 
