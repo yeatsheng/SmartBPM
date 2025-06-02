@@ -280,6 +280,21 @@ public class FRM004Service
         return leavetypelist;
     }
     /// <summary>
+    /// 計算請假時數
+    /// </summary>
+    /// <param name="empno"></param>
+    /// <returns></returns> 
+    public string getCalculateLeaveHours(string empguid,string leavetypeid,string begindate,string begintime,string enddate,string endtime,string comp)
+    {
+        var respContent = string.Empty;
+        var listInputData = new List<CalculateLeaveHours>();
+        var getCalculateLeaveHours = new CalculateLeaveHours { pEmployeeId = empguid, pLeaveTypeId = leavetypeid, pBeginDate = begindate, pBeginTime = begintime, pEndDate = enddate, pEndTime = endtime, pCompany = comp, pLanguage = "" };
+        listInputData.Add(getCalculateLeaveHours);
+        var hRMWebService = new HRMWebService();
+        var result = hRMWebService.CalculateLeaveHours(listInputData, out respContent);
+        return respContent;
+    }
+    /// <summary>
     /// 撈取人事姓名及分機
     /// </summary>
     /// <param name="cocode"></param>

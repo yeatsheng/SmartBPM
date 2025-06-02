@@ -60,6 +60,19 @@ public class eForm004 : YZServiceHandler
         var result = _frmSrv.getLeaveType(Empno);
         return result;
     }
+    public object getCalculateLeaveHours(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var EmployeeId = yz.GetString("EmployeeId");
+        var LeaveTypeId = yz.GetString("LeaveTypeId");
+        var BeginDate = yz.GetString("BeginDate");
+        var BeginTime = yz.GetString("BeginTime");
+        var EndDate = yz.GetString("EndDate");
+        var EndTime = yz.GetString("EndTime");
+        var Comp = yz.GetString("Comp");
+        var result = _frmSrv.getCalculateLeaveHours(EmployeeId, LeaveTypeId, BeginDate, BeginTime, EndDate, EndTime, Comp);
+        return result;
+    }
     public object getEmpData(HttpContext context)
     {
         var yz = new YZRequest(context);

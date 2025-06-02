@@ -214,6 +214,8 @@ function GetRecentBusinessDay(guid) {
     }
 }
 function addD1Row() {
+    TOPCO.showLoading();
+    var cocode = padCompanyCode(YZSoft.LoginUser.CoCode);
     var attrankdata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getEmployeeAttendanceRank&EmployeeId=' + $('#hidEmpGUID input').val() + '&Date=' + $('#dtpBeginDate input').val());
     var attrankresult = attrankdata[0]['string'];
     var begintime = attrankresult[1];
@@ -256,18 +258,29 @@ function addD1Row() {
         $("div[id=hidleave_type_code]").eq(length).find('input').val($('#ddlLeaveType select').find('option:selected').val());
         $("div[id=lblbegin_date]").eq(length).find('span').text($('#dtpBeginDate input').val());
         $("div[id=lblend_date]").eq(length).find('span').text($('#dtpEndDate input').val());
-        if (begintimetype === '1' || begintimetype === '2') $("div[id=lblbegin_time]").eq(length).find('span').text(begintime);
-        if (begintimetype === '3') $("div[id=lblbegin_time]").eq(length).find('span').text(restbegintime);
-        if (begintimetype === '4') $("div[id=lblbegin_time]").eq(length).find('span').text($('#ddlBeginH select').val() + ':' + $('#ddlBeginM select').val());
-        if (endtimetype === '1' || endtimetype === '3') $("div[id=lblend_time]").eq(length).find('span').text(endtime);
-        if (endtimetype === '2') $("div[id=lblend_time]").eq(length).find('span').text(restendtime);
-        if (endtimetype === '4') $("div[id=lblend_time]").eq(length).find('span').text($('#ddlEndH select').val() + ':' + $('#ddlEndM select').val());
+        var realbegintime = "";
+        var realendtime = "";
+        if (begintimetype === '1' || begintimetype === '2') realbegintime = begintime;
+        if (begintimetype === '3') realbegintime = restbegintime;
+        if (begintimetype === '4') realbegintime = $('#ddlBeginH select').val() + ':' + $('#ddlBeginM select').val();
+        if (endtimetype === '1' || endtimetype === '3') realendtime = endtime;
+        if (endtimetype === '2') realendtime = restendtime;
+        if (endtimetype === '4') realendtime = $('#ddlEndH select').val() + ':' + $('#ddlEndM select').val();
+
+        $("div[id=lblbegin_time]").eq(length).find('span').text(realbegintime);
+        $("div[id=lblend_time]").eq(length).find('span').text(realendtime);
+        var hoursdata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getCalculateLeaveHours&EmployeeId=' + $('#hidEmpGUID input').val() + '&LeaveTypeId=' + $('#ddlLeaveType select').find('option:selected').val() + '&BeginDate=' + $('#dtpBeginDate input').val() + '&BeginTime=' + realbegintime + '&EndDate=' + $('#dtpEndDate input').val() + '&Endtime=' + realendtime + '&Comp=' + cocode);
+        var issuccess = hoursdata[0]['string'][0];
+        var hoursresult = hoursdata[0]['string'][1];
+        if (issuccess === 'Y') $("div[id=lblhours]").eq(length).find('span').text(hoursresult);
+        else $("div[id=lblhours]").eq(length).find('span').text('');
         $('#ddlLeaveType select').val('');
     }
     else {
         alert(validateMsg["NoLeaveTypeValue"]);
         return;
-    }    
+    }  
+    TOPCO.showLoading(false);
 }
 function delD1Row(obj) {
     var grid = agent.findGridFromTableName('', 'FRM004_D1');
@@ -281,4 +294,12 @@ function formatInputDate(date) {
     var mon = date.getMonth() + 1;
     var day = date.getDate();
     return year + "/" + (mon < 10 ? ('0' + mon) : mon) + "/" + (day < 10 ? ('0' + day) : day);
+}
+//補滿公司別為3碼
+function padCompanyCode(code) {
+    if (code.length >= 3) {
+        return code;
+    } else {
+        return code + "X".repeat(3 - code.length);
+    }
 }
