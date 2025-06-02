@@ -46,11 +46,6 @@ public class eForm220 : YZServiceHandler
         var forminstid = formData.APP_EFORM_COMMON.FormInstID;
         var essno = formData.FRM220.EssNo;
         var empno = formData.FRM220.EmpCode;
-        var revokeData = ObjectToXml(new
-        {
-            ef_form_id = "BPM220",
-            ef_sheet_no = forminstid
-        });
 
         switch (bpStation)
         {
@@ -67,7 +62,7 @@ public class eForm220 : YZServiceHandler
                 dts.Add(DateTime.Parse(string.Format("{0} {1}:00", model.leave_date, model.begin_time)));
             }
             result.earliest_detail_date = string.Format("{0}({1}) {2}", dts.Min().ToString("yyyy/MM/dd"), _frmSrv.GetWeekByDate(dts.Min().ToString("yyyy/MM/dd")), dts.Min().ToString("HH:mm"));
-            result.latest_detail_date =  string.Format("{0}({1}) {2}", dts.Max().ToString("yyyy/MM/dd"), _frmSrv.GetWeekByDate(dts.Max().ToString("yyyy/MM/dd")), dts.Max().ToString("HH:mm"));
+            result.latest_detail_date = string.Format("{0}({1}) {2}", dts.Max().ToString("yyyy/MM/dd"), _frmSrv.GetWeekByDate(dts.Max().ToString("yyyy/MM/dd")), dts.Max().ToString("HH:mm"));
         }
 
         //簽核
@@ -79,12 +74,18 @@ public class eForm220 : YZServiceHandler
             //歸檔
             if (LoginUser.UserID == lastUser)
             {
-                //1. 更新撤銷狀態SetRevokeResult 
-                _frmSrv.SetRevokeResult(forminstid, revokeData, "Agree", formData.APP_EFORM_COMMON.XUser, formData.FRM220.remark);
-                _logSrv.Log(LogLevel.Information, string.Format("Call SetRevokeResult, forminstid= {0}, revokeData= {1}", forminstid, revokeData));
-                //2. 自動點名DoRollCall 
                 foreach (var frm220d1 in formData.FRM220_D1)
                 {
+                    var revokeData = ObjectToXml(new
+                    {
+                        ef_form_id = "BPM220",
+                        ef_sheet_no = forminstid,
+                        hrm_at_type_id = frm220d1.hrm_at_type_id
+                    });
+                    //1. 更新撤銷狀態SetRevokeResult 
+                    _frmSrv.SetRevokeResult(forminstid, revokeData, "Agree", formData.APP_EFORM_COMMON.XUser, formData.FRM220.remark);
+                    _logSrv.Log(LogLevel.Information, string.Format("Call SetRevokeResult, forminstid= {0}, revokeData= {1}", forminstid, revokeData));
+                    //2. 自動點名DoRollCall 
                     _frmSrv.DoRollCall(frm220d1.Employeeid, formData.FRM220.leave_begin_date, formData.FRM220.leave_end_date);
                 }
                 //3. 取消請假單 刪除EF與K2代理
@@ -149,8 +150,17 @@ public class eForm220 : YZServiceHandler
             }
             else
             {
-                //1. 更新撤銷狀態SetRevokeResult
-                _frmSrv.SetRevokeResult(forminstid, revokeData, "Agree", formData.APP_EFORM_COMMON.XUser, formData.FRM220.remark);
+                foreach (var frm220d1 in formData.FRM220_D1)
+                {
+                    var revokeData = ObjectToXml(new
+                    {
+                        ef_form_id = "BPM220",
+                        ef_sheet_no = forminstid,
+                        hrm_at_type_id = frm220d1.hrm_at_type_id
+                    });
+                    //1. 更新撤銷狀態SetRevokeResult
+                    _frmSrv.SetRevokeResult(forminstid, revokeData, "Agree", formData.APP_EFORM_COMMON.XUser, formData.FRM220.remark);
+                }
             }
         }
 
@@ -163,16 +173,22 @@ public class eForm220 : YZServiceHandler
         var formData = yzReq.GetFromPostData<Form220Data>();
         var result = new FRM220DestinationUser();
         var bpStation = GetBPstation();
-        var revokeData = ObjectToXml(new
-        {
-            ef_form_id = "BPM220",
-            ef_sheet_no = formData.APP_EFORM_COMMON.FormInstID
-        });
+        var forminstid = formData.APP_EFORM_COMMON.FormInstID;
 
         //開始關卡
         if (bpStation == "")
         {
-            _frmSrv.SetRevokeResult(formData.APP_EFORM_COMMON.FormInstID, revokeData, "Create", formData.APP_EFORM_COMMON.ApplyEmpNo, formData.FRM220.remark);
+            foreach (var frm220d1 in formData.FRM220_D1)
+            {
+                var revokeData = ObjectToXml(new
+                {
+                    ef_form_id = "BPM220",
+                    ef_sheet_no = forminstid,
+                    hrm_at_type_id = frm220d1.hrm_at_type_id
+                });
+                //1. 更新撤銷狀態SetRevokeResult
+                _frmSrv.SetRevokeResult(forminstid, revokeData, "Create", formData.APP_EFORM_COMMON.ApplyEmpNo, formData.FRM220.remark);
+            }
         }
 
         return result;
@@ -182,12 +198,19 @@ public class eForm220 : YZServiceHandler
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form220Data>();
         var bpStation = GetBPstation();
-        var revokeData = ObjectToXml(new
+        var forminstid = formData.APP_EFORM_COMMON.FormInstID;
+
+        foreach (var frm220d1 in formData.FRM220_D1)
         {
-            ef_form_id = "BPM220",
-            ef_sheet_no = formData.FRM220.FormInstID
-        });
-        _frmSrv.SetRevokeResult(formData.FRM220.FormInstID, revokeData, "Disagree", formData.FRM220.EmpCode, formData.FRM220.remark);
+            var revokeData = ObjectToXml(new
+            {
+                ef_form_id = "BPM220",
+                ef_sheet_no = forminstid,
+                hrm_at_type_id = frm220d1.hrm_at_type_id
+            });
+            //1. 更新撤銷狀態SetRevokeResult
+            _frmSrv.SetRevokeResult(forminstid, revokeData, "Disagree", formData.FRM220.EmpCode, formData.FRM220.remark);
+        }
 
         return true;
     }
