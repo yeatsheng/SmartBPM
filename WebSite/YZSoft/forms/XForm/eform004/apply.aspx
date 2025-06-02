@@ -95,6 +95,8 @@
         rblEndTime.XDataBind = rblEndTime.GetBPMBindingString(masterTable);
         rblSetagent.XDataBind = rblSetagent.GetBPMBindingString(masterTable);
         hidRemotecreate_Serino.XDataBind = hidRemotecreate_Serino.GetBPMBindingString(masterTable);
+        atcAgent.XDataBindText = atcAgent.GetBPMBindingString(tableName: masterTable, colName: "Agentidc");
+        atcAgent.XDataBindValue = atcAgent.GetBPMBindingString(tableName: masterTable, colName: "Agentid");
 
         tableD1.SetGridAttr(d1Table);
         lblleave_type_name.XDataBind = lblleave_type_name.GetBPMBindingString(d1Table);
@@ -346,7 +348,15 @@
                             <aspxform:XLabel ID="lblAgentTitle" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XDropDownList ID="ddlAgentid" DataValueField="code" DataTextField="cnName" runat="server" CssClass="w-15"></aspxform:XDropDownList>
+                            <cc1:AutoComplete ID="atcAgent" TextField="cnName" ValueField="code"
+                                runat="server" SearchField="code,cnName">
+                                <Columns>
+                                    <cc1:AutoCompleteColumn BaseFieldName="code" HorizontalAlign="Center" Width="100px"
+                                        Title="工號" />
+                                    <cc1:AutoCompleteColumn BaseFieldName="cnName" HorizontalAlign="Center" Width="120px"
+                                        Title="姓名" />
+                                </Columns>
+                            </cc1:AutoComplete>
                         </div>
                     </div>
                     <div class="row TBborder">

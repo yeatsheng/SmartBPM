@@ -10,6 +10,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Services;
+using System.Data;
 
 public class eForm004 : YZServiceHandler
 {
@@ -117,11 +118,11 @@ public class eForm004 : YZServiceHandler
         var result = _frmSrv.GetPmemp(Projno);
         return result;
     }
-    public object getAgentList(HttpContext context)
+    public void getAgentList(HttpContext context)
     {
         var yz = new YZRequest(context);
-        var EmpNo = yz.GetString("EmpNo");
-        var result = _frmSrv.getAllagentList(EmpNo, LoginUser.CoCode, LoginUser.UserDeptNo);
-        return result;
+        var AtcAgentResult = yz.GetFromPostData<AtcAgentResult>();
+        var result = _frmSrv.getAllagentList(AtcAgentResult.EmpNo, LoginUser.CoCode, LoginUser.UserDeptNo);
+        HttpContext.Current.Session[AtcAgentResult.cacheName] = result;
     }
 }

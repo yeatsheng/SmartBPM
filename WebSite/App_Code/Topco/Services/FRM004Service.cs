@@ -8,6 +8,7 @@ using System.Linq;
 using System.Web;
 using System.Xml.Linq;
 using Topco.DAL.Services.DB;
+using Topco.Utility.Extends;
 using Topco.Utility.Service.Authentication;
 using ZXing.OneD;
 
@@ -343,12 +344,13 @@ public class FRM004Service
         var result = hRMWebService.GetEmployeeAttendanceRankRest(listInputData, out respContent);
         return respContent;
     }
-    public IEnumerable<WorkList> getAllagentList(string empno, string cocode, string deptno)
+    public DataTable getAllagentList(string empno, string cocode, string deptno)
     {
-        var agentlist = getAgentList(empno, cocode, deptno);
-        var odmeslist = getodmes007(empno);
-        var result = agentlist.Union(odmeslist);
-        return result;
+        var agentlist = getAgentList(empno, cocode, deptno); //預設代理人清單
+        var odmeslist = getodmes007(empno); //代理人設定檔清單
+        var result = agentlist.Union(odmeslist); //所有代理人清單
+        var dt = result.ToDataTable();
+        return dt;
     }
     /// <summary>
     /// 取得預設代理人清單
@@ -376,7 +378,7 @@ public class FRM004Service
             }
         }
 
-        return agentlist;
+        return agentlist.AsEnumerable();
     }
     /// <summary>
     /// 取得代理人設定檔清單

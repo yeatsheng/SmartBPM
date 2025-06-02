@@ -131,13 +131,13 @@ function EmpData(val) {
     GetAgentList(val);
 }
 function GetAgentList(empno) {
-    var data = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getAgentList&EmpNo=' + empno);
-    $('#ddlAgentid select').empty();
-    $('#ddlAgentid select').append($('<option>').val('').text(''));
-    if (data === null || data.length === 0) return;
-    for (var i = 0; i < data.length; i++) {
-        $('#ddlAgentid select').append($('<option>').val(data[i].code).text(data[i].cnName));
-    }
+    TOPCO.clearAutoComplete($('#atcAgent')); //清空原本autoComplete的選項
+    var atcAgentCacheName = atcAgent_txt_Text_parameter.extraParams.cacheName;//取得autoComplete Session
+    var AtcPostData = {
+        EmpNo: empno,
+        cacheName: atcAgentCacheName
+    };
+    TOPCO.ajax('../../Handlers/eForm004.ashx?method=getAgentList', AtcPostData); //autoComplete換上新選項
 }
 function GetEmpLeaveInfo(guid, empno) {
     TOPCO.showLoading();
