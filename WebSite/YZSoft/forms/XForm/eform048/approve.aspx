@@ -166,7 +166,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform048.js?20250602001"></script>
+    <script src="../../scripts/eForm/eform048.js?20250602002"></script>
     <script src="../../scripts/numeral.min.js"></script>
     <style type="text/css">
         .b-btn1 {
@@ -806,7 +806,7 @@
                                             <td class="tg-0pky">
                                                 <aspxform:XLabel ID="lblObj_score" runat="server"></aspxform:XLabel>
                                                 <aspxform:XTextBox ID="hidObj_score" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                                <aspxform:XTextBox ID="txtObj_score" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                                <aspxform:XTextBox ID="txtObj_score" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" onchange="CalManager_Grade()"></aspxform:XTextBox>
                                             </td>
                                             <td class="tg-0pky" style="width: 10%;">
                                                 <aspxform:XLabel ID="lblObj_class" runat="server"></aspxform:XLabel>
