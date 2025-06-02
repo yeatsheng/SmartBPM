@@ -201,11 +201,13 @@ public class eForm220 : YZServiceHandler
         {
             attendanceClosed = "Y"
         };
+        var cocode = formData.APP_EFORM_COMMON.Cocode;
+        var empno = formData.FRM220.EmpCode;
 
         //判斷考勤是否關帳
         foreach (var model in formData.FRM220_D1)
         {
-            if (_frmSrv.CheckATMonthClosed(formData.FRM220.EmpCode, model.leave_date, model.leave_date) == "N")
+            if (_frmSrv.CheckATMonthClosed(empno, model.leave_date, model.leave_date) == "N")
             {
                 result.attendanceClosed = "N";
                 break;
