@@ -245,7 +245,7 @@ function CalSelf_Score() {
             score[i].value = finishscore;
             Total.add(finishscore * Number(sWeights[i].innerText) * 0.01);
         }
-        $("div[id=txtself_memo]").eq(i).find('input')[0].value = memo[i].value;
+        $("div[id=txtself_memo]").eq(i).find('textarea')[0].value = memo[i].value;
     }
     var attendScore = Number($('#lblFaceDTitle7_1 span').html());
     var rewardScore = Number($('#lblFaceCTitle8_1 span').html());
@@ -299,7 +299,7 @@ function CalManager_Score() {
                 score[i].value = finishscore;
                 Total.add(finishscore * Number(sWeights[i].innerText) * 0.01);
             }
-            $("div[id=txtmanager_memo]").eq(i).find('input')[0].value = memo[i].value;
+            $("div[id=txtmanager_memo]").eq(i).find('textarea')[0].value = memo[i].value;
         }
         var attendScore = Number($('#lblFaceDTitle7_1 span').html());
         var rewardScore = Number($('#lblFaceCTitle8_1 span').html());
@@ -321,6 +321,19 @@ function CalManager_Grade() {
     var Totalscore = Math.round(Number(Total.value()) * 100) / 100;
     $("div[id=hidObj_score]").eq(Station.value()).find('input')[0].value = Totalscore;
     $("div[id=lblObj_class]").eq(Station.value()).find('span')[0].innerText = CalClass(Totalscore);
+}
+function LoadMemo() {
+    debugger;
+    let score = $("div[name=score] input");
+    let selfMemo = $("div[name=selfMemo]");
+    let managerMemo = $("div[name=managerMemo]");
+
+    var rows = score.length;
+
+    for (var i = 0; i < rows; i++) {
+        selfMemo[i].innerText = $("div[id=txtself_memo]").eq(i).find('textarea')[0].value;
+        managerMemo[i].innerText = $("div[id=txtmanager_memo]").eq(i).find('textarea')[0].value;
+    }
 }
 function ApplyShowETitle() {
 
@@ -465,9 +478,3 @@ function CalClass(finishscore) {
     }
     return lblclass;
 }
-
-
-
-
-
-

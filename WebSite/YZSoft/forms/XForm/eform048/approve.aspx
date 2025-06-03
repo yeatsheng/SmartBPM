@@ -75,7 +75,7 @@
         lblWt_faceCHelp.Text = PageLangs.Get("eform048_Rewards_Punishments_directions", "獎懲補充說明");
         lblWt_faceDHelp.Text = PageLangs.Get("eform048_Attendance_directions", "出勤補充說明");
         lblWt_faceEHelp.Text = PageLangs.Get("eform048_Performance_appraisal_directions", "考績補充說明");
-        
+
         hidObj_no.XDataBind = hidObj_no.GetBPMBindingString(masterTable);
         hidObj_year.XDataBind = hidObj_year.GetBPMBindingString(masterTable);
         hidObj_ver.XDataBind = hidObj_ver.GetBPMBindingString(masterTable);
@@ -85,6 +85,7 @@
         txtFace.XDataBind = txtFace.GetBPMBindingString(d1Table);
         txtself_score.XDataBind = txtself_score.GetBPMBindingString(d1Table);
         txtmanager_score.XDataBind = txtmanager_score.GetBPMBindingString(d1Table);
+
         txtself_memo.XDataBind = txtself_memo.GetBPMBindingString(d1Table);
         txtmanager_memo.XDataBind = txtmanager_memo.GetBPMBindingString(d1Table);
 
@@ -166,7 +167,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform048.js?20250602003"></script>
+    <script src="../../scripts/eForm/eform048.js?20250603001"></script>
     <script src="../../scripts/numeral.min.js"></script>
     <style type="text/css">
         .b-btn1 {
@@ -305,8 +306,7 @@
                                                                     <td class="tg-0pky bg-yellow Tb-middle" style="width: 15%;"><%=PageLangs.Get("eform048_Self_assessment_instructions", "自評說明")%>
                                                                     </td>
                                                                     <td class="tg-0pky TableText" colspan="3">
-                                                                        <label id="lblmemo" runat="server" style="word-break: break-all; word-wrap: break-word"><%#Eval("self_memo") %></label>
-
+                                                                        <div name="selfMemo"></div>
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
@@ -314,9 +314,8 @@
 
                                                                     </td>
                                                                     <td class="tg-0pky TableText" colspan="3">
-                                                                        <label name="lblmemo" runat="server" style="word-break: break-all; word-wrap: break-word"><%#Eval("manager_memo") %></label>
+                                                                        <div name="managerMemo"></div>
                                                                         <aspxform:XTextBox ID="txtDescName" Name="memo" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Text='<%#Eval("manager_memo") %>' onchange="CalManager_Score()" MaxLength="400" TextMode="MultiLine" Rows="3"></aspxform:XTextBox>
-
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
@@ -417,8 +416,7 @@
                                                                         <%=PageLangs.Get("eform048_Self_assessment_instructions", "自評說明")%>
                                                                     </td>
                                                                     <td class="tg-0pky TableText" colspan="3">
-                                                                        <label id="lblmemo" runat="server" style="word-break: break-all; word-wrap: break-word"><%#Eval("self_memo") %></label>
-
+                                                                        <div name="selfMemo"></div>
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
@@ -426,7 +424,7 @@
                                                                         <%=PageLangs.Get("eform048_Supervisor_comments", "主管評語")%>
                                                                     </td>
                                                                     <td class="tg-0pky TableText" colspan="3">
-                                                                        <label name="lblmemo" runat="server" style="word-break: break-all; word-wrap: break-word"><%#Eval("manager_memo") %></label>
+                                                                        <div name="managerMemo"></div>
                                                                         <aspxform:XTextBox ID="txtDescName" Name="memo" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Text='<%#Eval("manager_memo") %>' onchange="CalManager_Score()" MaxLength="400" TextMode="MultiLine" Rows="3"></aspxform:XTextBox>
                                                                     </td>
                                                                 </tr>
@@ -573,7 +571,7 @@
                             <div class="modal-dialog modal-dialog-centered">
                                 <div class="modal-content lineModalP">
                                     <div class="modal-header">
-                                        <h6 class="modal-title font-purple" id="exampleModalLabel"><%=PageLangs.Get("eform048_Attendance_directions", "出勤補充說明")%></h6>
+                                        <h6 class="modal-title font-purple"><%=PageLangs.Get("eform048_Attendance_directions", "出勤補充說明")%></h6>
                                         <a class="btn-close" data-bs-dismiss="modal" aria-label="Close"></a>
                                     </div>
                                     <div class="modal-body TF">
@@ -741,7 +739,7 @@
                             <div class="modal-dialog modal-dialog-centered">
                                 <div class="modal-content lineModalB">
                                     <div class="modal-header">
-                                        <h6 class="modal-title font-DBlue" id="exampleModalLabel"><%=PageLangs.Get("eform048_Performance_appraisal_directions", "考績補充說明")%></h6>
+                                        <h6 class="modal-title font-DBlue"><%=PageLangs.Get("eform048_Performance_appraisal_directions", "考績補充說明")%></h6>
                                         <a class="btn-close" data-bs-dismiss="modal" aria-label="Close"></a>
                                     </div>
                                     <div class="modal-body TF">
@@ -829,7 +827,6 @@
 
 
                         <div style="display: none;">
-                            <!---->
                             <table id="tableD1" runat="server" class="w-100">
                                 <tbody>
                                     <tr>
@@ -858,10 +855,10 @@
                                             <aspxform:XTextBox ID="txtmanager_score" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                                         </td>
                                         <td>
-                                            <aspxform:XTextBox ID="txtself_memo" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                                            <aspxform:XTextBox ID="txtself_memo" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" TextMode="MultiLine"></aspxform:XTextBox>
                                         </td>
                                         <td>
-                                            <aspxform:XTextBox ID="txtmanager_memo" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                                            <aspxform:XTextBox ID="txtmanager_memo" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" TextMode="MultiLine"></aspxform:XTextBox>
                                         </td>
 
                                     </tr>
@@ -910,6 +907,7 @@
                 //表單載入後事件
                 ApproveShowETitle();
                 CalManager_Score();
+                LoadMemo();
             });
             validateMsg = {
                 NoscoreValue: '<%= PageLangs.Get("eform048_validate_Nomanager_scoreValue","主管初評為必填！") %>',

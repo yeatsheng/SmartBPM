@@ -290,7 +290,7 @@
                                                                  <td class="tg-0pky bg-yellow Tb-middle" style="width:15%;"><%=PageLangs.Get("eform048_Self_assessment_instructions", "自評說明")%>
                                                                     </td>
                                                                  <td class="tg-0pky TableText" colspan="3">
-                                                                         <aspxform:XTextBox ID="txtDescName" Name="memo" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Text='<%#Eval("self_memo") %>' onchange="CalSelf_Score()" MaxLength="400" TextMode="MultiLine" Rows="3"></aspxform:XTextBox>
+                                                                    <aspxform:XTextBox ID="txtDescName" Name="memo" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Text='<%#Eval("self_memo") %>' onchange="CalSelf_Score()" MaxLength="400" TextMode="MultiLine" Rows="3"></aspxform:XTextBox>
                                                                  </td>
                                                              </tr>
                                                              <tr>
@@ -754,7 +754,7 @@
                                          <aspxform:XTextBox ID="txtself_score" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                                      </td>                                  
                                      <td>
-                                         <aspxform:XTextBox ID="txtself_memo" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                                         <aspxform:XTextBox ID="txtself_memo" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" TextMode="MultiLine"></aspxform:XTextBox>
                                      </td>                                 
                                     
                                  </tr>
