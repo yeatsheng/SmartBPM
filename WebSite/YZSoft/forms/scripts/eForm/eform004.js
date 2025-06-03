@@ -214,7 +214,6 @@ function GetRecentBusinessDay(guid) {
     }
 }
 function addD1Row() {
-    TOPCO.showLoading();
     var cocode = padCompanyCode(YZSoft.LoginUser.CoCode);
     var attrankdata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getEmployeeAttendanceRank&EmployeeId=' + $('#hidEmpGUID input').val() + '&Date=' + $('#dtpBeginDate input').val());
     var attrankresult = attrankdata[0]['string'];
@@ -228,6 +227,7 @@ function addD1Row() {
     var begintimetype = $("input:radio[name='rblBeginTime']:checked").val();
     var endtimetype = $("input:radio[name='rblEndTime']:checked").val();
     var leavetype = $('#ddlLeaveType select').find('option:selected').text();
+    var totalhours = 0;
     if (leavetype !== '') {
         if ($("#tableD1 td:contains('" + leavetype + "')").length > 0) {
             alert(validateMsg["LeaveTypeExistsValue"]);
@@ -238,18 +238,32 @@ function addD1Row() {
             alert(validateMsg["DateValue"]);
             return;
         }
-        if (begintimetype === '4') {
-            if (($('#ddlBeginH select').val() === '' && $('#ddlBeginM select').val() === '') || ($('#ddlBeginH select').val() === '' && $('#ddlBeginM select').val() !== '') || ($('#ddlBeginH select').val() !== '' && $('#ddlBeginM select').val() === '')) {
-                alert(validateMsg["BeginTimeValue"]);
-                return;
+        if (begintimetype === '' || begintimetype === undefined) {
+            alert(validateMsg["BeginTimeValue"]);
+            return;
+        }
+        else {
+            if (begintimetype === '4') {
+                if (($('#ddlBeginH select').val() === '' && $('#ddlBeginM select').val() === '') || ($('#ddlBeginH select').val() === '' && $('#ddlBeginM select').val() !== '') || ($('#ddlBeginH select').val() !== '' && $('#ddlBeginM select').val() === '')) {
+                    alert(validateMsg["BeginTimeValue"]);
+                    return;
+                }
             }
         }
-        if (endtimetype === '4') {
-            if (($('#ddlEndH select').val() === '' && $('#ddlEndM select').val() === '') || ($('#ddlEndH select').val() === '' && $('#ddlEndM select').val() !== '') || ($('#ddlEndH select').val() !== '' && $('#ddlEndM select').val() === '')) {
-                alert(validateMsg["EndTimeValue"]);
-                return;
+        if (endtimetype === '' || endtimetype === undefined) {
+            alert(validateMsg["EndTimeValue"]);
+            return;
+        }
+        else {
+            if (endtimetype === '4') {
+                if (($('#ddlEndH select').val() === '' && $('#ddlEndM select').val() === '') || ($('#ddlEndH select').val() === '' && $('#ddlEndM select').val() !== '') || ($('#ddlEndH select').val() !== '' && $('#ddlEndM select').val() === '')) {
+                    alert(validateMsg["EndTimeValue"]);
+                    return;
+                }
             }
         }
+
+        TOPCO.showLoading();
         var grid = agent.findGridFromTableName('', 'FRM004_D1');
         var length = grid.getBlockCountDom();//獲取當前明細表總行數
         grid.appendBlock(0);//增加一行明細  
@@ -274,19 +288,36 @@ function addD1Row() {
         var hoursresult = hoursdata[0]['string'][1];
         if (issuccess === 'Y') $("div[id=lblhours]").eq(length).find('span').text(hoursresult);
         else $("div[id=lblhours]").eq(length).find('span').text('');
+
+        //總請假時數
+        $("div[id=lblhours]").each(function () {
+            var hours = parseFloat($(this).find('span').text());
+            totalhours += isNaN(hours) ? 0 : hours;
+        });
+        $('#lblLeave_hours span').text(totalhours);
+
+        //清空假別
         $('#ddlLeaveType select').val('');
     }
     else {
         alert(validateMsg["NoLeaveTypeValue"]);
+        TOPCO.showLoading(false);
         return;
     }  
     TOPCO.showLoading(false);
 }
 function delD1Row(obj) {
+    var totalhours = 0;
     var grid = agent.findGridFromTableName('', 'FRM004_D1');
     var index = parseInt($(obj).parent().parent().find('td span').first().html());
     if (isNaN(index)) return;
     grid.deleteBlocks(index - 1, 1);
+    //總請假時數
+    $("div[id=lblhours]").each(function () {
+        var hours = parseFloat($(this).find('span').text());
+        totalhours += isNaN(hours) ? 0 : hours;
+    });
+    $('#lblLeave_hours span').text(totalhours);
 }
 //格式化日期字串為yyyy/MM/dd
 function formatInputDate(date) {
