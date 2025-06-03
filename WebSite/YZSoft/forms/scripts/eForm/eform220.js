@@ -46,6 +46,11 @@ function approveDoTransaction(data) {
 
     var resultData = TOPCO.ajax('../../Handlers/eForm220.ashx?method=DoTransaction', data['FormData']);
 
+    if (resultData.CallHRMResult == "N") {
+        alert(validateMsg["callHRMFailed"]);
+        return false;
+    }
+
     return true;
 }
 function recedeApplyHandle() {

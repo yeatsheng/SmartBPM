@@ -17,6 +17,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Services;
+using System.Xml;
 using System.Xml.Linq;
 
 public class eForm220 : YZServiceHandler
@@ -65,6 +66,7 @@ public class eForm220 : YZServiceHandler
             result.latest_detail_date = string.Format("{0}({1}) {2}", dts.Max().ToString("yyyy/MM/dd"), _frmSrv.GetWeekByDate(dts.Max().ToString("yyyy/MM/dd")), dts.Max().ToString("HH:mm"));
         }
 
+        result.CallHRMResult = "Y";
         //簽核
         if (bpStation == "A")
         {
@@ -80,10 +82,14 @@ public class eForm220 : YZServiceHandler
                     {
                         ef_form_id = "BPM220",
                         ef_sheet_no = forminstid,
-                        hrm_at_type_id = frm220d1.hrm_at_type_id
+                        hrm_at_type_id = frm220d1.hrm_at_type_id,
+                        hrm_source_form_detail_id = frm220d1.hrm_source_form_detail_id
                     });
                     //1. 更新撤銷狀態SetRevokeResult 
-                    _frmSrv.SetRevokeResult(forminstid, revokeData, "Agree", formData.APP_EFORM_COMMON.XUser, formData.FRM220.remark);
+                    if (_frmSrv.SetRevokeResult(forminstid, revokeData, "Agree", formData.APP_EFORM_COMMON.XUser, formData.FRM220.remark) == "N" && result.CallHRMResult == "Y")
+                    {
+                        result.CallHRMResult = "N";
+                    }
                     _logSrv.Log(LogLevel.Information, string.Format("Call SetRevokeResult, forminstid= {0}, revokeData= {1}", forminstid, revokeData));
                     //2. 自動點名DoRollCall 
                     _frmSrv.DoRollCall(frm220d1.Employeeid, formData.FRM220.leave_begin_date, formData.FRM220.leave_end_date);
@@ -156,14 +162,17 @@ public class eForm220 : YZServiceHandler
                     {
                         ef_form_id = "BPM220",
                         ef_sheet_no = forminstid,
-                        hrm_at_type_id = frm220d1.hrm_at_type_id
+                        hrm_at_type_id = frm220d1.hrm_at_type_id,
+                        hrm_source_form_detail_id = frm220d1.hrm_source_form_detail_id
                     });
                     //1. 更新撤銷狀態SetRevokeResult
-                    _frmSrv.SetRevokeResult(forminstid, revokeData, "Agree", formData.APP_EFORM_COMMON.XUser, formData.FRM220.remark);
+                    if (_frmSrv.SetRevokeResult(forminstid, revokeData, "Agree", formData.APP_EFORM_COMMON.XUser, formData.FRM220.remark) == "N" && result.CallHRMResult == "Y")
+                    {
+                        result.CallHRMResult = "N";
+                    }
                 }
             }
         }
-
 
         return result;
     }
@@ -184,7 +193,8 @@ public class eForm220 : YZServiceHandler
                 {
                     ef_form_id = "BPM220",
                     ef_sheet_no = forminstid,
-                    hrm_at_type_id = frm220d1.hrm_at_type_id
+                    hrm_at_type_id = frm220d1.hrm_at_type_id,
+                    hrm_source_form_detail_id = frm220d1.hrm_source_form_detail_id
                 });
                 //1. 更新撤銷狀態SetRevokeResult
                 _frmSrv.SetRevokeResult(forminstid, revokeData, "Create", formData.APP_EFORM_COMMON.ApplyEmpNo, formData.FRM220.remark);
@@ -206,7 +216,8 @@ public class eForm220 : YZServiceHandler
             {
                 ef_form_id = "BPM220",
                 ef_sheet_no = forminstid,
-                hrm_at_type_id = frm220d1.hrm_at_type_id
+                hrm_at_type_id = frm220d1.hrm_at_type_id,
+                hrm_source_form_detail_id = frm220d1.hrm_source_form_detail_id
             });
             //1. 更新撤銷狀態SetRevokeResult
             _frmSrv.SetRevokeResult(forminstid, revokeData, "Disagree", formData.FRM220.EmpCode, formData.FRM220.remark);
@@ -301,93 +312,131 @@ public class eForm220 : YZServiceHandler
 
         return null;
     }
-    public static string ObjectToXml<T>(T obj) where T : class
+
+    public string ObjectToXml<T>(T data, string tableName = "Table1")
     {
-        if (obj == null)
+        // 建立DataSet和DataTable
+        System.Data.DataSet ds = new System.Data.DataSet("NewDataSet");
+        System.Data.DataTable dt = new System.Data.DataTable(tableName);
+
+        // 加入固定欄位
+        dt.Columns.Add("ef_form_id", typeof(string));
+        dt.Columns.Add("ef_sheet_no", typeof(string));
+        dt.Columns.Add("hrm_at_type_id", typeof(string));
+
+        // 將資料加入DataTable
+        System.Data.DataRow row = dt.NewRow();
+        var properties = typeof(T).GetProperties();
+        foreach (var prop in properties)
         {
-            return null;
-        }
-
-        try
-        {
-            // 建立XML文件
-            var doc = new XDocument();
-            // 新增XML宣告
-            doc.Declaration = new XDeclaration("1.0", "utf-8", null);
-
-            // 建立根元素
-            doc.Add(new XElement("Root"));
-
-            // 使用反射獲取物件屬性並轉換為XML元素
-            var properties = typeof(T).GetProperties();
-            foreach (var prop in properties)
+            if (dt.Columns.Contains(prop.Name))
             {
-                object value = prop.GetValue(obj, null);  // C# 5.0 需要傳入null作為index參數
-                if (value != null)
+                row[prop.Name] = prop.GetValue(data) ?? DBNull.Value;
+            }
+        }
+        dt.Rows.Add(row);
+        ds.Tables.Add(dt);
+
+        // 轉換為XML
+        StringBuilder sb = new StringBuilder();
+        using (StringWriter sw = new StringWriter(sb))
+        using (XmlTextWriter xw = new XmlTextWriter(sw))
+        {
+            xw.Formatting = System.Xml.Formatting.Indented;
+
+            // 寫入XML宣告
+            xw.WriteStartDocument();
+            xw.WriteStartElement("DataSet");
+
+            // 寫入Schema
+            xw.WriteStartElement("xs", "schema", "http://www.w3.org/2001/XMLSchema");
+            xw.WriteAttributeString("id", "NewDataSet");
+            xw.WriteAttributeString("xmlns", "");
+            xw.WriteAttributeString("xmlns", "xs", null, "http://www.w3.org/2001/XMLSchema");
+            xw.WriteAttributeString("xmlns", "msdata", null, "urn:schemas-microsoft-com:xml-msdata");
+
+            // Schema Root Element
+            xw.WriteStartElement("xs", "element", null);
+            xw.WriteAttributeString("name", "NewDataSet");
+            xw.WriteAttributeString("msdata", "IsDataSet", null, "true");
+            xw.WriteAttributeString("msdata", "UseCurrentLocale", null, "true");
+
+            // ComplexType
+            xw.WriteStartElement("xs", "complexType", null);
+            xw.WriteStartElement("xs", "choice", null);
+            xw.WriteAttributeString("minOccurs", "0");
+            xw.WriteAttributeString("maxOccurs", "unbounded");
+
+            // Table Element
+            xw.WriteStartElement("xs", "element", null);
+            xw.WriteAttributeString("name", tableName);
+
+            xw.WriteStartElement("xs", "complexType", null);
+            xw.WriteStartElement("xs", "sequence", null);
+
+            // 寫入固定欄位定義
+            xw.WriteStartElement("xs", "element", null);
+            xw.WriteAttributeString("name", "ef_form_id");
+            xw.WriteAttributeString("type", "xs:string");
+            xw.WriteAttributeString("minOccurs", "0");
+            xw.WriteEndElement();
+
+            xw.WriteStartElement("xs", "element", null);
+            xw.WriteAttributeString("name", "ef_sheet_no");
+            xw.WriteAttributeString("type", "xs:string");
+            xw.WriteAttributeString("minOccurs", "0");
+            xw.WriteEndElement();
+
+            xw.WriteStartElement("xs", "element", null);
+            xw.WriteAttributeString("name", "hrm_at_type_id");
+            xw.WriteAttributeString("type", "xs:string");
+            xw.WriteAttributeString("minOccurs", "0");
+            xw.WriteEndElement();
+
+            xw.WriteStartElement("xs", "element", null);
+            xw.WriteAttributeString("name", "hrm_source_form_detail_id");
+            xw.WriteAttributeString("type", "xs:string");
+            xw.WriteAttributeString("minOccurs", "0");
+            xw.WriteEndElement();
+
+            // 結束Schema定義
+            xw.WriteEndElement(); // sequence
+            xw.WriteEndElement(); // complexType
+            xw.WriteEndElement(); // element (table)
+            xw.WriteEndElement(); // choice
+            xw.WriteEndElement(); // complexType
+            xw.WriteEndElement(); // element (root)
+            xw.WriteEndElement(); // schema
+
+            // 寫入diffgram
+            xw.WriteStartElement("diffgr", "diffgram", "urn:schemas-microsoft-com:xml-diffgram-v1");
+            xw.WriteAttributeString("xmlns", "msdata", null, "urn:schemas-microsoft-com:xml-msdata");
+
+            xw.WriteStartElement("NewDataSet");
+
+            // 寫入資料列
+            xw.WriteStartElement("Table1");
+            xw.WriteAttributeString("diffgr", "id", null, tableName + "1");
+            xw.WriteAttributeString("msdata", "rowOrder", null, "0");
+            xw.WriteAttributeString("diffgr", "hasChanges", null, "inserted");
+
+            foreach (System.Data.DataColumn col in dt.Columns)
+            {
+                if (!row.IsNull(col))
                 {
-                    IEnumerable<T> enumerable = value as IEnumerable<T>;
-                    if (enumerable != null && !(value is string))
-                    {
-                        // 處理集合類型
-                        XElement listElement = new XElement(prop.Name);
-                        foreach (object item in enumerable)
-                        {
-                            if (item != null)
-                            {
-                                Type itemType = item.GetType();
-                                if (IsSimpleType(itemType))
-                                {
-                                    // 基本類型直接加入
-                                    listElement.Add(new XElement("Item", item.ToString()));
-                                }
-                                else
-                                {
-                                    // 複雜類型遞迴處理
-                                    string itemXml = ObjectToXml(item);
-                                    if (!string.IsNullOrEmpty(itemXml))
-                                    {
-                                        XDocument itemDoc = XDocument.Parse(itemXml);
-                                        listElement.Add(new XElement("Item", itemDoc.Root.Elements()));
-                                    }
-                                }
-                            }
-                        }
-                        doc.Root.Add(listElement);
-                    }
-                    else
-                    {
-                        // 處理一般屬性
-                        doc.Root.Add(new XElement(prop.Name, value.ToString()));
-                    }
+                    xw.WriteStartElement(col.ColumnName);
+                    xw.WriteString(row[col].ToString());
+                    xw.WriteEndElement();
                 }
             }
 
-            // 使用StringWriter確保正確輸出XML宣告
-            var stringWriter = new StringWriter();
-            doc.Save(stringWriter);
-            return stringWriter.ToString();
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine(string.Format("物件轉換XML錯誤: {0}", ex.Message));
-            return null;
-        }
-    }
-
-    // 檢查是否為簡單類型
-    private static bool IsSimpleType(Type type)
-    {
-        if (type == null)
-        {
-            return false;
+            xw.WriteEndElement(); // tableName
+            xw.WriteEndElement(); // NewDataSet
+            xw.WriteEndElement(); // diffgram
+            xw.WriteEndElement(); // DataSet
         }
 
-        return type.IsPrimitive
-            || type == typeof(string)
-            || type == typeof(decimal)
-            || type == typeof(DateTime)
-            || type == typeof(TimeSpan)
-            || type == typeof(Guid);
+        return sb.ToString();
     }
     public List<DateRange> ConsolidateDateRanges(List<FRM220_D1> frm220d1s)
     {
