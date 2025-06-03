@@ -323,6 +323,7 @@ public class eForm220 : YZServiceHandler
         dt.Columns.Add("ef_form_id", typeof(string));
         dt.Columns.Add("ef_sheet_no", typeof(string));
         dt.Columns.Add("hrm_at_type_id", typeof(string));
+        dt.Columns.Add("hrm_source_form_detail_id", typeof(string));
 
         // 將資料加入DataTable
         System.Data.DataRow row = dt.NewRow();
