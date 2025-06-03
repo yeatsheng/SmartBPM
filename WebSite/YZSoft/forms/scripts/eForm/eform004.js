@@ -214,7 +214,7 @@ function GetRecentBusinessDay(guid) {
     }
 }
 function addD1Row() {
-    var cocode = padCompanyCode(YZSoft.LoginUser.CoCode);
+    var cocode = padCompanyCode(YZSoft.LoginUser.CoCode); //公司別要3碼
     var attrankdata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getEmployeeAttendanceRank&EmployeeId=' + $('#hidEmpGUID input').val() + '&Date=' + $('#dtpBeginDate input').val());
     var attrankresult = attrankdata[0]['string'];
     var begintime = attrankresult[1];
@@ -227,22 +227,27 @@ function addD1Row() {
     var begintimetype = $("input:radio[name='rblBeginTime']:checked").val();
     var endtimetype = $("input:radio[name='rblEndTime']:checked").val();
     var leavetype = $('#ddlLeaveType select').find('option:selected').text();
-    var totalhours = 0;
+
+    //假別不為空
     if (leavetype !== '') {
+        //明細已經有此假別
         if ($("#tableD1 td:contains('" + leavetype + "')").length > 0) {
             alert(validateMsg["LeaveTypeExistsValue"]);
             $('#ddlLeaveType select').val('');
             return;
         }
+        //請假起日不能大於請假迄日
         if ($('#dtpBeginDate input').val() > $('#dtpEndDate input').val()) {
             alert(validateMsg["DateValue"]);
             return;
         }
+        //沒勾選開始時間(全天上午下午其他)
         if (begintimetype === '' || begintimetype === undefined) {
             alert(validateMsg["BeginTimeValue"]);
             return;
         }
         else {
+            //選擇開始時間其他要選時分
             if (begintimetype === '4') {
                 if (($('#ddlBeginH select').val() === '' && $('#ddlBeginM select').val() === '') || ($('#ddlBeginH select').val() === '' && $('#ddlBeginM select').val() !== '') || ($('#ddlBeginH select').val() !== '' && $('#ddlBeginM select').val() === '')) {
                     alert(validateMsg["BeginTimeValue"]);
@@ -250,11 +255,13 @@ function addD1Row() {
                 }
             }
         }
+        //沒勾選結束時間(全天上午下午其他)
         if (endtimetype === '' || endtimetype === undefined) {
             alert(validateMsg["EndTimeValue"]);
             return;
         }
         else {
+            //選擇結束時間其他要選時分
             if (endtimetype === '4') {
                 if (($('#ddlEndH select').val() === '' && $('#ddlEndM select').val() === '') || ($('#ddlEndH select').val() === '' && $('#ddlEndM select').val() !== '') || ($('#ddlEndH select').val() !== '' && $('#ddlEndM select').val() === '')) {
                     alert(validateMsg["EndTimeValue"]);
@@ -266,12 +273,7 @@ function addD1Row() {
         TOPCO.showLoading();
         var grid = agent.findGridFromTableName('', 'FRM004_D1');
         var length = grid.getBlockCountDom();//獲取當前明細表總行數
-        grid.appendBlock(0);//增加一行明細  
-        $("div[id=lblleave_type_name]").eq(length).find('span').text($('#ddlLeaveType select').find('option:selected').text());
-        $("div[id=hidleave_type_Id]").eq(length).find('input').val($('#ddlLeaveType select').find('option:selected').attr('atid'));
-        $("div[id=hidleave_type_code]").eq(length).find('input').val($('#ddlLeaveType select').find('option:selected').val());
-        $("div[id=lblbegin_date]").eq(length).find('span').text($('#dtpBeginDate input').val());
-        $("div[id=lblend_date]").eq(length).find('span').text($('#dtpEndDate input').val());
+
         var realbegintime = "";
         var realendtime = "";
         if (begintimetype === '1' || begintimetype === '2') realbegintime = begintime;
@@ -281,25 +283,35 @@ function addD1Row() {
         if (endtimetype === '2') realendtime = restendtime;
         if (endtimetype === '4') realendtime = $('#ddlEndH select').val() + ':' + $('#ddlEndM select').val();
 
-        $("div[id=lblbegin_time]").eq(length).find('span').text(realbegintime);
-        $("div[id=lblend_time]").eq(length).find('span').text(realendtime);
+        //取得請假時數
         var hoursdata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getCalculateLeaveHours&EmployeeId=' + $('#hidEmpGUID input').val() + '&LeaveTypeId=' + $('#ddlLeaveType select').find('option:selected').val() + '&BeginDate=' + $('#dtpBeginDate input').val() + '&BeginTime=' + realbegintime + '&EndDate=' + $('#dtpEndDate input').val() + '&Endtime=' + realendtime + '&Comp=' + cocode);
         var issuccess = hoursdata[0]['string'][0];
         var hoursresult = hoursdata[0]['string'][1];
-        if (issuccess === 'Y') $("div[id=lblhours]").eq(length).find('span').text(hoursresult);
-        else $("div[id=lblhours]").eq(length).find('span').text('');
-
-        //總請假時數
-        $("div[id=lblhours]").each(function () {
-            var hours = parseFloat($(this).find('span').text());
-            totalhours += isNaN(hours) ? 0 : hours;
-        });
-        $('#lblLeave_hours span').text(totalhours);
-
+        if (issuccess === 'Y') {
+            //取到請假時數才新增明細
+            grid.appendBlock(0);//增加一行明細  
+            $("div[id=lblleave_type_name]").eq(length).find('span').text($('#ddlLeaveType select').find('option:selected').text());
+            $("div[id=hidleave_type_Id]").eq(length).find('input').val($('#ddlLeaveType select').find('option:selected').attr('atid'));
+            $("div[id=hidleave_type_code]").eq(length).find('input').val($('#ddlLeaveType select').find('option:selected').val());
+            $("div[id=lblbegin_date]").eq(length).find('span').text($('#dtpBeginDate input').val());
+            $("div[id=lblend_date]").eq(length).find('span').text($('#dtpEndDate input').val());
+            $("div[id=lblbegin_time]").eq(length).find('span').text(realbegintime);
+            $("div[id=lblend_time]").eq(length).find('span').text(realendtime);
+            $("div[id=lblhours]").eq(length).find('span').text(hoursresult);
+        } 
+        else {
+            //沒請假時數的假別跳訊息
+            alert(hoursresult);
+            TOPCO.showLoading(false);
+            return;
+        }
+        //一些要通知的欄位在這邊塞，要動態加減
+        getTotalAddDel();
         //清空假別
         $('#ddlLeaveType select').val('');
     }
     else {
+        //沒選擇假別跳訊息
         alert(validateMsg["NoLeaveTypeValue"]);
         TOPCO.showLoading(false);
         return;
@@ -307,17 +319,12 @@ function addD1Row() {
     TOPCO.showLoading(false);
 }
 function delD1Row(obj) {
-    var totalhours = 0;
     var grid = agent.findGridFromTableName('', 'FRM004_D1');
     var index = parseInt($(obj).parent().parent().find('td span').first().html());
     if (isNaN(index)) return;
     grid.deleteBlocks(index - 1, 1);
-    //總請假時數
-    $("div[id=lblhours]").each(function () {
-        var hours = parseFloat($(this).find('span').text());
-        totalhours += isNaN(hours) ? 0 : hours;
-    });
-    $('#lblLeave_hours span').text(totalhours);
+    //一些要通知的欄位在這邊塞，要動態加減
+    getTotalAddDel();
 }
 //格式化日期字串為yyyy/MM/dd
 function formatInputDate(date) {
@@ -333,4 +340,41 @@ function padCompanyCode(code) {
     } else {
         return code + "X".repeat(3 - code.length);
     }
+}
+function getTotalAddDel() {
+    //取請假起日最早日期
+    var bitems = [];
+    $("div[id=lblbegin_date]").each(function (index) {
+        var dateText = $(this).find('span').text().trim();
+        var timeText = $("div[id=lblbegin_time]").eq(index).find('span').text().trim();
+        var dateTimeString = `${dateText} ${timeText}`;
+        bitems.push({
+            dateTime: dateTimeString
+        });
+    });
+    var earliestItem = bitems.reduce(function (earliest, current) {
+        return new Date(current.dateTime) < new Date(earliest.dateTime) ? current : earliest;
+    });
+    console.log(earliestItem.dateTime);
+    //取請假迄日最晚日期
+    var eitems = [];
+    $("div[id=lblend_date]").each(function (index) {
+        var dateText = $(this).find('span').text().trim();
+        var timeText = $("div[id=lblend_time]").eq(index).find('span').text().trim();
+        var dateTimeString = `${dateText} ${timeText}`;
+        eitems.push({
+            dateTime: dateTimeString
+        });
+    });
+    var latestItem = eitems.reduce(function (latest, current) {
+        return new Date(current.dateTime) > new Date(latest.dateTime) ? current : latest;
+    });
+    console.log(latestItem.dateTime);
+    //總請假時數
+    var totalhours = 0;
+    $("div[id=lblhours]").each(function () {
+        var hours = parseFloat($(this).find('span').text());
+        totalhours += isNaN(hours) ? 0 : hours;
+    });
+    $('#lblLeave_hours span').text(totalhours);
 }

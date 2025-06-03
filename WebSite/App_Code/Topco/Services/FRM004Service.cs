@@ -292,6 +292,8 @@ public class FRM004Service
         listInputData.Add(getCalculateLeaveHours);
         var hRMWebService = new HRMWebService();
         var result = hRMWebService.CalculateLeaveHours(listInputData, out respContent);
+        if (leavetypeid.Equals("406"))
+            result = hRMWebService.CalculateOTRestHours(listInputData, out respContent);
         return respContent;
     }
     /// <summary>
