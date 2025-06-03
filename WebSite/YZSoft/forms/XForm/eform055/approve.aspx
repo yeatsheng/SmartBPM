@@ -96,7 +96,7 @@
             var cocode = rowv["cocode"];
             var deptno = rowv["deptno"];
             var group = rowv["group_id"];
-            System.Data.DataTable dt = srv.GetEmployeesUnderSupervisorByDeptno(year, helf, cocode.ToString(), deptno.ToString(), formData.FRM055.LeaderNo);
+            System.Data.DataTable dt = srv.GetEmployeesUnderSupervisorByDeptno(year, helf, cocode.ToString(), deptno.ToString(), formData.FRM055.LeaderNo, group.ToString());
             dt.Columns.Add("BPMTaskId");
 
             if (dt.Rows.Count > 0)
