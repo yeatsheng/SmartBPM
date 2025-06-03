@@ -457,16 +457,16 @@
             }
             //核定總學分數TotalScore教育訓練承辦(A)和教育訓練主管(C)關卡：開放填寫，必填
             if (bpStation === 'A' || bpStation === 'C') {
-                //document.querySelector('#txtTotalScore .yz-xform-field-wrap').style.border = 'block';//啟用
-                ////小數點兩位偵測
-                //$("#txtTotalScore input").on("blur", function () {
-                //    var value = parseFloat($(this).val());
-                //    if (!isNaN(value)) {
-                //        $(this).val(value.toFixed(2));
-                //    } else {
-                //        $(this).val("0.00");
-                //    }
-                //});
+                document.querySelector('#txtTotalScore .yz-xform-field-wrap').style.border = 'block';//啟用
+                //小數點1位偵測
+                $("#txtTotalScore input").on("blur", function () {
+                    var value = parseFloat($(this).val());
+                    if (!isNaN(value)) {
+                        $(this).val(value.toFixed(1));
+                    } else {
+                        $(this).val("0.0");
+                    }
+                });
 
 
             }
