@@ -64,6 +64,8 @@
             lblRegDate.XDataBind = lblRegDate.GetBPMBindingString(d1Table, colName: "leave_date");
             lblRegTime.XDataBind = lblRegTime.GetBPMBindingString(d1Table, colName: "begin_time");
             lblEmployeeid_Reg.XDataBind = lblEmployeeid_Reg.GetBPMBindingString(d1Table, colName: "Employeeid");
+            lblHrm_at_type_id.XDataBind = lblHrm_at_type_id.GetBPMBindingString(d1Table, colName: "hrm_at_type_id");
+            lblHrm_source_form_detail_id.XDataBind = lblHrm_source_form_detail_id.GetBPMBindingString(d1Table, colName: "hrm_source_form_detail_id");
         }
         else
         {
@@ -243,6 +245,8 @@
                                 </td>
                                 <td class="tg-0pky d-none">
                                     <aspxform:XLabel ID="lblEmployeeid_Reg" runat="server"></aspxform:XLabel>
+                                    <aspxform:XLabel ID="lblHrm_at_type_id" runat="server"></aspxform:XLabel>
+                                    <aspxform:XLabel ID="lblHrm_source_form_detail_id" runat="server"></aspxform:XLabel>
                                 </td>
                             </tr>
                         </tbody>
