@@ -84,10 +84,7 @@ public class eForm220 : YZServiceHandler
                     {
                         ef_form_id = "BPM220",
                         ef_sheet_no = forminstid,
-                        leave_date = frm220d1.leave_date,
-                        hrm_at_type_id = frm220d1.hrm_at_type_id,
-                        hrm_source_form_id = frm220d1.hrm_source_form_id,
-                        hrm_source_form_detail_id = frm220d1.hrm_source_form_detail_id
+                        detail = frm220d1
                     });
                     //1. 更新撤銷狀態SetRevokeResult 
                     if (_frmSrv.SetRevokeResult(forminstid, revokeData, "Agree", formData.APP_EFORM_COMMON.XUser, formData.FRM220.remark) == "N" && result.CallHRMResult == "Y")
@@ -166,10 +163,7 @@ public class eForm220 : YZServiceHandler
                     {
                         ef_form_id = "BPM220",
                         ef_sheet_no = forminstid,
-                        leave_date = frm220d1.leave_date,
-                        hrm_at_type_id = frm220d1.hrm_at_type_id,
-                        hrm_source_form_id = frm220d1.hrm_source_form_id,
-                        hrm_source_form_detail_id = frm220d1.hrm_source_form_detail_id
+                        detail = frm220d1
                     });
                     //1. 更新撤銷狀態SetRevokeResult
                     if (_frmSrv.SetRevokeResult(forminstid, revokeData, "Create", formData.APP_EFORM_COMMON.XUser, formData.FRM220.remark) == "N" && result.CallHRMResult == "Y")
@@ -199,10 +193,7 @@ public class eForm220 : YZServiceHandler
                 {
                     ef_form_id = "BPM220",
                     ef_sheet_no = forminstid,
-                    leave_date = frm220d1.leave_date,
-                    hrm_at_type_id = frm220d1.hrm_at_type_id,
-                    hrm_source_form_id = frm220d1.hrm_source_form_id,
-                    hrm_source_form_detail_id = frm220d1.hrm_source_form_detail_id
+                    detail = frm220d1
                 });
                 //1. 更新撤銷狀態SetRevokeResult
                 _frmSrv.SetRevokeResult(forminstid, revokeData, "Create", formData.APP_EFORM_COMMON.ApplyEmpNo, formData.FRM220.remark);
@@ -224,10 +215,7 @@ public class eForm220 : YZServiceHandler
             {
                 ef_form_id = "BPM220",
                 ef_sheet_no = forminstid,
-                leave_date = frm220d1.leave_date,
-                hrm_at_type_id = frm220d1.hrm_at_type_id,
-                hrm_source_form_id = frm220d1.hrm_source_form_id,
-                hrm_source_form_detail_id = frm220d1.hrm_source_form_detail_id
+                detail = frm220d1
             });
             //1. 更新撤銷狀態SetRevokeResult
             _frmSrv.SetRevokeResult(forminstid, revokeData, "Disagree", formData.FRM220.EmpCode, formData.FRM220.remark);
@@ -330,12 +318,16 @@ public class eForm220 : YZServiceHandler
         System.Data.DataTable dt = new System.Data.DataTable(tableName);
 
         // 加入固定欄位
-        dt.Columns.Add("ef_form_id", typeof(string));
-        dt.Columns.Add("ef_sheet_no", typeof(string));
         dt.Columns.Add("leave_date", typeof(string));
-        dt.Columns.Add("hrm_at_type_id", typeof(string));
+        dt.Columns.Add("begin_time", typeof(string));
+        dt.Columns.Add("end_time", typeof(string));
+        dt.Columns.Add("hours", typeof(string));
+        dt.Columns.Add("leave_unit", typeof(string));
+        dt.Columns.Add("class_code", typeof(string));
         dt.Columns.Add("hrm_source_form_id", typeof(string));
         dt.Columns.Add("hrm_source_form_detail_id", typeof(string));
+        dt.Columns.Add("hrm_at_type_id", typeof(string));
+        dt.Columns.Add("Employeeid", typeof(string));
 
         // 將資料加入DataTable
         System.Data.DataRow row = dt.NewRow();
@@ -387,19 +379,7 @@ public class eForm220 : YZServiceHandler
             xw.WriteStartElement("xs", "complexType", null);
             xw.WriteStartElement("xs", "sequence", null);
 
-            // 寫入固定欄位定義
-            xw.WriteStartElement("xs", "element", null);
-            xw.WriteAttributeString("name", "ef_form_id");
-            xw.WriteAttributeString("type", "xs:string");
-            xw.WriteAttributeString("minOccurs", "0");
-            xw.WriteEndElement();
-
-            xw.WriteStartElement("xs", "element", null);
-            xw.WriteAttributeString("name", "ef_sheet_no");
-            xw.WriteAttributeString("type", "xs:string");
-            xw.WriteAttributeString("minOccurs", "0");
-            xw.WriteEndElement();
-
+            // 寫入固定欄位定義            
             xw.WriteStartElement("xs", "element", null);
             xw.WriteAttributeString("name", "leave_date");
             xw.WriteAttributeString("type", "xs:string");
@@ -407,7 +387,31 @@ public class eForm220 : YZServiceHandler
             xw.WriteEndElement();
 
             xw.WriteStartElement("xs", "element", null);
-            xw.WriteAttributeString("name", "hrm_at_type_id");
+            xw.WriteAttributeString("name", "begin_time");
+            xw.WriteAttributeString("type", "xs:string");
+            xw.WriteAttributeString("minOccurs", "0");
+            xw.WriteEndElement();
+
+            xw.WriteStartElement("xs", "element", null);
+            xw.WriteAttributeString("name", "end_time");
+            xw.WriteAttributeString("type", "xs:string");
+            xw.WriteAttributeString("minOccurs", "0");
+            xw.WriteEndElement();
+
+            xw.WriteStartElement("xs", "element", null);
+            xw.WriteAttributeString("name", "hours");
+            xw.WriteAttributeString("type", "xs:string");
+            xw.WriteAttributeString("minOccurs", "0");
+            xw.WriteEndElement();
+
+            xw.WriteStartElement("xs", "element", null);
+            xw.WriteAttributeString("name", "leave_unit");
+            xw.WriteAttributeString("type", "xs:string");
+            xw.WriteAttributeString("minOccurs", "0");
+            xw.WriteEndElement();
+
+            xw.WriteStartElement("xs", "element", null);
+            xw.WriteAttributeString("name", "class_code");
             xw.WriteAttributeString("type", "xs:string");
             xw.WriteAttributeString("minOccurs", "0");
             xw.WriteEndElement();
@@ -420,6 +424,18 @@ public class eForm220 : YZServiceHandler
 
             xw.WriteStartElement("xs", "element", null);
             xw.WriteAttributeString("name", "hrm_source_form_detail_id");
+            xw.WriteAttributeString("type", "xs:string");
+            xw.WriteAttributeString("minOccurs", "0");
+            xw.WriteEndElement();
+
+            xw.WriteStartElement("xs", "element", null);
+            xw.WriteAttributeString("name", "hrm_at_type_id");
+            xw.WriteAttributeString("type", "xs:string");
+            xw.WriteAttributeString("minOccurs", "0");
+            xw.WriteEndElement();
+
+            xw.WriteStartElement("xs", "element", null);
+            xw.WriteAttributeString("name", "Employeeid");
             xw.WriteAttributeString("type", "xs:string");
             xw.WriteAttributeString("minOccurs", "0");
             xw.WriteEndElement();
