@@ -155,7 +155,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform002.js?20250519003"></script>
+    <script src="../../scripts/eForm/eform002.js?20250528009"></script>
     <style>
     .w-10 {
             width: 11.6% !important;
@@ -630,6 +630,16 @@
                 $inputs.on("keypress", function (event) {
                     restrictInputToNumbers(event);
                 });
+                //小數點一位
+                // 綁定 change 和 blur 事件
+                $('#txtClassTime input').on('change blur', function () {
+                    let val = parseFloat($(this).val());
+                    if (!isNaN(val)) {
+                        $(this).val(val.toFixed(1));
+                    }
+                });
+
+
             });
 
 
