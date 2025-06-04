@@ -176,13 +176,14 @@ where a.year = :year and a.helf = :helf and a.empno = :empno and a.suvisor not i
             var target_value = Convert.ToInt16(target);
             for (int i = 1; i <= target_value; i++)
             {
-                sqls.Add(@"select " + surank + " as surank, " + i + " as rank, highmgr" + i.ToString("00") + " as score, h_memo" + i + " as remark, last_high from dmb005 where year = :year and helf = :helf and empno = :empno ");
+                sqls.Add(@"select " + surank + " as surank, " + i + " as rank, highmgr" + i.ToString("00") + " as score, h_memo" + i + " as remark, last_high from dmb005 where year = :year and helf = :helf and cocode = :cocode and empno = :empno ");
             }
             var sql = string.Join("union all ", sqls);
             var sqlParas = new
             {
                 year = year,
                 helf = helf,
+                cocode = cocode,
                 empno = empno,
                 surank = surank
             };
