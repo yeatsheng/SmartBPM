@@ -53,18 +53,24 @@ $(document).on('click', '#btnCollapse', function () {
         $("#" + icon.title.replace('icon_', 'leader_remark_')).addClass('hidden');
     }
 });
-$(document).on('change', 'input[title="inputScore"], input[title="inputRemark"]', function () {
-    fillD1Table();
+function countingDeptAndEmplist() {
     //計算部門評等人數
     var depts = $('div[name="emplist"]');
     for (var i = 0; i < depts.length; i++) {
-        countingRemarkedInDeptInfo(depts[i].id.replace('emplist_', ''));
+        var deptno = $('#' + depts[i].id).data('dept');
+        var groupid = $('#' + depts[i].id).data('group');
+        countingRemarkedInDeptInfo(deptno, groupid);
     }
     //計算分配表上差異人數
     var groups = $('div[name="deptlist"]');
     for (var i = 0; i < groups.length; i++) {
-        diffDistribu(groups[i].id.replace('deptlist_', ''));
+        var groupid = $('#' + groups[i].id).data('group');
+        diffDistribu(groupid);
     }
+}
+$(document).on('change', 'input[title="inputScore"], input[title="inputRemark"]', function () {
+    fillD1Table();
+    countingDeptAndEmplist();
 });
 
 function fillD1Table() {
@@ -110,12 +116,12 @@ function diffDistribu(group) {
     let depts = $('#deptlist_' + group + ' div[name="emplist"]');
     for (var i = 0; i < depts.length; i++) {
         let deptno = depts[i].id.replace('emplist_', '');
-        marked_count_s += numeral($('#deptcount_s_' + deptno).html())._value;
-        marked_count_a += numeral($('#deptcount_a_' + deptno).html())._value;
-        marked_count_b += numeral($('#deptcount_b_' + deptno).html())._value;
-        marked_count_c += numeral($('#deptcount_c_' + deptno).html())._value;
-        marked_count_d += numeral($('#deptcount_d_' + deptno).html())._value;
-        marked_count_total += numeral($('#deptcount_total_' + deptno).html())._value;
+        marked_count_s += numeral($('#deptcount_s_' + deptno + '_' + group).html())._value;
+        marked_count_a += numeral($('#deptcount_a_' + deptno + '_' + group).html())._value;
+        marked_count_b += numeral($('#deptcount_b_' + deptno + '_' + group).html())._value;
+        marked_count_c += numeral($('#deptcount_c_' + deptno + '_' + group).html())._value;
+        marked_count_d += numeral($('#deptcount_d_' + deptno + '_' + group).html())._value;
+        marked_count_total += numeral($('#deptcount_total_' + deptno + '_' + group).html())._value;
     }
 
     //計算完後寫入表格
@@ -141,7 +147,7 @@ function diffDistribu(group) {
     $('#diff_count_c_' + group).html(diff_count_c);
     $('#diff_count_d_' + group).html(diff_count_d);
 }
-function countingRemarkedInDeptInfo(deptno) {
+function countingRemarkedInDeptInfo(deptno, group) {
     let count_s = 0;
     let count_a = 0;
     let count_b = 0;
@@ -175,12 +181,12 @@ function countingRemarkedInDeptInfo(deptno) {
         }
         $('#grade_' + empno).html(grade);
     }
-    $('#deptcount_s_' + deptno).html(count_s);
-    $('#deptcount_a_' + deptno).html(count_a);
-    $('#deptcount_b_' + deptno).html(count_b);
-    $('#deptcount_c_' + deptno).html(count_c);
-    $('#deptcount_d_' + deptno).html(count_d);
-    $('#deptcount_total_' + deptno).html(count_total);
+    $('#deptcount_s_' + deptno + '_' + group).html(count_s);
+    $('#deptcount_a_' + deptno + '_' + group).html(count_a);
+    $('#deptcount_b_' + deptno + '_' + group).html(count_b);
+    $('#deptcount_c_' + deptno + '_' + group).html(count_c);
+    $('#deptcount_d_' + deptno + '_' + group).html(count_d);
+    $('#deptcount_total_' + deptno + '_' + group).html(count_total);
 
     //抓該主管代表的分數 & 格子 計算grade
 

@@ -566,11 +566,11 @@
                                                             <div class="col TBborder Title bg-light-blue"><%=PageLangs.Get("eform055_rank_d", "丁等")%></div>
                                                         </div>
                                                         <div class="row">
-                                                            <div class="col TBborder ContentA AlignC bg-light-gray" id="deptcount_s_<%#Eval("deptno") %>">0</div>
-                                                            <div class="col TBborder ContentA AlignC bg-light-gray" id="deptcount_a_<%#Eval("deptno") %>">0</div>
-                                                            <div class="col TBborder ContentA AlignC bg-light-gray" id="deptcount_b_<%#Eval("deptno") %>">0</div>
-                                                            <div class="col TBborder ContentA AlignC bg-light-gray" id="deptcount_c_<%#Eval("deptno") %>">0</div>
-                                                            <div class="col TBborder ContentA AlignC bg-light-gray" id="deptcount_d_<%#Eval("deptno") %>">0</div>
+                                                            <div class="col TBborder ContentA AlignC bg-light-gray" id="deptcount_s_<%#Eval("deptno") %>_<%#Eval("group_id") %>">0</div>
+                                                            <div class="col TBborder ContentA AlignC bg-light-gray" id="deptcount_a_<%#Eval("deptno") %>_<%#Eval("group_id") %>">0</div>
+                                                            <div class="col TBborder ContentA AlignC bg-light-gray" id="deptcount_b_<%#Eval("deptno") %>_<%#Eval("group_id") %>">0</div>
+                                                            <div class="col TBborder ContentA AlignC bg-light-gray" id="deptcount_c_<%#Eval("deptno") %>_<%#Eval("group_id") %>">0</div>
+                                                            <div class="col TBborder ContentA AlignC bg-light-gray" id="deptcount_d_<%#Eval("deptno") %>_<%#Eval("group_id") %>">0</div>
                                                         </div>
                                                     </div>
                                                     <div class="col-2">
@@ -622,16 +622,7 @@
             }
             TOPCO.FnsReady.push(function () {
                 //表單載入後事件
-                //計算部門評等人數
-                var depts = $('div[name="emplist"]');
-                for (var i = 0; i < depts.length; i++) {
-                    countingRemarkedInDeptInfo(depts[i].id.replace('emplist_', ''));
-                }
-                //計算分配表上差異人數
-                var groups = $('div[name="deptlist"]');
-                for (var i = 0; i < groups.length; i++) {
-                    diffDistribu(groups[i].id.replace('deptlist_', ''));
-                }
+                countingDeptAndEmplist();
             });
             Common = {
                 FormTitle: '<%= PageLangs.Get("eform055_FormName","績效考核調整表") %>'
