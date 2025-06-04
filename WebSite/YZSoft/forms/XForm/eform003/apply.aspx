@@ -135,7 +135,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624003"></script>
-     <script src="../../scripts/eForm/eform003.js?20250424003"></script>
+    <script src="../../scripts/eForm/eform003.js?20250528001"></script>
 <style>
 
 .disabled {
@@ -535,7 +535,15 @@
                 alerttODAYValue: '<%= PageLangs.Get("EForm002_alerttODAYValue","所選日期必須在今天之後！") %>',
 
         };
-
+        $(document).ready(function () {
+            // 綁定 change 和 blur 事件
+            $('#txtClassTime input').on('change blur', function () {
+                let val = parseFloat($(this).val());
+                if (!isNaN(val)) {
+                    $(this).val(val.toFixed(1));
+                }
+            });
+        });
     </script>
 </body>
 </html>

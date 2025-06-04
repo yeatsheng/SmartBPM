@@ -53,28 +53,43 @@ public class FRM003Service
         }
     }
 
-
-
     public DataTable GetallDateD1(string cocode, string FORMINSTID)
     {
+        var sqlParams = new { cocode = cocode, FormInstID = FORMINSTID };
+
         try
         {
+            // 主要查詢：BPMFORMDBConnString
             var sql = "SELECT * FROM [TOPCO_BPM].[dbo].[FRM002_D1] WHERE CoCode = @cocode AND FormInstID = @FormInstID";
             using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
             {
-                var sqlParams = new { cocode = cocode, FormInstID = FORMINSTID };
                 var dt = ee.ExecuteDataTable(sql, sqlParams);
 
                 if (dt != null && dt.Rows.Count > 0)
                 {
-                    Console.WriteLine("查詢結果：" + dt.Rows.Count);
+                    Console.WriteLine("從 BPM 資料庫取得 " + dt.Rows.Count + " 筆資料");
+                    return dt;
                 }
                 else
                 {
-                    Console.WriteLine("查詢無資料");
+                    Console.WriteLine("BPM 資料庫查無資料，改查 EFORM 資料庫");
                 }
+            }
 
-                return dt;
+            // 備援查詢：EFORMDBConnString
+            //var fallbackSql = "SELECT * FROM [TOPCO_EFORM].[dbo].[FRM002_D1] WHERE CoCode = @cocode AND FormInstID = @FormInstID";
+            var fallbackSql = @"
+    SELECT 
+        ID AS TaskID, ID AS DocSeq,
+        CoCode, FormInstID, SubClassName, SubClassTime
+    FROM [TOPCO_EFORM].[dbo].[FRM002_D1] 
+    WHERE CoCode = @cocode AND FormInstID = @FormInstID";
+
+            using (var ee2 = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
+            {
+                var fallbackDt = ee2.ExecuteDataTable(fallbackSql, sqlParams);
+                Console.WriteLine("從 EFORM 資料庫取得 " + fallbackDt.Rows.Count + " 筆資料");
+                return fallbackDt;
             }
         }
         catch (Exception ex)
