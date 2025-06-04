@@ -76,6 +76,8 @@ public class eForm220 : YZServiceHandler
             //歸檔
             if (LoginUser.UserID == lastUser)
             {
+                var mBeginDate = formData.FRM220.leave_begin_date.Substring(0, 10);
+                var mEndDate = formData.FRM220.leave_end_date.Substring(0, 10); ;
                 foreach (var frm220d1 in formData.FRM220_D1)
                 {
                     var revokeData = ObjectToXml(new
@@ -93,7 +95,7 @@ public class eForm220 : YZServiceHandler
                     }
                     _logSrv.Log(LogLevel.Information, string.Format("Call SetRevokeResult, forminstid= {0}, revokeData= {1}", forminstid, revokeData));
                     //2. 自動點名DoRollCall 
-                    _frmSrv.DoRollCall(frm220d1.Employeeid, formData.FRM220.leave_begin_date, formData.FRM220.leave_end_date);
+                    _frmSrv.DoRollCall(frm220d1.Employeeid, mBeginDate, mEndDate);
                 }
                 //3. 取消請假單 刪除EF與K2代理
                 if (formData.FRM220.FormName == "請假單")
@@ -168,7 +170,7 @@ public class eForm220 : YZServiceHandler
                         hrm_source_form_detail_id = frm220d1.hrm_source_form_detail_id
                     });
                     //1. 更新撤銷狀態SetRevokeResult
-                    if (_frmSrv.SetRevokeResult(forminstid, revokeData, "Agree", formData.APP_EFORM_COMMON.XUser, formData.FRM220.remark) == "N" && result.CallHRMResult == "Y")
+                    if (_frmSrv.SetRevokeResult(forminstid, revokeData, "Create", formData.APP_EFORM_COMMON.XUser, formData.FRM220.remark) == "N" && result.CallHRMResult == "Y")
                     {
                         result.CallHRMResult = "N";
                     }
@@ -196,7 +198,7 @@ public class eForm220 : YZServiceHandler
                     ef_form_id = "BPM220",
                     ef_sheet_no = forminstid,
                     hrm_at_type_id = frm220d1.hrm_at_type_id,
-                        hrm_source_form_id = frm220d1.hrm_source_form_id,
+                    hrm_source_form_id = frm220d1.hrm_source_form_id,
                     hrm_source_form_detail_id = frm220d1.hrm_source_form_detail_id
                 });
                 //1. 更新撤銷狀態SetRevokeResult
@@ -220,7 +222,7 @@ public class eForm220 : YZServiceHandler
                 ef_form_id = "BPM220",
                 ef_sheet_no = forminstid,
                 hrm_at_type_id = frm220d1.hrm_at_type_id,
-                        hrm_source_form_id = frm220d1.hrm_source_form_id,
+                hrm_source_form_id = frm220d1.hrm_source_form_id,
                 hrm_source_form_detail_id = frm220d1.hrm_source_form_detail_id
             });
             //1. 更新撤銷狀態SetRevokeResult
