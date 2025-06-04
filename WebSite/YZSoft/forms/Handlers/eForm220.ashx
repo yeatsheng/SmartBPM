@@ -80,7 +80,7 @@ public class eForm220 : YZServiceHandler
                 var mEndDate = !string.IsNullOrEmpty(formData.FRM220.leave_end_date) ? formData.FRM220.leave_end_date.Substring(0, 10) : "";
                 foreach (var frm220d1 in formData.FRM220_D1)
                 {
-                    var revokeData = ObjectToXml(new
+                    var revokeData = ConvertSetRevokeResultXML(new SetRevokeResultSchema
                     {
                         ef_form_id = "BPM220",
                         ef_sheet_no = forminstid,
@@ -159,7 +159,7 @@ public class eForm220 : YZServiceHandler
             {
                 foreach (var frm220d1 in formData.FRM220_D1)
                 {
-                    var revokeData = ObjectToXml(new
+                    var revokeData = ConvertSetRevokeResultXML(new SetRevokeResultSchema
                     {
                         ef_form_id = "BPM220",
                         ef_sheet_no = forminstid,
@@ -189,7 +189,7 @@ public class eForm220 : YZServiceHandler
         {
             foreach (var frm220d1 in formData.FRM220_D1)
             {
-                var revokeData = ObjectToXml(new
+                var revokeData = ConvertSetRevokeResultXML(new SetRevokeResultSchema
                 {
                     ef_form_id = "BPM220",
                     ef_sheet_no = forminstid,
@@ -211,7 +211,7 @@ public class eForm220 : YZServiceHandler
 
         foreach (var frm220d1 in formData.FRM220_D1)
         {
-            var revokeData = ObjectToXml(new
+            var revokeData = ConvertSetRevokeResultXML(new SetRevokeResultSchema
             {
                 ef_form_id = "BPM220",
                 ef_sheet_no = forminstid,
@@ -309,6 +309,24 @@ public class eForm220 : YZServiceHandler
         }
 
         return null;
+    }
+    public string ConvertSetRevokeResultXML(SetRevokeResultSchema data, string tableName = "Table1")
+    {
+        return ObjectToXml(new
+        {
+            ef_form_id = "BPM220",
+            ef_sheet_no = data.ef_sheet_no,
+            leave_date = data.detail.leave_date,
+            begin_time = data.detail.begin_time,
+            end_time = data.detail.end_time,
+            hours = data.detail.hours,
+            leave_unit = data.detail.leave_unit,
+            class_code = data.detail.class_code,
+            hrm_source_form_id = data.detail.hrm_source_form_id,
+            hrm_source_form_detail_id = data.detail.hrm_source_form_detail_id,
+            hrm_at_type_id = data.detail.hrm_at_type_id,
+            Employeeid = data.detail.Employeeid,
+        });
     }
 
     public string ObjectToXml<T>(T data, string tableName = "Table1")

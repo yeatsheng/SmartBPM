@@ -45,3 +45,9 @@ public class DateRange
     public DateTime StartDate { get; set; }
     public DateTime EndDate { get; set; }
 }
+public class SetRevokeResultSchema
+{
+    public string ef_form_id { get; set; }
+    public string ef_sheet_no { get; set; }
+    public FRM220_D1 detail { get; set; }
+}
