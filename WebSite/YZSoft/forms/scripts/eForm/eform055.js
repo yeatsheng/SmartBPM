@@ -154,9 +154,9 @@ function countingRemarkedInDeptInfo(deptno, group) {
     let count_c = 0;
     let count_d = 0;
     let count_total = 0;
-    let empscores = $('#emplist_' + deptno + ' div[name="empscore"]');
+    let empscores = $('#emplist_' + deptno + '_' + group + ' div[name="empscore"]');
     for (var i = 0; i < empscores.length; i++) {
-        let empno = empscores[i].id.replace('score_', '');
+        let empno = $('#' + empscores[i].id).data("empno");
         let score = empscores[i].querySelectorAll("input")[0].value;
         let grade = GetGradeByScore(score);
         if (grade == grade_langs["grade_A_double_plus"]) {

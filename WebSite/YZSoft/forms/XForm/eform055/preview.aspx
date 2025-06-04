@@ -491,7 +491,7 @@
                         </div>
                         <asp:Repeater ID="rptGroups" runat="server" OnItemDataBound="rptGroups_ItemDataBound">
                             <ItemTemplate>
-                                <div name="deptlist" id="deptlist_<%#Eval("groupid") %>">
+                                <div name="deptlist" id="deptlist_<%#Eval("groupid") %>" data-group="<%#Eval("groupid") %>">
                                     <asp:Repeater ID="rptDept" runat="server" OnItemDataBound="rptDept_ItemDataBound">
                                         <ItemTemplate>
                                             <div class="TBborder" id="emplist_<%#Eval("deptno") %>" name="emplist">                                                
@@ -514,7 +514,7 @@
                                                 <%--單一同仁--%>
                                                 <asp:Repeater ID="rptEmp" runat="server" OnItemDataBound="rptEmp_ItemDataBound">
                                                     <ItemTemplate>
-                                                        <div name="empscore" id="score_<%#Eval("empno") %>">
+                                                        <div name="empscore" id="score_<%#Eval("empno") %>" data-empno="<%#Eval("empno") %>">
                                                             <div class="row TBNOborder">
                                                                 <div class="col-2 Title TBborder" name="deptinfo" title="<%#Eval("deptno") %>"><%#Eval("deptabbv") %></div>
                                                                 <%--<div class="col-2 ContentA AlignC TBborder" name="empinfo" title="<%#Eval("empno") %>"><a target="_blank" href="../../../../../eForm/HR/eForm/eform048_approve.aspx?FormStatus=FILED&FormInstSN=<%#Eval("v_serino") %>&doc_type=&cocode=<%#Eval("cocode") %>&empnoFor055=true"><%#Eval("empnamec") %></a></div>--%>
@@ -557,26 +557,26 @@
                                                 </asp:Repeater>
                                                 <%--部門總計--%>
                                                 <div name="deptTotal" class="row TBNOborder" style="margin-top: 0px; margin-bottom: 1rem; border: solid 3px;">
-                                                    <div class="col-5 TBborder Title bg-light-blue">部門評等人數</div>
+                                                    <div class="col-5 TBborder Title bg-light-blue"><%=PageLangs.Get("eform055_dept_grade_count", "部門評等人數")%></div>
                                                     <div class="col-5">
                                                         <div class="row">
-                                                            <div class="col TBborder Title bg-light-blue">優等</div>
-                                                            <div class="col TBborder Title bg-light-blue">甲等</div>
-                                                            <div class="col TBborder Title bg-light-blue">乙等</div>
-                                                            <div class="col TBborder Title bg-light-blue">丙等</div>
-                                                            <div class="col TBborder Title bg-light-blue">丁等</div>
+                                                            <div class="col TBborder Title bg-light-blue"><%=PageLangs.Get("eform055_rank_a_double_plus", "優等")%></div>
+                                                            <div class="col TBborder Title bg-light-blue"><%=PageLangs.Get("eform055_rank_a", "甲等")%></div>
+                                                            <div class="col TBborder Title bg-light-blue"><%=PageLangs.Get("eform055_rank_b", "乙等")%></div>
+                                                            <div class="col TBborder Title bg-light-blue"><%=PageLangs.Get("eform055_rank_c", "丙等")%></div>
+                                                            <div class="col TBborder Title bg-light-blue"><%=PageLangs.Get("eform055_rank_d", "丁等")%></div>
                                                         </div>
                                                         <div class="row">
-                                                            <div class="col TBborder ContentA AlignC bg-light-gray" id="deptcount_s_<%#Eval("deptno") %>">0</div>
-                                                            <div class="col TBborder ContentA AlignC bg-light-gray" id="deptcount_a_<%#Eval("deptno") %>">0</div>
-                                                            <div class="col TBborder ContentA AlignC bg-light-gray" id="deptcount_b_<%#Eval("deptno") %>">0</div>
-                                                            <div class="col TBborder ContentA AlignC bg-light-gray" id="deptcount_c_<%#Eval("deptno") %>">0</div>
-                                                            <div class="col TBborder ContentA AlignC bg-light-gray" id="deptcount_d_<%#Eval("deptno") %>">0</div>
+                                                            <div class="col TBborder ContentA AlignC bg-light-gray" id="deptcount_s_<%#Eval("deptno") %>_<%#Eval("group_id") %>">0</div>
+                                                            <div class="col TBborder ContentA AlignC bg-light-gray" id="deptcount_a_<%#Eval("deptno") %>_<%#Eval("group_id") %>">0</div>
+                                                            <div class="col TBborder ContentA AlignC bg-light-gray" id="deptcount_b_<%#Eval("deptno") %>_<%#Eval("group_id") %>">0</div>
+                                                            <div class="col TBborder ContentA AlignC bg-light-gray" id="deptcount_c_<%#Eval("deptno") %>_<%#Eval("group_id") %>">0</div>
+                                                            <div class="col TBborder ContentA AlignC bg-light-gray" id="deptcount_d_<%#Eval("deptno") %>_<%#Eval("group_id") %>">0</div>
                                                         </div>
                                                     </div>
                                                     <div class="col-2">
                                                         <div class="row">
-                                                            <div class="col TBborder Title bg-light-blue">總人數</div>
+                                                            <div class="col TBborder Title bg-light-blue"><%=PageLangs.Get("eform055_total_count", "總人數")%></div>
                                                         </div>
                                                         <div class="row">
                                                             <div class="col TBborder ContentA AlignC bg-light-gray" id="deptcount_total_<%#Eval("deptno") %>"><%#Eval("deptcount") %></div>
@@ -593,8 +593,8 @@
                             <table width="100%">
                                 <tr>
                                     <td>
-                                        <button id="btnExpand" type="button">全展開</button>
-                                        <button id="btnCollapse" type="button">全收合</button>
+                                        <button id="btnExpand" type="button"><%=PageLangs.Get("eform055_expand", "全展開")%></button>
+                                        <button id="btnCollapse" type="button"><%=PageLangs.Get("eform055_collapse", "全收合")%></button>
                                     </td>
                                 </tr>
                             </table>

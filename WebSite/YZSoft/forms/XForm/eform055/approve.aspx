@@ -489,11 +489,10 @@
                         </div>
                         <asp:Repeater ID="rptGroups" runat="server" OnItemDataBound="rptGroups_ItemDataBound">
                             <ItemTemplate>
-                                <div name="deptlist" id="deptlist_<%#Eval("groupid") %>">
+                                <div name="deptlist" id="deptlist_<%#Eval("groupid") %>" data-group="<%#Eval("groupid") %>">
                                     <asp:Repeater ID="rptDept" runat="server" OnItemDataBound="rptDept_ItemDataBound">
                                         <ItemTemplate>
-                                            <div class="TBborder" id="emplist_<%#Eval("deptno") %>" name="emplist">
-
+                                            <div class="TBborder" id="emplist_<%#Eval("deptno") %>_<%#Eval("group_id") %>" name="emplist" data-dept="<%#Eval("deptno") %>" data-group="<%#Eval("group_id") %>">
                                                 <div class="row TBborder bg-light-gray">
                                                     <div class="col-2 Title"><%=PageLangs.Get("eform055_unit", "單位")%></div>
                                                     <div class="col-2 Title TBborder"><%=PageLangs.Get("eform055_name", "姓名")%></div>
@@ -513,7 +512,7 @@
                                                 <%--單一同仁--%>
                                                 <asp:Repeater ID="rptEmp" runat="server" OnItemDataBound="rptEmp_ItemDataBound">
                                                     <ItemTemplate>
-                                                        <div name="empscore" id="score_<%#Eval("empno") %>">
+                                                        <div name="empscore" id="score_<%#Eval("empno") %>" data-empno="<%#Eval("empno") %>">
                                                             <div class="row TBNOborder">
                                                                 <div class="col-2 Title TBborder" name="deptinfo" title="<%#Eval("deptno") %>"><%#Eval("deptabbv") %></div>
                                                                 <%--<div class="col-2 ContentA AlignC TBborder" name="empinfo" title="<%#Eval("empno") %>"><a target="_blank" href="../../../../../eForm/HR/eForm/eform048_approve.aspx?FormStatus=FILED&FormInstSN=<%#Eval("v_serino") %>&doc_type=&cocode=<%#Eval("cocode") %>&empnoFor055=true"><%#Eval("empnamec") %></a></div>--%>
