@@ -83,6 +83,7 @@ public class eForm220 : YZServiceHandler
                         ef_form_id = "BPM220",
                         ef_sheet_no = forminstid,
                         hrm_at_type_id = frm220d1.hrm_at_type_id,
+                        hrm_source_form_id = frm220d1.hrm_source_form_id,
                         hrm_source_form_detail_id = frm220d1.hrm_source_form_detail_id
                     });
                     //1. 更新撤銷狀態SetRevokeResult 
@@ -163,6 +164,7 @@ public class eForm220 : YZServiceHandler
                         ef_form_id = "BPM220",
                         ef_sheet_no = forminstid,
                         hrm_at_type_id = frm220d1.hrm_at_type_id,
+                        hrm_source_form_id = frm220d1.hrm_source_form_id,
                         hrm_source_form_detail_id = frm220d1.hrm_source_form_detail_id
                     });
                     //1. 更新撤銷狀態SetRevokeResult
@@ -194,6 +196,7 @@ public class eForm220 : YZServiceHandler
                     ef_form_id = "BPM220",
                     ef_sheet_no = forminstid,
                     hrm_at_type_id = frm220d1.hrm_at_type_id,
+                        hrm_source_form_id = frm220d1.hrm_source_form_id,
                     hrm_source_form_detail_id = frm220d1.hrm_source_form_detail_id
                 });
                 //1. 更新撤銷狀態SetRevokeResult
@@ -217,6 +220,7 @@ public class eForm220 : YZServiceHandler
                 ef_form_id = "BPM220",
                 ef_sheet_no = forminstid,
                 hrm_at_type_id = frm220d1.hrm_at_type_id,
+                        hrm_source_form_id = frm220d1.hrm_source_form_id,
                 hrm_source_form_detail_id = frm220d1.hrm_source_form_detail_id
             });
             //1. 更新撤銷狀態SetRevokeResult
@@ -323,6 +327,7 @@ public class eForm220 : YZServiceHandler
         dt.Columns.Add("ef_form_id", typeof(string));
         dt.Columns.Add("ef_sheet_no", typeof(string));
         dt.Columns.Add("hrm_at_type_id", typeof(string));
+        dt.Columns.Add("hrm_source_form_id", typeof(string));
         dt.Columns.Add("hrm_source_form_detail_id", typeof(string));
 
         // 將資料加入DataTable
@@ -390,6 +395,12 @@ public class eForm220 : YZServiceHandler
 
             xw.WriteStartElement("xs", "element", null);
             xw.WriteAttributeString("name", "hrm_at_type_id");
+            xw.WriteAttributeString("type", "xs:string");
+            xw.WriteAttributeString("minOccurs", "0");
+            xw.WriteEndElement();
+
+            xw.WriteStartElement("xs", "element", null);
+            xw.WriteAttributeString("name", "hrm_source_form_id");
             xw.WriteAttributeString("type", "xs:string");
             xw.WriteAttributeString("minOccurs", "0");
             xw.WriteEndElement();
