@@ -63,6 +63,10 @@
             lblRegType.XDataBind = lblRegType.GetBPMBindingString(d1Table, colName: "class_code");
             lblRegDate.XDataBind = lblRegDate.GetBPMBindingString(d1Table, colName: "leave_date");
             lblRegTime.XDataBind = lblRegTime.GetBPMBindingString(d1Table, colName: "begin_time");
+            lblEmployeeid_Reg.XDataBind = lblEmployeeid_Reg.GetBPMBindingString(d1Table, colName: "Employeeid");
+            lblHrm_at_type_id_reg.XDataBind = lblHrm_at_type_id_reg.GetBPMBindingString(d1Table, colName: "hrm_at_type_id");
+            lblHrm_source_form_id_reg.XDataBind = lblHrm_source_form_id_reg.GetBPMBindingString(d1Table, colName: "hrm_source_form_id");
+            lblHrm_source_form_detail_id_reg.XDataBind = lblHrm_source_form_detail_id_reg.GetBPMBindingString(d1Table, colName: "hrm_source_form_detail_id");
         }
         else
         {
@@ -77,11 +81,11 @@
             lblEndTime.XDataBind = lblEndTime.GetBPMBindingString(d1Table, colName: "end_time");
             lblHours.XDataBind = lblHours.GetBPMBindingString(d1Table, colName: "hours");
             lblUnit.XDataBind = lblUnit.GetBPMBindingString(d1Table, colName: "leave_unit");
+            lblEmployeeid.XDataBind = lblEmployeeid.GetBPMBindingString(d1Table, colName: "Employeeid");
+            lblHrm_at_type_id.XDataBind = lblHrm_at_type_id.GetBPMBindingString(d1Table, colName: "hrm_at_type_id");
+            lblHrm_source_form_id.XDataBind = lblHrm_source_form_id.GetBPMBindingString(d1Table, colName: "hrm_source_form_id");
+            lblHrm_source_form_detail_id.XDataBind = lblHrm_source_form_detail_id.GetBPMBindingString(d1Table, colName: "hrm_source_form_detail_id");
         }
-        lblEmployeeid.XDataBind = lblEmployeeid.GetBPMBindingString(d1Table, colName: "Employeeid");
-        lblHrm_at_type_id.XDataBind = lblHrm_at_type_id.GetBPMBindingString(d1Table, colName: "hrm_at_type_id");
-        lblHrm_source_form_id.XDataBind = lblHrm_source_form_id.GetBPMBindingString(d1Table, colName: "hrm_source_form_id");
-        lblHrm_source_form_detail_id.XDataBind = lblHrm_source_form_detail_id.GetBPMBindingString(d1Table, colName: "hrm_source_form_detail_id");
 
         PageInit(srv);
     }
@@ -208,6 +212,9 @@
                                 </td>
                                 <td class="tg-0pky d-none">
                                     <aspxform:XLabel ID="lblEmployeeid" runat="server"></aspxform:XLabel>
+                                    <aspxform:XLabel ID="lblHrm_at_type_id" runat="server"></aspxform:XLabel>
+                                    <aspxform:XLabel ID="lblHrm_source_form_id" runat="server"></aspxform:XLabel>
+                                    <aspxform:XLabel ID="lblHrm_source_form_detail_id" runat="server"></aspxform:XLabel>
                                 </td>
                             </tr>
                         </tbody>
@@ -245,9 +252,9 @@
                                 </td>
                                 <td class="tg-0pky d-none">
                                     <aspxform:XLabel ID="lblEmployeeid_Reg" runat="server"></aspxform:XLabel>
-                                    <aspxform:XLabel ID="lblHrm_at_type_id" runat="server"></aspxform:XLabel>
-                                    <aspxform:XLabel ID="lblHrm_source_form_id" runat="server"></aspxform:XLabel>
-                                    <aspxform:XLabel ID="lblHrm_source_form_detail_id" runat="server"></aspxform:XLabel>
+                                    <aspxform:XLabel ID="lblHrm_at_type_id_reg" runat="server"></aspxform:XLabel>
+                                    <aspxform:XLabel ID="lblHrm_source_form_id_reg" runat="server"></aspxform:XLabel>
+                                    <aspxform:XLabel ID="lblHrm_source_form_detail_id_reg" runat="server"></aspxform:XLabel>
                                 </td>
                             </tr>
                         </tbody>
