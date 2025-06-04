@@ -21,7 +21,7 @@
         var srv = new FRM220Service(_dbSrv);
         var formData = GetFormData<Form220Data>();
         uceFormHeader.FormName = PageLangs.Get("eform220_formname", "銷假單");
-                
+
         hidApplyEmpno.Value = formData.APP_EFORM_COMMON.ApplyEmpNo;
         hidEmpno.Value = formData.FRM220.EmpCode;
 
@@ -63,10 +63,6 @@
             lblRegType.XDataBind = lblRegType.GetBPMBindingString(d1Table, colName: "class_code");
             lblRegDate.XDataBind = lblRegDate.GetBPMBindingString(d1Table, colName: "leave_date");
             lblRegTime.XDataBind = lblRegTime.GetBPMBindingString(d1Table, colName: "begin_time");
-            lblEmployeeid_Reg.XDataBind = lblEmployeeid_Reg.GetBPMBindingString(d1Table, colName: "Employeeid");
-            lblHrm_at_type_id.XDataBind = lblHrm_at_type_id.GetBPMBindingString(d1Table, colName: "hrm_at_type_id");
-            lblHrm_source_form_id.XDataBind = lblHrm_source_form_id.GetBPMBindingString(d1Table, colName: "hrm_source_form_id");
-            lblHrm_source_form_detail_id.XDataBind = lblHrm_source_form_detail_id.GetBPMBindingString(d1Table, colName: "hrm_source_form_detail_id");
         }
         else
         {
@@ -81,8 +77,11 @@
             lblEndTime.XDataBind = lblEndTime.GetBPMBindingString(d1Table, colName: "end_time");
             lblHours.XDataBind = lblHours.GetBPMBindingString(d1Table, colName: "hours");
             lblUnit.XDataBind = lblUnit.GetBPMBindingString(d1Table, colName: "leave_unit");
-            lblEmployeeid.XDataBind = lblEmployeeid.GetBPMBindingString(d1Table, colName: "Employeeid");
         }
+        lblEmployeeid.XDataBind = lblEmployeeid.GetBPMBindingString(d1Table, colName: "Employeeid");
+        lblHrm_at_type_id.XDataBind = lblHrm_at_type_id.GetBPMBindingString(d1Table, colName: "hrm_at_type_id");
+        lblHrm_source_form_id.XDataBind = lblHrm_source_form_id.GetBPMBindingString(d1Table, colName: "hrm_source_form_id");
+        lblHrm_source_form_detail_id.XDataBind = lblHrm_source_form_detail_id.GetBPMBindingString(d1Table, colName: "hrm_source_form_detail_id");
 
         PageInit(srv);
     }
