@@ -318,6 +318,8 @@ public class eForm220 : YZServiceHandler
         System.Data.DataTable dt = new System.Data.DataTable(tableName);
 
         // 加入固定欄位
+        dt.Columns.Add("ef_form_id", typeof(string));
+        dt.Columns.Add("ef_sheet_no", typeof(string));
         dt.Columns.Add("leave_date", typeof(string));
         dt.Columns.Add("begin_time", typeof(string));
         dt.Columns.Add("end_time", typeof(string));
@@ -380,6 +382,18 @@ public class eForm220 : YZServiceHandler
             xw.WriteStartElement("xs", "sequence", null);
 
             // 寫入固定欄位定義            
+            xw.WriteStartElement("xs", "element", null);
+            xw.WriteAttributeString("name", "ef_form_id");
+            xw.WriteAttributeString("type", "xs:string");
+            xw.WriteAttributeString("minOccurs", "0");
+            xw.WriteEndElement();
+
+            xw.WriteStartElement("xs", "element", null);
+            xw.WriteAttributeString("name", "ef_sheet_no");
+            xw.WriteAttributeString("type", "xs:string");
+            xw.WriteAttributeString("minOccurs", "0");
+            xw.WriteEndElement();
+
             xw.WriteStartElement("xs", "element", null);
             xw.WriteAttributeString("name", "leave_date");
             xw.WriteAttributeString("type", "xs:string");
