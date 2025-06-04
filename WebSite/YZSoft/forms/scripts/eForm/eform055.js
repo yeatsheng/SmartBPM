@@ -115,7 +115,7 @@ function diffDistribu(group) {
     let marked_count_d = 0;
     let depts = $('#deptlist_' + group + ' div[name="emplist"]');
     for (var i = 0; i < depts.length; i++) {
-        let deptno = depts[i].id.replace('emplist_', '');
+        let deptno = $('#' + depts[i].id).data('dept');
         marked_count_s += numeral($('#deptcount_s_' + deptno + '_' + group).html())._value;
         marked_count_a += numeral($('#deptcount_a_' + deptno + '_' + group).html())._value;
         marked_count_b += numeral($('#deptcount_b_' + deptno + '_' + group).html())._value;
