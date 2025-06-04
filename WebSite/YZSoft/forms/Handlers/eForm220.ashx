@@ -76,8 +76,8 @@ public class eForm220 : YZServiceHandler
             //歸檔
             if (LoginUser.UserID == lastUser)
             {
-                var mBeginDate = formData.FRM220.leave_begin_date.Substring(0, 10);
-                var mEndDate = formData.FRM220.leave_end_date.Substring(0, 10); ;
+                var mBeginDate = !string.IsNullOrEmpty(formData.FRM220.leave_begin_date) ? formData.FRM220.leave_begin_date.Substring(0, 10) : "";
+                var mEndDate = !string.IsNullOrEmpty(formData.FRM220.leave_end_date) ? formData.FRM220.leave_end_date.Substring(0, 10) : "";
                 foreach (var frm220d1 in formData.FRM220_D1)
                 {
                     var revokeData = ObjectToXml(new
