@@ -66,6 +66,11 @@
         tableD1.SetGridAttr(d1Table);
         lblSubClassName.XDataBind = lblSubClassName.GetBPMBindingString(d1Table);
         lblSubClassTime.XDataBind = lblSubClassTime.GetBPMBindingString(d1Table);
+     
+        
+  
+
+
         #endregion
 
         hidEClassDate.HiddenExpress = string.Format("javascript('genBuisnessTripDate',{0})", hidEClassDate.XDataBind);
@@ -452,16 +457,16 @@
             }
             //核定總學分數TotalScore教育訓練承辦(A)和教育訓練主管(C)關卡：開放填寫，必填
             if (bpStation === 'A' || bpStation === 'C') {
-                //document.querySelector('#txtTotalScore .yz-xform-field-wrap').style.border = 'block';//啟用
-                ////小數點兩位偵測
-                //$("#txtTotalScore input").on("blur", function () {
-                //    var value = parseFloat($(this).val());
-                //    if (!isNaN(value)) {
-                //        $(this).val(value.toFixed(2));
-                //    } else {
-                //        $(this).val("0.00");
-                //    }
-                //});
+                document.querySelector('#txtTotalScore .yz-xform-field-wrap').style.border = 'block';//啟用
+                //小數點1位偵測
+                $("#txtTotalScore input").on("blur", function () {
+                    var value = parseFloat($(this).val());
+                    if (!isNaN(value)) {
+                        $(this).val(value.toFixed(1));
+                    } else {
+                        $(this).val("0.0");
+                    }
+                });
 
 
             }
@@ -525,15 +530,27 @@
                     var $input = $(selector + " input");
                     var value = parseFloat($input.val());
                     if (!isNaN(value)) {
-                        $input.val(value.toFixed(2));
+                        $input.val(value.toFixed(1));
                     } else {
-                        $input.val("0.00");
+                        $input.val("0.0");
                     }
                 }
 
                 formatToTwoDecimal("#txtClassTime");
                 formatToTwoDecimal("#txtTotalScore");
+
             });
+
+            // 找出所有 ID 為 lblSubClassTime 的 div，處理其內部的值
+            $('div[id="lblSubClassTime"]').each(function () {
+                const $label = $(this).find('.yz-xform-field-label');
+                const val = parseFloat($label.text().trim());
+
+                if (!isNaN(val)) {
+                    $label.text(val.toFixed(1)); // 保留一位小數
+                }
+            });
+
 
         });
 
@@ -584,8 +601,7 @@
                 alerttODAYValue: '<%= PageLangs.Get("EForm002_alerttODAYValue","所選日期必須在今天之後！") %>',
 
         };
-
-
+        
 
     </script>
 </body>

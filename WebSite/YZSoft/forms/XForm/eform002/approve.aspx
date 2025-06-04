@@ -169,7 +169,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform002.js?20250519006"></script>
+    <script src="../../scripts/eForm/eform002.js?20250527001"></script>
 
     <style>
         .TypeStyle { 
@@ -545,8 +545,8 @@
                         var value = $(this).text().trim();
                         if ($.isNumeric(value)) {
                             var formatted = parseFloat(value).toLocaleString(undefined, {
-                                minimumFractionDigits: 2,
-                                maximumFractionDigits: 2
+                                minimumFractionDigits: 1,
+                                maximumFractionDigits: 1
                             });
                             $(this).text(formatted);
                         }

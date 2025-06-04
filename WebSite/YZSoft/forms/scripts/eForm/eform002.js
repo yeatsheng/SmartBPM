@@ -74,6 +74,30 @@ function applyDoTransaction(data) {
     titleFolioAll = titleFolio + SClassDate + '-' + EClassDate;
     TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', titleFolioAll);
 
+    if (frm002['ClassCategory'] != 'M') {
+        var frm002D1List = data['FormData']['FRM002_D1'];
+        var cleanedD1List = [];
+
+        for (var i = 0; i < frm002D1List.length; i++) {
+            var row = frm002D1List[i];
+
+            if (row != undefined) {
+                var subClassName = (row['SubClassName'] || '').trim();
+                var subClassTime = (row['SubClassTime'] || '').trim();
+
+                // ✅ 如果任一欄位有值，才保留這筆資料
+                if (subClassName !== '' || subClassTime !== '') {
+                    cleanedD1List.push(row);
+                }
+            }
+        }
+        //無效
+        //agent.findGridFromTableName('', 'FRM002_D1').clearBlocks();
+
+        // 將過濾後的資料回存回原本結構中
+        data['FormData']['FRM002_D1'] = cleanedD1List;
+    }
+
 
 
 
@@ -178,9 +202,10 @@ function validation(data) {
         }
     }
 
+    
 
     //4. 「申請補助金額」+「累計補助金額」超過(不含)：提示「您的申請金額加上累計補助金額，已超過當年度可用總金額；若有補助額度上問題請通知人資承辦.」，允許送單
-    if (frm002['ApplySubsidy'] + frm002['AccumulatedSubsidy'] > frm002['YearSubsidy']) {
+    if (parseFloat(frm002['ApplySubsidy']) + parseFloat(frm002['AccumulatedSubsidy']) > parseFloat(frm002['YearSubsidy'])) {
         if (confirm(validateMsg['confirm10'])) {
 
         } else {
@@ -567,8 +592,22 @@ function delD1Row(obj) {
 
 // 綁定在父層，支援動態新增行
 $(document).on('input', 'div[id="txtSubClassTime"] .yz-xform-field-ele-input', function () {
-    calculateTotal(); // 立即重新計算總和
+    let val = $(this).val();
+
+    // 只保留數字與一個小數點
+    val = val.replace(/[^0-9.]/g, ''); // 移除非數字與小數點
+    val = val.replace(/(\..*)\./g, '$1'); // 僅允許一個小數點
+
+    // 若有小數點，限制小數點後最多一位
+    if (val.indexOf('.') >= 0) {
+        val = val.substring(0, val.indexOf('.') + 2); // 小數點 + 1位
+    }
+
+    $(this).val(val); // 更新輸入值
+    calculateTotal(); // 重新計算總和
 });
+
+
 
 // 計算總時數的函數
 function calculateTotal() {
@@ -585,8 +624,12 @@ function calculateTotal() {
     // 更新總和欄位的值到 txtClassTime
     //$('#txtClassTime').text(totalAmt);
     //$('#txtClassTime').val(totalAmt);
-    $('#txtClassTime').find('input').val(totalAmt);
+    //$('#txtClassTime').find('input').val(totalAmt);
 
+    // 將 totalAmt 四捨五入並轉成小數點後一位
+    var formattedAmt = totalAmt.toFixed(1);
+    // 更新總和欄位的值到 txtClassTime（含小數一位）
+    $('#txtClassTime').find('input').val(formattedAmt);
 
 }
 
@@ -651,7 +694,12 @@ function ApplyShowUI() {
         }
     }
 
-    
+            //小數點一位
+            const input = $('#txtClassTime input');
+            const val = parseFloat(input.val());
+            if (!isNaN(val)) {
+                input.val(val.toFixed(1));
+            }
 }
 function ApproveShowUI() {
 
