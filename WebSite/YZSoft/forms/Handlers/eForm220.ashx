@@ -84,6 +84,7 @@ public class eForm220 : YZServiceHandler
                     {
                         ef_form_id = "BPM220",
                         ef_sheet_no = forminstid,
+                        leave_date = frm220d1.leave_date,
                         hrm_at_type_id = frm220d1.hrm_at_type_id,
                         hrm_source_form_id = frm220d1.hrm_source_form_id,
                         hrm_source_form_detail_id = frm220d1.hrm_source_form_detail_id
@@ -165,6 +166,7 @@ public class eForm220 : YZServiceHandler
                     {
                         ef_form_id = "BPM220",
                         ef_sheet_no = forminstid,
+                        leave_date = frm220d1.leave_date,
                         hrm_at_type_id = frm220d1.hrm_at_type_id,
                         hrm_source_form_id = frm220d1.hrm_source_form_id,
                         hrm_source_form_detail_id = frm220d1.hrm_source_form_detail_id
@@ -197,6 +199,7 @@ public class eForm220 : YZServiceHandler
                 {
                     ef_form_id = "BPM220",
                     ef_sheet_no = forminstid,
+                    leave_date = frm220d1.leave_date,
                     hrm_at_type_id = frm220d1.hrm_at_type_id,
                     hrm_source_form_id = frm220d1.hrm_source_form_id,
                     hrm_source_form_detail_id = frm220d1.hrm_source_form_detail_id
@@ -221,6 +224,7 @@ public class eForm220 : YZServiceHandler
             {
                 ef_form_id = "BPM220",
                 ef_sheet_no = forminstid,
+                leave_date = frm220d1.leave_date,
                 hrm_at_type_id = frm220d1.hrm_at_type_id,
                 hrm_source_form_id = frm220d1.hrm_source_form_id,
                 hrm_source_form_detail_id = frm220d1.hrm_source_form_detail_id
@@ -328,6 +332,7 @@ public class eForm220 : YZServiceHandler
         // 加入固定欄位
         dt.Columns.Add("ef_form_id", typeof(string));
         dt.Columns.Add("ef_sheet_no", typeof(string));
+        dt.Columns.Add("leave_date", typeof(string));
         dt.Columns.Add("hrm_at_type_id", typeof(string));
         dt.Columns.Add("hrm_source_form_id", typeof(string));
         dt.Columns.Add("hrm_source_form_detail_id", typeof(string));
@@ -391,6 +396,12 @@ public class eForm220 : YZServiceHandler
 
             xw.WriteStartElement("xs", "element", null);
             xw.WriteAttributeString("name", "ef_sheet_no");
+            xw.WriteAttributeString("type", "xs:string");
+            xw.WriteAttributeString("minOccurs", "0");
+            xw.WriteEndElement();
+
+            xw.WriteStartElement("xs", "element", null);
+            xw.WriteAttributeString("name", "leave_date");
             xw.WriteAttributeString("type", "xs:string");
             xw.WriteAttributeString("minOccurs", "0");
             xw.WriteEndElement();
