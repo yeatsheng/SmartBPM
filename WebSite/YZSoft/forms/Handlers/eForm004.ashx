@@ -38,9 +38,10 @@ public class eForm004 : YZServiceHandler
         switch (GetBPstation())
         {
             case "":
-                result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
-                result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
-                result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData);
+                result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData.APP_EFORM_COMMON.Cocode);
+                result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData.APP_EFORM_COMMON.Cocode, formData.FRM004.Project_id, formData.FRM004.Smempno, formData.FRM004.Pmempno);
+                result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData.APP_EFORM_COMMON.ApplyEmpNo);
+                result.DestinationUserH = _frmSrv.GetAllUsersInStationH(formData.APP_EFORM_COSIGN);
                 break;
         }
 

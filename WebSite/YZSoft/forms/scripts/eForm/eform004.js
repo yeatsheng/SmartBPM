@@ -355,7 +355,10 @@ function getTotalAddDel() {
     var earliestItem = bitems.reduce(function (earliest, current) {
         return new Date(current.dateTime) < new Date(earliest.dateTime) ? current : earliest;
     });
-    console.log(earliestItem.dateTime);
+    var earliestdate = earliestItem.dateTime.split(' ')[0];
+    var earliesttime = earliestItem.dateTime.split(' ')[1];
+    $('#hidLeave_begin_date input').val(earliestdate);
+    $('#hidLeave_begin_time input').val(earliesttime);
     //取請假迄日最晚日期
     var eitems = [];
     $("div[id=lblend_date]").each(function (index) {
@@ -369,7 +372,10 @@ function getTotalAddDel() {
     var latestItem = eitems.reduce(function (latest, current) {
         return new Date(current.dateTime) > new Date(latest.dateTime) ? current : latest;
     });
-    console.log(latestItem.dateTime);
+    var latestdate = latestItem.dateTime.split(' ')[0];
+    var latesttime = latestItem.dateTime.split(' ')[1];
+    $('#hidLeave_end_date input').val(latestdate);
+    $('#hidLeave_end_time input').val(latesttime);
     //總請假時數
     var totalhours = 0;
     $("div[id=lblhours]").each(function () {

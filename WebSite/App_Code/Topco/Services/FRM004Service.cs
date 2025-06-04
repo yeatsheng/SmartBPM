@@ -31,13 +31,13 @@ public class FRM004Service
     /// <param name="formData"></param>
     /// <param name="loginUser"></param>
     /// <returns></returns> 
-    public string GetAllUsersInStationB(Form004Data formData)
+    public string GetAllUsersInStationB(string cocode)
     {
         var gresult = new List<string>();
-        var nextUsers = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "HR_Assist2");
-        if (formData.APP_EFORM_COMMON.Cocode.StartsWith("G"))
+        var nextUsers = _procSrv.GetBPRoleUser(cocode, "HR_Assist2");
+        if (cocode.StartsWith("G"))
         {
-            gresult.Add(_procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "G_HR_Assist2"));
+            gresult.Add(_procSrv.GetBPRoleUser(cocode, "G_HR_Assist2"));
             gresult.Add(nextUsers);
             gresult = gresult.Distinct().ToList();
             nextUsers = string.Join(";", gresult.ToArray());
@@ -51,21 +51,21 @@ public class FRM004Service
     /// <param name="formData"></param>
     /// <param name="loginUser"></param>
     /// <returns></returns> 
-    public string GetAllUsersInStationD(Form004Data formData)
+    public string GetAllUsersInStationD(string cocode,string projectid,string smempno,string pmempno)
     {
         var nextUsers = "";
         var projid = "";
         var LeaderList = new List<string>();
-        if (formData.FRM004.Project_id.Length >= 4)
-            projid = formData.FRM004.Project_id.Substring(3, 1);
-        if (new List<string> { "H", "H01" }.Any(x => formData.FRM004.CoCode == x) && new List<string> { "D", "Q" }.Any(x => projid == x))
+        if (projectid.Length >= 4)
+            projid = projectid.Substring(3, 1);
+        if (new List<string> { "H", "H01" }.Any(x => cocode == x) && new List<string> { "D", "Q" }.Any(x => projid == x))
         {
             nextUsers = "";
         }
         else
         {
-            LeaderList.Add(formData.FRM004.Smempno);
-            LeaderList.Add(formData.FRM004.Pmempno);
+            LeaderList.Add(smempno);
+            LeaderList.Add(pmempno);
             nextUsers = string.Join(";", LeaderList.ToArray());
         }
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
@@ -77,14 +77,25 @@ public class FRM004Service
     /// <param name="formData"></param>
     /// <param name="loginUser"></param>
     /// <returns></returns> 
-    public string GetAllUsersInStationF(Form004Data formData)
+    public string GetAllUsersInStationF(string applyempno)
     {
-        var empdata = getEmployeeData(formData.APP_EFORM_COMMON.ApplyEmpNo);
+        var empdata = getEmployeeData(applyempno);
         var admrank = empdata.FirstOrDefault().admrank;
 
         var nextUsers = "";
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
+    }
+    /// <summary>
+    /// 取得通知對象的簽核資訊
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns>
+    public string GetAllUsersInStationH(List<APP_EFORM_COSIGN> cosigns)
+    {
+        var nextUser = _procSrv.GetBPCoSignAllUsers(cosigns);
+        if (string.IsNullOrEmpty(nextUser)) return string.Empty;
+        return nextUser;
     }
     /// <summary>
     /// 取得員工年度特休及調休及特殊假及一般假的剩餘時數

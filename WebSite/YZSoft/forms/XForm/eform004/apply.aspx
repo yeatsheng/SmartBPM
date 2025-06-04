@@ -254,6 +254,8 @@
                                 <div style="width: 5%">
                                  <aspxform:XDropDownList ID="ddlBeginM" runat="server" CssClass="w-10"></aspxform:XDropDownList>
                                 </div>
+                                <aspxform:XTextBox ID="hidLeave_begin_date" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidLeave_begin_time" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
                         <div class="row TBborder">
@@ -275,6 +277,8 @@
                                 <div style="width: 5%">
                                  <aspxform:XDropDownList ID="ddlEndM" runat="server" CssClass="w-10"></aspxform:XDropDownList>
                                 </div>
+                                <aspxform:XTextBox ID="hidLeave_end_date" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidLeave_end_time" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
                         <div class="row TBborder">
@@ -347,16 +351,25 @@
                             <span class="font-red">*</span>
                             <aspxform:XLabel ID="lblAgentTitle" runat="server"></aspxform:XLabel>
                         </div>
-                        <div class="col-10 ContentB">
-                            <cc1:AutoComplete ID="atcAgent" TextField="cnName" ValueField="code"
-                                runat="server" SearchField="code,cnName">
-                                <Columns>
-                                    <cc1:AutoCompleteColumn BaseFieldName="code" HorizontalAlign="Center" Width="100px"
-                                        Title="工號" />
-                                    <cc1:AutoCompleteColumn BaseFieldName="cnName" HorizontalAlign="Center" Width="120px"
-                                        Title="姓名" />
-                                </Columns>
-                            </cc1:AutoComplete>
+                        <div class="col-10 pl-2 pt-2 pb-2">
+                            <div class="row">
+                                <div class="col-2">
+                                    <cc1:AutoComplete ID="atcAgent" TextField="cnName" ValueField="code"
+                                        runat="server" SearchField="code,cnName">
+                                        <Columns>
+                                            <cc1:AutoCompleteColumn BaseFieldName="code" HorizontalAlign="Center" Width="100px"
+                                                Title="工號" />
+                                            <cc1:AutoCompleteColumn BaseFieldName="cnName" HorizontalAlign="Center" Width="120px"
+                                                Title="姓名" />
+                                        </Columns>
+                                    </cc1:AutoComplete>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-12 text-start">
+                                    <span class="text-primary"><%=PageLangs.Get("EForm004_AgentText", "提醒：各級主管經上級直屬主管同意，得將部分業務授權下級人員決行，但仍應負相應責任。")%></span>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     <div class="row TBborder">
