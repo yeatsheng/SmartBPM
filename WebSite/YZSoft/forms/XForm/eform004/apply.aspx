@@ -229,10 +229,19 @@
                             <div class="col-2 Title bg-gray">
                                 <%=PageLangs.Get("EForm004_LeaveType", "假別")%>
                             </div>
-                            <div class="col-10 ContentB d-flex justify-content-between align-items-center">
-                                <aspxform:XDropDownList ID="ddlLeaveType" DataValueField="Code" DataTextField="Name" runat="server" CssClass="w-50"></aspxform:XDropDownList>
-                                <a href=""><%=PageLangs.Get("EForm004_LeaveRegular", "請假相關規定")%></a>
-                                <aspxform:XTextBox ID="hidRemotecreate_Serino" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <div class="col-10 pl-2 pt-2 pb-2">
+                                <div class="row">
+                                    <div class="col-11 ContentB d-flex justify-content-between align-items-center">
+                                        <aspxform:XDropDownList ID="ddlLeaveType" DataValueField="Code" DataTextField="Name" runat="server" CssClass="w-50 pl-2"></aspxform:XDropDownList>
+                                        <aspxform:XTextBox ID="hidRemotecreate_Serino" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                        <a href=""><%=PageLangs.Get("EForm004_LeaveRegular", "請假相關規定")%></a>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-12 text-start">
+                                        <span id="spanovernote" class="font-red"></span>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                         <div class="row TBborder">
@@ -471,6 +480,11 @@
                 BeginTimeValue: '<%= PageLangs.Get("eform004_validate_begintime","上班時間不完整，請確認！") %>',
                 EndTimeValue: '<%= PageLangs.Get("eform004_validate_endtime","下班時間不完整，請確認！") %>',
                 RemarksValue: '<%= PageLangs.Get("eform004_validate_remarks","請填寫事由！") %>',
+                OverNoteValue: '<%= PageLangs.Get("eform004_overnote","【逾期申請】") %>',
+                OverNotePassValue: '<%= PageLangs.Get("eform004_overnotepass","逾期不可送審") %>',
+                OverNoteSupers1Value: '<%= PageLangs.Get("eform004_overnotesupers1","需簽核至執行長層級") %>',
+                OverNoteSupers3Value: '<%= PageLangs.Get("eform004_overnotesupers3","需簽核至總經理層級") %>',
+                OverNoteNoDataValue: '<%= PageLangs.Get("eform004_overnotenodata","無法取得您的排班日資料!") %>',
             };
         </script>
     </form>

@@ -284,7 +284,7 @@ function addD1Row() {
         if (endtimetype === '4') realendtime = $('#ddlEndH select').val() + ':' + $('#ddlEndM select').val();
 
         //取得請假時數
-        var hoursdata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getCalculateLeaveHours&EmployeeId=' + $('#hidEmpGUID input').val() + '&LeaveTypeId=' + $('#ddlLeaveType select').find('option:selected').val() + '&BeginDate=' + $('#dtpBeginDate input').val() + '&BeginTime=' + realbegintime + '&EndDate=' + $('#dtpEndDate input').val() + '&Endtime=' + realendtime + '&Comp=' + cocode);
+        var hoursdata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getCalculateLeaveHours&EmployeeId=' + $('#hidEmpGUID input').val() + '&LeaveTypeId=' + $('#ddlLeaveType select').val() + '&BeginDate=' + $('#dtpBeginDate input').val() + '&BeginTime=' + realbegintime + '&EndDate=' + $('#dtpEndDate input').val() + '&Endtime=' + realendtime + '&Comp=' + cocode);
         var issuccess = hoursdata[0]['string'][0];
         var hoursresult = hoursdata[0]['string'][1];
         if (issuccess === 'Y') {
@@ -292,7 +292,7 @@ function addD1Row() {
             grid.appendBlock(0);//增加一行明細  
             $("div[id=lblleave_type_name]").eq(length).find('span').text($('#ddlLeaveType select').find('option:selected').text());
             $("div[id=hidleave_type_Id]").eq(length).find('input').val($('#ddlLeaveType select').find('option:selected').attr('atid'));
-            $("div[id=hidleave_type_code]").eq(length).find('input').val($('#ddlLeaveType select').find('option:selected').val());
+            $("div[id=hidleave_type_code]").eq(length).find('input').val($('#ddlLeaveType select').val());
             $("div[id=lblbegin_date]").eq(length).find('span').text($('#dtpBeginDate input').val());
             $("div[id=lblend_date]").eq(length).find('span').text($('#dtpEndDate input').val());
             $("div[id=lblbegin_time]").eq(length).find('span').text(realbegintime);
@@ -320,6 +320,7 @@ function addD1Row() {
 }
 function delD1Row(obj) {
     var grid = agent.findGridFromTableName('', 'FRM004_D1');
+    var length = grid.getBlockCountDom();//獲取當前明細表總行數
     var index = parseInt($(obj).parent().parent().find('td span').first().html());
     if (isNaN(index)) return;
     grid.deleteBlocks(index - 1, 1);
@@ -333,14 +334,6 @@ function formatInputDate(date) {
     var day = date.getDate();
     return year + "/" + (mon < 10 ? ('0' + mon) : mon) + "/" + (day < 10 ? ('0' + day) : day);
 }
-//補滿公司別為3碼
-function padCompanyCode(code) {
-    if (code.length >= 3) {
-        return code;
-    } else {
-        return code + "X".repeat(3 - code.length);
-    }
-}
 function getTotalAddDel() {
     //取請假起日最早日期
     var bitems = [];
@@ -352,11 +345,12 @@ function getTotalAddDel() {
             dateTime: dateTimeString
         });
     });
-    var earliestItem = bitems.reduce(function (earliest, current) {
-        return new Date(current.dateTime) < new Date(earliest.dateTime) ? current : earliest;
-    });
-    var earliestdate = earliestItem.dateTime.split(' ')[0];
-    var earliesttime = earliestItem.dateTime.split(' ')[1];
+    var earliestItem = Array.isArray(bitems) && bitems.length > 0
+        ? bitems.reduce((earliest, current) =>
+            new Date(current.dateTime) < new Date(earliest.dateTime) ? current : earliest)
+        : null;
+    var earliestdate = earliestItem !== null ? earliestItem.dateTime.split(' ')[0] : '';
+    var earliesttime = earliestItem !== null ? earliestItem.dateTime.split(' ')[1] : '';
     $('#hidLeave_begin_date input').val(earliestdate);
     $('#hidLeave_begin_time input').val(earliesttime);
     //取請假迄日最晚日期
@@ -369,11 +363,12 @@ function getTotalAddDel() {
             dateTime: dateTimeString
         });
     });
-    var latestItem = eitems.reduce(function (latest, current) {
-        return new Date(current.dateTime) > new Date(latest.dateTime) ? current : latest;
-    });
-    var latestdate = latestItem.dateTime.split(' ')[0];
-    var latesttime = latestItem.dateTime.split(' ')[1];
+    var latestItem = Array.isArray(eitems) && eitems.length > 0
+        ? eitems.reduce((latest, current) =>
+            new Date(current.dateTime) < new Date(latest.dateTime) ? current : latest)
+        : null;
+    var latestdate = latestItem !== null ? latestItem.dateTime.split(' ')[0] : '';
+    var latesttime = latestItem !== null ? latestItem.dateTime.split(' ')[1] : '';
     $('#hidLeave_end_date input').val(latestdate);
     $('#hidLeave_end_time input').val(latesttime);
     //總請假時數
@@ -383,4 +378,35 @@ function getTotalAddDel() {
         totalhours += isNaN(hours) ? 0 : hours;
     });
     $('#lblLeave_hours span').text(totalhours);
+
+    if (earliestdate === '' || earliestdate === undefined) return;
+    var cocode = YZSoft.LoginUser.CoCode;
+    var str = validateMsg["OverNoteValue"];
+    var now = new Date(); //當前日期
+    var today = formatInputDate(now); //取系統當天日期比較保險，誰知道是否先暫存後才發單，那申請日期直接抓當下較準
+    var availablebusdata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getAvailableBusinessDate&EmpNo=' + $('#ddlEmpno select').val() + '&Date=' + earliestdate);
+    if (availablebusdata === null || availablebusdata.length === 0) {
+        alert(validateMsg["OverNoteNoDataValue"]);
+    };
+    var availablebusissuccess = availablebusdata[0]['string'][0];
+    var availablebusresult = availablebusdata[0]['string'][1];
+    if (availablebusissuccess === 'N') {
+        alert(validateMsg["OverNoteNoDataValue"]);
+    }
+    if (today > availablebusresult) {
+        if (cocode === 'H' || cocode === 'H01' || cocode.startsWith('T') || cocode.startsWith('Z'))
+            $('#spanovernote').text(str + validateMsg["OverNotePassValue"]);
+        else if (cocode === 'A01' || cocode === 'J18' || cocode === 'J07' || cocode === 'J10' || (cocode === '003' && $('#ddlLeaveType select').val() === '003008'))
+            $('#spanovernote').text(str + validateMsg["OverNoteSupers3Value"]);
+        else $('#spanovernote').text(str + validateMsg["OverNoteSupers1Value"]);
+    }
+    else $('#spanovernote').text('');
+}
+//補滿公司別為3碼
+function padCompanyCode(code) {
+    if (code.length >= 3) {
+        return code;
+    } else {
+        return code + "X".repeat(3 - code.length);
+    }
 }

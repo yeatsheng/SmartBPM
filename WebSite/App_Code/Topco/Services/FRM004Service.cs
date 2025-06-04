@@ -425,4 +425,22 @@ public class FRM004Service
             return result;
         }
     }
+    /// <summary>
+    /// 取得最後可請假日期
+    /// </summary>
+    /// <param name="empno"></param>
+    /// <returns></returns> 
+    public string getAvailableBusinessDate(string cocode,string empno, string date)
+    {
+        var days = 3;
+        if (cocode.Equals("H") || cocode.Equals("H01") || cocode.StartsWith("T") || cocode.StartsWith("Z"))
+            days = 4;
+        var respContent = string.Empty;
+        var listInputData = new List<GetAvailableBusinessDate>();
+        var getAvailableBusinessDate = new GetAvailableBusinessDate { pEmployeeCode = empno, pBusinessDays = days, pDate = date };
+        listInputData.Add(getAvailableBusinessDate);
+        var hRMWebService = new HRMWebService();
+        var result = hRMWebService.GetAvailableBusinessDate(listInputData, out respContent);
+        return respContent;
+    }
 }

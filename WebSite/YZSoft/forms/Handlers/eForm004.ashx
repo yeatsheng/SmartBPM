@@ -139,4 +139,12 @@ public class eForm004 : YZServiceHandler
         var result = _frmSrv.getAllagentList(AtcAgentResult.EmpNo, LoginUser.CoCode, LoginUser.UserDeptNo);
         HttpContext.Current.Session[AtcAgentResult.cacheName] = result;
     }
+    public object getAvailableBusinessDate(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var EmpNo = yz.GetString("EmpNo");
+        var Date = yz.GetString("Date");
+        var result = _frmSrv.getAvailableBusinessDate(LoginUser.CoCode, EmpNo, Date);
+        return result;
+    }
 }
