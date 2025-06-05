@@ -431,16 +431,37 @@ public class FRM008Service
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
         {
-            var sql = string.Format(@"SELECT DISTINCT A.resaq001 AS PROJNO,A.resaq001 + ' ' + B.resao002 AS PROJNAME FROM resaq A LEFT JOIN resao B ON A.resaq001=B.resao001 WHERE A.resaq003='{0}'", empno);
-            return ee.ExecuteDataTable(sql);
+            var sql = @"SELECT DISTINCT resao.resao001 AS ProjectId, resao.resao002 AS ProjectName
+FROM resao INNER JOIN resaq ON resao.resao001 = resaq.resaq001
+WHERE ((ISNULL(resao.resao898, N'') = N'') OR
+ (resao.resao898 > @sysdate)) AND (resaq.resaq003 = @empno) AND (resaq.c_resaq003 IS NULL)
+ORDER BY resao001";
+            var sqlParams = new
+            {
+                sysdate = DateTime.Now.ToString("yyyyMMdd"),
+                empno = empno
+            };
+            return ee.ExecuteDataTable(sql, sqlParams);
         }
     }
     public DataTable GetEFProjectsInfo(string projectNo, string dutyNo)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
         {
-            var sql = string.Format(@"SELECT A.resaq003 EMPNO, B.resak002 EMPNAMEC FROM resaq A , resak B WHERE A.resaq001 = '{0}' AND A.resaq005 = '{1}' AND A.resaq003 = B.resak001", projectNo, dutyNo);
-            return ee.ExecuteDataTable(sql);
+            var sql = @"SELECT resaq.resaq003, resak.resak002
+FROM resaq INNER JOIN resak ON resaq.resaq003 = resak.resak001
+WHERE (resaq.resaq005 = @dutyNo AND (resaq.resaq001 = @projectNo 
+ and resaq.c_resaq002 <= GETDATE() and resaq.c_resaq003 IS NULL 
+ AND (resak.resak898 >= GETDATE() OR
+ resak.resak898 IS NULL OR
+ resak.resak898 = '')
+ORDER BY resaq.resaq003";
+            var sqlParams = new
+            {
+                projectNo = projectNo,
+                dutyNo = dutyNo
+            };
+            return ee.ExecuteDataTable(sql, sqlParams);
         }
     }
     public List<ListItem> GetHours()
