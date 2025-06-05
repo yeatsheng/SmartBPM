@@ -76,8 +76,6 @@ public class eForm220 : YZServiceHandler
             //歸檔
             if (LoginUser.UserID == lastUser)
             {
-                var mBeginDate = !string.IsNullOrEmpty(formData.FRM220.leave_begin_date) ? formData.FRM220.leave_begin_date.Substring(0, 10) : "";
-                var mEndDate = !string.IsNullOrEmpty(formData.FRM220.leave_end_date) ? formData.FRM220.leave_end_date.Substring(0, 10) : "";
                 foreach (var frm220d1 in formData.FRM220_D1)
                 {
                     var revokeData = ConvertSetRevokeResultXML(new SetRevokeResultSchema
@@ -92,8 +90,13 @@ public class eForm220 : YZServiceHandler
                         result.CallHRMResult = "N";
                     }
                     _logSrv.Log(LogLevel.Information, string.Format("Call SetRevokeResult, forminstid= {0}, revokeData= {1}", forminstid, revokeData));
-                    //2. 自動點名DoRollCall 
-                    _frmSrv.DoRollCall(frm220d1.Employeeid, mBeginDate, mEndDate);
+                }
+                //2. 自動點名DoRollCall 
+                var mBeginDate = !string.IsNullOrEmpty(formData.FRM220.leave_begin_date) ? formData.FRM220.leave_begin_date.Substring(0, 10) : "";
+                var mEndDate = !string.IsNullOrEmpty(formData.FRM220.leave_end_date) ? formData.FRM220.leave_end_date.Substring(0, 10) : mBeginDate;
+                if (formData.FRM220_D1.Any())
+                {
+                    _frmSrv.DoRollCall(formData.FRM220_D1.First().Employeeid, mBeginDate, mEndDate);
                 }
                 //3. 取消請假單 刪除EF與K2代理
                 if (formData.FRM220.FormName == "請假單")
@@ -157,20 +160,20 @@ public class eForm220 : YZServiceHandler
             }
             else
             {
-                foreach (var frm220d1 in formData.FRM220_D1)
-                {
-                    var revokeData = ConvertSetRevokeResultXML(new SetRevokeResultSchema
-                    {
-                        ef_form_id = "BPM220",
-                        ef_sheet_no = forminstid,
-                        detail = frm220d1
-                    });
-                    //1. 更新撤銷狀態SetRevokeResult
-                    if (_frmSrv.SetRevokeResult(forminstid, revokeData, "Create", formData.APP_EFORM_COMMON.XUser, formData.FRM220.remark) == "N" && result.CallHRMResult == "Y")
-                    {
-                        result.CallHRMResult = "N";
-                    }
-                }
+                //foreach (var frm220d1 in formData.FRM220_D1)
+                //{
+                //    var revokeData = ConvertSetRevokeResultXML(new SetRevokeResultSchema
+                //    {
+                //        ef_form_id = "BPM220",
+                //        ef_sheet_no = forminstid,
+                //        detail = frm220d1
+                //    });
+                //    //1. 更新撤銷狀態SetRevokeResult
+                //    if (_frmSrv.SetRevokeResult(forminstid, revokeData, "Create", formData.APP_EFORM_COMMON.XUser, formData.FRM220.remark) == "N" && result.CallHRMResult == "Y")
+                //    {
+                //        result.CallHRMResult = "N";
+                //    }
+                //}
             }
         }
 
