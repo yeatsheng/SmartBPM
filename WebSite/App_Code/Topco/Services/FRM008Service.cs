@@ -431,7 +431,7 @@ public class FRM008Service
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
         {
-            var sql = @"SELECT DISTINCT resao.resao001 AS ProjectId, resao.resao002 AS ProjectName
+            var sql = @"SELECT DISTINCT resao.resao001 AS PROJNO, resao.resao002 AS PROJNAME
 FROM resao INNER JOIN resaq ON resao.resao001 = resaq.resaq001
 WHERE ((ISNULL(resao.resao898, N'') = N'') OR
  (resao.resao898 > @sysdate)) AND (resaq.resaq003 = @empno) AND (resaq.c_resaq003 IS NULL)
@@ -448,7 +448,7 @@ ORDER BY resao001";
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
         {
-            var sql = @"SELECT resaq.resaq003, resak.resak002
+            var sql = @"SELECT resaq.resaq003 EMPNO, resak.resak002 EMPNAMEC 
 FROM resaq INNER JOIN resak ON resaq.resaq003 = resak.resak001
 WHERE (resaq.resaq005 = @dutyNo AND (resaq.resaq001 = @projectNo 
  and resaq.c_resaq002 <= GETDATE() and resaq.c_resaq003 IS NULL 
