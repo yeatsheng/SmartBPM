@@ -79,6 +79,20 @@ function IsAutoValueChange(val, e, target) {
     if (val === '' || val === undefined) return false;
     else return true;
 }
+function BeginDateValueChange(val, e, target) {
+    var date = new Date(val);
+    var dayOfWeek = date.getDay();
+    var days = ['SunDay', 'MonDay', 'TuesDay', 'WednesDay', 'ThursDay', 'FriDay', 'SaturDay'];
+    $(target).find('span').text(validateMsg[days[dayOfWeek]]);
+    $('#hidBeginWeek input').val(dayOfWeek);
+}
+function EndDateValueChange(val, e, target) {
+    var date = new Date(val);
+    var dayOfWeek = date.getDay();
+    var days = ['SunDay', 'MonDay', 'TuesDay', 'WednesDay', 'ThursDay', 'FriDay', 'SaturDay'];
+    $(target).find('span').text(validateMsg[days[dayOfWeek]]);
+    $('#hidEndWeek input').val(dayOfWeek);
+}
 function BeginTimeValueChange(val, e, target) {
     if (val === 4)
         return false;
@@ -136,7 +150,7 @@ function EmpData(val) {
     var data = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getEmpData&EmpNo=' + val);
     if (data === null || data.length === 0) return;
     var empguid = data[0].empguid;
-    $('#hidEmpGUID input').val(empguid);
+    $('#hidHrm_employee_id input').val(empguid);
     GetEmpLeaveInfo(empguid,val);
     GetRecentBusinessDay(empguid);
     GetAgentList(val);
@@ -226,11 +240,11 @@ function GetRecentBusinessDay(guid) {
 }
 function addD1Row() {
     var cocode = padCompanyCode(YZSoft.LoginUser.CoCode); //公司別要3碼
-    var attrankdata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getEmployeeAttendanceRank&EmployeeId=' + $('#hidEmpGUID input').val() + '&Date=' + $('#dtpBeginDate input').val());
+    var attrankdata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getEmployeeAttendanceRank&EmployeeId=' + $('#hidHrm_employee_id input').val() + '&Date=' + $('#dtpBeginDate input').val());
     var attrankresult = attrankdata[0]['string'];
     var begintime = attrankresult[1];
     var endtime = attrankresult[2];
-    var attrankrestdata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getEmployeeAttendanceRankRest&EmployeeId=' + $('#hidEmpGUID input').val() + '&Date=' + $('#dtpBeginDate input').val());
+    var attrankrestdata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getEmployeeAttendanceRankRest&EmployeeId=' + $('#hidHrm_employee_id input').val() + '&Date=' + $('#dtpBeginDate input').val());
     var attrankrestresult = attrankrestdata[0]['string'][1]['diffgr:diffgram']['NewDataSet']['Table1'];
     var attarr = Array.isArray(attrankrestresult) ? attrankrestresult : [attrankrestresult];
     var restbegintime = attarr.length === 1 ? attrankrestresult['RestBeginTime'] : attrankrestresult[2]['RestBeginTime'];
@@ -295,7 +309,7 @@ function addD1Row() {
         if (endtimetype === '4') realendtime = $('#ddlEndH select').val() + ':' + $('#ddlEndM select').val();
 
         //取得請假時數
-        var hoursdata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getCalculateLeaveHours&EmployeeId=' + $('#hidEmpGUID input').val() + '&LeaveTypeId=' + $('#ddlLeaveType select').val() + '&BeginDate=' + $('#dtpBeginDate input').val() + '&BeginTime=' + realbegintime + '&EndDate=' + $('#dtpEndDate input').val() + '&Endtime=' + realendtime + '&Comp=' + cocode);
+        var hoursdata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getCalculateLeaveHours&EmployeeId=' + $('#hidHrm_employee_id input').val() + '&LeaveTypeId=' + $('#ddlLeaveType select').val() + '&BeginDate=' + $('#dtpBeginDate input').val() + '&BeginTime=' + realbegintime + '&EndDate=' + $('#dtpEndDate input').val() + '&Endtime=' + realendtime + '&Comp=' + cocode);
         var issuccess = hoursdata[0]['string'][0];
         var hoursresult = hoursdata[0]['string'][1];
         if (issuccess === 'Y') {
@@ -309,6 +323,8 @@ function addD1Row() {
             $("div[id=lblbegin_time]").eq(length).find('span').text(realbegintime);
             $("div[id=lblend_time]").eq(length).find('span').text(realendtime);
             $("div[id=lblhours]").eq(length).find('span').text(hoursresult);
+            $("div[id=hidbegin_week]").eq(length).find('input').val($('#hidBeginWeek input').val());
+            $("div[id=hidend_week]").eq(length).find('input').val($('#hidEndWeek input').val());
         } 
         else {
             //沒請假時數的假別跳訊息

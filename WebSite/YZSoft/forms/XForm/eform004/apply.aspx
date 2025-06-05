@@ -105,8 +105,11 @@
         txtRemarks.XDataBind = txtRemarks.GetBPMBindingString(masterTable);
         atcAgent.XDataBindText = atcAgent.GetBPMBindingString(tableName: masterTable, colName: "Agentidc");
         atcAgent.XDataBindValue = atcAgent.GetBPMBindingString(tableName: masterTable, colName: "Agentid");
+        hidHrm_employee_id.XDataBind = hidHrm_employee_id.GetBPMBindingString(masterTable);
 
         //要express用的XDataBind
+        dtpBeginDate.XDataBind = dtpBeginDate.GetBPMBindingString(masterTable);
+        dtpEndDate.XDataBind = dtpEndDate.GetBPMBindingString(masterTable);
         rblBeginTime.XDataBind = rblBeginTime.GetBPMBindingString(masterTable);
         rblEndTime.XDataBind = rblEndTime.GetBPMBindingString(masterTable);
         rblSetagent.XDataBind = rblSetagent.GetBPMBindingString(masterTable);
@@ -122,9 +125,13 @@
         lblend_date.XDataBind = lblend_date.GetBPMBindingString(d1Table);
         lblend_time.XDataBind = lblend_time.GetBPMBindingString(d1Table);
         lblhours.XDataBind = lblhours.GetBPMBindingString(d1Table);
+        hidbegin_week.XDataBind = hidbegin_week.GetBPMBindingString(d1Table);
+        hidend_week.XDataBind = hidend_week.GetBPMBindingString(d1Table);
 
         lblReplaceEmpTitle.HiddenExpress = string.Format("javascript('ReplaceEmpValueChange',{0})", ddlEmpno.XDataBind);
         lblSmempname.HiddenExpress = string.Format("javascript('ProjectValueChange',{0})", ddlProject_id.XDataBind);
+        lblBeginWeek.HiddenExpress = string.Format("javascript('BeginDateValueChange',{0})", dtpBeginDate.XDataBind);
+        lblEndWeek.HiddenExpress = string.Format("javascript('EndDateValueChange',{0})", dtpEndDate.XDataBind);
 
         ddlProject_id.DisableExpress = string.Format("javascript('IsAutoValueChange',{0})", hidRemotecreate_Serino.XDataBind);
         txtRemarks.DisableExpress = string.Format("javascript('IsAutoValueChange',{0})", hidRemotecreate_Serino.XDataBind);
@@ -212,7 +219,7 @@
                                 <aspxform:XDropDownList ID="ddlEmpno" DataValueField="code" DataTextField="cnName" runat="server" CssClass="w-15"></aspxform:XDropDownList>
                                 <aspxform:XLabel ID="lblReplaceEmpTitle" runat="server" CssClass="font-red"></aspxform:XLabel>
                                 <aspxform:XTextBox ID="hidEmpnamec" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                <aspxform:XTextBox ID="hidEmpGUID" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidHrm_employee_id" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
                         <div class="row TBborder" id="divproj" runat="server">
@@ -266,6 +273,8 @@
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XDateTimePicker ID="dtpBeginDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                                <aspxform:XLabel ID="lblBeginWeek" runat="server"></aspxform:XLabel>
+                                <aspxform:XTextBox ID="hidBeginWeek" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XRadioButtonList ID="rblBeginTime" runat="server" RepeatDirection="Horizontal">
                                     <asp:ListItem Value="1" Text="全天"></asp:ListItem>
                                     <asp:ListItem Value="2" Text="上午"></asp:ListItem>
@@ -289,6 +298,8 @@
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XDateTimePicker ID="dtpEndDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                                <aspxform:XLabel ID="lblEndWeek" runat="server"></aspxform:XLabel>
+                                <aspxform:XTextBox ID="hidEndWeek" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XRadioButtonList ID="rblEndTime" runat="server" RepeatDirection="Horizontal">
                                     <asp:ListItem Value="1" Text="全天"></asp:ListItem>
                                     <asp:ListItem Value="2" Text="上午"></asp:ListItem>
@@ -341,12 +352,14 @@
                                 </td>
                                 <td class="align-middle TBborder col-2">
                                     <aspxform:XLabel ID="lblbegin_date" runat="server"></aspxform:XLabel>
+                                    <aspxform:XTextBox ID="hidbegin_week" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 </td>
                                 <td class="align-middle TBborder col-2">
                                     <aspxform:XLabel ID="lblbegin_time" runat="server"></aspxform:XLabel>
                                 </td>
                                 <td class="align-middle TBborder col-2">
                                     <aspxform:XLabel ID="lblend_date" runat="server"></aspxform:XLabel>
+                                    <aspxform:XTextBox ID="hidend_week" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 </td>
                                 <td class="align-middle TBborder col-2">
                                     <aspxform:XLabel ID="lblend_time" runat="server"></aspxform:XLabel>
@@ -502,6 +515,13 @@
                 OverNoteSupers1Value: '<%= PageLangs.Get("eform004_overnotesupers1","需簽核至執行長層級") %>',
                 OverNoteSupers3Value: '<%= PageLangs.Get("eform004_overnotesupers3","需簽核至總經理層級") %>',
                 OverNoteNoDataValue: '<%= PageLangs.Get("eform004_overnotenodata","無法取得您的排班日資料!") %>',
+                SunDay: '<%= PageLangs.Get("eform004_sunday","日") %>',
+                MonDay: '<%= PageLangs.Get("eform004_monday","一") %>',
+                TuesDay: '<%= PageLangs.Get("eform004_tuesday","二") %>',
+                WednesDay: '<%= PageLangs.Get("eform004_wednesday","三") %>',
+                ThursDay: '<%= PageLangs.Get("eform004_thursday","四") %>',
+                FriDay: '<%= PageLangs.Get("eform004_friday","五") %>',
+                SaturDay: '<%= PageLangs.Get("eform004_saturday","六") %>',
             };
         </script>
     </form>
