@@ -450,7 +450,7 @@ ORDER BY resao001";
         {
             var sql = @"SELECT resaq.resaq003 EMPNO, resak.resak002 EMPNAMEC 
 FROM resaq INNER JOIN resak ON resaq.resaq003 = resak.resak001
-WHERE (resaq.resaq005 = @dutyNo AND (resaq.resaq001 = @projectNo 
+WHERE (resaq.resaq005 = @dutyNo) AND (resaq.resaq001 = @projectNo)  
  and resaq.c_resaq002 <= GETDATE() and resaq.c_resaq003 IS NULL 
  AND (resak.resak898 >= GETDATE() OR
  resak.resak898 IS NULL OR
