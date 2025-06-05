@@ -1,5 +1,5 @@
 ﻿function applyDoTransaction(data) {
-
+    var bpStation = $("#hidBpStation").val();
     TOPCO.tempData = data;
 
     if (!validation(data)) return false;
@@ -17,7 +17,16 @@
         if (val !== null)
             TOPCO.setFormValue('FRM004', key, val);
     }
-
+    if (bpStation == '') {
+        if ($('#chkSetagent_0').is(':checked'))
+            TOPCO.setFormValue('FRM004', 'Set_eflow_agent', 'Y');
+        else
+            TOPCO.setFormValue('FRM004', 'Set_eflow_agent', 'N');
+        if ($('#chkSetagent_1').is(':checked'))
+            TOPCO.setFormValue('FRM004', 'Set_weberp_agent', 'Y');
+        else
+            TOPCO.setFormValue('FRM004', 'Set_weberp_agent', 'N');
+    }
     
 
     return true;
@@ -45,6 +54,7 @@ function validation(data) {
     return msg == '';
 }
 function ProjectValueChange(val, e, target) {
+    $('#hidProject_idc input').val($('#ddlProject_id').find('select option:selected').text());
     if (val === undefined || val === '') return;
     var smempdata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getSmemp&ProjNo=' + val);
     if (smempdata.length === 0) return;
@@ -57,6 +67,7 @@ function ProjectValueChange(val, e, target) {
     return false;
 }
 function ReplaceEmpValueChange(val, e, target) {
+    $('#hidEmpnamec input').val($('#ddlEmpno').find('select option:selected').text());
     EmpData(val);
     GetProjects(val);
     LeaveType(val);
@@ -399,8 +410,12 @@ function getTotalAddDel() {
         else if (cocode === 'A01' || cocode === 'J18' || cocode === 'J07' || cocode === 'J10' || (cocode === '003' && $('#ddlLeaveType select').val() === '003008'))
             $('#spanovernote').text(str + validateMsg["OverNoteSupers3Value"]);
         else $('#spanovernote').text(str + validateMsg["OverNoteSupers1Value"]);
+        $('#hidLate_applied_form input').val('Y'); //逾期申請
     }
-    else $('#spanovernote').text('');
+    else {
+        $('#spanovernote').text('');
+        $('#hidLate_applied_form input').val('N');
+    }
 }
 //補滿公司別為3碼
 function padCompanyCode(code) {

@@ -90,13 +90,28 @@
         ddlEmpno.SelectedValue = LoginUser.UserID;
 
         ddlEmpno.XDataBind = ddlEmpno.GetBPMBindingString(masterTable);
+        hidEmpnamec.XDataBind = hidEmpnamec.GetBPMBindingString(masterTable);
         ddlProject_id.XDataBind = ddlProject_id.GetBPMBindingString(masterTable);
+        hidProject_idc.XDataBind = hidProject_idc.GetBPMBindingString(masterTable);
+        hidSmempno.XDataBind = hidSmempno.GetBPMBindingString(masterTable);
+        lblSmempname.XDataBind = lblSmempname.GetBPMBindingString(masterTable);
+        hidPmempno.XDataBind = hidPmempno.GetBPMBindingString(masterTable);
+        lblPmempname.XDataBind = lblPmempname.GetBPMBindingString(masterTable);
+        hidLeave_begin_date.XDataBind = hidLeave_begin_date.GetBPMBindingString(masterTable);
+        hidLeave_begin_time.XDataBind = hidLeave_begin_time.GetBPMBindingString(masterTable);
+        hidLeave_end_date.XDataBind = hidLeave_end_date.GetBPMBindingString(masterTable);
+        hidLeave_end_time.XDataBind = hidLeave_end_time.GetBPMBindingString(masterTable);
+        lblLeave_hours.XDataBind = lblLeave_hours.GetBPMBindingString(masterTable);
+        txtRemarks.XDataBind = txtRemarks.GetBPMBindingString(masterTable);
+        atcAgent.XDataBindText = atcAgent.GetBPMBindingString(tableName: masterTable, colName: "Agentidc");
+        atcAgent.XDataBindValue = atcAgent.GetBPMBindingString(tableName: masterTable, colName: "Agentid");
+
+        //要express用的XDataBind
         rblBeginTime.XDataBind = rblBeginTime.GetBPMBindingString(masterTable);
         rblEndTime.XDataBind = rblEndTime.GetBPMBindingString(masterTable);
         rblSetagent.XDataBind = rblSetagent.GetBPMBindingString(masterTable);
         hidRemotecreate_Serino.XDataBind = hidRemotecreate_Serino.GetBPMBindingString(masterTable);
-        atcAgent.XDataBindText = atcAgent.GetBPMBindingString(tableName: masterTable, colName: "Agentidc");
-        atcAgent.XDataBindValue = atcAgent.GetBPMBindingString(tableName: masterTable, colName: "Agentid");
+        /////////////////////////
 
         tableD1.SetGridAttr(d1Table);
         lblleave_type_name.XDataBind = lblleave_type_name.GetBPMBindingString(d1Table);
@@ -240,6 +255,7 @@
                                 <div class="row">
                                     <div class="col-12 text-start">
                                         <span id="spanovernote" class="font-red"></span>
+                                        <aspxform:XTextBox ID="hidLate_applied_form" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                     </div>
                                 </div>
                             </div>
@@ -452,6 +468,7 @@
             <footer>
             </footer>
             <div>
+                <input type="hidden" id="hidBpStation" runat="server">
             </div>
         </div>
         <uc3:loading id="ucLoading" runat="server"></uc3:loading>
