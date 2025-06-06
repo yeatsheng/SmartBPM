@@ -323,8 +323,8 @@ public class eForm220 : YZServiceHandler
             ef_form_id = data.ef_form_id,
             ef_sheet_no = data.ef_sheet_no,
             leave_date = data.detail.leave_date.Replace("/", ""),
-            begin_time = data.detail.begin_time.Replace(":", ""),
-            end_time = data.detail.end_time.Replace(":", ""),
+            begin_time = !string.IsNullOrEmpty(data.detail.begin_time) ? data.detail.begin_time.Replace(":", "") : "",
+            end_time = !string.IsNullOrEmpty(data.detail.end_time) ? data.detail.end_time.Replace(":", "") : "",
             hours = data.detail.hours,
             leave_unit = data.detail.leave_unit,
             class_code = data.detail.class_code,
@@ -556,6 +556,7 @@ public class eForm220 : YZServiceHandler
     }
     public string GetBPMFormID(string formName)
     {
+        _logSrv.Log(LogLevel.Information, string.Format("Call GetBPMFormID, formName= {0}", formName));
         if (formName == "請假單")
         {
             return "BPM004";
