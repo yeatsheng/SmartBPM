@@ -86,7 +86,7 @@ public class eForm220 : YZServiceHandler
                         detail = frm220d1
                     });
                     //1. 更新撤銷狀態SetRevokeResult 
-                    if (_frmSrv.SetRevokeResult(forminstid, revokeData, "Agree", formData.APP_EFORM_COMMON.XUser, formData.FRM220.remark) == "N" && result.CallHRMResult == "Y")
+                    if (_frmSrv.SetRevokeResult(efFormId, forminstid, revokeData, "Agree", formData.APP_EFORM_COMMON.XUser, formData.FRM220.remark) == "N" && result.CallHRMResult == "Y")
                     {
                         result.CallHRMResult = "N";
                     }
@@ -201,7 +201,7 @@ public class eForm220 : YZServiceHandler
                     detail = frm220d1
                 });
                 //1. 更新撤銷狀態SetRevokeResult
-                _frmSrv.SetRevokeResult(forminstid, revokeData, "Create", formData.APP_EFORM_COMMON.ApplyEmpNo, formData.FRM220.remark);
+                _frmSrv.SetRevokeResult(efFormId, forminstid, revokeData, "Create", formData.APP_EFORM_COMMON.ApplyEmpNo, formData.FRM220.remark);
             }
         }
 
@@ -224,7 +224,7 @@ public class eForm220 : YZServiceHandler
                 detail = frm220d1
             });
             //1. 更新撤銷狀態SetRevokeResult
-            _frmSrv.SetRevokeResult(forminstid, revokeData, "Disagree", formData.FRM220.EmpCode, formData.FRM220.remark);
+            _frmSrv.SetRevokeResult(efFormId, forminstid, revokeData, "Disagree", formData.FRM220.EmpCode, formData.FRM220.remark);
         }
 
         return true;

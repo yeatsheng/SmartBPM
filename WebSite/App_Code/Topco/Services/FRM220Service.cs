@@ -236,9 +236,9 @@ select CoCode, EmpNo, SysID, BPID, SetFrom, DelegateCoCode, DelegateEmpNo, @star
             return new List<CancelForm>();
         }
     }
-    public string SetRevokeResult(string sheetNo, string xmlRevokeData, string action, string approveEmployeeCode, string remark)
+    public string SetRevokeResult(string formId, string sheetNo, string xmlRevokeData, string action, string approveEmployeeCode, string remark)
     {
-        return _hrmSrv.SetRevokeResult("BPM220", sheetNo, xmlRevokeData, action, approveEmployeeCode, remark);
+        return _hrmSrv.SetRevokeResult(formId, sheetNo, xmlRevokeData, action, approveEmployeeCode, remark);
     }
     public string DoRollCall(string employeeId, string beginDate, string endDate)
     {
