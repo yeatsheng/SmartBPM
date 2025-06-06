@@ -149,8 +149,6 @@ select CoCode, EmpNo, SysID, BPID, SetFrom, DelegateCoCode, DelegateEmpNo, @star
 
     #region 處理EasyFlow代理
 
-    #endregion
-
     public bool AddDelegation_EasyFlow(string forminstid, string empno, string startdate, string enddate)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
@@ -197,7 +195,7 @@ select CoCode, EmpNo, SysID, BPID, SetFrom, DelegateCoCode, DelegateEmpNo, @star
             return ee.Execute(sql, sqlParas) > 0;
         }
     }
-#endregion
+    #endregion
     public DataTable GetEmployees(string cocode, string empno, string empname)
     {
         if (new List<string> { "J07", "J10", "J17" }.Contains(cocode))
