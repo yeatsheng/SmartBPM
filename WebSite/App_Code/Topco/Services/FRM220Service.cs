@@ -95,6 +95,8 @@ public class FRM220Service
         }
         return string.Join(";", listNextUsers);
     }
+
+    #region 處理K2代理
     public bool AddDelegation_K2(string forminstid, string empno, string startdate, string enddate)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
@@ -142,15 +144,24 @@ select CoCode, EmpNo, SysID, BPID, SetFrom, DelegateCoCode, DelegateEmpNo, @star
             return ee.Execute(sql, sqlParas) > 0;
         }
     }
-    public bool DeleteDelegation_EasyFlow(string forminstid, string empno)
+
+    #endregion
+
+    #region 處理EasyFlow代理
+
+    #endregion
+
+    public bool AddDelegation_EasyFlow(string forminstid, string empno, string startdate, string enddate)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
         {
-            var sql = @"delete from resck where resck002 = @forminstid and resck001 = @empno";
+            var sql = @"select resck001, resck002, resck003, @startdate, @enddate, resck006, resck007, COMPANY, CREATOR, USR_GROUP, CREATE_DATE, MODIFIER, MODI_DATE, FLAG, resck008, resck009, resck010, resck061, resck062, resck063, resck064, resck065, resck066, resck067, resck068, resck069, resck070, resck012 from resck where resck001 = @empno and resck009 = @forminstid";
             var sqlParas = new
             {
                 forminstid = forminstid,
-                empno = empno
+                empno = empno,
+                startdate = startdate,
+                enddate = enddate,
             };
 
             return ee.Execute(sql, sqlParas) > 0;
@@ -172,23 +183,21 @@ select CoCode, EmpNo, SysID, BPID, SetFrom, DelegateCoCode, DelegateEmpNo, @star
             return ee.Execute(sql, sqlParas) > 0;
         }
     }
-    public bool AddDelegation_EasyFlow(string forminstid, string empno, string startdate, string enddate)
+    public bool DeleteDelegation_EasyFlow(string forminstid, string empno)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
         {
-            var sql = @"select resck001, resck002, resck003, @startdate, @enddate, resck006, resck007, COMPANY, CREATOR, USR_GROUP, CREATE_DATE, MODIFIER, MODI_DATE, FLAG, resck008, resck009, resck010, resck061, resck062, resck063, resck064, resck065, resck066, resck067, resck068, resck069, resck070, resck012 from resck where resck001 = @empno and resck009 = @forminstid";
+            var sql = @"delete from resck where resck002 = @forminstid and resck001 = @empno";
             var sqlParas = new
             {
                 forminstid = forminstid,
-                empno = empno,
-                startdate = startdate,
-                enddate = enddate,
+                empno = empno
             };
 
             return ee.Execute(sql, sqlParas) > 0;
         }
     }
-
+#endregion
     public DataTable GetEmployees(string cocode, string empno, string empname)
     {
         if (new List<string> { "J07", "J10", "J17" }.Contains(cocode))

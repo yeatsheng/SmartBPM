@@ -76,11 +76,12 @@ public class eForm220 : YZServiceHandler
             //歸檔
             if (LoginUser.UserID == lastUser)
             {
+                var efFormId = GetBPMFormID(formData.FRM220.FormName);
                 foreach (var frm220d1 in formData.FRM220_D1)
                 {
                     var revokeData = ConvertSetRevokeResultXML(new SetRevokeResultSchema
                     {
-                        ef_form_id = "BPM220",
+                        ef_form_id = efFormId,
                         ef_sheet_no = forminstid,
                         detail = frm220d1
                     });
@@ -190,11 +191,12 @@ public class eForm220 : YZServiceHandler
         //開始關卡
         if (bpStation == "")
         {
+            var efFormId = GetBPMFormID(formData.FRM220.FormName);
             foreach (var frm220d1 in formData.FRM220_D1)
             {
                 var revokeData = ConvertSetRevokeResultXML(new SetRevokeResultSchema
                 {
-                    ef_form_id = "BPM220",
+                    ef_form_id = efFormId,
                     ef_sheet_no = forminstid,
                     detail = frm220d1
                 });
@@ -214,9 +216,10 @@ public class eForm220 : YZServiceHandler
 
         foreach (var frm220d1 in formData.FRM220_D1)
         {
+            var efFormId = GetBPMFormID(formData.FRM220.FormName);
             var revokeData = ConvertSetRevokeResultXML(new SetRevokeResultSchema
             {
-                ef_form_id = "BPM220",
+                ef_form_id = efFormId,
                 ef_sheet_no = forminstid,
                 detail = frm220d1
             });
@@ -550,5 +553,23 @@ public class eForm220 : YZServiceHandler
         result.Add(currentRange);
 
         return result;
+    }
+    public string GetBPMFormID(string formName)
+    {
+        var lang = PageLangs.Get("eform220_employee", "銷假員工");
+        var returnVaule = string.Empty;
+        if (formName.Contains("請假單"))
+        {
+            return "BPM004";
+        }
+        if (formName.Contains("出勤補登單"))
+        {
+            return "BPM008";
+        }
+        if (formName.Contains("加班單"))
+        {
+            return "BPM009";
+        }
+        return returnVaule;
     }
 }
