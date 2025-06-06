@@ -77,7 +77,12 @@ function ReplaceEmpValueChange(val, e, target) {
 }
 function IsAutoValueChange(val, e, target) {
     if (val === '' || val === undefined) return false;
-    else return true;
+    else {
+        $('#txtRemark input').text(validateMsg['DisPre']);
+        $('#atcAgent input').prop('disabled', true);
+        $('#ucSelectCoSign_macCoSign').prop('disabled', true);
+        return true;
+    }
 }
 function BeginDateValueChange(val, e, target) {
     var date = new Date(val);
@@ -150,10 +155,19 @@ function EmpData(val) {
     var data = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getEmpData&EmpNo=' + val);
     if (data === null || data.length === 0) return;
     var empguid = data[0].empguid;
+    var admrank = data[0].admrank;
     $('#hidHrm_employee_id input').val(empguid);
+    $('#hidAdm_rank input').val(admrank);
     GetEmpLeaveInfo(empguid,val);
     GetRecentBusinessDay(empguid);
     GetAgentList(val);
+}
+function atcAgentValueChange(e, row, text) {
+    if (row === undefined) return;
+    var data = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getEmpData&EmpNo=' + row.CODE);
+    if (data === null || data.length === 0) return;
+    var empguid = data[0].empguid;
+    $('#hidHrm_agent_id input').val(empguid);
 }
 function GetAgentList(empno) {
     TOPCO.clearAutoComplete($('#atcAgent')); //清空原本autoComplete的選項

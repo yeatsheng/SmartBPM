@@ -106,6 +106,8 @@
         atcAgent.XDataBindText = atcAgent.GetBPMBindingString(tableName: masterTable, colName: "Agentidc");
         atcAgent.XDataBindValue = atcAgent.GetBPMBindingString(tableName: masterTable, colName: "Agentid");
         hidHrm_employee_id.XDataBind = hidHrm_employee_id.GetBPMBindingString(masterTable);
+        hidHrm_agent_id.XDataBind = hidHrm_agent_id.GetBPMBindingString(masterTable);
+        hidAdm_rank.XDataBind = hidAdm_rank.GetBPMBindingString(masterTable);
 
         //要express用的XDataBind
         dtpBeginDate.XDataBind = dtpBeginDate.GetBPMBindingString(masterTable);
@@ -220,6 +222,7 @@
                                 <aspxform:XLabel ID="lblReplaceEmpTitle" runat="server" CssClass="font-red"></aspxform:XLabel>
                                 <aspxform:XTextBox ID="hidEmpnamec" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidHrm_employee_id" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidAdm_rank" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
                         <div class="row TBborder" id="divproj" runat="server">
@@ -393,7 +396,7 @@
                             <div class="row">
                                 <div class="col-2">
                                     <cc1:AutoComplete ID="atcAgent" TextField="cnName" ValueField="code"
-                                        runat="server" SearchField="code,cnName">
+                                        runat="server" SearchField="code,cnName" OnClientSelectedValueChanged="atcAgentValueChange">
                                         <Columns>
                                             <cc1:AutoCompleteColumn BaseFieldName="code" HorizontalAlign="Center" Width="100px"
                                                 Title="工號" />
@@ -401,6 +404,7 @@
                                                 Title="姓名" />
                                         </Columns>
                                     </cc1:AutoComplete>
+                                    <aspxform:XTextBox ID="hidHrm_agent_id" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 </div>
                             </div>
                             <div class="row">
@@ -439,6 +443,27 @@
                     </div>
                     <div class="row TBborder">
                         <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server"/>
+                    </div>
+                    <div id="divAgent" class="mt-4 d-none">
+                        <div class="col-12">
+                            <h2 class="SubTitle"><%=PageLangs.Get("eform004_AgentDesc", "請假同仁於請假期間需代理的請假表單如下：")%>
+                            </h2>
+                        </div>
+                        <table id="tableAgent" class="table table-bordered">
+                            <thead class="table-secondary">
+                                <tr>
+                                    <th class="TBborder bg-gray align-middle col-2"><%= PageLangs.Get("EForm004_", "表單單號") %></th>
+                                    <th class="TBborder bg-gray align-middle col-2"><%= PageLangs.Get("EForm004_", "請假人員") %></th>
+                                    <th class="TBborder bg-gray align-middle col-2"><%= PageLangs.Get("EForm004_", "假別") %></th>
+                                    <th class="TBborder bg-gray align-middle col-2"><%= PageLangs.Get("EForm004_", "請假時間(起)") %></th>
+                                    <th class="TBborder bg-gray align-middle col-2"><%= PageLangs.Get("EForm004_", "請假時間(迄)") %></th>
+                                    <th class="TBborder bg-gray align-middle col-1"><%= PageLangs.Get("EForm004_", "代理簽核") %></th>
+                                    <th class="TBborder bg-gray align-middle col-1"><%= PageLangs.Get("EForm004_", "表單狀態") %></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
                     </div>
                     <div class="mt-4">
                         <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>
@@ -522,6 +547,7 @@
                 ThursDay: '<%= PageLangs.Get("eform004_thursday","四") %>',
                 FriDay: '<%= PageLangs.Get("eform004_friday","五") %>',
                 SaturDay: '<%= PageLangs.Get("eform004_saturday","六") %>',
+                DisPre: '<%= PageLangs.Get("eform004_DisPre","防災假") %>',
             };
         </script>
     </form>

@@ -443,4 +443,22 @@ public class FRM004Service
         var result = hRMWebService.GetAvailableBusinessDate(listInputData, out respContent);
         return respContent;
     }
+    /// <summary>
+    /// 取得請假人代理的表單
+    /// </summary>
+    /// <returns></returns>
+    public IEnumerable<FRM004Agent> GetIsAgent(string empno,string begin,string end)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = string.Format(@"select * from TOPCO_BPM.dbo.frm004 m 
+            left join TOPCO_BPM.dbo.frm004_d1 d on m.TaskID=d.TaskID 
+            left join BPMDB.dbo.BPMInstTasks b on m.TaskID=b.TaskID 
+            where Agentid =@empno and leave_begin_date+' '+ leave_begin_time<=@end and leave_end_date+' '+ leave_end_time>=@begin and b.State='Approved'");
+            var sqlParams = new { };
+            var result = new List<FRM004Agent>().AsEnumerable();
+            result = ee.Query<FRM004Agent>(sql,sqlParams);
+            return result;
+        }
+    }
 }
