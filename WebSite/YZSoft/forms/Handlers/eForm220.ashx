@@ -316,11 +316,11 @@ public class eForm220 : YZServiceHandler
 
         return null;
     }
-    public string ConvertSetRevokeResultXML(SetRevokeResultSchema data, string tableName = "Table1")
+    public string ConvertSetRevokeResultXML(SetRevokeResultSchema data)
     {
         return ObjectToXml(new
         {
-            ef_form_id = "BPM220",
+            ef_form_id = data.ef_form_id,
             ef_sheet_no = data.ef_sheet_no,
             leave_date = data.detail.leave_date.Replace("/", ""),
             begin_time = data.detail.begin_time.Replace(":", ""),
