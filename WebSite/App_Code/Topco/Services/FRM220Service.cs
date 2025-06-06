@@ -153,13 +153,15 @@ select CoCode, EmpNo, SysID, BPID, SetFrom, DelegateCoCode, DelegateEmpNo, @star
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
         {
-            var sql = @"select resck001, resck002, resck003, @startdate, @enddate, resck006, resck007, COMPANY, CREATOR, USR_GROUP, CREATE_DATE, MODIFIER, MODI_DATE, FLAG, resck008, resck009, resck010, resck061, resck062, resck063, resck064, resck065, resck066, resck067, resck068, resck069, resck070, resck012 from resck where resck001 = @empno and resck009 = @forminstid";
+            var sql = @"insert into resck
+select resck001, resck002, resck003, @resck004, @resck005, resck006, '', resck008, resck009, 'EFNETDB', CREATOR, '0000', @CREATE_DATE, '1', '1', '1' from resck where resck009 like '%' + @forminstid + '%' and resck001 = @empno";
             var sqlParas = new
             {
+                resck004 = startdate,
+                resck005 = enddate,
+                CREATE_DATE = DateTime.Now.ToString("yyyyMMdd"),
                 forminstid = forminstid,
-                empno = empno,
-                startdate = startdate,
-                enddate = enddate,
+                empno = empno
             };
 
             return ee.Execute(sql, sqlParas) > 0;
@@ -185,7 +187,7 @@ select CoCode, EmpNo, SysID, BPID, SetFrom, DelegateCoCode, DelegateEmpNo, @star
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
         {
-            var sql = @"delete from resck where resck002 = @forminstid and resck001 = @empno";
+            var sql = @"delete from resck where resck009 like '%' + @forminstid + '%' and resck001 = @empno";
             var sqlParas = new
             {
                 forminstid = forminstid,

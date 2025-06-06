@@ -556,20 +556,18 @@ public class eForm220 : YZServiceHandler
     }
     public string GetBPMFormID(string formName)
     {
-        var lang = PageLangs.Get("eform220_employee", "銷假員工");
-        var returnVaule = string.Empty;
-        if (formName.Contains("請假單"))
+        if (formName == "請假單")
         {
             return "BPM004";
         }
-        if (formName.Contains("出勤補登單"))
+        if (formName == "出勤補登單")
         {
             return "BPM008";
         }
-        if (formName.Contains("加班單"))
+        if (formName == "加班單(多人多時段)")
         {
             return "BPM009";
         }
-        return returnVaule;
+        return formName;
     }
 }
