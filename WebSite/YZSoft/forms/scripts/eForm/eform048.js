@@ -1,5 +1,5 @@
 ﻿function tempDoTransaction(data) {
-    
+
     TOPCO.tempData = data;
     var VerTemp = validateMsg['EndOfYearValue'];
     if (data.FormData.FRM048.Obj_ver == "A") {
@@ -106,9 +106,9 @@ function approvevalidation(data, Station) {
     var d2length = agent.FormTablesByName.FRM048_D2.Rows.length;
     var Status = false;
     if ($("div[id=hidObj_score]").eq(Station - 1).find('input').val() == "") {
-                msg += validateMsg['NoObj_scoreValue'] + '\n';
-                if (msg != '') alert(msg);
-                return false;
+        msg += validateMsg['NoObj_scoreValue'] + '\n';
+        if (msg != '') alert(msg);
+        return false;
     }
     //有沒有分數>=85
     if (Number($("div[id=hidObj_score]").eq(Station - 1).find('input').val()) >= 85) {
@@ -125,7 +125,7 @@ function approvevalidation(data, Station) {
             return false;
         }
     }
-   
+
     return true;
 }
 function AHandle(tempData) {
@@ -145,10 +145,10 @@ function BHandle(tempData) {
     return true;
 }
 
-function FaceAShow(TEMP,idx) {
+function FaceAShow(TEMP, idx) {
 
     let score = $("a[name=linkA] i");
-       
+
     var rowspanValue = $("#id_" + TEMP).attr("rowspan");
     if (rowspanValue == 2) {
         $("#id_" + TEMP).attr("rowspan", "1");
@@ -160,11 +160,11 @@ function FaceAShow(TEMP,idx) {
     else {
         $("#id_" + TEMP).attr("rowspan", "2");
 
-        $('tr[id=' + TEMP + ']').show();     
+        $('tr[id=' + TEMP + ']').show();
         $(score[Number(idx)]).removeClass('fa-chevron-down');
         $(score[Number(idx)]).addClass('fa-chevron-up');
     }
-   
+
 }
 function FaceBShow(TEMP, idx) {
 
@@ -216,19 +216,17 @@ function FaceShow(Temp) {
         $("div[id=ShowD]").show();
         $("div[id=ShowE]").show();
     }
-    
+
 }
 function CalSelf_Score() {
-
     let score = $("div[name=score] input");
     let sWeights = $("div[name=weight] span");
-    let memo = $("div[name=memo] input");
+    let memo = $("div[name=memo] textarea");
 
     var rows = score.length;
     var Total = numeral(0);
 
     for (var i = 0; i < rows; i++) {
-
         var realval = Number(score[i].value);
         if (score[i].value != '') {
             if (isNaN(realval) == true) {
@@ -247,11 +245,16 @@ function CalSelf_Score() {
             score[i].value = finishscore;
             Total.add(finishscore * Number(sWeights[i].innerText) * 0.01);
         }
-        $("div[id=txtself_memo]").eq(i).find('input')[0].value = memo[i].value;
+        $("div[id=txtself_memo]").eq(i).find('textarea')[0].value = memo[i].value;
     }
+    var attendScore = Number($('#lblFaceDTitle7_1 span').html());
+    var rewardScore = Number($('#lblFaceCTitle8_1 span').html());
+    Total.add(attendScore);
+    Total.add(rewardScore);
+
     var Totalscore = Math.round(Number(Total.value()) * 100) / 100;
     $("div[id=lblObj_score]").eq(0).find('span')[0].innerText = Totalscore;
-    $("div[id=hidObj_score]").eq(0).find('input')[0].value= Totalscore;
+    $("div[id=hidObj_score]").eq(0).find('input')[0].value = Totalscore;
 
     $("div[id=lblObj_class]").eq(0).find('span')[0].innerText = CalClass(Totalscore);
 
@@ -260,12 +263,12 @@ function CalManager_Score() {
 
     var Station = numeral(Number($("#hidStation input").val())).add(-1);
     let score = $("div[name=score] input");
-   
+
     let sWeights = $("div[name=weight] span");
-    let memo = $("div[name=memo] input");
+    let memo = $("div[name=memo] textarea");
     var rows = score.length;
     var Total = numeral(0);
-    if (Station.value() > 1) {      
+    if (Station.value() > 1) {
         $("div[name=score]").hide();
         $("div[name=memo]").hide();
     }
@@ -296,15 +299,40 @@ function CalManager_Score() {
                 score[i].value = finishscore;
                 Total.add(finishscore * Number(sWeights[i].innerText) * 0.01);
             }
-            $("div[id=txtmanager_memo]").eq(i).find('input')[0].value = memo[i].value;
+            $("div[id=txtmanager_memo]").eq(i).find('textarea')[0].value = memo[i].value;
         }
+        var attendScore = Number($('#lblFaceDTitle7_1 span').html());
+        var rewardScore = Number($('#lblFaceCTitle8_1 span').html());
+        Total.add(attendScore);
+        Total.add(rewardScore);
+
         var Totalscore = Math.round(Number(Total.value()) * 100) / 100;
 
         $("div[id=lblObj_score]").eq(Station.value()).find('span')[0].innerText = Totalscore;
+        $("div[id=txtObj_score]").eq(Station.value()).find('input')[0].value = Totalscore;
         $("div[id=hidObj_score]").eq(Station.value()).find('input')[0].value = Totalscore;
 
         $("div[id=lblObj_class]").eq(Station.value()).find('span')[0].innerText = CalClass(Totalscore);
+    }
+}
+function CalManager_Grade() {
+    var Station = numeral(Number($("#hidStation input").val())).add(-1);
+    var Total = numeral($("div[id=txtObj_score]").eq(Station.value()).find('input')[0].value);
+    var Totalscore = Math.round(Number(Total.value()) * 100) / 100;
+    $("div[id=hidObj_score]").eq(Station.value()).find('input')[0].value = Totalscore;
+    $("div[id=lblObj_class]").eq(Station.value()).find('span')[0].innerText = CalClass(Totalscore);
+}
+function LoadMemo() {
+    debugger;
+    let score = $("div[name=score] input");
+    let selfMemo = $("div[name=selfMemo]");
+    let managerMemo = $("div[name=managerMemo]");
 
+    var rows = score.length;
+
+    for (var i = 0; i < rows; i++) {
+        selfMemo[i].innerText = $("div[id=txtself_memo]").eq(i).find('textarea')[0].value;
+        managerMemo[i].innerText = $("div[id=txtmanager_memo]").eq(i).find('textarea')[0].value;
     }
 }
 function ApplyShowETitle() {
@@ -327,7 +355,7 @@ function ApplyShowETitle() {
     }
     $("div[id=txtObj_Comment]").eq(1).hide();
     $("div[id=txtObj_Comment]").eq(2).hide();
-   
+
 
 }
 function ApproveShowETitle() {
@@ -335,10 +363,10 @@ function ApproveShowETitle() {
     var d2length = agent.FormTablesByName.FRM048_D2.Rows.length;
     var Station = numeral(Number($("#hidStation input").val())).add(-1);
 
-    
+
     for (var i = 0; i < d2length; i++) {
         if (i == 0) {
-            $("div[id=lblFaceTitle]").eq(i).find('span')[0].innerText = $("div[id=txtFaceETitle1_1]").find('input').val();            
+            $("div[id=lblFaceTitle]").eq(i).find('span')[0].innerText = $("div[id=txtFaceETitle1_1]").find('input').val();
         }
         else if (i == 1) {
             $("div[id=lblFaceTitle]").eq(i).find('span')[0].innerText = $("div[id=txtFaceETitle1_2]").find('input').val();
@@ -350,7 +378,7 @@ function ApproveShowETitle() {
     }
 
     for (var i = 0; i < d2length; i++) {
-        $("div[id=txtGObj_score]").eq(i).hide();
+        $("div[id=txtObj_score]").eq(i).hide();
         $("div[id=txtObj_Comment]").eq(i).hide();
         $("div[id=uctObj_Comment_lblData]").eq(i).hide();
         $("div[id=lblObj_score]").eq(i).find('span')[0].innerText = $("div[id=hidObj_score]").eq(i).find('input').val();
@@ -360,34 +388,42 @@ function ApproveShowETitle() {
                 $("div[id=lblObj_class]").eq(i).find('span')[0].innerText = CalClass(Score);
             }
         }
-       
+
         if (Number(Station.value()) <= 0) {//歸檔
             $("div[id=uctObj_Comment_lblData]").eq(i).show();
 
         }
-        else if (Number(Station.value()) == 1) {//直屬主管
-            $("div[id=lblObj_score]").eq(0).show();
-            $("div[id=lblObj_class]").eq(0).show();
-            $("div[id=uctObj_Comment_lblData]").eq(0).show();
-            $("div[id=lblObj_score]").eq(1).show();
-            $("div[id=lblObj_class]").eq(1).show();
-            $("div[id=txtObj_Comment]").eq(1).show();
-        }
-        else {//間接主管
-                if (i == Number(Station.value())) {
-                    $("div[id=txtGObj_score]").eq(i).show();
-                    $("div[id=lblObj_score]").eq(i).hide();
-                    $("div[id=txtObj_Comment]").eq(i).show();
-                }
-                else if (i < Number(Station.value())) {
-                    $("div[id=uctObj_Comment_lblData]").eq(i).show();
-                }
-
-
-
+        else {
+            if (i == Number(Station.value())) {
+                $("div[id=txtObj_score]").eq(i).show();
+                $("div[id=lblObj_score]").eq(i).hide();
+                $("div[id=txtObj_Comment]").eq(i).show();
             }
+            else if (i < Number(Station.value())) {
+                $("div[id=uctObj_Comment_lblData]").eq(i).show();
+            }
+        }
+        //else if (Number(Station.value()) == 1) {//直屬主管
+        //    $("div[id=lblObj_score]").eq(0).show();
+        //    $("div[id=lblObj_class]").eq(0).show();
+        //    $("div[id=uctObj_Comment_lblData]").eq(0).show();
+        //    $("div[id=lblObj_score]").eq(1).show();
+        //    $("div[id=lblObj_class]").eq(1).show();
+        //    $("div[id=txtObj_Comment]").eq(1).show();
+        //}
+        //else {
+        //    //間接主管
+        //    if (i == Number(Station.value())) {
+        //        $("div[id=txtObj_score]").eq(i).show();
+        //        $("div[id=lblObj_score]").eq(i).hide();
+        //        $("div[id=txtObj_Comment]").eq(i).show();
+        //    }
+        //    else if (i < Number(Station.value())) {
+        //        $("div[id=uctObj_Comment_lblData]").eq(i).show();
+        //    }
+        //}
     }
-   
+
 
 }
 
@@ -398,18 +434,18 @@ function txtObjscore(val, str, el) {
     if (val != '') {
         if (isNaN(realval) == true) {
             val = "";
-            $("div[id=txtGObj_score]").eq(caseidx).find('input').val(val);
+            $("div[id=txtObj_score]").eq(caseidx).find('input').val(val);
             return val;
         }
     }
-   
+
     var finishscore = Math.round(Number(val) * 100) / 100;
     if (finishscore > 100) {
         finishscore = 100;
-        val = 100;       
-        $("div[id=txtGObj_score]").eq(caseidx).find('input').val(finishscore);       
+        val = 100;
+        $("div[id=txtObj_score]").eq(caseidx).find('input').val(finishscore);
     }
-       
+
     $("div[id=lblObj_class]").eq(caseidx).find('span')[0].innerText = CalClass(finishscore);
     return val;
 }
@@ -442,9 +478,3 @@ function CalClass(finishscore) {
     }
     return lblclass;
 }
-
-
-
-
-
-
