@@ -267,11 +267,11 @@
                     showRemark.Visible = true;
                     showRemark.InnerHtml = remark.IndexOf("-") > -1 ? remark.Split('-')[1] : remark;
                 }
-                //else
-                //{
-                //    inputRemark.Visible = false;
-                //    showRemark.InnerHtml = remark.IndexOf("-") > -1 ? remark.Split('-')[1] : remark;
-                //}
+                else
+                {
+                    inputRemark.Visible = false;
+                    showRemark.InnerHtml = remark.IndexOf("-") > -1 ? remark.Split('-')[1] : remark;
+                }
             }
             else
             {
