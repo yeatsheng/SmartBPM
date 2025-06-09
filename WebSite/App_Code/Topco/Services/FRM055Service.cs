@@ -77,21 +77,22 @@ public class FRM055Service
             return ee.ExecuteDataTable(sql, sqlParas);
         }
     }
-    public DataTable GetEmployeesUnderSupervisorByDeptno(string year, string helf, string cocode, string deptno, string supervisor)
+    public DataTable GetEmployeesUnderSupervisorByDeptno(string year, string helf, string cocode, string deptno, string supervisor, string groupid)
     {
         using (var ee = GetExecutionEngineByCococde(cocode))
         {
-            var sql = @"select a.cocode, a.group_id, a.deptno, a.deptabbv, a.empno, a.empnamec, b.last_sign, b.last_high, b.v_memo1 as v_memo, a. suvisor, c.surank, b.v_serino from frm055_employees a 
+            var sql = @"select a.cocode, a.group_id, a.deptno, a.deptabbv, a.empno, a.empnamec, b.last_sign, b.last_high, b.v_memo1 as v_memo, a. suvisor, c.surank, b.v_serino, a.group_id from frm055_employees a 
 inner join dmb005 b on a.cocode = b.cocode and a.empno = b.empno and a.year = b.year and a.helf = b.helf 
 inner join frm055_dept_group c on a.cocode = c.cocode and a.suvisor = c.supervisor and a.deptno = c.deptno and a.group_id = c.groupid
-where a.year = :year and a.helf = :helf and a.cocode = :cocode and a.deptno = :deptno and a.suvisor = :suvisor order by a.empno";
+where a.year = :year and a.helf = :helf and a.cocode = :cocode and a.deptno = :deptno and a.suvisor = :suvisor and a.group_id = :group_id order by a.empno";
             var sqlParas = new
             {
                 year = year,
                 helf = helf,
                 cocode = cocode,
                 deptno = deptno,
-                suvisor = supervisor
+                suvisor = supervisor,
+                group_id = groupid
             };
 
             return ee.ExecuteDataTable(sql, sqlParas);
@@ -175,13 +176,14 @@ where a.year = :year and a.helf = :helf and a.empno = :empno and a.suvisor not i
             var target_value = Convert.ToInt16(target);
             for (int i = 1; i <= target_value; i++)
             {
-                sqls.Add(@"select " + surank + " as surank, " + i + " as rank, highmgr" + i.ToString("00") + " as score, h_memo" + i + " as remark, last_high from dmb005 where year = :year and helf = :helf and empno = :empno ");
+                sqls.Add(@"select " + surank + " as surank, " + i + " as rank, highmgr" + i.ToString("00") + " as score, h_memo" + i + " as remark, last_high from dmb005 where year = :year and helf = :helf and cocode = :cocode and empno = :empno ");
             }
             var sql = string.Join("union all ", sqls);
             var sqlParas = new
             {
                 year = year,
                 helf = helf,
+                cocode = cocode,
                 empno = empno,
                 surank = surank
             };
