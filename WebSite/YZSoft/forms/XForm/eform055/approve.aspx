@@ -96,7 +96,7 @@
             var cocode = rowv["cocode"];
             var deptno = rowv["deptno"];
             var group = rowv["group_id"];
-            System.Data.DataTable dt = srv.GetEmployeesUnderSupervisorByDeptno(year, helf, cocode.ToString(), deptno.ToString(), formData.FRM055.LeaderNo);
+            System.Data.DataTable dt = srv.GetEmployeesUnderSupervisorByDeptno(year, helf, cocode.ToString(), deptno.ToString(), formData.FRM055.LeaderNo, group.ToString());
             dt.Columns.Add("BPMTaskId");
 
             if (dt.Rows.Count > 0)
@@ -264,14 +264,14 @@
             {
                 if (rank == surank)
                 {
-                    showRemark.Visible = false;
-                    inputRemark.Attributes["value"] = remark.IndexOf("-") > -1 ? remark.Split('-')[1] : remark;
-                }
-                else
-                {
-                    inputRemark.Visible = false;
+                    showRemark.Visible = true;
                     showRemark.InnerHtml = remark.IndexOf("-") > -1 ? remark.Split('-')[1] : remark;
                 }
+                //else
+                //{
+                //    inputRemark.Visible = false;
+                //    showRemark.InnerHtml = remark.IndexOf("-") > -1 ? remark.Split('-')[1] : remark;
+                //}
             }
             else
             {
@@ -379,7 +379,7 @@
             </header>
             <section class="main-box">
                 <div class="container-fluid">
-                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
+                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="D" ReadOnly="true"></uc3:uceFormApplyInfoHR>
                     <div align="left" id="priority"></div>
                     <%--提示訊息--%>
                     <div style="text-align: left; color: blue; margin: 1rem 0;">
@@ -489,11 +489,10 @@
                         </div>
                         <asp:Repeater ID="rptGroups" runat="server" OnItemDataBound="rptGroups_ItemDataBound">
                             <ItemTemplate>
-                                <div name="deptlist" id="deptlist_<%#Eval("groupid") %>">
+                                <div name="deptlist" id="deptlist_<%#Eval("groupid") %>" data-group="<%#Eval("groupid") %>">
                                     <asp:Repeater ID="rptDept" runat="server" OnItemDataBound="rptDept_ItemDataBound">
                                         <ItemTemplate>
-                                            <div class="TBborder" id="emplist_<%#Eval("deptno") %>" name="emplist">
-
+                                            <div class="TBborder" id="emplist_<%#Eval("deptno") %>_<%#Eval("group_id") %>" name="emplist" data-dept="<%#Eval("deptno") %>" data-group="<%#Eval("group_id") %>">
                                                 <div class="row TBborder bg-light-gray">
                                                     <div class="col-2 Title"><%=PageLangs.Get("eform055_unit", "單位")%></div>
                                                     <div class="col-2 Title TBborder"><%=PageLangs.Get("eform055_name", "姓名")%></div>
@@ -513,7 +512,7 @@
                                                 <%--單一同仁--%>
                                                 <asp:Repeater ID="rptEmp" runat="server" OnItemDataBound="rptEmp_ItemDataBound">
                                                     <ItemTemplate>
-                                                        <div name="empscore" id="score_<%#Eval("empno") %>">
+                                                        <div name="empscore" id="score_<%#Eval("empno") %>" data-empno="<%#Eval("empno") %>">
                                                             <div class="row TBNOborder">
                                                                 <div class="col-2 Title TBborder" name="deptinfo" title="<%#Eval("deptno") %>"><%#Eval("deptabbv") %></div>
                                                                 <%--<div class="col-2 ContentA AlignC TBborder" name="empinfo" title="<%#Eval("empno") %>"><a target="_blank" href="../../../../../eForm/HR/eForm/eform048_approve.aspx?FormStatus=FILED&FormInstSN=<%#Eval("v_serino") %>&doc_type=&cocode=<%#Eval("cocode") %>&empnoFor055=true"><%#Eval("empnamec") %></a></div>--%>
@@ -566,11 +565,11 @@
                                                             <div class="col TBborder Title bg-light-blue"><%=PageLangs.Get("eform055_rank_d", "丁等")%></div>
                                                         </div>
                                                         <div class="row">
-                                                            <div class="col TBborder ContentA AlignC bg-light-gray" id="deptcount_s_<%#Eval("deptno") %>">0</div>
-                                                            <div class="col TBborder ContentA AlignC bg-light-gray" id="deptcount_a_<%#Eval("deptno") %>">0</div>
-                                                            <div class="col TBborder ContentA AlignC bg-light-gray" id="deptcount_b_<%#Eval("deptno") %>">0</div>
-                                                            <div class="col TBborder ContentA AlignC bg-light-gray" id="deptcount_c_<%#Eval("deptno") %>">0</div>
-                                                            <div class="col TBborder ContentA AlignC bg-light-gray" id="deptcount_d_<%#Eval("deptno") %>">0</div>
+                                                            <div class="col TBborder ContentA AlignC bg-light-gray" id="deptcount_s_<%#Eval("deptno") %>_<%#Eval("group_id") %>">0</div>
+                                                            <div class="col TBborder ContentA AlignC bg-light-gray" id="deptcount_a_<%#Eval("deptno") %>_<%#Eval("group_id") %>">0</div>
+                                                            <div class="col TBborder ContentA AlignC bg-light-gray" id="deptcount_b_<%#Eval("deptno") %>_<%#Eval("group_id") %>">0</div>
+                                                            <div class="col TBborder ContentA AlignC bg-light-gray" id="deptcount_c_<%#Eval("deptno") %>_<%#Eval("group_id") %>">0</div>
+                                                            <div class="col TBborder ContentA AlignC bg-light-gray" id="deptcount_d_<%#Eval("deptno") %>_<%#Eval("group_id") %>">0</div>
                                                         </div>
                                                     </div>
                                                     <div class="col-2">
@@ -602,7 +601,7 @@
                     <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
                     <uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>
                     <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
-                    <uc3:uceFormApply ID="uceFormApply" runat="server" HasSave="True"></uc3:uceFormApply>
+                    <uc3:uceFormApply ID="uceFormApply" runat="server"></uc3:uceFormApply>
                 </div>
             </section>
             <footer>
@@ -622,16 +621,7 @@
             }
             TOPCO.FnsReady.push(function () {
                 //表單載入後事件
-                //計算部門評等人數
-                var depts = $('div[name="emplist"]');
-                for (var i = 0; i < depts.length; i++) {
-                    countingRemarkedInDeptInfo(depts[i].id.replace('emplist_', ''));
-                }
-                //計算分配表上差異人數
-                var groups = $('div[name="deptlist"]');
-                for (var i = 0; i < groups.length; i++) {
-                    diffDistribu(groups[i].id.replace('deptlist_', ''));
-                }
+                countingDeptAndEmplist();
             });
             Common = {
                 FormTitle: '<%= PageLangs.Get("eform055_FormName","績效考核調整表") %>'
