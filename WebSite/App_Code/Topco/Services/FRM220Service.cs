@@ -118,7 +118,7 @@ select CoCode, EmpNo, SysID, BPID, SetFrom, DelegateCoCode, DelegateEmpNo, @star
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
         {
-            var sql = @"update APP_DELEGATION set DelegateStartDate = @startdate, DelegateEndDate = @enddate where EmpNo = @empno and SetFrom like '%' + @forminstid + '%'";
+            var sql = @"update APP_DELEGATION set DelegateStartDate = @startdate, DelegateEndDate = @enddate, XDatetime = GETDATE() where EmpNo = @empno and SetFrom like '%' + @forminstid + '%'";
             var sqlParas = new
             {
                 forminstid = forminstid,
@@ -134,7 +134,7 @@ select CoCode, EmpNo, SysID, BPID, SetFrom, DelegateCoCode, DelegateEmpNo, @star
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
         {
-            var sql = @"update APP_DELEGATION set Status = '1' where EmpNo = @empno and SetFrom like '%' + @forminstid + '%'";
+            var sql = @"update APP_DELEGATION set Status = '1', XDatetime = GETDATE() where EmpNo = @empno and SetFrom like '%' + @forminstid + '%'";
             var sqlParas = new
             {
                 forminstid = forminstid,

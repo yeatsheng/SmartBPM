@@ -364,7 +364,7 @@ public class eForm220 : YZServiceHandler
         // 設定XML編碼為UTF-8
         var settings = new XmlWriterSettings
         {
-            Encoding = new UTF8Encoding(false), // false表示不寫入BOM
+            Encoding = new UTF8Encoding(true), // false表示不寫入BOM
             Indent = true,
             OmitXmlDeclaration = false
         };
