@@ -1467,7 +1467,8 @@ order by duty_type,dutyno
         jsonBuilder.AppendFormat(@"""jobContacts"": [""{0}""],", recruiter);
         jsonBuilder.Append(@"""predefinedProcesses"": [{");
         jsonBuilder.Append(@"""title"": ""主管面談"", ""examinations"": [{");
-        jsonBuilder.Append(@"""type"": ""videoInterview"", ""subject"": ""基礎面談"", ""duration"": 30,");
+        //jsonBuilder.Append(@"""type"": ""videoInterview"", ""subject"": ""基礎面談"", ""duration"": 30,"); //20250609改type
+        jsonBuilder.Append(@"""type"": ""onSiteInterview"", ""subject"": ""基礎面談"", ""duration"": 30,");
         jsonBuilder.Append(@"""examinerGuide"": ""請先自我介紹，再開始面談候選人."",");
         jsonBuilder.Append(@"""candidateGuide"": ""請準備一分鐘自我介紹.""");
         jsonBuilder.Append("}]},");
