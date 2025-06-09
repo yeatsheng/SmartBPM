@@ -572,7 +572,7 @@ public class HRMWebService
     public string DoRollCall(string employeeId, string beginDate, string endDate)
     {
         var jsonString = string.Empty;
-        var inputData = new List<DoRollCallInput> { new DoRollCallInput { pEmployeeId = employeeId, pBeginDate = beginDate, pEndDate = endDate } };
+        var inputData = new List<DoRollCallInput> { new DoRollCallInput { pEmployeeId = employeeId, pBeginDate = Convert.ToDateTime(beginDate), pEndDate = Convert.ToDateTime(endDate) } };
         if (CallHRMWebService("DoRollCall", inputData, out jsonString))
         {
             var outputs = JsonConvert.DeserializeObject<List<HRMWebServiceOutput>>(jsonString);

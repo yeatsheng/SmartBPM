@@ -102,7 +102,7 @@ public class FRM220Service
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
         {
             var sql = @"insert into APP_DELEGATION (CoCode, EmpNo, SysID, BPID, SetFrom, DelegateCoCode, DelegateEmpNo, DelegateStartDate, DelegateEndDate, Status, XDatetime)
-select CoCode, EmpNo, SysID, BPID, SetFrom, DelegateCoCode, DelegateEmpNo, @startdate, @enddate, Status, GETDATE() from APP_DELEGATION where EmpNo = @empno and SetFrom = @forminstid";
+select CoCode, EmpNo, SysID, BPID, SetFrom, DelegateCoCode, DelegateEmpNo, @startdate, @enddate, Status, GETDATE() from APP_DELEGATION where EmpNo = @empno and SetFrom like '%' + @forminstid + '%'";
             var sqlParas = new
             {
                 forminstid = forminstid,
@@ -118,7 +118,7 @@ select CoCode, EmpNo, SysID, BPID, SetFrom, DelegateCoCode, DelegateEmpNo, @star
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
         {
-            var sql = @"update APP_DELEGATION set DelegateStartDate = @startdate, DelegateEndDate = @enddate where EmpNo = @empno and SetFrom = @forminstid";
+            var sql = @"update APP_DELEGATION set DelegateStartDate = @startdate, DelegateEndDate = @enddate where EmpNo = @empno and SetFrom like '%' + @forminstid + '%'";
             var sqlParas = new
             {
                 forminstid = forminstid,
@@ -134,7 +134,7 @@ select CoCode, EmpNo, SysID, BPID, SetFrom, DelegateCoCode, DelegateEmpNo, @star
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
         {
-            var sql = @"update APP_DELEGATION set Status = '1' where EmpNo = @empno and SetFrom = @forminstid";
+            var sql = @"update APP_DELEGATION set Status = '1' where EmpNo = @empno and SetFrom like '%' + @forminstid + '%'";
             var sqlParas = new
             {
                 forminstid = forminstid,
@@ -171,7 +171,7 @@ select resck001, resck002, resck003, @resck004, @resck005, resck006, '', resck00
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
         {
-            var sql = @"update resck set resck004 = @startdate, resck005 = @enddate where resck001 = @empno and resck009 = @forminstid";
+            var sql = @"update resck set resck004 = @startdate, resck005 = @enddate where resck001 = @empno and resck009 like '%' + @forminstid + '%'";
             var sqlParas = new
             {
                 forminstid = forminstid,

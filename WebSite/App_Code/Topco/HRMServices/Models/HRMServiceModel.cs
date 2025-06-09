@@ -231,7 +231,7 @@ namespace HRMWebServiceModel
     public class DoRollCallInput
     {
         public string pEmployeeId { get; set; }
-        public string pBeginDate { get; set; }
-        public string pEndDate { get; set; }
+        public DateTime pBeginDate { get; set; }
+        public DateTime pEndDate { get; set; }
     }
 }

@@ -55,16 +55,9 @@ public class eForm220 : YZServiceHandler
                 break;
         }
 
-        if (formData.FRM220_D1.Any())
-        {
-            var dts = new List<DateTime>();
-            foreach (var model in formData.FRM220_D1)
-            {
-                dts.Add(DateTime.Parse(string.Format("{0} {1}:00", model.leave_date, model.begin_time)));
-            }
-            result.earliest_detail_date = string.Format("{0}({1}) {2}", dts.Min().ToString("yyyy/MM/dd"), _frmSrv.GetWeekByDate(dts.Min().ToString("yyyy/MM/dd")), dts.Min().ToString("HH:mm"));
-            result.latest_detail_date = string.Format("{0}({1}) {2}", dts.Max().ToString("yyyy/MM/dd"), _frmSrv.GetWeekByDate(dts.Max().ToString("yyyy/MM/dd")), dts.Max().ToString("HH:mm"));
-        }
+
+        result.earliest_detail_date = !string.IsNullOrEmpty(formData.FRM220.leave_begin_date) ? formData.FRM220.leave_begin_date : "";
+        result.latest_detail_date = !string.IsNullOrEmpty(formData.FRM220.leave_end_date) ? formData.FRM220.leave_end_date : formData.FRM220.leave_begin_date;
 
         result.CallHRMResult = "Y";
         //簽核
@@ -367,14 +360,19 @@ public class eForm220 : YZServiceHandler
         }
         dt.Rows.Add(row);
         ds.Tables.Add(dt);
-
-        // 轉換為XML
-        StringBuilder sb = new StringBuilder();
-        using (StringWriter sw = new StringWriter(sb))
-        using (XmlTextWriter xw = new XmlTextWriter(sw))
+            
+        // 設定XML編碼為UTF-8
+        var settings = new XmlWriterSettings
         {
-            xw.Formatting = System.Xml.Formatting.Indented;
-
+            Encoding = new UTF8Encoding(false), // false表示不寫入BOM
+            Indent = true,
+            OmitXmlDeclaration = false
+        };
+        
+        StringBuilder sb = new StringBuilder();
+        using (var sw = new StringWriter(sb))
+        using (var xw = XmlWriter.Create(sw, settings))
+        {
             // 寫入XML宣告
             xw.WriteStartDocument();
             xw.WriteStartElement("DataSet");
