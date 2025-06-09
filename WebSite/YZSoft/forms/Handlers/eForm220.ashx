@@ -360,160 +360,168 @@ public class eForm220 : YZServiceHandler
         }
         dt.Rows.Add(row);
         ds.Tables.Add(dt);
-            
-        // 設定XML編碼為UTF-8
-        var settings = new XmlWriterSettings
+
+        // 建立MemoryStream來處理UTF-8編碼
+        using (MemoryStream ms = new MemoryStream())
         {
-            Encoding = new UTF8Encoding(true), // false表示不寫入BOM
-            Indent = true,
-            OmitXmlDeclaration = false
-        };
-        
-        StringBuilder sb = new StringBuilder();
-        using (var sw = new StringWriter(sb))
-        using (var xw = XmlWriter.Create(sw, settings))
-        {
-            // 寫入XML宣告
-            xw.WriteStartDocument();
-            xw.WriteStartElement("DataSet");
-
-            // 寫入Schema
-            xw.WriteStartElement("xs", "schema", "http://www.w3.org/2001/XMLSchema");
-            xw.WriteAttributeString("id", "NewDataSet");
-            xw.WriteAttributeString("xmlns", "");
-            xw.WriteAttributeString("xmlns", "xs", null, "http://www.w3.org/2001/XMLSchema");
-            xw.WriteAttributeString("xmlns", "msdata", null, "urn:schemas-microsoft-com:xml-msdata");
-
-            // Schema Root Element
-            xw.WriteStartElement("xs", "element", null);
-            xw.WriteAttributeString("name", "NewDataSet");
-            xw.WriteAttributeString("msdata", "IsDataSet", null, "true");
-            xw.WriteAttributeString("msdata", "UseCurrentLocale", null, "true");
-
-            // ComplexType
-            xw.WriteStartElement("xs", "complexType", null);
-            xw.WriteStartElement("xs", "choice", null);
-            xw.WriteAttributeString("minOccurs", "0");
-            xw.WriteAttributeString("maxOccurs", "unbounded");
-
-            // Table Element
-            xw.WriteStartElement("xs", "element", null);
-            xw.WriteAttributeString("name", tableName);
-
-            xw.WriteStartElement("xs", "complexType", null);
-            xw.WriteStartElement("xs", "sequence", null);
-
-            // 寫入固定欄位定義            
-            xw.WriteStartElement("xs", "element", null);
-            xw.WriteAttributeString("name", "ef_form_id");
-            xw.WriteAttributeString("type", "xs:string");
-            xw.WriteAttributeString("minOccurs", "0");
-            xw.WriteEndElement();
-
-            xw.WriteStartElement("xs", "element", null);
-            xw.WriteAttributeString("name", "ef_sheet_no");
-            xw.WriteAttributeString("type", "xs:string");
-            xw.WriteAttributeString("minOccurs", "0");
-            xw.WriteEndElement();
-
-            xw.WriteStartElement("xs", "element", null);
-            xw.WriteAttributeString("name", "leave_date");
-            xw.WriteAttributeString("type", "xs:string");
-            xw.WriteAttributeString("minOccurs", "0");
-            xw.WriteEndElement();
-
-            xw.WriteStartElement("xs", "element", null);
-            xw.WriteAttributeString("name", "begin_time");
-            xw.WriteAttributeString("type", "xs:string");
-            xw.WriteAttributeString("minOccurs", "0");
-            xw.WriteEndElement();
-
-            xw.WriteStartElement("xs", "element", null);
-            xw.WriteAttributeString("name", "end_time");
-            xw.WriteAttributeString("type", "xs:string");
-            xw.WriteAttributeString("minOccurs", "0");
-            xw.WriteEndElement();
-
-            xw.WriteStartElement("xs", "element", null);
-            xw.WriteAttributeString("name", "hours");
-            xw.WriteAttributeString("type", "xs:string");
-            xw.WriteAttributeString("minOccurs", "0");
-            xw.WriteEndElement();
-
-            xw.WriteStartElement("xs", "element", null);
-            xw.WriteAttributeString("name", "leave_unit");
-            xw.WriteAttributeString("type", "xs:string");
-            xw.WriteAttributeString("minOccurs", "0");
-            xw.WriteEndElement();
-
-            xw.WriteStartElement("xs", "element", null);
-            xw.WriteAttributeString("name", "class_code");
-            xw.WriteAttributeString("type", "xs:string");
-            xw.WriteAttributeString("minOccurs", "0");
-            xw.WriteEndElement();
-
-            xw.WriteStartElement("xs", "element", null);
-            xw.WriteAttributeString("name", "hrm_source_form_id");
-            xw.WriteAttributeString("type", "xs:string");
-            xw.WriteAttributeString("minOccurs", "0");
-            xw.WriteEndElement();
-
-            xw.WriteStartElement("xs", "element", null);
-            xw.WriteAttributeString("name", "hrm_source_form_detail_id");
-            xw.WriteAttributeString("type", "xs:string");
-            xw.WriteAttributeString("minOccurs", "0");
-            xw.WriteEndElement();
-
-            xw.WriteStartElement("xs", "element", null);
-            xw.WriteAttributeString("name", "hrm_at_type_id");
-            xw.WriteAttributeString("type", "xs:string");
-            xw.WriteAttributeString("minOccurs", "0");
-            xw.WriteEndElement();
-
-            xw.WriteStartElement("xs", "element", null);
-            xw.WriteAttributeString("name", "Employeeid");
-            xw.WriteAttributeString("type", "xs:string");
-            xw.WriteAttributeString("minOccurs", "0");
-            xw.WriteEndElement();
-
-            // 結束Schema定義
-            xw.WriteEndElement(); // sequence
-            xw.WriteEndElement(); // complexType
-            xw.WriteEndElement(); // element (table)
-            xw.WriteEndElement(); // choice
-            xw.WriteEndElement(); // complexType
-            xw.WriteEndElement(); // element (root)
-            xw.WriteEndElement(); // schema
-
-            // 寫入diffgram
-            xw.WriteStartElement("diffgr", "diffgram", "urn:schemas-microsoft-com:xml-diffgram-v1");
-            xw.WriteAttributeString("xmlns", "msdata", null, "urn:schemas-microsoft-com:xml-msdata");
-
-            xw.WriteStartElement("NewDataSet");
-
-            // 寫入資料列
-            xw.WriteStartElement("Table1");
-            xw.WriteAttributeString("diffgr", "id", null, tableName + "1");
-            xw.WriteAttributeString("msdata", "rowOrder", null, "0");
-            xw.WriteAttributeString("diffgr", "hasChanges", null, "inserted");
-
-            foreach (System.Data.DataColumn col in dt.Columns)
+            // 設定XML編碼為UTF-8
+            var settings = new XmlWriterSettings
             {
-                if (!row.IsNull(col))
+                Encoding = Encoding.UTF8,
+                Indent = true,
+                OmitXmlDeclaration = false
+            };
+
+            using (var xw = XmlWriter.Create(ms, settings))
+            {
+                // 寫入XML宣告
+                xw.WriteStartDocument();
+                xw.WriteStartElement("DataSet");
+
+                // 寫入Schema
+                xw.WriteStartElement("xs", "schema", "http://www.w3.org/2001/XMLSchema");
+                xw.WriteAttributeString("id", "NewDataSet");
+                xw.WriteAttributeString("xmlns", "");
+                xw.WriteAttributeString("xmlns", "xs", null, "http://www.w3.org/2001/XMLSchema");
+                xw.WriteAttributeString("xmlns", "msdata", null, "urn:schemas-microsoft-com:xml-msdata");
+
+                // Schema Root Element
+                xw.WriteStartElement("xs", "element", null);
+                xw.WriteAttributeString("name", "NewDataSet");
+                xw.WriteAttributeString("msdata", "IsDataSet", null, "true");
+                xw.WriteAttributeString("msdata", "UseCurrentLocale", null, "true");
+
+                // ComplexType
+                xw.WriteStartElement("xs", "complexType", null);
+                xw.WriteStartElement("xs", "choice", null);
+                xw.WriteAttributeString("minOccurs", "0");
+                xw.WriteAttributeString("maxOccurs", "unbounded");
+
+                // Table Element
+                xw.WriteStartElement("xs", "element", null);
+                xw.WriteAttributeString("name", tableName);
+
+                xw.WriteStartElement("xs", "complexType", null);
+                xw.WriteStartElement("xs", "sequence", null);
+
+                // 寫入固定欄位定義            
+                xw.WriteStartElement("xs", "element", null);
+                xw.WriteAttributeString("name", "ef_form_id");
+                xw.WriteAttributeString("type", "xs:string");
+                xw.WriteAttributeString("minOccurs", "0");
+                xw.WriteEndElement();
+
+                xw.WriteStartElement("xs", "element", null);
+                xw.WriteAttributeString("name", "ef_sheet_no");
+                xw.WriteAttributeString("type", "xs:string");
+                xw.WriteAttributeString("minOccurs", "0");
+                xw.WriteEndElement();
+
+                xw.WriteStartElement("xs", "element", null);
+                xw.WriteAttributeString("name", "leave_date");
+                xw.WriteAttributeString("type", "xs:string");
+                xw.WriteAttributeString("minOccurs", "0");
+                xw.WriteEndElement();
+
+                xw.WriteStartElement("xs", "element", null);
+                xw.WriteAttributeString("name", "begin_time");
+                xw.WriteAttributeString("type", "xs:string");
+                xw.WriteAttributeString("minOccurs", "0");
+                xw.WriteEndElement();
+
+                xw.WriteStartElement("xs", "element", null);
+                xw.WriteAttributeString("name", "end_time");
+                xw.WriteAttributeString("type", "xs:string");
+                xw.WriteAttributeString("minOccurs", "0");
+                xw.WriteEndElement();
+
+                xw.WriteStartElement("xs", "element", null);
+                xw.WriteAttributeString("name", "hours");
+                xw.WriteAttributeString("type", "xs:string");
+                xw.WriteAttributeString("minOccurs", "0");
+                xw.WriteEndElement();
+
+                xw.WriteStartElement("xs", "element", null);
+                xw.WriteAttributeString("name", "leave_unit");
+                xw.WriteAttributeString("type", "xs:string");
+                xw.WriteAttributeString("minOccurs", "0");
+                xw.WriteEndElement();
+
+                xw.WriteStartElement("xs", "element", null);
+                xw.WriteAttributeString("name", "class_code");
+                xw.WriteAttributeString("type", "xs:string");
+                xw.WriteAttributeString("minOccurs", "0");
+                xw.WriteEndElement();
+
+                xw.WriteStartElement("xs", "element", null);
+                xw.WriteAttributeString("name", "hrm_source_form_id");
+                xw.WriteAttributeString("type", "xs:string");
+                xw.WriteAttributeString("minOccurs", "0");
+                xw.WriteEndElement();
+
+                xw.WriteStartElement("xs", "element", null);
+                xw.WriteAttributeString("name", "hrm_source_form_detail_id");
+                xw.WriteAttributeString("type", "xs:string");
+                xw.WriteAttributeString("minOccurs", "0");
+                xw.WriteEndElement();
+
+                xw.WriteStartElement("xs", "element", null);
+                xw.WriteAttributeString("name", "hrm_at_type_id");
+                xw.WriteAttributeString("type", "xs:string");
+                xw.WriteAttributeString("minOccurs", "0");
+                xw.WriteEndElement();
+
+                xw.WriteStartElement("xs", "element", null);
+                xw.WriteAttributeString("name", "Employeeid");
+                xw.WriteAttributeString("type", "xs:string");
+                xw.WriteAttributeString("minOccurs", "0");
+                xw.WriteEndElement();
+
+                // 結束Schema定義
+                xw.WriteEndElement(); // sequence
+                xw.WriteEndElement(); // complexType
+                xw.WriteEndElement(); // element (table)
+                xw.WriteEndElement(); // choice
+                xw.WriteEndElement(); // complexType
+                xw.WriteEndElement(); // element (root)
+                xw.WriteEndElement(); // schema
+
+                // 寫入diffgram
+                xw.WriteStartElement("diffgr", "diffgram", "urn:schemas-microsoft-com:xml-diffgram-v1");
+                xw.WriteAttributeString("xmlns", "msdata", null, "urn:schemas-microsoft-com:xml-msdata");
+
+                xw.WriteStartElement("NewDataSet");
+
+                // 寫入資料列
+                xw.WriteStartElement("Table1");
+                xw.WriteAttributeString("diffgr", "id", null, tableName + "1");
+                xw.WriteAttributeString("msdata", "rowOrder", null, "0");
+                xw.WriteAttributeString("diffgr", "hasChanges", null, "inserted");
+
+                foreach (System.Data.DataColumn col in dt.Columns)
                 {
-                    xw.WriteStartElement(col.ColumnName);
-                    xw.WriteString(row[col].ToString());
-                    xw.WriteEndElement();
+                    if (!row.IsNull(col))
+                    {
+                        xw.WriteStartElement(col.ColumnName);
+                        xw.WriteString(row[col].ToString());
+                        xw.WriteEndElement();
+                    }
                 }
+
+                xw.WriteEndElement(); // tableName
+                xw.WriteEndElement(); // NewDataSet
+                xw.WriteEndElement(); // diffgram
+                xw.WriteEndElement(); // DataSet
+                xw.Flush();
             }
 
-            xw.WriteEndElement(); // tableName
-            xw.WriteEndElement(); // NewDataSet
-            xw.WriteEndElement(); // diffgram
-            xw.WriteEndElement(); // DataSet
+            // 將MemoryStream轉換為string
+            ms.Position = 0;
+            using (StreamReader sr = new StreamReader(ms, Encoding.UTF8))
+            {
+                return sr.ReadToEnd();
+            }
         }
-
-        return sb.ToString();
     }
     public List<DateRange> ConsolidateDateRanges(List<FRM220_D1> frm220d1s)
     {
