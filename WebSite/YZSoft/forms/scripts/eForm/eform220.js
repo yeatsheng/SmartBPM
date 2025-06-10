@@ -22,6 +22,8 @@
     }
 
     TOPCO.setFormValue('FRM220', 'DestinationUserA', resultData.DestinationUserA);
+    TOPCO.setFormValue('FRM220', 'leave_begin_date', resultData.earliest_detail_date);
+    TOPCO.setFormValue('FRM220', 'leave_end_date', resultData.latest_detail_date);
     TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', Common['FormTitle'] + '-' + data.FormData.APP_EFORM_COMMON.CoAbbv + ' ' + data.FormData.FRM220.EmpName + ' ' + Common["Cancel"] + formType_Text + period_Text);
     if (resultData.DestinationUserA == '') {
         alert(validateMsg["noFormFlow"]);
