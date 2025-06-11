@@ -6,4 +6,5 @@
     public string DestinationUserE { get; set; }
 
     public string DestinationFinish { get; set; }
+    public string PostAPIFinish { get; set; }
 }

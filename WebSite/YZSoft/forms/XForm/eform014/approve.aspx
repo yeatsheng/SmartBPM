@@ -145,8 +145,13 @@
         lblMajorName1.XDataBind = lblMajorName1.GetBPMBindingString(masterTable);
         lblMajorName2.XDataBind = lblMajorName2.GetBPMBindingString(masterTable);
         lblMajorName3.XDataBind = lblMajorName3.GetBPMBindingString(masterTable);
+        hidMajorNo1.XDataBind = hidMajorNo1.GetBPMBindingString(masterTable);
+        hidMajorNo2.XDataBind = hidMajorNo2.GetBPMBindingString(masterTable);
+        hidMajorNo3.XDataBind = hidMajorNo3.GetBPMBindingString(masterTable);
         lblEnglish.XDataBind = lblEnglish.GetBPMBindingString(masterTable);//英文
+        hidEnglishID.XDataBind = hidEnglishID.GetBPMBindingString(masterTable);//英文
         lblJapanese.XDataBind = lblJapanese.GetBPMBindingString(masterTable);
+        hidJapaneseID.XDataBind = hidJapaneseID.GetBPMBindingString(masterTable);
         lblOthers.XDataBind = lblOthers.GetBPMBindingString(masterTable);
         uctCertificate.XDataBind = uctCertificate.GetBPMBindingString(masterTable);//證照需求
         uctComputeSkill.XDataBind = uctComputeSkill.GetBPMBindingString(masterTable);//電腦技能
@@ -526,6 +531,9 @@
                                 <aspxform:XLabel ID="lblMajorName2" runat="server" Style="width: 300px"></aspxform:XLabel>
                                 <aspxform:XLabel ID="lblMajorName3" runat="server" Style="width: 300px"></aspxform:XLabel>
                             </div>
+                            <aspxform:XTextBox ID="hidMajorNo1" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="hidMajorNo2" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="hidMajorNo3" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         
                     </div>
@@ -538,10 +546,12 @@
                                 <aspxform:XLabel ID="XLabel5" runat="server" Text="英文"></aspxform:XLabel>
                                 <aspxform:XLabel ID="lblEnglish" runat="server" ></aspxform:XLabel>
                             </div>
+                            <aspxform:XTextBox ID="hidEnglishID" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             <div class="col-4 ContentB ">
                                 <aspxform:XLabel ID="XLabel6" runat="server" Text="日文"></aspxform:XLabel>
                                 <aspxform:XLabel ID="lblJapanese" runat="server" ></aspxform:XLabel>
                                 </div>
+                            <aspxform:XTextBox ID="hidJapaneseID" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             <div class="col-4 ContentB ">
                                 <aspxform:XLabel ID="XLabel7" runat="server" Text="其他"></aspxform:XLabel>
                                 <aspxform:XLabel ID="lblOthers" runat="server" ></aspxform:XLabel>
@@ -698,6 +708,8 @@
                 <input type="hidden" id="hfFolio" runat="server">
                 <input type="hidden" id="hfODExtNo" runat="server">
                 <input type="hidden" id="hidIsReportToChairman" runat="server" />
+
+                
             </div>
 
             <div>
@@ -733,7 +745,6 @@
             var bpStation = $("#hfBpStation").val();
             var loginuserEmpmo = $("#hfloginuserEmpmo").val();
             var ODEmpNo = $("#hfODEmpNo").val();
-
             
 
             if (cocode == "T" || cocode == "Z") {
@@ -762,13 +773,47 @@
             }
               
         });
-        TOPCO.FnAfterPost = function (data) {
+
+
+
+            TOPCO.FnAfterPost = function (data) {
+            //送件提交後事件   
             debugger;
-		//送件提交後事件   
+            //APIHandle(TOPCO.tempData);
+            //try {
+            //    // 1) 先做 API 驗證，失敗就回傳 false，也不丟例外
+            //    if (!APIHandle(TOPCO.tempData)) {
+            //        return false;  // 表單卡住，但不會進到 BPM 底層 catch
+            //    }
+
+            //    // 2) 如果需要 FINISH/B 的後續，就再呼叫
+            //    var step = agent.StepName.split('-')[0];
+            //    if (step === 'FINISH' || step === 'B') {
+            //        return FinishHandle(TOPCO.tempData);
+            //    }
+
+            //    return true;
+            //}
+            //catch (e) {
+            //    // 如果 APIHandle 或其它程式還不小心 throw
+            //    // 你可以在這裡再 alert(e.message)，然後 return false
+            //    alert(e.message);
+            //    return false;
+            //}
+
+
+
+		
             if (data.success === false) return false;
+            ////測試api
+            //if (agent.StepName.split('-')[0] === 'A') {
+
+            //    return APIHandle(TOPCO.tempData);
+            //}
 
             if (agent.StepName.split('-')[0] === 'FINISH') { //FINISH
                 //sendHR(data);
+                //return APIHandle(TOPCO.tempData);
                 return FinishHandle(TOPCO.tempData);
             }
             if (agent.StepName.split('-')[0] === 'B') {
@@ -777,6 +822,8 @@
             }
 
         };
+
+
 		TOPCO.FnAfterRecedeApply = function (data) {
 			//退件給申請人事件  
 		};	
