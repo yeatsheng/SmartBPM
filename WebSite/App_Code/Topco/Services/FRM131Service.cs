@@ -57,22 +57,32 @@ public class FRM131Service
     }
     public string SetDataStationFinish(Form131Data formData)
     {
-        if (formData.FRM131.ClassAttribute.Equals("0"))
-        {
-            return "true";
-        }
+        //TASK10671移除內訓外訓判斷
+        //if (formData.FRM131.ClassAttribute.Equals("0"))
+        //{
+        //    return "true";
+        //}
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             try
             {
+                var nowStr = System.DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
                 //檢查是否已有新增資料
                 var checksqlParams = new
                 {
-                    FormInstID = formData.APP_EFORM_COMMON.FormInstID,
-                    Cocode = formData.APP_EFORM_COMMON.Cocode
+                    //FormInstID = formData.APP_EFORM_COMMON.FormInstID,
+                    //改教育訓練申請表130單號
+                    FormInstID = formData.FRM131.FormID,//存130單號
+                    Cocode = formData.APP_EFORM_COMMON.Cocode,
+                    doc_no3 = formData.APP_EFORM_COMMON.FormInstID,
+                    doc_time3 = nowStr
                 };
-                var checksql = string.Format(@"select 1 from TOPCO_EFORM.dbo.Edureport where cocode=@Cocode and doc_no=@FormInstID");
-                var CheckCnt = ee.Execute(checksql, checksqlParams);
+                //var checksql = string.Format(@"select 1 from TOPCO_EFORM.dbo.Edureport where cocode=@Cocode and doc_no=@FormInstID");
+                var checksql = @"select count(*) from TOPCO_EFORM.dbo.Edureport where cocode=@Cocode and doc_no=@FormInstID";
+                //int CheckCnt = ee.ExecuteScalar<int>(checksql, checksqlParams);
+                var resultObj = ee.ExecuteScalar(checksql, checksqlParams);
+                int CheckCnt = Convert.ToInt32(resultObj);
+                //var CheckCnt = ee.Execute(checksql, checksqlParams);
                 if (CheckCnt > 0)
                 {
                     checksql = string.Format(@"delete from TOPCO_EFORM.dbo.Edureport where cocode=@Cocode and doc_no=@FormInstID");
@@ -91,18 +101,22 @@ public class FRM131Service
                         {
                             SQLTEMP += ",";
                         }
-                        SQLTEMP += string.Format(@"(@CoCode,@FormInstID,@Time,'{0}','{1}','{2}','{3}','','0',@ClassName,@Unit,@ClassTime,@SClassDate,@EClassDate,@ClassAmt,@Subsidy)"
+                        SQLTEMP += string.Format(@"(@CoCode,@FormInstID,@Time,@doc_no3,@doc_time3,'{0}','{1}','{2}','{3}','','0',@ClassName,@Unit,@ClassTime,@SClassDate,@EClassDate,@ClassAmt,@Subsidy)"
                                     , a.TrainEmpno, a.TrainEmpname, a.TrainDeptno, a.TrainDeptname);
                     }
                 }
                 //新增資料
-                var sql = string.Format(@"insert into TOPCO_EFORM.dbo.Edureport (cocode,doc_no,doc_time,empno, empnamec ,deptno,deptno_des,cmark,doc_no2,coursename,institute ,studyhour,date1,date2,fee1,fee4) 
+                var sql = string.Format(@"insert into TOPCO_EFORM.dbo.Edureport (cocode,doc_no,doc_time,doc_no3,doc_time3,empno, empnamec ,deptno,deptno_des,cmark,doc_no2,coursename,institute ,studyhour,date1,date2,fee1,fee4) 
                                     values {0}", SQLTEMP);
                     var sqlParams = new
                     {
                         CoCode = formData.APP_EFORM_COMMON.Cocode,
-                        FormInstID = formData.APP_EFORM_COMMON.FormInstID,
+                        //FormInstID = formData.APP_EFORM_COMMON.FormInstID,
+                        //改教育訓練申請表130單號
+                        FormInstID = formData.FRM131.FormID,
                         Time = Convert.ToDateTime(formData.APP_EFORM_COMMON.ApplyDate).ToString("yyyy-MM-dd HH:mm:ss"),
+                        doc_no3 = formData.APP_EFORM_COMMON.FormInstID,
+                        doc_time3 = nowStr,
                         ClassName = formData.FRM131.ClassName,
                         Unit = formData.FRM131.Unit,
                         ClassTime = formData.FRM131.ClassTime,

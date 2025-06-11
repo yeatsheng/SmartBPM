@@ -74,6 +74,7 @@
         {
             PageInit(srv);
         }
+        GetDHRDetail(srv);
     }
     protected void PageInit(FRM057Service srv)
     {
@@ -109,12 +110,16 @@
             rptSupervisorsOnlyComment.DataSource = dtD1;
             rptSupervisorsOnlyComment.DataBind();
         }
+    }
+    protected void GetDHRDetail(FRM057Service srv)
+    {
+        var formData = GetFormData<Form057Data>();
 
         System.Data.DataTable dtMBOFaceC = srv.GetDHR623Rewards(formData.FRM057.Obj_year, formData.FRM057.Obj_ver, formData.FRM057.CoCode, formData.FRM057.EmpNo);
         if (dtMBOFaceC.Rows.Count > 0)
         {
             var rewardsTotalScore = 0;
-            
+
             lblFaceCTitle2_1.Text = dtMBOFaceC.Rows[0]["great_merit"].ToString();
             lblFaceCTitle3_1.Text = dtMBOFaceC.Rows[0]["merit"].ToString();
             lblFaceCTitle4_1.Text = dtMBOFaceC.Rows[0]["commendation"].ToString();

@@ -432,8 +432,14 @@ function FormUrlValueChange(val, e, target) {
 }
 //變更上課時數(同步計算學分數)
 function ClassTimeChange(val, str, el) {
+    debugger;
+    const input = $("#txtClassTime input"); // ✅ 補上這行取得 input 元素
+
     if ($("#txtClassTime input").val() != '') {
         var realval = Number($("#txtClassTime input").val());
+        realval = parseFloat(realval.toFixed(1)); // 保留小數點一位
+        input.val(realval); // 更新欄位內容
+
         if (isNaN(realval) == true || realval < 0) {
             alert(validateMsg['NanClassTimeNumberValue'] + '\n');
             $("#txtClassTime input").val('');

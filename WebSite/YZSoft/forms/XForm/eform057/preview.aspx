@@ -245,7 +245,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <%--<script src="../../scripts/eForm/Base.min.js"></script>--%>
-    <script src="../../scripts/eForm/eform057.js?20231026001"></script>
+    <script src="../../scripts/eForm/eform057.js?20250121001"></script>
     <script src="../../scripts/numeral.min.js"></script>
 
 </head>
@@ -257,7 +257,7 @@
             </header>
             <section class="main-box">
                 <div class="container-fluid">
-                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
+                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="D" ReadOnly="true"></uc3:uceFormApplyInfoHR>
                     <div align="left" id="priority"></div>
                     <h2 class="SubTitle">
                         <%=PageLangs.Get("eform057_FormName", "績效主管評分表")%>：

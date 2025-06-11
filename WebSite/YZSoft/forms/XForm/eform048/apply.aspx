@@ -151,8 +151,8 @@
 
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
-    <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform048.js?20240122001"></script>
+    <script src="../../scripts/eForm/Base.min.js"></script>
+    <script src="../../scripts/eForm/eform048.js?20250602001"></script>
      <script src="../../scripts/numeral.min.js"></script>
 
     <style type="text/css">
@@ -175,7 +175,7 @@
             </HEADER>
             <SECTION class="main-box">
                 <div class="container-fluid">
-                    <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" DisplayStyle="C"></uc3:uceFormApplyInfoHR>
+                    <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" DisplayStyle="D" ReadOnly="true"></uc3:uceFormApplyInfoHR>
                     <!-- 各表單內容 -->
                     <div class="mt-4"></div>
                     <h2 class="row IconTitle">  
@@ -290,7 +290,7 @@
                                                                  <td class="tg-0pky bg-yellow Tb-middle" style="width:15%;"><%=PageLangs.Get("eform048_Self_assessment_instructions", "自評說明")%>
                                                                     </td>
                                                                  <td class="tg-0pky TableText" colspan="3">
-                                                                         <aspxform:XTextBox ID="txtDescName" Name="memo" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Text='<%#Eval("self_memo") %>' onchange="CalSelf_Score()" MaxLength="400"></aspxform:XTextBox>
+                                                                    <aspxform:XTextBox ID="txtDescName" Name="memo" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Text='<%#Eval("self_memo") %>' onchange="CalSelf_Score()" MaxLength="400" TextMode="MultiLine" Rows="3"></aspxform:XTextBox>
                                                                  </td>
                                                              </tr>
                                                              <tr>
@@ -395,7 +395,7 @@
                                                                     <%=PageLangs.Get("eform048_Self_assessment_instructions", "自評說明")%>
                                                                 </td>
                                                                 <td class="tg-0pky TableText" colspan="3">
-                                                                     <aspxform:XTextBox ID="txtDescName" Name="memo" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Text='<%#Eval("self_memo") %>' onchange="CalSelf_Score()" MaxLength="400"></aspxform:XTextBox>
+                                                                     <aspxform:XTextBox ID="txtDescName" Name="memo" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Text='<%#Eval("self_memo") %>' onchange="CalSelf_Score()" MaxLength="400" TextMode="MultiLine" Rows="3"></aspxform:XTextBox>
                                                                 </td>
                                                             </tr>
                                                             <tr>
@@ -754,7 +754,7 @@
                                          <aspxform:XTextBox ID="txtself_score" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                                      </td>                                  
                                      <td>
-                                         <aspxform:XTextBox ID="txtself_memo" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                                         <aspxform:XTextBox ID="txtself_memo" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" TextMode="MultiLine"></aspxform:XTextBox>
                                      </td>                                 
                                     
                                  </tr>

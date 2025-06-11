@@ -992,7 +992,8 @@ public class FRM036Service
                     sqlParams = new { year = DateTime.Now.ToString("yyyy"), cocode = cocode };
                 }
             }
-            return ee.ExecuteDataTable(sql, sqlParams);
+
+            return UpperColumnName(ee.ExecuteDataTable(sql, sqlParams));
         }
     }
     /// <summary>
@@ -1043,7 +1044,7 @@ public class FRM036Service
             //    row["LAYER_DESC1"] = GetWorkItemName(cocode, empno, row["JOB_TYPE"].ToString(), loginUser.UserPwd);
             //    row["LAYER_DESC2"] = GetWorkTypeName(cocode, empno, row["JOB_TYPE"].ToString(), row["WK_TYPE"].ToString(), loginUser.UserPwd);
             //}
-            return result;
+            return UpperColumnName(result);
         }
     }
     
@@ -1403,6 +1404,24 @@ public class FRM036Service
         return true;
     }
     #endregion
+
+    /// <summary>
+    /// 將來源資料的欄位名稱轉換為大寫
+    /// </summary>
+    /// <param name="dataTable">來源資料</param>
+    /// <returns>變更後的資料</returns>
+    private DataTable UpperColumnName(DataTable dataTable)
+    {
+        if(dataTable == null) return null;
+
+        //EDB回傳後的欄位名稱是小寫
+        foreach (DataColumn dataColumn in dataTable.Columns)
+        {
+            dataColumn.ColumnName = dataColumn.ColumnName.ToUpper();
+        }
+
+        return dataTable;
+    }
 
     #region 已註解程式
     #region 原本使用取得工作項目、工作類別中文名稱

@@ -495,7 +495,7 @@ function validation(data) { //必填欄位控卡
         msg += (validateMsg['ddlJobTypeValue'] + '\n');
         result = false;
     }
-    if (frm014['Dept'] == '0') {
+    if (frm014['DeptNo'] == '0' || frm014['DeptNo'] == '') {
         msg += (validateMsg['atcDeptValue'] + '\n');
         result = false;
     }

@@ -27,6 +27,8 @@
     public string BackPercentageSecond { get; set; }
     public string FormName { get; set; }
     public string FormUrl { get; set; }
+    public string FormID { get; set; }
+    
     public string FrmUpdateDate { get; set; }
 }
 public class FRM131_TrainUser
