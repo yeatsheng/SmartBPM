@@ -7,6 +7,12 @@ using Topco.DAL.Services.DB;
 using Topco.Utility.Service.Authentication;
 using Oracle.ManagedDataAccess.Client;
 using Topco.Utility.Services;
+using System.Net;
+using System.Text;
+using System.IO;
+using Newtonsoft.Json;
+using System.Diagnostics;
+using Newtonsoft.Json.Linq;
 
 /// <summary>
 /// FRM014Service 的摘要描述
@@ -1115,7 +1121,818 @@ order by duty_type,dutyno
         }
     }
 
+    public DataTable FRM014R6(string cocode)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = string.Format(@"
+                                select* from FRM014_R6 where cocode = '{0}' and State ='Y'
+        ", cocode);
+
+            return ee.ExecuteDataTable(sql);
+
+        }
+
+    }
+
+    /// <summary>
+    /// 呼叫好聘網api
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <param name="LoginUser"></param>
+    /// <param name="bpStation"></param>
+    /// <returns></returns>
+    public string PostAPI(Form014Data formData)
+    {
+       
+        //欄位調整中20250212OK
+        var val2 = formData.FRM014.JobScript;
+        var cocodeVal = formData.APP_EFORM_COMMON.Cocode;
+        var deptno = formData.APP_EFORM_COMMON.ApplyDeptNO;
+        var Creator = formData.APP_EFORM_COMMON.ApplyEmpNo;
+        var requiredSpecialities = (formData.FRM014.OtherScript ?? "").Replace("\r\n", "")
+    .Replace("\n", "")
+    .Replace("\r", "");
+        var testengkish = formData.FRM014.EnglishID;
+
+        //FRM014_R6中有出現的公司代號才允許拋好聘
+        var r6Status = FRM014R6(cocodeVal);
+        if (r6Status == null || r6Status.Rows.Count == 0)
+        {
+            return "true"; //直接跳出
+        }
+
+        int empType;
+        int.TryParse(formData.FRM014.EmpType, out empType);
+        var employeeClassification = (empType == 2) ? "partTime" : "fullTime";//員工類型
+        
+        var employmentType = (empType == 2) ? "temporary" : "permanent";//聘僱形式
+        //string jobDescription = formData.FRM014.JobScript ?? "";
+        string jobDescription = (formData.FRM014.JobScript ?? "")
+    .Replace("\r\n", "")
+    .Replace("\n", "")
+    .Replace("\r", "");
 
 
+        string jobTitle = formData.FRM014.ExtDutyScript ?? "";
+        string jobScript = formData.FRM014.JobScript ?? "";
+        //string toWorkDay = formData.FRM014.WorkDateName ?? "";
+        string toWorkDay = ""; //好聘為日期格式=>經人事確認傳空白 
+        string hiringDepartment = formData.APP_EFORM_COMMON.Cocode;
+        // 將代碼補滿 3 碼（右補 X），然後加上五個 0
+        hiringDepartment = hiringDepartment.PadRight(3, 'X') + formData.FRM014.DeptNo;
+
+        //string hiringDepartment = formData.FRM014.DeptName ?? "";
+
+        //var hiringDepartment = "";
+        //if (formData.APP_EFORM_COMMON.Cocode == "A")
+        //{
+        //    hiringDepartment = "AXX" + "00000";
+        //}
+        //else {
+        //    hiringDepartment = formData.APP_EFORM_COMMON.Cocode + "00000";
+        //}
+
+        //string hiringDepartment = formData.FRM014.CoCode + formData.FRM014.DeptNo;
+        //string hiringDepartment = "DEP1"; //人事確認所有部門都要匯入好聘, 由廠商協助匯
+
+        //改需求部門 Frm014.DeptNo 的部門主管dcd002.leader
+        string hiringManager = GetLeader(formData.APP_EFORM_COMMON.Cocode, formData.FRM014.DeptNo);
+        //string hiringManager = GetLeader(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyDeptNO);
+        //string hiringManager = formData.APP_EFORM_COMMON.ApplyEmpNo ?? "";
+        //string hiringManager = "tschto1"; 
+        string Examiners = hiringManager;
+
+
+        string recruiter = formData.FRM014.ODEmpNo ?? "";
+        //string recruiter = "tscrto1";
+
+        //string territory = formData.APP_EFORM_COMMON.Cocode ?? "";
+        //string territory = "TE01"; //招聘區域(部門) ，選單未設定,預設值填公司(例:安永生技/全越...)
+        //string territory = GetCocodeTerritory(formData.APP_EFORM_COMMON.Cocode);//不抓cocode中文，直接抓cocode未達三碼加上xx+00000
+        string territory = formData.APP_EFORM_COMMON.Cocode;
+        // 將代碼補滿 3 碼（右補 X），然後加上五個 0
+        territory = territory.PadRight(3, 'X') + "00000";
+
+
+
+
+        //string workLocation = formData.FRM014.JobAddress ?? "";
+        string workLocation = "台北市內湖區";//"DEP1"; //選單未設定,預設值: 台北
+        string externalJobTitle = formData.FRM014.ExtDutyScript ?? "";
+
+        // 將 requiredHeadcount 動態帶入 JSON
+        int requiredHeadcount = int.Parse(formData.FRM014.NeedQty);
+
+        var UID = formData.APP_EFORM_COMMON.FormInstID;
+        var otherInformation = "年齡：" + formData.FRM014.AgeS + "~" + formData.FRM014.AgeE + ", 性別：" + GetSexDescription(formData.FRM014.Sex);
+        //var otherInformation = "年齡：" + formData.FRM014.AgeS + "~" + formData.FRM014.AgeE + ",性別：" + formData.FRM014.Sex;
+        //var externalJobCategories = formData.FRM014.JobType;
+        var externalJobCategories = GetexternalJobCategories(formData.FRM014.JobType);
+        var internalJobCategories = GetinternalJobCategories(formData.FRM014.JobType);
+        //var requiredCertificates = formData.FRM014.Certificate ?? "";
+        var rawCertificate = formData.FRM014.Certificate ?? "";
+        var formattedCertificate = rawCertificate
+            .Replace(" ", "\\n")
+            .Replace("\r\n", "\\n")
+            .Replace("\n", "\\n");
+
+        var requiredCertificates = formattedCertificate;
+
+        var requiredComputerSkills = (formData.FRM014.ComputeSkill ?? "").Replace("\r\n", "")
+    .Replace("\n", "")
+    .Replace("\r", "");
+
+        //var requiredComputerSkills = formData.FRM014.ComputeSkill ?? "";
+        //var requiredComputerSkills = GetrequiredComputerSkills(formData.FRM014.ComputeSkill);
+        var requiredDegrees = GetrequiredDegrees(formData.FRM014.Education);
+
+        var requiredMajors = "null";
+        
+        // 取得 MajorNo1 的必修專業
+        var majorNo1 = GetrequiredMajors(formData.FRM014.MajorNo1);
+        // 取得 MajorNo2 的必修專業
+        var majorNo2 = GetrequiredMajors(formData.FRM014.MajorNo2);
+        var majorNo3 = GetrequiredMajors(formData.FRM014.MajorNo3);
+        // 合併 MajorNo1 和 MajorNo2，並過濾掉空值
+        var majorList = new List<string>();
+        if (!string.IsNullOrEmpty(majorNo1)) majorList.Add(majorNo1);
+        if (!string.IsNullOrEmpty(majorNo2)) majorList.Add(majorNo2);
+        if (!string.IsNullOrEmpty(majorNo3)) majorList.Add(majorNo3);
+        // 確保 JSON 陣列格式
+        requiredMajors = majorList.Count > 0
+            ? "[\"" + string.Join("\",\"", majorList) + "\"]"
+            : "null";
+
+        //var getMajors = GetrequiredMajors(formData.FRM014.MajorNo1);
+        //// 檢查是否為空，並確保它是 JSON 陣列格式
+        //if (string.IsNullOrEmpty(getMajors))
+        //{
+        //    requiredMajors = "null";  // 保持 null，表示該欄位沒有值
+        //}
+        //else
+        //{
+        //    requiredMajors = "[\"" + getMajors + "\"]";  // 確保它是 JSON 陣列格式
+        //}
+
+        var EnglishIDVal = "";
+        if (formData.FRM014.EnglishID == "3")//略懂
+        {
+            EnglishIDVal = "belowAverage";
+        }
+        else if (formData.FRM014.EnglishID == "2")//中等
+        {
+            EnglishIDVal = "average";
+        }
+        else if (formData.FRM014.EnglishID == "1")//精通
+        {
+            EnglishIDVal = "excellent";
+        }
+        else {
+            EnglishIDVal = "no";
+        }
+
+        var JapaneseIDVal = "";
+        if (formData.FRM014.JapaneseID == "3")//略懂
+        {
+            JapaneseIDVal = "belowAverage";
+        }
+        else if (formData.FRM014.JapaneseID == "2")//中等
+        {
+            JapaneseIDVal = "average";
+        }
+        else if (formData.FRM014.JapaneseID == "1")//精通
+        {
+            JapaneseIDVal = "excellent";
+        }
+        else
+        {
+            JapaneseIDVal = "no";
+        }
+
+        // 強制使用 TLS 1.2（數值 3072 代表 TLS 1.2）
+        System.Net.ServicePointManager.SecurityProtocol = (System.Net.SecurityProtocolType)3072;
+
+        string url = "";
+        var cocodeDept = cocodeVal + deptno;
+        string currentUrl = HttpContext.Current.Request.Url.ToString().ToLower();
+        if (currentUrl.Contains("portal.topco-global.com/bpm"))
+        {
+            //var url = "";
+            // 正式區網址
+            //url = "https://app.talentonline.io/tsc/talent-server/extension/requisitions";
+            
+            if (cocodeVal == "J18" || cocodeVal == "A01" || cocodeVal == "J18" || cocodeDept == "AXX00G50")
+            {
+                url = "https://app.talentonline.io/xports/talent-server/extension/requisitions";
+            }
+            else if (cocodeVal == "J10" || cocodeVal == "J17" || cocodeVal == "J07")
+            {
+                url = "https://app.talentonline.io/anyo/talent-server/extension/requisitions";
+            }
+            else if (cocodeVal == "H" || cocodeVal == "HXX" || cocodeVal == "P" || cocodeVal == "PXX" || cocodeVal == "J23" || cocodeVal == "J24" || cocodeVal == "J27")
+            {
+                url = "https://app.talentonline.io/eco/talent-server/extension/requisitions";
+            }
+            else {
+                url = "https://app.talentonline.io/tsc/talent-server/extension/requisitions";
+            }
+
+        }
+        else
+        {
+            // 測試區網址
+            url = "https://uatapp.talentonline.io/tsc/talent-server/extension/requisitions";
+
+            ////測試
+            //if (cocodeVal == "J18" || cocodeVal == "A01" || cocodeVal == "J18" || cocodeDept == "AXX00G50")
+            //{
+            //    url = "https://uatapp.talentonline.io/tsc/talent-server/extension/requisitions";
+            //}
+            //else if (cocodeVal == "J10" || cocodeVal == "J17" || cocodeVal == "J07")
+            //{
+            //    url = "https://uatapp.talentonline.io/tsc/talent-server/extension/requisitions";
+            //}
+            //else if (cocodeVal == "H" || cocodeVal == "HXX" || cocodeVal == "P" || cocodeVal == "PXX" || cocodeVal == "J23" || cocodeVal == "J24" || cocodeVal == "J27")
+            //{
+            //    url = "https://uatapp.talentonline.io/tsc/talent-server/extension/requisitions";
+            //}
+            //else
+            //{
+            //    url = "https://uatapp.talentonline.io/tsc/talent-server/extension/requisitions";
+            //}
+
+        }
+
+
+        // 使用 StringBuilder 建立 JSON
+        StringBuilder jsonBuilder = new StringBuilder();
+        jsonBuilder.Append("{");
+        jsonBuilder.AppendFormat(@"""Creator"": [""{0}""],", Creator);
+        jsonBuilder.AppendFormat(@"""externalJobCategories"": [""{0}""],", externalJobCategories);
+        jsonBuilder.Append(@"""identityTypes"": null,");
+        jsonBuilder.AppendFormat(@"""internalJobCategories"": [""{0}""],", internalJobCategories);
+        //jsonBuilder.Append(@"""internalJobCategories"": [""tech""],");
+        jsonBuilder.Append(@"""partTimeForms"": null,");
+        jsonBuilder.AppendFormat(@"""requiredCertificates"": [""{0}""],", requiredCertificates);
+        //jsonBuilder.Append(@"""requiredCertificates"": null,");
+        jsonBuilder.AppendFormat(@"""requiredComputerSkills"": [""{0}""],", requiredComputerSkills);
+        //jsonBuilder.Append(@"""requiredComputerSkills"": [""12001003025"", ""12001003053"", ""12001004032""],");
+        jsonBuilder.AppendFormat(@"""requiredDegrees"": [""{0}""],", requiredDegrees);
+        //jsonBuilder.Append(@"""requiredDegrees"": [""bachelor"", ""master""],");
+        jsonBuilder.Append(@"""requiredDrivingLicenses"": null,");
+        //jsonBuilder.Append(@"""requiredLanguageSkills"": [{");
+        //jsonBuilder.Append(@"""language"": ""en"", ""listeningProficiency"": ""average"", ""speakingProficiency"": ""average"", ""readingProficiency"": ""average"", ""writingProficiency"": ""average""");
+        //jsonBuilder.Append("}],");
+
+        // 加入 requiredLanguageSkills（包含英文與日文）
+        jsonBuilder.Append(@"""requiredLanguageSkills"": [");
+        jsonBuilder.AppendFormat(@"{{
+    ""language"": ""en"",
+    ""listeningProficiency"": ""{0}"",
+    ""speakingProficiency"": ""{0}"",
+    ""readingProficiency"": ""{0}"",
+    ""writingProficiency"": ""{0}""
+}},", EnglishIDVal);
+
+        jsonBuilder.AppendFormat(@"{{
+    ""language"": ""ja"",
+    ""listeningProficiency"": ""{0}"",
+    ""speakingProficiency"": ""{0}"",
+    ""readingProficiency"": ""{0}"",
+    ""writingProficiency"": ""{0}""
+}}", JapaneseIDVal);
+
+        jsonBuilder.Append("],");  // 收尾逗號注意你的結構
+
+
+        // 修改 JSON 格式，確保 `null` 不會變成 `"null"`
+        if (requiredMajors == "null")
+        {
+            jsonBuilder.Append(@"""requiredMajors"": null,");
+        }
+        else
+        {
+            jsonBuilder.AppendFormat(@"""requiredMajors"": {0},", requiredMajors);
+        }
+        //jsonBuilder.AppendFormat(@"""requiredMajors"": ""{0}"",", requiredMajors);
+        //jsonBuilder.Append(@"""requiredMajors"": null,");
+
+
+        // 確保它是 JSON 陣列格式
+        if (string.IsNullOrEmpty(requiredSpecialities))
+        {
+            jsonBuilder.Append(@"""requiredSpecialities"": [],");  // 空陣列
+        }
+        else
+        {
+            jsonBuilder.AppendFormat(@"""requiredSpecialities"": [""{0}""],", requiredSpecialities);
+        }
+        //jsonBuilder.AppendFormat(@"""requiredSpecialities"": ""{0}"",", requiredSpecialities);
+        //jsonBuilder.Append(@"""requiredSpecialities"": [""11009005005""],");
+        jsonBuilder.Append(@"""workShifts"": [""dayShift""],");
+        jsonBuilder.Append(@"""businessTrips"": null,");
+        jsonBuilder.Append(@"""confidential"": null,");
+        jsonBuilder.Append(@"""contractTerm"": null,");
+        jsonBuilder.AppendFormat(@"""employeeClassification"": ""{0}"",", employeeClassification);
+        jsonBuilder.AppendFormat(@"""employmentType"": ""{0}"",", employmentType);
+        //jsonBuilder.Append(@"""employmentType"": ""permanent"",");
+        jsonBuilder.Append(@"""estimatedGrade"": null,");
+        jsonBuilder.Append(@"""expatriate"": null,");
+        jsonBuilder.AppendFormat(@"""jobDescription"": ""{0}"",", jobDescription);
+        jsonBuilder.Append(@"""jobPosition"": null,");
+        jsonBuilder.AppendFormat(@"""jobTitle"": ""{0}"",", jobTitle);
+        //jsonBuilder.AppendFormat(@"""jobScript"": ""{0}"",", jobScript);
+        jsonBuilder.Append(@"""otherRequirements"": null,");
+        jsonBuilder.Append(@"""remoteWork"": null,");
+        jsonBuilder.Append(@"""remoteWorkDescription"": null,");
+        jsonBuilder.AppendFormat(@"""requiredHeadcount"": {0},", requiredHeadcount);
+        jsonBuilder.Append(@"""requiredWorkExperienceLowerBound"": null,");
+        jsonBuilder.Append(@"""requiredWorkExperienceUpperBound"": null,");
+        jsonBuilder.Append(@"""salaryCurrency"": ""twd"",");
+        jsonBuilder.Append(@"""salaryLowerBound"": 32000.0,");
+        jsonBuilder.Append(@"""salaryType"": ""monthly"",");
+        jsonBuilder.Append(@"""salaryUpperBound"": null,");
+        jsonBuilder.Append(@"""shift"": null,");
+        jsonBuilder.AppendFormat(@"""toWorkDay"": ""{0}"",", toWorkDay);
+        jsonBuilder.Append(@"""topManagement"": null,");
+        jsonBuilder.Append(@"""travelFrequency"": null,");
+        jsonBuilder.Append(@"""vacationPolicy"": ""companyPolicy"",");
+        jsonBuilder.Append(@"""workTime"": ""08:00~17:30"",");
+        jsonBuilder.AppendFormat(@"""hiringDepartment"": ""{0}"",", hiringDepartment);
+        jsonBuilder.AppendFormat(@"""hiringManager"": ""{0}"",", hiringManager);
+        jsonBuilder.AppendFormat(@"""Examiners"": ""{0}"",", Examiners);
+        jsonBuilder.AppendFormat(@"""recruiter"": ""{0}"",", recruiter);
+        jsonBuilder.AppendFormat(@"""territory"": ""{0}"",", territory);
+        jsonBuilder.AppendFormat(@"""workLocation"": ""{0}"",", workLocation);
+        jsonBuilder.AppendFormat(@"""externalJobTitle"": ""{0}"",", externalJobTitle);
+        //jsonBuilder.Append(@"""jobContacts"": [""tscadmin""],");
+        jsonBuilder.AppendFormat(@"""jobContacts"": [""{0}""],", recruiter);
+        jsonBuilder.Append(@"""predefinedProcesses"": [{");
+        jsonBuilder.Append(@"""title"": ""主管面談"", ""examinations"": [{");
+        //jsonBuilder.Append(@"""type"": ""videoInterview"", ""subject"": ""基礎面談"", ""duration"": 30,"); //20250609改type
+        jsonBuilder.Append(@"""type"": ""onSiteInterview"", ""subject"": ""基礎面談"", ""duration"": 30,");
+        jsonBuilder.Append(@"""examinerGuide"": ""請先自我介紹，再開始面談候選人."",");
+        jsonBuilder.Append(@"""candidateGuide"": ""請準備一分鐘自我介紹.""");
+        jsonBuilder.Append("}]},");
+        jsonBuilder.Append(@"{""title"": ""適性測驗"", ""examinations"": [{");
+        jsonBuilder.Append(@"""type"": ""onlineExam"", ""subject"": ""cpas"", ""duration"": 10, ");
+        jsonBuilder.Append(@"""candidateGuide"": ""請於10分鐘內迅速以直覺完成所有題目，不可缺題。""");
+        jsonBuilder.Append("}]}],");
+        jsonBuilder.Append(@"""postingChannels"": [{""code"": ""careerSite""}, {""code"": ""jobBank104"", ""setting"": { ""subscribeToMatchingLetters"": false }}],");
+        jsonBuilder.AppendFormat(@"""UID"": ""{0}"",", UID);
+        jsonBuilder.AppendFormat(@"""otherInformation"": ""{0}""", otherInformation);
+        jsonBuilder.Append("}");
+
+        string json = jsonBuilder.ToString();
+        var stopwatch = new Stopwatch(); // 計時器，用來計算 API 回應時間
+        stopwatch.Start();
+
+        try
+        {
+            HttpWebRequest request = (HttpWebRequest)WebRequest.Create(url);
+            request.Method = "POST";
+            request.ContentType = "application/json";
+            request.PreAuthenticate = true;
+
+            // 加入基本認證 Header
+            string credentials = Convert.ToBase64String(Encoding.ASCII.GetBytes("tscadmin:tscadmin"));
+            request.Headers["Authorization"] = "Basic " + credentials;
+
+            // 轉換 JSON 為位元組
+            byte[] byteArray = Encoding.UTF8.GetBytes(json);
+            request.ContentLength = byteArray.Length;
+
+            // 寫入資料到請求串流
+            using (Stream dataStream = request.GetRequestStream())
+            {
+                dataStream.Write(byteArray, 0, byteArray.Length);
+            }
+
+            // 取得回應
+            using (HttpWebResponse response = (HttpWebResponse)request.GetResponse())
+            {
+                stopwatch.Stop(); // 停止計時
+                int responseTimeMs = (int)stopwatch.ElapsedMilliseconds;
+                string responseStatus = ((int)response.StatusCode).ToString();
+
+                using (Stream respStream = response.GetResponseStream())
+                using (StreamReader reader = new StreamReader(respStream))
+                {
+                    string responseFromServer = reader.ReadToEnd();
+                    Console.WriteLine("API 回應：" + responseFromServer);
+
+                    // 預設錯誤訊息為空
+                    string erroralertMessage = "";
+                    bool isError = false;
+
+                    try
+                    {
+                        var jsonResponse = JObject.Parse(responseFromServer);
+
+                        if (jsonResponse["status"] != null)
+                        {
+                            responseStatus = jsonResponse["status"].ToString();
+                        }
+
+                        if (jsonResponse["message"] != null)
+                        {
+                            erroralertMessage = jsonResponse["message"].ToString();
+                        }
+
+                        if (responseStatus != "200")
+                        {
+                            isError = true;
+                        }
+
+                    }
+                    catch
+                    {
+                        // JSON 無法解析，可依需求決定要不要設 error
+                    }
+
+                    // 儲存 Log
+                    //SaveApiTransaction(UID, url, json, responseStatus, responseFromServer, responseTimeMs, erroralertMessage);
+
+                    if (isError)
+                    {
+                        // 儲存 API 交易記錄
+                        SaveApiTransaction(UID, url, json, responseStatus, responseFromServer, responseTimeMs, erroralertMessage);
+                        return erroralertMessage;
+                    }
+                    else {
+
+                        // 儲存 API 交易記錄
+                        SaveApiTransaction(UID, url, json, responseStatus, responseFromServer, responseTimeMs, null);
+                    }
+                }
+            }
+        }
+        catch (WebException ex)
+        {
+            stopwatch.Stop(); // 停止計時
+            int responseTimeMs = (int)stopwatch.ElapsedMilliseconds;
+            string errorText = "";
+
+            if (ex.Response != null)
+            {
+                using (var stream = ex.Response.GetResponseStream())
+                using (var reader = new StreamReader(stream))
+                {
+                    errorText = reader.ReadToEnd();
+                    Console.WriteLine("錯誤詳細：" + errorText);
+                }
+            }
+
+            Console.WriteLine("發生錯誤: " + ex.Message);
+
+            // 儲存 API 交易記錄（錯誤情況）
+            SaveApiTransaction(UID, url, json, "500", errorText, responseTimeMs, ex.Message);
+
+            return ex.Message;
+        }
+
+        return "true";
+    }
+
+    public class RequisitionPayload
+    {
+        public string[] externalJobCategories { get; set; }
+        public string[] identityTypes { get; set; }
+        public string[] internalJobCategories { get; set; }
+        public object partTimeForms { get; set; }
+        public object requiredCertificates { get; set; }
+        public string[] requiredComputerSkills { get; set; }
+        public string[] requiredDegrees { get; set; }
+        public object requiredDrivingLicenses { get; set; }
+        public object[] requiredLanguageSkills { get; set; }
+        public object requiredMajors { get; set; }
+        public string[] requiredSpecialities { get; set; }
+        public string[] workShifts { get; set; }
+        public object businessTrips { get; set; }
+        public object confidential { get; set; }
+        public object contractTerm { get; set; }
+        public string employeeClassification { get; set; }
+        public string employmentType { get; set; }
+        public string estimatedGrade { get; set; }
+        public object expatriate { get; set; }
+        public string jobDescription { get; set; }
+        public string jobPosition { get; set; }
+        public string jobTitle { get; set; }
+        public string jobScript { get; set; } // 將 jobScript 作為屬性
+        public string otherRequirements { get; set; }
+        public string remoteWork { get; set; }
+        public object remoteWorkDescription { get; set; }
+        public int requiredHeadcount { get; set; }
+        public object requiredWorkExperienceLowerBound { get; set; }
+        public object requiredWorkExperienceUpperBound { get; set; }
+        public string salaryCurrency { get; set; }
+        public double salaryLowerBound { get; set; }
+        public string salaryType { get; set; }
+        public double salaryUpperBound { get; set; }
+        public bool shift { get; set; }
+        public string toWorkDay { get; set; }
+        public object topManagement { get; set; }
+        public object travelFrequency { get; set; }
+        public string vacationPolicy { get; set; }
+        public string workTime { get; set; }
+        public string hiringDepartment { get; set; }
+        public string hiringManager { get; set; }
+        public string Examiners { get; set; }
+        public string recruiter { get; set; }
+        public string territory { get; set; }
+        public string workLocation { get; set; }
+        public string externalJobTitle { get; set; }
+        public string[] jobContacts { get; set; }
+        public object[] predefinedProcesses { get; set; }
+        public object[] postingChannels { get; set; }
+        public int UID { get; set; }
+        public string otherInformation { get; set; }
+    }
+
+    public void SaveApiTransaction(string formInstID, string requestUrl, string requestBody,
+                               string responseStatus, string responseBody, int responseTimeMs,
+                               string errorMessage)
+    {
+        // 只在 responseBody 不為空且包含 "error" 字串時，才進行後續操作
+        if (!string.IsNullOrEmpty(responseBody) && responseBody.Contains("error"))
+        {
+            try
+            {
+                var jsonResponse = JObject.Parse(responseBody);
+
+                // 使用傳統方式檢查 null 並擷取 status 和 message 的值
+                if (jsonResponse["status"] != null)
+                {
+                    responseStatus = jsonResponse["status"].ToString();
+                }
+
+                if (jsonResponse["message"] != null)
+                {
+                    errorMessage = jsonResponse["message"].ToString();
+                }
+            }
+            catch (Exception ex)
+            {
+                // 若解析過程中有錯誤，可以選擇記錄錯誤或使用預設值
+                responseStatus = "Error parsing JSON";
+                errorMessage = "Invalid JSON format";
+            }
+
+
+
+        }
+
+        string sql = @"
+    INSERT INTO FRM014_R7 
+    (FormInstID, RequestURL, RequestBody, ResponseStatus, ResponseBody, ResponseTimeMs, CallTimestamp, ErrorMessage) 
+    VALUES 
+    (@FormInstID, @RequestURL, @RequestBody, @ResponseStatus, @ResponseBody, @ResponseTimeMs, GETDATE(), CONVERT(nvarchar(max), @ErrorMessage))
+    ";
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sqlParams = new
+            {
+                FormInstID = formInstID,
+                RequestURL = requestUrl,
+                RequestBody = requestBody,
+                ResponseStatus = responseStatus,
+                ResponseBody = responseBody,
+                ResponseTimeMs = responseTimeMs,
+                ErrorMessage = errorMessage ?? (object)DBNull.Value
+            };
+
+            ee.Execute(sql, sqlParams);
+        }
+
+
+
+    }
+
+
+    //    public void SaveApiTransaction(string formInstID, string requestUrl, string requestBody,
+    //                               string responseStatus, string responseBody, int responseTimeMs,
+    //                               string errorMessage)
+    //    {
+
+    //        string sql = @"
+    //INSERT INTO FRM014_R7 
+    //(FormInstID, RequestURL, RequestBody, ResponseStatus, ResponseBody, ResponseTimeMs, CallTimestamp, ErrorMessage) 
+    //VALUES 
+    //(@FormInstID, @RequestURL, @RequestBody, @ResponseStatus, @ResponseBody, @ResponseTimeMs, GETDATE(), CONVERT(nvarchar(max), @ErrorMessage))
+    //";
+    //        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+    //        {
+    //            var sqlParams = new
+    //            {
+    //                FormInstID = formInstID,
+    //                RequestURL = requestUrl,
+    //                RequestBody = requestBody,
+    //                ResponseStatus = responseStatus,
+    //                ResponseBody = responseBody,
+    //                ResponseTimeMs = responseTimeMs,
+    //                ErrorMessage = errorMessage ?? (object)DBNull.Value
+    //            };
+
+    //            ee.Execute(sql, sqlParams);
+    //        }
+
+    //    }
+
+
+
+    /// <summary>
+    /// 取得性別資料
+    /// </summary>
+    /// <returns></returns>
+    public string GetSexDescription(string sex)
+    {
+        switch (sex)
+        {
+            case "0": return "男";
+            case "1": return "女";
+            case "2": return "不拘";
+            default: return "未知";
+        }
+    }
+
+    /// <summary>
+    /// 取得公司別資料
+    /// </summary>
+    /// <returns></returns>
+    public string GetCocodeTerritory(string cocode)
+    {
+        var str = !string.IsNullOrEmpty(cocode) ? " AND COCODE=:COCODE " : "";
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var sql = string.Format("SELECT COABBV FROM DCD001$MASTER WHERE EIP_ACTIVE='Y' {0}", str);
+            var sqlParams = new { COCODE = cocode };
+
+            object result = ee.ExecuteScalar(sql, sqlParams);
+            return result != null ? result.ToString() : null;
+        }
+    }
+    /// <summary>
+    /// 取得對外職務類別
+    /// </summary>
+    /// <param name="JobType"></param>
+    /// <returns></returns>
+    public string GetexternalJobCategories(string JobType)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = string.Format(@"SELECT GoodHireID  FROM FRM014_R5 WHERE LocalType = 'JOBTYPE' AND GoodHireType = 'externalJobCategories' AND LocalID = @JobType");
+            var sqlParams = new { JobType = JobType };
+            var result = ee.ExecuteScalar(sql, sqlParams);
+            if (result == null)
+            {
+                sql = string.Format(@"SELECT GoodHireID FROM FRM014_R5 WHERE LocalType = 'JOBTYPE' AND GoodHireType = 'externalJobCategories' AND LocalID = @JobType");
+                result = ee.ExecuteScalar(sql, sqlParams);
+            }
+            return result != null ? result.ToString() : string.Empty;
+        }
+    }
+    /// <summary>
+    /// 取得對內職務類別
+    /// </summary>
+    /// <param name="JobType"></param>
+    /// <returns></returns>
+    public string GetinternalJobCategories(string JobType)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString)) //internalJobCategory
+        {
+            var sql = string.Format(@"SELECT GoodHireID  FROM FRM014_R5 WHERE LocalType = 'JOBTYPE' AND GoodHireType = 'internalJobCategories' AND LocalID = @JobType");
+            var sqlParams = new { JobType = JobType };
+            var result = ee.ExecuteScalar(sql, sqlParams);
+            if (result == null)
+            {
+                sql = string.Format(@"SELECT GoodHireID FROM FRM014_R5 WHERE LocalType = 'JOBTYPE' AND GoodHireType = 'externalJobCategories' AND LocalID = @JobType");
+                result = ee.ExecuteScalar(sql, sqlParams);
+            }
+            return result != null ? result.ToString() : string.Empty;
+        }
+    }
+    /// <summary>
+    /// 取得電腦技能要求
+    /// </summary>
+    /// <param name="COMPUTESKILL"></param>
+    /// <returns></returns>
+    public string GetrequiredComputerSkills(string COMPUTESKILL)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = string.Format(@"SELECT GoodHireID  FROM FRM014_R5 WHERE LocalType = 'COMPUTESKILL' AND LocalID = @COMPUTESKILL");
+            var sqlParams = new { COMPUTESKILL = COMPUTESKILL };
+            var result = ee.ExecuteScalar(sql, sqlParams);
+            if (result == null)
+            {
+                sql = string.Format(@"SELECT GoodHireID  FROM FRM014_R5 WHERE LocalType = 'COMPUTESKILL' AND LocalID = @COMPUTESKILL");
+                result = ee.ExecuteScalar(sql, sqlParams);
+            }
+            return result != null ? result.ToString() : string.Empty;
+        }
+    }
+
+    /// <summary>
+    /// 取得科系要求
+    /// </summary>
+    /// <param name="Major"></param>
+    /// <returns></returns>
+    public string GetrequiredMajors(string Major)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = string.Format(@"SELECT LocalName  FROM FRM014_R5 WHERE LocalType = 'Major' AND LocalID = @Major");
+            var sqlParams = new { Major = Major };
+            var result = ee.ExecuteScalar(sql, sqlParams);
+            if (result == null)
+            {
+                sql = string.Format(@"SELECT LocalName  FROM FRM014_R5 WHERE LocalType = 'Major' AND LocalID = @Major");
+                result = ee.ExecuteScalar(sql, sqlParams);
+            }
+            return result != null ? result.ToString() : string.Empty;
+        }
+    }
+
+    /// <summary>
+    /// 取得學歷要求
+    /// </summary>
+    /// <param name="Education"></param>
+    /// <returns></returns>
+    public string GetrequiredDegrees(string Education)
+    {
+        if (string.IsNullOrWhiteSpace(Education))
+            return string.Empty;
+
+        // 建立學歷對應表
+        Dictionary<string, string> educationMapping = new Dictionary<string, string>
+    {
+        { "1", "juniorCollege" },
+        { "2", "bachelor" },
+        { "3", "master" },
+        { "4", "doctorate" },
+        { "6", "bachelor" },
+        { "7", "highSchool" }
+    };
+
+        // 解析 Education 參數並轉換為對應的學歷名稱
+        var degrees = Education.Split(',')
+                               .Select(e => e.Trim())
+                               .Where(e => educationMapping.ContainsKey(e))
+                               .Select(e => educationMapping[e])
+                               .Distinct()
+                               .ToList();
+
+        return string.Join(", ", degrees);
+    }
+    /// <summary>
+    /// 寫入API回應內容到R表
+    /// </summary>
+    /// <param name="Major"></param>
+    /// <returns></returns>
+    public string updateResponseFromServer(string VAL1, string val2,string val3)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+
+            return "";
+        }
+    }
+
+    /// <summary>
+    /// 取得部門主管
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <returns></returns> 
+    public string GetLeader(string cocode, string deptno)
+    {
+        var sql = "select leader from DCD002$Master where cocode= :cocode and deptno= :deptno";
+        var sqlParams = new
+        {
+            cocode = cocode,
+            deptno = deptno,
+        };
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var result = ee.ExecuteScalar(sql, sqlParams);
+
+            return Convert.ToString(result);
+        }
+    }
+
+    /// <summary>
+    /// 取得證照要求
+    /// </summary>
+    /// <param name="Certificates"></param>
+    /// <returns></returns>
+    //public string GetrequiredCertificates()
+    //{
+    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+    //    {
+    //        var sql = string.Format(@"SELECT GoodHireID  FROM FRM014_R5 WHERE LocalType = 'Certificates'");
+
+    //    }
+    //}
 
 }
