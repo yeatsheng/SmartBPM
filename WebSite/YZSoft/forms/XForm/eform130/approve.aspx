@@ -125,7 +125,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform130.min.js?20150117"></script>
+    <script src="../../scripts/eForm/eform130.min.js?20150118"></script>
 </head>
 <body>
     <form runat="server">
@@ -451,6 +451,7 @@
 		TOPCO.FnsReady.push(function () {
 			//表單載入後事件
             ApproveShowUI();
+            
         });
 		TOPCO.FnAfterPost = function (data) {
 			//送件提交後事件 

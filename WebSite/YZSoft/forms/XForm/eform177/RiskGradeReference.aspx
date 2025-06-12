@@ -33,16 +33,13 @@
                             <%= PageLangs.Get("eform177_RiskGradeReference_Procedures","作業程序落實(頻率)") %>
                         </td>
                         <td class=" align-middle">
-                            <%= PageLangs.Get("eform177_RiskGradeReference_Reliability","財務報導之可靠性") %>
+                            <%= PageLangs.Get("eform177_RiskGradeReference_Efficiency2","營運之效果及效率(說明1)") %>
+                        </td>
+                        <td class=" align-middle">
+                            <%= PageLangs.Get("eform177_RiskGradeReference_Report","報導(說明2)具可靠性、及時性、透明性及符合相關規範") %>
                         </td>
                         <td class=" align-middle">
                             <%= PageLangs.Get("eform177_RiskGradeReference_Rules","法令/規章/認證系統之遵循") %>
-                        </td>
-                        <td class=" align-middle">
-                            <%= PageLangs.Get("eform177_RiskGradeReference_Efficiency","營運效果及效率目標") %>
-                        </td>
-                        <td class=" align-middle">
-                            <%= PageLangs.Get("eform177_RiskGradeReference_AssetsSafe","保障資產安全") %>
                         </td>
                     </tr>
                 </thead>
@@ -64,9 +61,6 @@
                             <%= PageLangs.Get("eform177_RiskGradeReference_Reliability_High","高") %>
                         </td>
                         <td class=" align-middle">
-                            <%= PageLangs.Get("eform177_RiskGradeReference_Rules_High","N") %>
-                        </td>
-                        <td class=" align-middle">
                             <%= PageLangs.Get("eform177_RiskGradeReference_Efficiency_High","高") %>
                         </td>
                         <td class=" align-middle">
@@ -74,37 +68,26 @@
                         </td>
                     </tr>
                     <tr class="text-center">
-                        <td class=" align-middle" rowspan="2">
+                        <td class=" align-middle">
                             <%= PageLangs.Get("eform177_RiskGradeReference_RiskGrade_Middle1","中") %>
                         </td>
-                        <td class=" align-middle" style="color: blue">
-                            <%= PageLangs.Get("eform177_RiskGradeReference_CoCode_Middle1","非安永生活/生技") %>
+                        <td class=" align-middle">
+                            <%= PageLangs.Get("eform177_RiskGradeReference_CoCode_Middle3","全集團") %>
                         </td>
                         <td class=" align-middle">
                             <%= PageLangs.Get("eform177_RiskGradeReference_Level_Middle1","執行長") %>
                         </td>
-                        <td class=" align-middle" rowspan="2">
+                        <td class=" align-middle">
                             <%= PageLangs.Get("eform177_RiskGradeReference_Procedures_Middle1","多數有執行，控制點大部分有效") %>
                         </td>
-                        <td class=" align-middle" rowspan="2">
+                        <td class=" align-middle">
                             <%= PageLangs.Get("eform177_RiskGradeReference_Reliability_Middle1","中") %>
                         </td>
-                        <td class=" align-middle" rowspan="2">
-                            <%= PageLangs.Get("eform177_RiskGradeReference_Rules_Middle1","N") %>
-                        </td>
-                        <td class=" align-middle" rowspan="2">
+                        <td class=" align-middle">
                             <%= PageLangs.Get("eform177_RiskGradeReference_Efficiency_Middle1","中") %>
                         </td>
-                        <td class=" align-middle" rowspan="2">
-                            <%= PageLangs.Get("eform177_RiskGradeReference_AssetsSafe_Middle1","中") %>
-                        </td>
-                    </tr>
-                    <tr class="text-center">
-                        <td class=" align-middle" style="color: blue">
-                            <%= PageLangs.Get("eform177_RiskGradeReference_CoCode_Middle2","安永生活/生技") %>
-                        </td>
                         <td class=" align-middle">
-                            <%= PageLangs.Get("eform177_RiskGradeReference_Level_Middle2","總經理") %>
+                            <%= PageLangs.Get("eform177_RiskGradeReference_AssetsSafe_Middle1","中") %>
                         </td>
                     </tr>
                     <tr class="text-center">
@@ -122,9 +105,6 @@
                         </td>
                         <td class=" align-middle">
                             <%= PageLangs.Get("eform177_RiskGradeReference_Reliability_Low","低") %>
-                        </td>
-                        <td class=" align-middle">
-                            <%= PageLangs.Get("eform177_RiskGradeReference_Rules_Low","Y") %>
                         </td>
                         <td class=" align-middle">
                             <%= PageLangs.Get("eform177_RiskGradeReference_Efficiency_Low","低") %>
@@ -150,9 +130,6 @@
                             <%= PageLangs.Get("eform177_RiskGradeReference_Reliability_Remind","-") %>
                         </td>
                         <td class=" align-middle">
-                            <%= PageLangs.Get("eform177_RiskGradeReference_Rules_Remind","Y") %>
-                        </td>
-                        <td class=" align-middle">
                             <%= PageLangs.Get("eform177_RiskGradeReference_Efficiency_Remind","-") %>
                         </td>
                         <td class=" align-middle">
@@ -162,7 +139,9 @@
                 </tbody>
                 <tfoot></tfoot>
             </table>
-
+            <p class="ListText" style="margin-left: 1rem;"><%= PageLangs.Get("eform177_RiskGradeReference_ListText1", "說明：依據「公開發行公司建立內部控制制度處理準則」(") %><b><%= PageLangs.Get("eform177_RiskGradeReference_ListText1_1", "修正日期：") %></b><%= PageLangs.Get("eform177_RiskGradeReference_ListText1_2", "民國 113 年 04 月 22 日)第3條") %></p>
+            <p class="ListText" style="margin-left: 4rem;"><%= PageLangs.Get("eform177_RiskGradeReference_ListText2", "1. 營運之效果及效率目標，包括獲利、績效及保障資產安全等目標。") %></p>
+            <p class="ListText" style="margin-left: 4rem;"><%= PageLangs.Get("eform177_RiskGradeReference_ListText3", "2. 報導，包括公司內部與外部財務報導及非財務報導。其中外部財務報導之目標，包括確保對外之財務報表係依照證券發行人財務報告編製準則及一般公認會計原則編製，交易經適當核准等目標。") %></p>
         </div>
     </form>
 </body>

@@ -9,10 +9,12 @@ using Topco.Utility.Service.Authentication;
 using Topco.Utility.Services;
 using System.Web.UI.WebControls;
 using Newtonsoft.Json.Linq;
-using iTextSharp.text;
 using BPM.Client;
 using NPOI.OpenXmlFormats.Shared;
 using Topco.DAL;
+using HRMWebServiceModel;
+using System.Reflection;
+using System.Reflection.Emit;
 
 /// <summary>
 /// HRMWebService 的摘要描述
@@ -32,6 +34,38 @@ public class HRMWebService
         _commonSrv = new CommonService();
         _webSer = new WebServiceHelper();
         _configSrv = new ConfigService();
+    }
+    /// <summary>
+    /// 傳入欲呼叫HRM API名稱與Model, out結果json
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="functionName"></param>
+    /// <param name="inputData"></param>
+    /// <param name="jsonResult"></param>
+    /// <returns></returns>
+    public bool CallHRMWebService<T>(string functionName, List<T> inputData, out string jsonResult)
+    {
+        jsonResult = string.Empty;
+        List<Dictionary<string, object>> input = new List<Dictionary<string, object>>();
+        var Url = string.Format("{0}/{1}", _configSrv.GetSetting("HRWebServiceUrl"), "Efintegration.asmx");
+
+        input = new List<Dictionary<string, object>>();
+
+        input = inputData.Select(s =>
+        {
+            var properties = s.GetType().GetProperties();
+            var dictionary = properties.ToDictionary(
+                prop => prop.Name,
+                prop => prop.GetValue(s)
+            );
+            return dictionary;
+        }).ToList();
+
+        //呼叫WebService取得資料
+        bool jsonType = _commonSrv.CallWebService(Url, functionName, input, SoapVersion.Ver12, out jsonResult);
+        if (!jsonType) { _logSrv.Log(LogLevel.Warning, string.Format("{0}：{1}：{2}：", "HRMWebService", functionName, "取得JSON失敗!!")); jsonResult = string.Empty; return false; }
+
+        return jsonType;
     }
 
     /// <summary>
@@ -137,6 +171,328 @@ public class HRMWebService
         if (!jsonType) { _logSrv.Log(LogLevel.Warning, string.Format("{0}：{1}：{2}：", "HRMWebService", "GetHighEducation", "取得JSON失敗!!")); jsonResult = string.Empty; return false; }
 
         return jsonType;
+    }
+    /// <summary>
+    /// GetCoWorkList
+    /// </summary>
+    /// <param name="inputData"></param>
+    /// <param name="jsonResult"></param>
+    /// <returns></returns>
+    public IEnumerable<GetCoWorkListData> GetCoWorkList(string empno)
+    {
+        var jsonString = string.Empty;
+        var inputData = new List<GetCoWorkListInput> { new GetCoWorkListInput { pEmpno = empno } };
+        if (CallHRMWebService("GetCoWorkList", inputData, out jsonString))
+        {
+            var outputs = JsonConvert.DeserializeObject<List<HRMWebServiceOutput>>(jsonString);
+            foreach (var output in outputs)
+            {
+                if (output.String[0].ToString() == "Y")
+                {
+                    return JsonConvert.DeserializeObject<GetCoWorkListOutput>(output.String[1].ToString()).Result;
+                }
+            }
+        }
+        return null;
+    }
+    /// <summary>
+    /// GetAttendanceReasons
+    /// </summary>
+    /// <param name="inputData"></param>
+    /// <param name="jsonResult"></param>
+    /// <returns></returns>
+    public IEnumerable<GetAttendanceReasonsData> GetAttendanceReasons(string cocode)
+    {
+        var jsonString = string.Empty;
+        var inputData = new List<GetAttendanceReasonsInput> { new GetAttendanceReasonsInput { pCocode = cocode } };
+        if (CallHRMWebService("GetAttendanceReasons", inputData, out jsonString))
+        {
+            var outputs = JsonConvert.DeserializeObject<List<HRMWebServiceOutput>>(jsonString);
+            foreach (var output in outputs)
+            {
+                if (output.String[0].ToString() == "Y")
+                {
+                    var outputString = output.String[1].ToString();
+
+                    if (outputString != "{}")
+                    {
+                        if (!outputString.Contains("["))
+                        {
+                            // 反序列化為 JObject 來處理結果
+                            var data = JsonConvert.DeserializeObject<JObject>(outputString)["Result"];
+                            return new List<GetAttendanceReasonsData> { data.ToObject<GetAttendanceReasonsData>() };
+                        }
+
+                        return JsonConvert.DeserializeObject<JObject>(outputString)["Result"].ToObject<List<GetAttendanceReasonsData>>();
+                    }
+                }
+            }
+        }
+
+        return null;
+    }
+    /// <summary>
+    /// GetAttendanceReasonData
+    /// </summary>
+    /// <param name="inputData"></param>
+    /// <param name="jsonResult"></param>
+    /// <returns></returns>
+    public IEnumerable<GetAttendanceReasonDataData> GetAttendanceReasonData(string empno, string regdate, string classcode)
+    {
+        var jsonString = string.Empty;
+        var inputData = new List<GetAttendanceReasonDataInput> { new GetAttendanceReasonDataInput { pEmpCode = empno, pRegStartDateTime = regdate, pClassCode = classcode } };
+        if (CallHRMWebService("GetAttendanceReasonData", inputData, out jsonString))
+        {
+            var outputs = JsonConvert.DeserializeObject<List<HRMWebServiceOutput>>(jsonString);
+            foreach (var output in outputs)
+            {
+                if (output.String[0].ToString() == "Y")
+                {
+                    var outputString = output.String[1].ToString();
+
+                    if (outputString != "{}")
+                    {
+                        if (!outputString.Contains("["))
+                        {
+                            // 反序列化為 JObject 來處理結果
+                            var data = JsonConvert.DeserializeObject<JObject>(outputString)["Result"];
+                            return new List<GetAttendanceReasonDataData> { data.ToObject<GetAttendanceReasonDataData>() };
+                        }
+
+                        return JsonConvert.DeserializeObject<JObject>(outputString)["Result"].ToObject<List<GetAttendanceReasonDataData>>();
+                    }
+                }
+            }
+        }
+
+        return null;
+    }
+    /// <summary>
+    /// GetAvailableBusinessDate
+    /// </summary>
+    /// <param name="inputData"></param>
+    /// <param name="jsonResult"></param>
+    /// <returns></returns>
+    public string GetAvailableBusinessDate(string employeeid, string openday, string regdates)
+    {
+        var jsonString = string.Empty;
+        var inputData = new List<GetAvailableBusinessDateInput> { new GetAvailableBusinessDateInput { pEmployeeCode = employeeid, pBusinessDays = openday, pDate = regdates } };
+        if (CallHRMWebService("GetAvailableBusinessDate", inputData, out jsonString))
+        {
+            var outputs = JsonConvert.DeserializeObject<List<HRMWebServiceOutput>>(jsonString);
+            foreach (var output in outputs)
+            {
+                if (output.String[0].ToString() == "Y")
+                {
+                    return output.String[1].ToString();
+                }
+            }
+        }
+
+        return null;
+    }
+    /// <summary>
+    /// GetEmployeeOvertimeType
+    /// </summary>
+    /// <param name="inputData"></param>
+    /// <param name="jsonResult"></param>
+    /// <returns></returns>
+    public GetEmployeeOvertimeTypeData GetEmployeeOvertimeType(string employeeId, string regdate)
+    {
+        var jsonString = string.Empty;
+        var inputData = new List<GetEmployeeOvertimeTypeInput> { new GetEmployeeOvertimeTypeInput { pEmployeeId = employeeId, pActualDate = regdate } };
+        if (CallHRMWebService("GetEmployeeOvertimeType", inputData, out jsonString))
+        {
+            var outputs = JsonConvert.DeserializeObject<List<HRMWebServiceOutput>>(jsonString);
+            foreach (var output in outputs)
+            {
+                if (output.String[0].ToString() == "Y")
+                {
+                    return new GetEmployeeOvertimeTypeData
+                    {
+                        OTTypeId = output.String[1].ToString(),
+                        OTTypeCode = output.String[2].ToString(),
+                        OTTypeName = output.String[3].ToString(),
+                        IsSalesRank = output.String[4].ToString(),
+                        AllownRestMinutes = output.String[5].ToString()
+                    };
+                }
+            }
+        }
+
+        return null;
+    }
+    /// <summary>
+    /// GetAttesterList
+    /// </summary>
+    /// <param name="inputData"></param>
+    /// <param name="jsonResult"></param>
+    /// <returns></returns>
+    public IEnumerable<GetAttesterListData> GetAttesterList(string pCocode, string pHighLeader)
+    {
+        var jsonString = string.Empty;
+        var inputData = new List<GetAttesterListInput> { new GetAttesterListInput { pCocode = pCocode, pHighLeader = pHighLeader } };
+        if (CallHRMWebService("GetAttesterList", inputData, out jsonString))
+        {
+            var outputs = JsonConvert.DeserializeObject<List<HRMWebServiceOutput>>(jsonString);
+            foreach (var output in outputs)
+            {
+                if (output.String[0].ToString() == "Y")
+                {
+                    var outputString = output.String[1].ToString();
+
+                    if (outputString != "{}")
+                    {
+                        if (!outputString.Contains("["))
+                        {
+                            // 反序列化為 JObject 來處理結果
+                            var data = JsonConvert.DeserializeObject<JObject>(outputString)["Result"];
+                            return new List<GetAttesterListData> { data.ToObject<GetAttesterListData>() };
+                        }
+
+                        return JsonConvert.DeserializeObject<JObject>(outputString)["Result"].ToObject<List<GetAttesterListData>>();
+                    }
+                }
+            }
+        }
+
+        return null;
+    }
+    public string GetAttendanceReasonCount(string reasonCdoe, string empno, string regStartYear, string regStartMonth)
+    {
+        var jsonString = string.Empty;
+        var inputData = new List<GetAttendanceReasonCountInput> { new GetAttendanceReasonCountInput { pReasonCode = reasonCdoe, pEmpCode = empno, pRegStartYear = regStartYear, pRegStartMonth = regStartMonth } };
+        if (CallHRMWebService("GetAttendanceReasonCount", inputData, out jsonString))
+        {
+            var outputs = JsonConvert.DeserializeObject<List<HRMWebServiceOutput>>(jsonString);
+            foreach (var output in outputs)
+            {
+                if (output.String[0].ToString() == "Y")
+                {
+                    return output.String[1].ToString();
+                }
+            }
+        }
+
+        return "0";
+    }
+    public GetEmployeeDataData GetEmployeeData(string empno)
+    {
+        var jsonString = string.Empty;
+        var inputData = new List<GetEmployeeDataInput> { new GetEmployeeDataInput { pEmployeeCode = empno } };
+        if (CallHRMWebService("GetEmployeeData", inputData, out jsonString))
+        {
+            var outputs = JsonConvert.DeserializeObject<List<HRMWebServiceOutput>>(jsonString);
+            foreach (var output in outputs)
+            {
+                if (output.String[0].ToString() == "Y")
+                {
+                    return JsonConvert.DeserializeObject<GetEmployeeDataOutput>(output.String[1].ToString()).EmployeeData;
+                }
+            }
+        }
+
+        return null;
+    }
+    public string IsHoliday(string empno, string regdate)
+    {
+        var jsonString = string.Empty;
+        var inputData = new List<IsHolidayInput> { new IsHolidayInput { pEmpCode = empno, pDate = regdate } };
+        if (CallHRMWebService("IsHoliday", inputData, out jsonString))
+        {
+            var outputs = JsonConvert.DeserializeObject<List<HRMWebServiceOutput>>(jsonString);
+            foreach (var output in outputs)
+            {
+                if (output.String[0].ToString() == "Y")
+                {
+                    return output.String[1].ToString();
+                }
+            }
+        }
+
+        return "N";
+    }
+    public string IsStaff(string empno)
+    {
+        var jsonString = string.Empty;
+        var inputData = new List<IsStaffInput> { new IsStaffInput { pEmpCode = empno } };
+        if (CallHRMWebService("IsStaff", inputData, out jsonString))
+        {
+            var outputs = JsonConvert.DeserializeObject<List<HRMWebServiceOutput>>(jsonString);
+            foreach (var output in outputs)
+            {
+                if (output.String[0].ToString() == "Y")
+                {
+                    return output.String[1].ToString();
+                }
+            }
+        }
+
+        return "N";
+    }
+    public string CheckATMonthClosed(string empno, string regdates, string regdatee)
+    {
+        if (string.IsNullOrEmpty(regdates) && string.IsNullOrEmpty(regdatee))
+        {
+            return "N";
+        }
+        var jsonString = string.Empty;
+        var inputData = new List<CheckATMonthClosedInput> { new CheckATMonthClosedInput { pEmployeeCode = empno, pBeginDate = Convert.ToDateTime(regdates), pEndDate = Convert.ToDateTime(regdatee) } };
+        if (CallHRMWebService("CheckATMonthClosed2", inputData, out jsonString))
+        {
+            var outputs = JsonConvert.DeserializeObject<List<HRMWebServiceOutput>>(jsonString);
+            foreach (var output in outputs)
+            {
+                return output.String[0].ToString();
+            }
+        }
+
+        return "N";
+    }
+    public string AddAttendanceCard(string employeeId, string regDate, string cocode, string classCode, string docNo, string machineCode, string attTypeId, string stateId)
+    {
+        var jsonString = string.Empty;
+        var inputData = new List<AddAttendanceCardInput> { new AddAttendanceCardInput { pEmployeeId = employeeId, pDateTime = Convert.ToDateTime(regDate), pCorporationCode = cocode, pClassCode = classCode, pDocNo = docNo, pMachineCode = machineCode, pAttTypeId = attTypeId, pStateId = stateId } };
+        if (CallHRMWebService("AddAttendanceCard_4", inputData, out jsonString))
+        {
+            var outputs = JsonConvert.DeserializeObject<List<HRMWebServiceOutput>>(jsonString);
+            foreach (var output in outputs)
+            {
+                return output.String[0].ToString();
+            }
+        }
+
+        return "N";
+    }
+    public string UpdateAttendanceCard(string stateId, string approveResultId, string forminstId)
+    {
+        var jsonString = string.Empty;
+        var inputData = new List<UpdateAttendanceCardInput> { new UpdateAttendanceCardInput { pStateId = stateId, pApproveResultId = approveResultId, pDocNo = forminstId } };
+        if (CallHRMWebService("UpdateAttendanceCard_4", inputData, out jsonString))
+        {
+            var outputs = JsonConvert.DeserializeObject<List<HRMWebServiceOutput>>(jsonString);
+            foreach (var output in outputs)
+            {
+                return output.String[0].ToString();
+            }
+        }
+
+        return "N";
+    }
+    public string HasAttendanceFullSalary(string empno)
+    {
+        var jsonString = string.Empty;
+        var inputData = new List<HasAttendanceFullSalaryInput> { new HasAttendanceFullSalaryInput { pEmpCode = empno } };
+        if (CallHRMWebService("HasAttendanceFullSalary", inputData, out jsonString))
+        {
+            var outputs = JsonConvert.DeserializeObject<List<HRMWebServiceOutput>>(jsonString);
+            foreach (var output in outputs)
+            {
+                return output.String[1].ToString();
+            }
+        }
+
+        return "N";
     }
     /// <summary>
     /// GetEmployeeLeaveInfo_forBPM004
