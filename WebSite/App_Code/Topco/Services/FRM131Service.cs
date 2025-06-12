@@ -126,7 +126,7 @@ public class FRM131Service
                         Subsidy= formData.FRM131.Subsidy,
                         priority = Convert.ToString(formData.APP_EFORM_COMMON.Priority),
                         area = Convert.ToString(formData.FRM131.Area),
-                        credit = "0"
+                        credit = formData.FRM131.Score
                     };
                     ee.Execute(sql, sqlParams);
                     ee.Commit();
