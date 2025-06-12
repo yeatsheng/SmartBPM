@@ -435,4 +435,29 @@ public class HRMWebService
 
         return jsonType;
     }
+    /// <summary>
+    /// CheckContinuousLeaveDateTime
+    /// </summary>
+    /// <param name="inputData"></param>
+    /// <param name="jsonResult"></param>
+    /// <returns></returns>
+    public bool CheckContinuousLeaveDateTime(List<CheckContinuousLeaveDateTime> inputData, out string jsonResult)
+    {
+        jsonResult = string.Empty;
+        List<Dictionary<string, object>> input = new List<Dictionary<string, object>>();
+        var Url = string.Format("{0}/{1}", _configSrv.GetSetting("HRWebServiceUrl"), "Efintegration.asmx");
+        input = inputData.Select(x =>
+        new Dictionary<string, object>
+        {
+            { "pEmployeeId",x.pEmployeeId },
+            { "pDateTime1",x.pDateTime1},
+            { "pDateTime2",x.pDateTime2}
+        }).ToList();
+
+        //呼叫WebService取得資料
+        bool jsonType = _commonSrv.CallWebService(Url, "CheckContinuousLeaveDateTime", input, SoapVersion.Ver12, out jsonResult);
+        if (!jsonType) { _logSrv.Log(LogLevel.Warning, string.Format("{0}：{1}：{2}：", "HRMWebService", "CheckContinuousLeaveDateTime", "取得JSON失敗!!")); jsonResult = string.Empty; return false; }
+
+        return jsonType;
+    }
 }

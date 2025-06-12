@@ -4,8 +4,10 @@ using Org.BouncyCastle.Ocsp;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Globalization;
 using System.Linq;
 using System.Web;
+using System.Windows.Forms;
 using System.Xml.Linq;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Extends;
@@ -28,8 +30,7 @@ public class FRM004Service
     /// <summary>
     /// 取得人事承辦的簽核資訊
     /// </summary>
-    /// <param name="formData"></param>
-    /// <param name="loginUser"></param>
+    /// <param name="cocode"></param>
     /// <returns></returns> 
     public string GetAllUsersInStationB(string cocode)
     {
@@ -48,8 +49,10 @@ public class FRM004Service
     /// <summary>
     /// 取得工地主任/專案經理的簽核資訊
     /// </summary>
-    /// <param name="formData"></param>
-    /// <param name="loginUser"></param>
+    /// <param name="cocode"></param>
+    /// <param name="projectid"></param>
+    /// <param name="smempno"></param>
+    /// <param name="pmempno"></param>
     /// <returns></returns> 
     public string GetAllUsersInStationD(string cocode,string projectid,string smempno,string pmempno)
     {
@@ -74,22 +77,77 @@ public class FRM004Service
     /// <summary>
     /// 取得階層主管的簽核資訊
     /// </summary>
-    /// <param name="formData"></param>
-    /// <param name="loginUser"></param>
+    /// <param name="cocode"></param>
+    /// <param name="deptno"></param>
+    /// <param name="empno"></param>
+    /// <param name="admrank"></param>
+    /// <param name="leavehours"></param>
     /// <returns></returns> 
-    public string GetAllUsersInStationF(string applyempno)
+    public string GetAllUsersInStationF(string cocode,string deptno,string empno,string admrank,string leavehours)
     {
-        var empdata = getEmployeeData(applyempno);
-        var admrank = empdata.FirstOrDefault().admrank;
-
-        var nextUsers = "";
+        var bpChainId = "";
+        var appendUserId = "";
+        var chairman = _procSrv.GetBPRoleUser(cocode, "Chairman");
+        var groupChairman = _procSrv.GetBPRoleUser(cocode, "GroupChairman");
+        var workhours = getWorkHours(empno);
+        var leavedays = (int)Math.Round(Convert.ToDecimal(leavehours) / Convert.ToDecimal(workhours),0,MidpointRounding.AwayFromZero);
+        int n;
+        var admranknew = int.TryParse(admrank, out n) ? n : 0;
+        if (cocode.Equals("J21"))
+        {
+            if (leavedays <= 3) bpChainId = "supers-6";
+            if (leavedays > 3 && leavedays <= 7) bpChainId = "supers-4";
+            if (leavedays > 7) bpChainId = "supers-3";
+        }
+        if (cocode.Equals("J23"))
+        {
+            if (admranknew > 6)
+            {
+                if (leavedays <= 1) bpChainId = "supers-5";
+                if (leavedays > 1 && leavedays <= 3) bpChainId = "supers-4";
+                if (leavedays > 3)
+                {
+                    bpChainId = "supers-0";
+                    appendUserId = chairman;
+                }
+            }
+            if (admranknew > 3 && admranknew <= 6)
+            {
+                if (leavedays <= 3) bpChainId = "supers-1";
+                if (leavedays > 3)
+                {
+                    bpChainId = "supers-0";
+                    appendUserId = chairman;
+                }
+            }
+            if (admranknew <= 3)
+            {
+                bpChainId = "supers-0";
+                appendUserId = chairman;
+            }
+        }
+        if (cocode.StartsWith("T"))
+        {
+            if (admranknew > 6)
+            {
+                if (leavedays <= 1) bpChainId = "supers-5";
+                if (leavedays > 1 && leavedays <= 3) bpChainId = "supers-4";
+                if (leavedays > 3) bpChainId = "supers-3";
+            }
+            if (admranknew.Equals(5) && admranknew.Equals(6))
+            {
+                if (leavedays <= 1) bpChainId = "supers-4";
+                if (leavedays > 1) bpChainId = "supers-3";
+            }
+        }
+        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, cocode, bpChainId, deptno, empno, appendUserId);
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
     /// <summary>
     /// 取得通知對象的簽核資訊
     /// </summary>
-    /// <param name="formData"></param>
+    /// <param name="cosigns"></param>
     /// <returns></returns>
     public string GetAllUsersInStationH(List<APP_EFORM_COSIGN> cosigns)
     {
@@ -158,6 +216,7 @@ public class FRM004Service
     /// 抓同部門或自己下屬
     /// </summary>
     /// <param name="empno"></param>
+    /// <param name="empnamec"></param>
     /// <returns></returns> 
     public IEnumerable<WorkList> getCoWorkList(string empno,string empnamec)
     {
@@ -293,7 +352,13 @@ public class FRM004Service
     /// <summary>
     /// 計算請假時數
     /// </summary>
-    /// <param name="empno"></param>
+    /// <param name="empguid"></param>
+    /// <param name="leavetypeid"></param>
+    /// <param name="begindate"></param>
+    /// <param name="begintime"></param>
+    /// <param name="enddate"></param>
+    /// <param name="endtime"></param>
+    /// <param name="comp"></param>
     /// <returns></returns> 
     public string getCalculateLeaveHours(string empguid,string leavetypeid,string begindate,string begintime,string enddate,string endtime,string comp)
     {
@@ -330,7 +395,7 @@ public class FRM004Service
     /// <summary>
     /// 預設帶請假日期時呼叫
     /// </summary>
-    /// <param name="empno"></param>
+    /// <param name="employeeId"></param>
     /// <returns></returns> 
     public string getRecentBusinessDay(string employeeId)
     {
@@ -345,7 +410,8 @@ public class FRM004Service
     /// <summary>
     /// 取得員工班次資料
     /// </summary>
-    /// <param name="empno"></param>
+    /// <param name="employeeId"></param>
+    /// <param name="date"></param>
     /// <returns></returns> 
     public string getEmployeeAttendanceRank(string employeeId,string date)
     {
@@ -360,7 +426,8 @@ public class FRM004Service
     /// <summary>
     /// 取得員工班段資料
     /// </summary>
-    /// <param name="empno"></param>
+    /// <param name="employeeId"></param>
+    /// <param name="date"></param>
     /// <returns></returns> 
     public string getEmployeeAttendanceRankRest(string employeeId,string date)
     {
@@ -384,6 +451,8 @@ public class FRM004Service
     /// 取得預設代理人清單
     /// </summary>
     /// <param name="empno"></param>
+    /// <param name="cocode"></param>
+    /// <param name="deptno"></param>
     /// <returns></returns> 
     public IEnumerable<WorkList> getAgentList(string empno, string cocode,string deptno)
     {
@@ -428,7 +497,9 @@ public class FRM004Service
     /// <summary>
     /// 取得最後可請假日期
     /// </summary>
+    /// <param name="cocode"></param>
     /// <param name="empno"></param>
+    /// <param name="date"></param>
     /// <returns></returns> 
     public string getAvailableBusinessDate(string cocode,string empno, string date)
     {
@@ -443,9 +514,22 @@ public class FRM004Service
         var result = hRMWebService.GetAvailableBusinessDate(listInputData, out respContent);
         return respContent;
     }
+    public string checkContinuousLeaveDateTime(string empguid,DateTime datetime1,DateTime datetime2)
+    {
+        var respContent = string.Empty;
+        var listInputData = new List<CheckContinuousLeaveDateTime>();
+        var checkContinuousLeaveDateTime = new CheckContinuousLeaveDateTime { pEmployeeId = empguid, pDateTime1 = datetime1, pDateTime2 = datetime2 };
+        listInputData.Add(checkContinuousLeaveDateTime);
+        var hRMWebService = new HRMWebService();
+        var result = hRMWebService.CheckContinuousLeaveDateTime(listInputData, out respContent);
+        return respContent;
+    }
     /// <summary>
     /// 取得請假人代理的表單
     /// </summary>
+    /// <param name="empno"></param>
+    /// <param name="begin"></param>
+    /// <param name="end"></param>
     /// <returns></returns>
     public IEnumerable<FRM004Agent> GetIsAgent(string empno,string begin,string end)
     {
@@ -459,6 +543,22 @@ public class FRM004Service
             var result = new List<FRM004Agent>().AsEnumerable();
             result = ee.Query<FRM004Agent>(sql,sqlParams);
             return result;
+        }
+    }
+    /// <summary>
+    /// 取得請假人正常工時
+    /// </summary>
+    /// <param name="empno"></param>
+    /// <returns></returns>
+    public string getWorkHours(string empno)
+    {
+        var sql = string.Format(@"select b.WorkHours from AttendanceEmpRank a left join AttendanceRank b on a.AttendanceRankId=b.AttendanceRankId where date='2025-05-16'
+        and employeeid=(select employeeid from employee where Code=@empno)");
+        var sqlParams = new { empno = empno };
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
+        {
+            var result = ee.ExecuteScalar(sql, sqlParams);
+            return Convert.ToString(result);
         }
     }
 }

@@ -328,6 +328,16 @@ function addD1Row() {
         var hoursresult = hoursdata[0]['string'][1];
         if (issuccess === 'Y') {
             //取到請假時數才新增明細
+            if (length > 0) {
+                //請假時間必須為連續
+                var checkdatetimedata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=checkContinuousLeaveDateTime&EmployeeId=' + $('#hidHrm_employee_id input').val() + '&Date1=' + $("div[id=lblend_date]").eq(length-1).find('span').text() + ' ' + $("div[id=lblend_time]").eq(length-1).find('span').text() + '&Date2=' + $('#dtpBeginDate input').val() + ' ' + realbegintime);
+                if (checkdatetimedata === null || checkdatetimedata.length === 0) return;
+                if (checkdatetimedata[0]['string'][0] === 'N') {
+                    alert(validateMsg["CheckDateTimeValue"]);
+                    TOPCO.showLoading(false);
+                    return;
+                }
+            }
             grid.appendBlock(0);//增加一行明細  
             $("div[id=lblleave_type_name]").eq(length).find('span').text($('#ddlLeaveType select').find('option:selected').text());
             $("div[id=hidleave_type_Id]").eq(length).find('input').val($('#ddlLeaveType select').find('option:selected').attr('atid'));
@@ -422,6 +432,7 @@ function getTotalAddDel() {
 
     if (earliestdate === '' || earliestdate === undefined) return;
     var cocode = YZSoft.LoginUser.CoCode;
+    var companycode = padCompanyCode(cocode); //公司別要3碼
     var str = validateMsg["OverNoteValue"];
     var now = new Date(); //當前日期
     var today = formatInputDate(now); //取系統當天日期比較保險，誰知道是否先暫存後才發單，那申請日期直接抓當下較準
@@ -446,6 +457,18 @@ function getTotalAddDel() {
         $('#spanovernote').text('');
         $('#hidLate_applied_form input').val('N');
     }
+
+    $("div[id=hidleave_type_code]").each(function () {
+        var leavetypecode = $(this).find('input').val();
+        //是否請公傷或謀職
+        if (leavetypecode === companycode + '006' || leavetypecode === companycode + '106')
+            $('#hidIsNotifyHR input').val('Y');
+        else $('#hidIsNotifyHR input').val('N');
+        //是否通知健檢承辦
+        if (leavetypecode === companycode + '018' || leavetypecode === companycode + '011' || leavetypecode === companycode + '010')
+            $('#hidIsMailtoWelfareMember input').val('Y');
+        else $('#hidIsMailtoWelfareMember input').val('N');
+    });
 }
 //補滿公司別為3碼
 function padCompanyCode(code) {

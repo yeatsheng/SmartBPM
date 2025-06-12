@@ -40,7 +40,7 @@ public class eForm004 : YZServiceHandler
             case "":
                 result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData.APP_EFORM_COMMON.Cocode);
                 result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData.APP_EFORM_COMMON.Cocode, formData.FRM004.Project_id, formData.FRM004.Smempno, formData.FRM004.Pmempno);
-                result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData.APP_EFORM_COMMON.ApplyEmpNo);
+                result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData.APP_EFORM_COMMON.Cocode,formData.APP_EFORM_COMMON.ApplyDeptNO,formData.FRM004.Empno,formData.FRM004.Adm_rank,formData.FRM004.Leave_hours);
                 result.DestinationUserH = _frmSrv.GetAllUsersInStationH(formData.APP_EFORM_COSIGN);
                 break;
         }
@@ -145,6 +145,15 @@ public class eForm004 : YZServiceHandler
         var EmpNo = yz.GetString("EmpNo");
         var Date = yz.GetString("Date");
         var result = _frmSrv.getAvailableBusinessDate(LoginUser.CoCode, EmpNo, Date);
+        return result;
+    }
+    public object checkContinuousLeaveDateTime(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var EmployeeId = yz.GetString("EmployeeId");
+        var Date1 = yz.GetDateTime("Date1");
+        var Date2 = yz.GetDateTime("Date2");
+        var result = _frmSrv.checkContinuousLeaveDateTime(EmployeeId, Date1, Date2);
         return result;
     }
 }

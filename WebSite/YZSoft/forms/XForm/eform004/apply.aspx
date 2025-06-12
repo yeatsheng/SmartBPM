@@ -108,6 +108,8 @@
         hidHrm_employee_id.XDataBind = hidHrm_employee_id.GetBPMBindingString(masterTable);
         hidHrm_agent_id.XDataBind = hidHrm_agent_id.GetBPMBindingString(masterTable);
         hidAdm_rank.XDataBind = hidAdm_rank.GetBPMBindingString(masterTable);
+        hidIsNotifyHR.XDataBind = hidIsNotifyHR.GetBPMBindingString(masterTable);
+        hidIsMailtoWelfareMember.XDataBind = hidIsMailtoWelfareMember.GetBPMBindingString(masterTable);
 
         //要express用的XDataBind
         dtpBeginDate.XDataBind = dtpBeginDate.GetBPMBindingString(masterTable);
@@ -293,6 +295,8 @@
                                 </div>
                                 <aspxform:XTextBox ID="hidLeave_begin_date" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidLeave_begin_time" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidIsNotifyHR" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidIsMailtoWelfareMember" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
                         <div class="row TBborder">
@@ -548,6 +552,7 @@
                 FriDay: '<%= PageLangs.Get("eform004_friday","五") %>',
                 SaturDay: '<%= PageLangs.Get("eform004_saturday","六") %>',
                 DisPre: '<%= PageLangs.Get("eform004_DisPre","防災假") %>',
+                CheckDateTimeValue: '<%= PageLangs.Get("eform004_CheckDateTime","請假時間必須為連續！") %>',
             };
         </script>
     </form>
