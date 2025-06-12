@@ -552,6 +552,7 @@
                 FriDay: '<%= PageLangs.Get("eform004_friday","五") %>',
                 SaturDay: '<%= PageLangs.Get("eform004_saturday","六") %>',
                 DisPre: '<%= PageLangs.Get("eform004_DisPre","防災假") %>',
+                NoLeaveDataValue: '<%= PageLangs.Get("eform004_NoLeaveDate","沒請假資料！") %>',
                 CheckDateTimeValue: '<%= PageLangs.Get("eform004_CheckDateTime","請假時間必須為連續！") %>',
             };
         </script>

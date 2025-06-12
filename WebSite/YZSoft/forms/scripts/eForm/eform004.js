@@ -47,7 +47,25 @@ function validation(data) {
         if (msg != '') alert(msg);
         return false;
     }
-
+    if ($('#tableD1 tr #lblleave_type_name').length === 0) {
+        msg += (validateMsg['NoLeaveDataValue'] + '\n');
+        result = false;
+        if (msg != '') alert(msg);
+        return false;
+    }
+    else {
+        for (var i = 0; i < $('#tableD1 tr #lblleave_type_name').length - 1; i++) {
+            //請假時間必須為連續
+            var checkdatetimedata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=checkContinuousLeaveDateTime&EmployeeId=' + $('#hidHrm_employee_id input').val() + '&Date1=' + $("div[id=lblend_date]").eq(i).find('span').text() + ' ' + $("div[id=lblend_time]").eq(i).find('span').text() + '&Date2=' + $("div[id=lblbegin_date]").eq(i + 1).find('span').text() + ' ' + $("div[id=lblbegin_time]").eq(i + 1).find('span').text());
+            if (checkdatetimedata === null || checkdatetimedata.length === 0) return;
+            if (checkdatetimedata[0]['string'][0] === 'N') {
+                msg += (validateMsg["CheckDateTimeValue"] + '\n');
+                result = false;
+                if (msg != '') alert(msg);
+                return false;
+            }
+        }
+    }
 
     if (msg != '') alert(msg);
 
@@ -328,16 +346,6 @@ function addD1Row() {
         var hoursresult = hoursdata[0]['string'][1];
         if (issuccess === 'Y') {
             //取到請假時數才新增明細
-            if (length > 0) {
-                //請假時間必須為連續
-                var checkdatetimedata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=checkContinuousLeaveDateTime&EmployeeId=' + $('#hidHrm_employee_id input').val() + '&Date1=' + $("div[id=lblend_date]").eq(length-1).find('span').text() + ' ' + $("div[id=lblend_time]").eq(length-1).find('span').text() + '&Date2=' + $('#dtpBeginDate input').val() + ' ' + realbegintime);
-                if (checkdatetimedata === null || checkdatetimedata.length === 0) return;
-                if (checkdatetimedata[0]['string'][0] === 'N') {
-                    alert(validateMsg["CheckDateTimeValue"]);
-                    TOPCO.showLoading(false);
-                    return;
-                }
-            }
             grid.appendBlock(0);//增加一行明細  
             $("div[id=lblleave_type_name]").eq(length).find('span').text($('#ddlLeaveType select').find('option:selected').text());
             $("div[id=hidleave_type_Id]").eq(length).find('input').val($('#ddlLeaveType select').find('option:selected').attr('atid'));

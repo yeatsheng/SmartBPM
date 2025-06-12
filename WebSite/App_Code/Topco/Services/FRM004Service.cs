@@ -99,7 +99,7 @@ public class FRM004Service
             if (leavedays > 3 && leavedays <= 7) bpChainId = "supers-4";
             if (leavedays > 7) bpChainId = "supers-3";
         }
-        if (cocode.Equals("J23"))
+        else if (cocode.Equals("J23"))
         {
             if (admranknew > 6)
             {
@@ -126,7 +126,7 @@ public class FRM004Service
                 appendUserId = chairman;
             }
         }
-        if (cocode.StartsWith("T"))
+        else if (cocode.StartsWith("T"))
         {
             if (admranknew > 6)
             {
@@ -140,7 +140,8 @@ public class FRM004Service
                 if (leavedays > 1) bpChainId = "supers-3";
             }
         }
-        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, cocode, bpChainId, deptno, empno, appendUserId);
+        else bpChainId = "supers-6";
+            var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, cocode, bpChainId, deptno, empno, appendUserId);
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
@@ -555,7 +556,7 @@ public class FRM004Service
         var sql = string.Format(@"select b.WorkHours from AttendanceEmpRank a left join AttendanceRank b on a.AttendanceRankId=b.AttendanceRankId where date='2025-05-16'
         and employeeid=(select employeeid from employee where Code=@empno)");
         var sqlParams = new { empno = empno };
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
+        using (var ee = _dbSrv.CreateExecutionEngine("HRMDBConnString"))
         {
             var result = ee.ExecuteScalar(sql, sqlParams);
             return Convert.ToString(result);
