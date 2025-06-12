@@ -242,7 +242,7 @@ select resck001, resck002, resck003, @resck004, @resck005, resck006, '', resck00
     {
         return _hrmSrv.SetRevokeResult(formId, sheetNo, xmlRevokeData, action, approveEmployeeCode, remark);
     }
-    public string DoRollCall(string employeeId, string beginDate, string endDate)
+    public string DoRollCall(string employeeId, DateTime beginDate, DateTime endDate)
     {
         return _hrmSrv.DoRollCall(employeeId, beginDate, endDate);
     }

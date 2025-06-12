@@ -569,10 +569,10 @@ public class HRMWebService
 
         return "N";
     }
-    public string DoRollCall(string employeeId, string beginDate, string endDate)
+    public string DoRollCall(string employeeId, DateTime beginDate, DateTime endDate)
     {
         var jsonString = string.Empty;
-        var inputData = new List<DoRollCallInput> { new DoRollCallInput { pEmployeeId = employeeId, pBeginDate = Convert.ToDateTime(beginDate), pEndDate = Convert.ToDateTime(endDate) } };
+        var inputData = new List<DoRollCallInput> { new DoRollCallInput { pEmployeeId = employeeId, pBeginDate = beginDate, pEndDate = endDate } };
         if (CallHRMWebService("DoRollCall", inputData, out jsonString))
         {
             var outputs = JsonConvert.DeserializeObject<List<HRMWebServiceOutput>>(jsonString);

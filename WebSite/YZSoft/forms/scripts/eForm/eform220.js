@@ -338,8 +338,6 @@ function selectedForm() {
 
         TOPCO.setFormValue('FRM220', "EssNo", selectedData.formInstID);
         TOPCO.setFormValue('FRM220', "FormName", selectedData.formName);
-        TOPCO.setFormValue('FRM220', "leave_begin_date", selectedData.startDate);
-        TOPCO.setFormValue('FRM220', "leave_end_date", selectedData.endDate);
     }
 }
 function selectedFormRecords() {

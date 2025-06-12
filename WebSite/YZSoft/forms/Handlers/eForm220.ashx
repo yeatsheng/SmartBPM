@@ -66,9 +66,6 @@ public class eForm220 : YZServiceHandler
             result.latest_detail_date = string.Format("{0}({1}) {2}", dts.Max().ToString("yyyy/MM/dd"), _frmSrv.GetWeekByDate(dts.Max().ToString("yyyy/MM/dd")), dts.Max().ToString("HH:mm"));
         }
 
-        result.earliest_detail_date = !string.IsNullOrEmpty(formData.FRM220.leave_begin_date) ? formData.FRM220.leave_begin_date : "";
-        result.latest_detail_date = !string.IsNullOrEmpty(formData.FRM220.leave_end_date) ? formData.FRM220.leave_end_date : formData.FRM220.leave_begin_date;
-
         result.CallHRMResult = "Y";
         //簽核
         if (bpStation == "A")
@@ -94,13 +91,12 @@ public class eForm220 : YZServiceHandler
                         result.CallHRMResult = "N";
                     }
                     _logSrv.Log(LogLevel.Information, string.Format("Call SetRevokeResult, forminstid= {0}, revokeData= {1}", forminstid, revokeData));
-                }
-                //2. 自動點名DoRollCall 
-                var mBeginDate = !string.IsNullOrEmpty(formData.FRM220.leave_begin_date) ? formData.FRM220.leave_begin_date.Substring(0, 10) : "";
-                var mEndDate = !string.IsNullOrEmpty(formData.FRM220.leave_end_date) ? formData.FRM220.leave_end_date.Substring(0, 10) : mBeginDate;
-                if (formData.FRM220_D1.Any())
-                {
-                    _frmSrv.DoRollCall(formData.FRM220_D1.First().Employeeid, mBeginDate, mEndDate);
+                    //2. 自動點名DoRollCall 
+                    var dtLeaveDate = Convert.ToDateTime(frm220d1.leave_date);
+                    if (formData.FRM220_D1.Any())
+                    {
+                        _frmSrv.DoRollCall(formData.FRM220_D1.First().Employeeid, dtLeaveDate, dtLeaveDate);
+                    }
                 }
                 //3. 取消請假單 刪除EF與K2代理
                 if (formData.FRM220.FormName == "請假單")
