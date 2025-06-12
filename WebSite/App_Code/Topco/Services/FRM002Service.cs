@@ -1185,10 +1185,10 @@ public class FRM002Service
                     ee.Execute(@"
                 INSERT INTO TOPCO_EFORM.dbo.Edureport 
                 (cocode, doc_no, doc_time, empno, empnamec, deptno, deptno_des, cmark, doc_no2, coursename,
-                 institute, studyhour, date1, date2, fee1, fee2, fee3, fee4) 
+                 institute, studyhour, date1, date2, fee1, fee2, fee3, fee4,priority,area,credit) 
                 VALUES 
                 (@cocode, @doc_no, @doc_time, @empno, @empnamec, @deptno, @deptno_des, @cmark, @doc_no2, @coursename,
-                 @institute, @studyhour, @date1, @date2, @fee1, @fee2, @fee3, @fee4)",
+                 @institute, @studyhour, @date1, @date2, @fee1, @fee2, @fee3, @fee4,@priority,@area,@credit)",
                         new
                         {
                             cocode = val1,
@@ -1208,7 +1208,10 @@ public class FRM002Service
                             fee1 = classAmt,
                             fee2 = applySubsidy,
                             fee3 = accumulatedSubsidy,
-                            fee4 = approvedSubsidy
+                            fee4 = approvedSubsidy,
+                            priority = Convert.ToString(formData.APP_EFORM_COMMON.Priority),
+                            area = Convert.ToString(formData.FRM002.Area),
+                            credit = "0"
                         });
 
                     ee.Commit();
