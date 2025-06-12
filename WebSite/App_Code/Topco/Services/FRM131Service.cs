@@ -101,12 +101,12 @@ public class FRM131Service
                         {
                             SQLTEMP += ",";
                         }
-                        SQLTEMP += string.Format(@"(@CoCode,@FormInstID,@Time,@doc_no3,@doc_time3,'{0}','{1}','{2}','{3}','','0',@ClassName,@Unit,@ClassTime,@SClassDate,@EClassDate,@ClassAmt,@Subsidy)"
+                        SQLTEMP += string.Format(@"(@CoCode,@FormInstID,@Time,@doc_no3,@doc_time3,'{0}','{1}','{2}','{3}','','0',@ClassName,@Unit,@ClassTime,@SClassDate,@EClassDate,@ClassAmt,@Subsidy,@priority,@area,@credit)"
                                     , a.TrainEmpno, a.TrainEmpname, a.TrainDeptno, a.TrainDeptname);
                     }
                 }
                 //新增資料
-                var sql = string.Format(@"insert into TOPCO_EFORM.dbo.Edureport (cocode,doc_no,doc_time,doc_no3,doc_time3,empno, empnamec ,deptno,deptno_des,cmark,doc_no2,coursename,institute ,studyhour,date1,date2,fee1,fee4) 
+                var sql = string.Format(@"insert into TOPCO_EFORM.dbo.Edureport (cocode,doc_no,doc_time,doc_no3,doc_time3,empno, empnamec ,deptno,deptno_des,cmark,doc_no2,coursename,institute ,studyhour,date1,date2,fee1,fee4,priority,area,credit) 
                                     values {0}", SQLTEMP);
                     var sqlParams = new
                     {
@@ -123,7 +123,10 @@ public class FRM131Service
                         SClassDate = Convert.ToDateTime(formData.FRM131.SClassDate).ToString("yyyy-MM-dd HH:mm:ss"),
                         EClassDate = Convert.ToDateTime(formData.FRM131.EClassDate).ToString("yyyy-MM-dd HH:mm:ss"),
                         ClassAmt= formData.FRM131.ClassAmt,
-                        Subsidy= formData.FRM131.Subsidy
+                        Subsidy= formData.FRM131.Subsidy,
+                        priority = Convert.ToString(formData.APP_EFORM_COMMON.Priority),
+                        area = Convert.ToString(formData.FRM131.Area),
+                        credit = "0"
                     };
                     ee.Execute(sql, sqlParams);
                     ee.Commit();
