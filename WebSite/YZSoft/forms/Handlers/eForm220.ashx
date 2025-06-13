@@ -61,6 +61,10 @@ public class eForm220 : YZServiceHandler
             foreach (var model in formData.FRM220_D1)
             {
                 dts.Add(DateTime.Parse(string.Format("{0} {1}:00", model.leave_date, model.begin_time)));
+                if (!string.IsNullOrEmpty(model.end_time))
+                {
+                    dts.Add(DateTime.Parse(string.Format("{0} {1}:00", model.leave_date, model.end_time)));
+                }
             }
             result.earliest_detail_date = string.Format("{0}({1}) {2}", dts.Min().ToString("yyyy/MM/dd"), _frmSrv.GetWeekByDate(dts.Min().ToString("yyyy/MM/dd")), dts.Min().ToString("HH:mm"));
             result.latest_detail_date = string.Format("{0}({1}) {2}", dts.Max().ToString("yyyy/MM/dd"), _frmSrv.GetWeekByDate(dts.Max().ToString("yyyy/MM/dd")), dts.Max().ToString("HH:mm"));
