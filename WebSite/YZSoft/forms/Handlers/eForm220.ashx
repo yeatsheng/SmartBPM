@@ -91,12 +91,13 @@ public class eForm220 : YZServiceHandler
                         result.CallHRMResult = "N";
                     }
                     _logSrv.Log(LogLevel.Information, string.Format("Call SetRevokeResult, forminstid= {0}, revokeData= {1}", forminstid, revokeData));
-                    //2. 自動點名DoRollCall 
-                    var dtLeaveDate = Convert.ToDateTime(frm220d1.leave_date);
-                    if (formData.FRM220_D1.Any())
-                    {
-                        _frmSrv.DoRollCall(formData.FRM220_D1.First().Employeeid, dtLeaveDate, dtLeaveDate);
-                    }
+                }
+                //2. 自動點名DoRollCall 
+                var mBeginDate = Convert.ToDateTime(formData.FRM220.leave_begin_date.Substring(0, 10));
+                var mEndDate = !string.IsNullOrEmpty(formData.FRM220.leave_end_date) ? Convert.ToDateTime(formData.FRM220.leave_end_date.Substring(0, 10)) : mBeginDate;
+                if (formData.FRM220_D1.Any())
+                {
+                    _frmSrv.DoRollCall(formData.FRM220_D1.First().Employeeid, mBeginDate, mEndDate);
                 }
                 //3. 取消請假單 刪除EF與K2代理
                 if (formData.FRM220.FormName == "請假單")
