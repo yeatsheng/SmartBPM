@@ -34,7 +34,7 @@
 function validation(data) {
     var msg = '';
     var frm004 = data['FormData']['FRM004'];
-    var frm004_d1 = data['FormData']['FRM004_D1'];
+    var companycode = padCompanyCode(YZSoft.LoginUser.CoCode); //公司別要3碼
     $("div[id=lblEmpTitle]").find('span').removeClass('font-red');
     $("div[id=lblRemarksTitle]").find('span').removeClass('font-red');
     $("div[id=lblAgentTitle]").find('span').removeClass('font-red');
@@ -64,6 +64,46 @@ function validation(data) {
                 if (msg != '') alert(msg);
                 return false;
             }
+        }
+        for (var i = 0; i < $('#tableD1 tr #lblleave_type_name').length; i++) {
+            //最晚只能到班次結束，最早只能到班次開始
+            var attrankdata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getEmployeeAttendanceRank&EmployeeId=' + $('#hidHrm_employee_id input').val() + '&Date=' + $("div[id=lblbegin_date]").eq(i).find('span').text());
+            var attrankresult = attrankdata[0]['string'];
+            var begintime = attrankresult[1];
+            var endtime = attrankresult[2];
+            if ($("div[id=lblbegin_time]").eq(i).find('span').text() < begintime || $("div[id=lblend_time]").eq(i).find('span').text() > endtime) {
+                msg += (validateMsg["AttrankTimeValue1"] + begintime + '~' + endtime + validateMsg["AttrankTimeValue2"] + '\n');
+                result = false;
+                if (msg != '') alert(msg);
+                return false;
+            }
+            //假別選擇公假(健檢半日)
+            if ($("div[id=lblleave_type_name]").eq(i).find('span').text() === companycode + '314' && $('#ucUsereFormHistory_atcAttachForm_txt_Value').val().indexOf('076') === -1) {
+                msg += (validateMsg["WelfareValue"] + '\n');
+                result = false;
+                if (msg != '') alert(msg);
+                return false;
+            }
+        }
+        var attrankdata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getEmployeeAttendanceRank&EmployeeId=' + $('#hidHrm_employee_id input').val() + '&Date=' + $('#hidLeave_begin_date input').val());
+        var attrankresult = attrankdata[0]['string'];
+        var begintime = attrankresult[1];
+        var endtime = attrankresult[2];
+        var issalesrank = attrankresult[5];
+        //若請假開始時間-班次開始時間大於0且小於60分鐘
+        if (isLeaveWithin1Hour(begintime, $('#hidLeave_begin_time input').val()) === false) {
+            var isConfirm = confirm(validateMsg["AttrankTimeValue3"] + begintime + validateMsg["AttrankTimeValue4"] + '\n');
+            if (!isConfirm) return;
+        }
+        //若班次結束時間-請假結束時間大於0且小於60分鐘
+        if (isLeaveEndWithin1HourBeforeShiftEnd(endtime, $('#hidLeave_end_time input').val()) === false) {
+            var isConfirm = confirm(validateMsg["AttrankTimeValue5"] + endtime + validateMsg["AttrankTimeValue4"] + '\n');
+            if (!isConfirm) return;
+        }
+        //若賣場班且請4小時
+        if ($('#lblLeave_hours span').text() === '4' && issalesrank === 'Y') {
+            var isConfirm = confirm(validateMsg["AttrankTimeValue6"] + '\n');
+            if (!isConfirm) return;
         }
     }
 
@@ -271,7 +311,7 @@ function GetRecentBusinessDay(guid) {
     }
 }
 function addD1Row() {
-    var cocode = padCompanyCode(YZSoft.LoginUser.CoCode); //公司別要3碼
+    var companycode = padCompanyCode(YZSoft.LoginUser.CoCode); //公司別要3碼
     var attrankdata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getEmployeeAttendanceRank&EmployeeId=' + $('#hidHrm_employee_id input').val() + '&Date=' + $('#dtpBeginDate input').val());
     var attrankresult = attrankdata[0]['string'];
     var begintime = attrankresult[1];
@@ -341,7 +381,7 @@ function addD1Row() {
         if (endtimetype === '4') realendtime = $('#ddlEndH select').val() + ':' + $('#ddlEndM select').val();
 
         //取得請假時數
-        var hoursdata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getCalculateLeaveHours&EmployeeId=' + $('#hidHrm_employee_id input').val() + '&LeaveTypeId=' + $('#ddlLeaveType select').val() + '&BeginDate=' + $('#dtpBeginDate input').val() + '&BeginTime=' + realbegintime + '&EndDate=' + $('#dtpEndDate input').val() + '&Endtime=' + realendtime + '&Comp=' + cocode);
+        var hoursdata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getCalculateLeaveHours&EmployeeId=' + $('#hidHrm_employee_id input').val() + '&LeaveTypeId=' + $('#ddlLeaveType select').val() + '&BeginDate=' + $('#dtpBeginDate input').val() + '&BeginTime=' + realbegintime + '&EndDate=' + $('#dtpEndDate input').val() + '&Endtime=' + realendtime + '&Comp=' + companycode);
         var issuccess = hoursdata[0]['string'][0];
         var hoursresult = hoursdata[0]['string'][1];
         if (issuccess === 'Y') {
@@ -485,4 +525,21 @@ function padCompanyCode(code) {
     } else {
         return code + "X".repeat(3 - code.length);
     }
+}
+function timeToMinutes(timeStr) {
+    const [h, m] = timeStr.split(":").map(Number);
+    return h * 60 + m;
+}
+
+function isLeaveWithin1Hour(shiftStart, leaveStart) {
+    const shiftMinutes = timeToMinutes(shiftStart);
+    const leaveMinutes = timeToMinutes(leaveStart);
+    const diff = leaveMinutes - shiftMinutes;
+    return diff > 0 && diff < 60;
+}
+function isLeaveEndWithin1HourBeforeShiftEnd(shiftEnd, leaveEnd) {
+    const shiftEndMin = timeToMinutes(shiftEnd);
+    const leaveEndMin = timeToMinutes(leaveEnd);
+    const diff = shiftEndMin - leaveEndMin;
+    return diff > 0 && diff < 60;
 }

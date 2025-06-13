@@ -554,6 +554,13 @@
                 DisPre: '<%= PageLangs.Get("eform004_DisPre","防災假") %>',
                 NoLeaveDataValue: '<%= PageLangs.Get("eform004_NoLeaveDate","沒請假資料！") %>',
                 CheckDateTimeValue: '<%= PageLangs.Get("eform004_CheckDateTime","請假時間必須為連續！") %>',
+                AttrankTimeValue1: '<%= PageLangs.Get("eform004_AttrankTime1","您的班次為") %>',
+                AttrankTimeValue2: '<%= PageLangs.Get("eform004_AttrankTime2","，請先聯絡人事調班！") %>',
+                AttrankTimeValue3: '<%= PageLangs.Get("eform004_AttrankTime3","提醒您，您上班時間") %>',
+                AttrankTimeValue4: '<%= PageLangs.Get("eform004_AttrankTime4","，請確認請假時間是否足夠！") %>',
+                AttrankTimeValue5: '<%= PageLangs.Get("eform004_AttrankTime4","提醒您，您下班時間") %>',
+                AttrankTimeValue6: '<%= PageLangs.Get("eform004_AttrankTime6","請先調班為有固定休息時間的班次！") %>',
+                WelfareValue: '<%= PageLangs.Get("eform004_Welfare","請附加您今年度的健康檢查申請表！") %>',
             };
         </script>
     </form>
