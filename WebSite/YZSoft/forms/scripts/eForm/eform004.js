@@ -35,6 +35,10 @@ function validation(data) {
     var msg = '';
     var frm004 = data['FormData']['FRM004'];
     var companycode = padCompanyCode(YZSoft.LoginUser.CoCode); //公司別要3碼
+    //取得附加檔案
+    var files = TOPCO.getUploadFiles().map(function (file) {
+        return file.fileid;
+    })
     $("div[id=lblEmpTitle]").find('span').removeClass('font-red');
     $("div[id=lblRemarksTitle]").find('span').removeClass('font-red');
     $("div[id=lblAgentTitle]").find('span').removeClass('font-red');
@@ -78,11 +82,17 @@ function validation(data) {
                 return false;
             }
             //假別選擇公假(健檢半日)
-            if ($("div[id=lblleave_type_name]").eq(i).find('span').text() === companycode + '314' && $('#ucUsereFormHistory_atcAttachForm_txt_Value').val().indexOf('076') === -1) {
+            if ($("div[id=lblleave_type_name]").eq(i).find('span').text() === companycode + '314' && $('#ucUsereFormHistory_atcAttachForm_txt_Value').val().indexOf('076.') === -1) {
                 msg += (validateMsg["WelfareValue"] + '\n');
                 result = false;
                 if (msg != '') alert(msg);
                 return false;
+            }
+            var efleavedata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getEFLeaveIsHaveData&LeaveTypeCode=' + $("div[id=hidleave_type_code]").eq(i).find('input').val() + '&Hours=' + $("div[id=lblhours]").eq(i).find('span').text());
+            //請假明細中有需要檢附證明之假別，而且附件數量為0
+            if (efleavedata.length > 0 && files.length === 0) {
+                var isConfirm = confirm(validateMsg["EFLeaveData1"] + efleavedata[0]['LeaveTypeName'] + validateMsg["EFLeaveData2"] + '\n');
+                if (!isConfirm) return;
             }
         }
         var attrankdata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getEmployeeAttendanceRank&EmployeeId=' + $('#hidHrm_employee_id input').val() + '&Date=' + $('#hidLeave_begin_date input').val());
@@ -104,6 +114,14 @@ function validation(data) {
         if ($('#lblLeave_hours span').text() === '4' && issalesrank === 'Y') {
             var isConfirm = confirm(validateMsg["AttrankTimeValue6"] + '\n');
             if (!isConfirm) return;
+        }
+        //請假期間所選擇的職務代理人是否也休假
+        var checkempattleavedata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=checkEmployeeAttendanceLeave&EmployeeId=' + $('#hidHrm_agent_id input').val() + '&BeginDate=' + $('#hidLeave_begin_date input').val() + '&BeginTime=' + $('#hidLeave_begin_time input').val() + '&EndDate=' + $('#hidLeave_end_date input').val() + '&EndTime=' + $('#hidLeave_end_time input').val());
+        if (checkempattleavedata[0]['string'][0] !== 'Y') {
+            msg += ($('#atcAgent_txt_Text').val() + validateMsg["AgentIsFail1"] + $('#hidLeave_begin_date input').val() + ' ' + $('#hidLeave_begin_time input').val() + '~' + $('#hidLeave_end_date input').val() + ' ' + $('#hidLeave_end_time input').val() + validateMsg["AgentIsFail2"] + '\n');
+            result = false;
+            if (msg != '') alert(msg);
+            return false;
         }
     }
 

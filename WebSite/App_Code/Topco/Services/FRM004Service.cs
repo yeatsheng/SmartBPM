@@ -515,6 +515,13 @@ public class FRM004Service
         var result = hRMWebService.GetAvailableBusinessDate(listInputData, out respContent);
         return respContent;
     }
+    /// <summary>
+    /// 請假時間必須為連續
+    /// </summary>
+    /// <param name="empguid"></param>
+    /// <param name="datetime1"></param>
+    /// <param name="datetime2"></param>
+    /// <returns></returns> 
     public string checkContinuousLeaveDateTime(string empguid,DateTime datetime1,DateTime datetime2)
     {
         var respContent = string.Empty;
@@ -562,4 +569,51 @@ public class FRM004Service
             return Convert.ToString(result);
         }
     }
+    /// <summary>
+    /// 取得EF假別參數表中的需檢附證明及檢附證明最小時數
+    /// </summary>
+    /// <param name="leavetypecode"></param>
+    /// <param name="leavehours"></param>
+    /// <returns></returns>
+    public IEnumerable<EFLeaveData> getEFLeaveIsHaveData(string leavetypecode,string leavehours)
+    {
+        var result = new List<EFLeaveData>().AsEnumerable();
+        var sql = string.Format(@"SELECT  LeaveTypeCode, LeaveTypeName, NeedVoucher, NeedVoucherMinHours
+                  FROM odmes007_r2
+                  WHERE (NeedVoucher = 'Y') AND (Enabled = 'Y')
+                  And LeaveTypeCode=@leavetypecode and NeedVoucherMinHours<=@leavehours");
+        var sqlParams = new { leavetypecode = leavetypecode, leavehours = leavehours };
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
+        {
+            result = ee.Query<EFLeaveData>(sql, sqlParams);
+        }
+        return result;
+    }
+    /// <summary>
+    /// 請假時間必須為連續
+    /// </summary>
+    /// <param name="empguid"></param>
+    /// <param name="begindate"></param>
+    /// <param name="begintime"></param>
+    /// <param name="enddate"></param>
+    /// <param name="endtime"></param>
+    /// <returns></returns> 
+    public string checkEmployeeAttendanceLeave(string empguid, string begindate,string begintime,string enddate,string endtime)
+    {
+        var respContent = string.Empty;
+        var listInputData = new List<CheckEmployeeAttendanceLeave>();
+        var checkEmployeeAttendanceLeave = new CheckEmployeeAttendanceLeave { pEmployeeId = empguid, pBeginDate = begindate, pBeginTime = begintime, pEndDate = enddate, pEndTime = endtime };
+        listInputData.Add(checkEmployeeAttendanceLeave);
+        var hRMWebService = new HRMWebService();
+        var result = hRMWebService.CheckEmployeeAttendanceLeave(listInputData, out respContent);
+        return respContent;
+    }
+}
+
+public class EFLeaveData
+{
+    public string LeaveTypeCode { get; set; }
+    public string LeaveTypeName { get; set; }
+    public string NeedVoucher { get; set; }
+    public string NeedVoucherMinHours { get; set; }
 }

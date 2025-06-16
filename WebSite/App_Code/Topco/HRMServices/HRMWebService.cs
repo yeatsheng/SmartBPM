@@ -816,4 +816,31 @@ public class HRMWebService
 
         return jsonType;
     }
+    /// <summary>
+    /// CheckEmployeeAttendanceLeave
+    /// </summary>
+    /// <param name="inputData"></param>
+    /// <param name="jsonResult"></param>
+    /// <returns></returns>
+    public bool CheckEmployeeAttendanceLeave(List<CheckEmployeeAttendanceLeave> inputData, out string jsonResult)
+    {
+        jsonResult = string.Empty;
+        List<Dictionary<string, object>> input = new List<Dictionary<string, object>>();
+        var Url = string.Format("{0}/{1}", _configSrv.GetSetting("HRWebServiceUrl"), "Efintegration.asmx");
+        input = inputData.Select(x =>
+        new Dictionary<string, object>
+        {
+            { "pEmployeeId",x.pEmployeeId },
+            { "pBeginDate",x.pBeginDate},
+            { "pBeginTime",x.pBeginTime},
+            { "pEndDate",x.pEndDate },
+            { "pEndTime",x.pEndTime}
+        }).ToList();
+
+        //呼叫WebService取得資料
+        bool jsonType = _commonSrv.CallWebService(Url, "CheckEmployeeAttendanceLeave", input, SoapVersion.Ver12, out jsonResult);
+        if (!jsonType) { _logSrv.Log(LogLevel.Warning, string.Format("{0}：{1}：{2}：", "HRMWebService", "CheckEmployeeAttendanceLeave", "取得JSON失敗!!")); jsonResult = string.Empty; return false; }
+
+        return jsonType;
+    }
 }

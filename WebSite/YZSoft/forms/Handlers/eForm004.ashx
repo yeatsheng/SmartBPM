@@ -156,4 +156,23 @@ public class eForm004 : YZServiceHandler
         var result = _frmSrv.checkContinuousLeaveDateTime(EmployeeId, Date1, Date2);
         return result;
     }
+    public object getEFLeaveIsHaveData(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var LeaveTypeCode = yz.GetString("LeaveTypeCode");
+        var Hours = yz.GetString("Hours");
+        var result = _frmSrv.getEFLeaveIsHaveData(LeaveTypeCode, Hours);
+        return result;
+    }
+    public object checkEmployeeAttendanceLeave(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var EmployeeId = yz.GetString("EmployeeId");
+        var BeginDate = yz.GetString("BeginDate");
+        var BeginTime = yz.GetString("BeginTime");
+        var EndDate = yz.GetString("EndDate");
+        var EndTime = yz.GetString("EndTIme");
+        var result = _frmSrv.checkEmployeeAttendanceLeave(EmployeeId, BeginDate, BeginTime, EndDate, EndTime);
+        return result;
+    }
 }
