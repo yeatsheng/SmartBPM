@@ -262,7 +262,7 @@ public class FRM004Service
         if (issuccess.Equals("Y"))
         {
             var obj = data[0].@string[1]["EmployeeData"];
-            empdatalist.Add(new EmpDataList { admrank = obj["adm_rank"].ToString(), empguid = obj["EmployeeId"].ToString() });
+            empdatalist.Add(new EmpDataList { admrank = obj["adm_rank"].ToString(), empguid = obj["EmployeeId"].ToString(), employtypeid = obj["EmployTypeId"], grade = obj["Grade"] });
         }
         return empdatalist;
     }

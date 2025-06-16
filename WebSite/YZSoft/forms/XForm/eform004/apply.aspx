@@ -225,6 +225,8 @@
                                 <aspxform:XTextBox ID="hidEmpnamec" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidHrm_employee_id" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidAdm_rank" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidEmployTypeId" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidGrade" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
                         <div class="row TBborder" id="divproj" runat="server">
@@ -565,6 +567,7 @@
                 EFLeaveData2: '<%= PageLangs.Get("eform004_validate_EFLeaveData2","請檢附證明！") %>',
                 AgentIsFail1: '<%= PageLangs.Get("eform004_validate_AgentIsFail1","於") %>',
                 AgentIsFail2: '<%= PageLangs.Get("eform004_validate_AgentIsFail2","請假，請選擇別的職務代理人！") %>',
+                IsWelfare: '<%= PageLangs.Get("eform004_validate_IsWelfare","若您符合相關福委會之補助資格，請自行至電子表單/禮金暨專案補助申請單提出申請！") %>',
             };
         </script>
     </form>

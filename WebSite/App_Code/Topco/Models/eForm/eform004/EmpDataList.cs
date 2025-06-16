@@ -2,5 +2,7 @@ public class EmpDataList
 {
 	public string admrank { get; set; }
 	public string empguid { get; set; }
+	public string employtypeid { get; set; }
+	public string grade { get; set; }
 }
 

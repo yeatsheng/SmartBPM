@@ -34,7 +34,10 @@
 function validation(data) {
     var msg = '';
     var frm004 = data['FormData']['FRM004'];
-    var companycode = padCompanyCode(YZSoft.LoginUser.CoCode); //公司別要3碼
+    var cocode = frm004['CoCode'];
+    var companycode = padCompanyCode(cocode); //公司別要3碼
+    var emptypeid = $('#hidEmployTypeId input').val(); //判斷約聘員工
+    var empgrade = $('#hidGrade input').val(); //員工職等
     //取得附加檔案
     var files = TOPCO.getUploadFiles().map(function (file) {
         return file.fileid;
@@ -70,6 +73,7 @@ function validation(data) {
             }
         }
         for (var i = 0; i < $('#tableD1 tr #lblleave_type_name').length; i++) {
+            var leavetypecode = $("div[id=hidleave_type_code]").eq(i).find('input').val();
             //最晚只能到班次結束，最早只能到班次開始
             var attrankdata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getEmployeeAttendanceRank&EmployeeId=' + $('#hidHrm_employee_id input').val() + '&Date=' + $("div[id=lblbegin_date]").eq(i).find('span').text());
             var attrankresult = attrankdata[0]['string'];
@@ -82,16 +86,24 @@ function validation(data) {
                 return false;
             }
             //假別選擇公假(健檢半日)
-            if ($("div[id=lblleave_type_name]").eq(i).find('span').text() === companycode + '314' && $('#ucUsereFormHistory_atcAttachForm_txt_Value').val().indexOf('076.') === -1) {
+            if (leavetypecode === companycode + '314' && $('#ucUsereFormHistory_atcAttachForm_txt_Value').val().indexOf('076.') === -1) {
                 msg += (validateMsg["WelfareValue"] + '\n');
                 result = false;
                 if (msg != '') alert(msg);
                 return false;
             }
-            var efleavedata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getEFLeaveIsHaveData&LeaveTypeCode=' + $("div[id=hidleave_type_code]").eq(i).find('input').val() + '&Hours=' + $("div[id=lblhours]").eq(i).find('span').text());
             //請假明細中有需要檢附證明之假別，而且附件數量為0
+            var efleavedata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getEFLeaveIsHaveData&LeaveTypeCode=' + $("div[id=hidleave_type_code]").eq(i).find('input').val() + '&Hours=' + $("div[id=lblhours]").eq(i).find('span').text());
             if (efleavedata.length > 0 && files.length === 0) {
                 var isConfirm = confirm(validateMsg["EFLeaveData1"] + efleavedata[0]['LeaveTypeName'] + validateMsg["EFLeaveData2"] + '\n');
+                if (!isConfirm) return;
+            }
+            //若符合相關福委會之補助資格
+            var validCodes = ['101', '011', '018', '012', '103', '104', '105'].map(code => companycode + code);
+            var validCocodes = ['003', 'A', 'A01', 'H', 'H01', 'J07', 'J09', 'J10', 'J17', 'J18', 'K', 'M', 'P'];
+            var validEmpType = ['EmployType_001', 'EmployType_002'];
+            if (validCodes.includes(leavetypecode) && validCocodes.includes(cocode) && !validEmpType.includes(emptypeid) && empgrade!=='00') {
+                var isConfirm = confirm(validateMsg["IsWelfare"]  + '\n');
                 if (!isConfirm) return;
             }
         }
@@ -232,8 +244,12 @@ function EmpData(val) {
     if (data === null || data.length === 0) return;
     var empguid = data[0].empguid;
     var admrank = data[0].admrank;
+    var employtypeid = data[0].employtypeid;
+    var grade = data[0].grade;
     $('#hidHrm_employee_id input').val(empguid);
     $('#hidAdm_rank input').val(admrank);
+    $('#hidEmployTypeId input').val(employtypeid);
+    $('#hidGrade input').val(grade);
     GetEmpLeaveInfo(empguid,val);
     GetRecentBusinessDay(empguid);
     GetAgentList(val);
