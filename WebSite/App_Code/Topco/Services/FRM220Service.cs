@@ -50,7 +50,7 @@ public class FRM220Service
             {
                 foreach (DataRow dr in dt.Rows)
                 {
-                    if (!listNextUsers.Contains(dr["HandlerAccount"].ToString()))
+                    if (!listNextUsers.Contains(dr["HandlerAccount"].ToString()) && !string.IsNullOrEmpty(dr["HandlerAccount"].ToString()))
                     {
                         listNextUsers.Add(dr["HandlerAccount"].ToString());
                     }
@@ -88,7 +88,10 @@ public class FRM220Service
                 {
                     foreach (DataRow dr in dt.Rows)
                     {
-                        listNextUsers.Add(dr["resdd008"].ToString());
+                        if (!listNextUsers.Contains(dr["resdd008"].ToString()) && !string.IsNullOrEmpty(dr["resdd008"].ToString()))
+                        {
+                            listNextUsers.Add(dr["resdd008"].ToString());
+                        }
                     }
                 }
             }
