@@ -39,8 +39,11 @@
             var formatBirthDate = BirthDate.ToString("yyyy/MM/dd");
             txtBirthDate.Text = formatBirthDate;
 
+
             var BirthPlaceVal = srv.GetBirthPlace(LoginUser.UserID);
-            txtBirthPlace.Text = BirthPlaceVal;
+            //txtBirthPlace.Text = BirthPlaceVal;
+            txtBirthPlace.Text = BirthPlaceVal ?? string.Empty;
+
             var EMPIDVal = srv.GetEMPID(LoginUser.UserID); ;
             txtIDCard.Text = EMPIDVal;
             txtJobTitle.Text = LoginUser.UserDutyScript;
