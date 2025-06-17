@@ -106,11 +106,11 @@ public class eForm220 : YZServiceHandler
                 //3. 取消請假單 刪除EF與K2代理
                 if (formData.FRM220.FormName == "請假單")
                 {
-                    var allRecords = _frmSrv.GetFRM220_D1ByEssNo("004", essno);
-                    if (allRecords.Any())
+                    var details_group_by_leavedates = formData.FRM220_D1.GroupBy(g => g.leave_date).Select(s => new { leaveDate = s.Key, TotalHours = s.Sum(sum => Convert.ToDouble(sum.hours)) });
+                    //全部銷假
+                    foreach (var detail in details_group_by_leavedates)
                     {
-                        //全部銷假
-                        if (allRecords.Count() == formData.FRM220_D1.Count)
+                        if (detail.TotalHours >= 8)
                         {
                             //刪除代理設定
                             if (_frmSrv.DeleteDelegation_K2(essno, empno))
@@ -122,44 +122,6 @@ public class eForm220 : YZServiceHandler
                                 _logSrv.Log(LogLevel.Information, string.Format("刪除代理設定(EasyFlow)完成, forminstid= {0}, empno= {1}", essno, empno));
                             }
                         }
-                        //部分銷假
-                        else
-                        {
-                            var afterRecords = allRecords.Where(w => !formData.FRM220_D1.Select(s => s.leave_date).Contains(w.leave_date));
-                            //更新代理設定
-                            var dateRange = ConsolidateDateRanges(afterRecords.ToList());
-                            for (int i = 0; i < dateRange.Count(); i++)
-                            {
-                                //第一筆更新代理設定起訖日
-                                if (i == 0)
-                                {
-                                    if (_frmSrv.UpdateDelegation_K2(essno, empno, dateRange[0].StartDate.ToString("yyyy/MM/dd HH:mm:ss"), dateRange[0].EndDate.ToString("yyyy/MM/dd HH:mm:ss")))
-                                    {
-                                        _logSrv.Log(LogLevel.Information, string.Format("更新代理設定(K2)完成, forminstid= {0}, empno= {1}, startdate= {2}, startdate= {3}", essno, empno, dateRange[0].StartDate.ToString("yyyyMMdd HH:mm:ss"), dateRange[0].EndDate.ToString("yyyyMMdd HH:mm:ss")));
-                                    }
-                                    if (_frmSrv.UpdateDelegation_EasyFlow(essno, empno, dateRange[0].StartDate.ToString("yyyyMMddHHmmss"), dateRange[0].EndDate.ToString("yyyyMMddHHmmss")))
-                                    {
-                                        _logSrv.Log(LogLevel.Information, string.Format("更新代理設定(Easyflow)完成, forminstid= {0}, empno= {1}, startdate= {2}, startdate= {3}", essno, empno, dateRange[0].StartDate.ToString("yyyyMMdd HH:mm:ss"), dateRange[0].EndDate.ToString("yyyyMMdd HH:mm:ss")));
-                                    }
-                                }
-                                //如有第二筆表示日期不連續需新增代理設定
-                                else
-                                {
-                                    if (_frmSrv.AddDelegation_K2(essno, empno, dateRange[0].StartDate.ToString("yyyy/MM/dd HH:mm:ss"), dateRange[0].EndDate.ToString("yyyy/MM/dd HH:mm:ss")))
-                                    {
-                                        _logSrv.Log(LogLevel.Information, string.Format("新增代理設定(K2)完成, forminstid= {0}, empno= {1}, startdate= {2}, startdate= {3}", essno, empno, dateRange[0].StartDate.ToString("yyyyMMdd HH:mm:ss"), dateRange[0].EndDate.ToString("yyyyMMdd HH:mm:ss")));
-                                    }
-                                    if (_frmSrv.AddDelegation_EasyFlow(essno, empno, dateRange[0].StartDate.ToString("yyyyMMddHHmmss"), dateRange[0].EndDate.ToString("yyyyMMddHHmmss")))
-                                    {
-                                        _logSrv.Log(LogLevel.Information, string.Format("新增代理設定(EasyFlow)完成, forminstid= {0}, empno= {1}, startdate= {2}, startdate= {3}", essno, empno, dateRange[0].StartDate.ToString("yyyyMMdd HH:mm:ss"), dateRange[0].EndDate.ToString("yyyyMMdd HH:mm:ss")));
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    else
-                    {
-                        _logSrv.Log(LogLevel.Information, string.Format("查無銷假明細, forminstid= {0}, empno= {1}", essno, empno));
                     }
                 }
             }
