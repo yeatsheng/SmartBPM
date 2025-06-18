@@ -273,6 +273,8 @@ public class FRM010Service
                 }
                 else if (formData.FRM010.DocumentTypeId == "17" && formData.FRM010.SealTypeId == "3") {
                     //文件性質選擇「銀行往來-財會人員專用」=> 移除加入公司董事長
+                    //20250617加入公司董事長
+                    appendUserId += originalChairman + ";";
                 }
                 else
                 {
@@ -362,6 +364,8 @@ public class FRM010Service
                     // 可以先移除 FinancialAdmin 再插入新的位置，以防重複
                     foodchainuserlist.RemoveAt(indexAdmin);
                     foodchainuserlist.Insert(indexCFO - 1, FinancialAdmin); // 插入原本 CFO 的位置
+                    foodchainuserlist.Add(originalChairman);//簽核至「supers-0(董事長級)」和董事長。
+
                 }
             }
         }
