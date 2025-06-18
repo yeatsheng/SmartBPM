@@ -37,7 +37,8 @@ public class eForm116 : YZServiceHandler
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
                 result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
                 result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
-                result.DestinationUserFINISH= result.DestinationUserA;
+                //result.DestinationUserFINISH= result.DestinationUserA;
+                result.DestinationUserFINISH= _frmSrv.GetAllUsersInStationFinish(formData);
                 break;
             case "B":
                 result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
@@ -47,10 +48,12 @@ public class eForm116 : YZServiceHandler
                 break;
             case "D":
                 result.DestinationUserD = _frmSrv.GetAllUsersInStationD_Plus(formData);
-                result.DestinationUserFINISH= _frmSrv.GetAllUsersInStationA(formData);
+                //result.DestinationUserFINISH= _frmSrv.GetAllUsersInStationA(formData);
+                result.DestinationUserFINISH= _frmSrv.GetAllUsersInStationFinish(formData);
                 break;
             case "E":
-                result.DestinationUserFINISH= _frmSrv.GetAllUsersInStationA(formData);
+                //result.DestinationUserFINISH= _frmSrv.GetAllUsersInStationA(formData);
+                result.DestinationUserFINISH= _frmSrv.GetAllUsersInStationFinish(formData);
                 break;
             default:
                 break;
