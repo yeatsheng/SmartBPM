@@ -149,7 +149,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform008.js?20250328001"></script>
+    <script src="../../scripts/eForm/eform008.js?20250611001"></script>
     <style type="text/css">
         .rule {
             margin-top: 1rem;
@@ -326,8 +326,8 @@
             TOPCO.FnBeforeDraft = function (data) {
                 return approveDoTransaction(data);
             }
-            TOPCO.FnBeforeSubmit = function (data) {
-                return approveDoTransaction(data);
+            TOPCO.FnBeforeSubmit = function (data, action) {
+                return approveDoTransaction(data, action);
             }
             TOPCO.FnAfterRecedeApply = function (data) {
                 return recedeApplyHandle();
