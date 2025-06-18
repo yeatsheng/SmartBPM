@@ -82,7 +82,7 @@ function afterPostDoTransaction(tempData, data) {
     }
     return true;
 }
-function approveDoTransaction(data) {
+function approveDoTransaction(data, action) {
     var bpStation = $("#hidBpStation").val();
 
     TOPCO.tempData = data;

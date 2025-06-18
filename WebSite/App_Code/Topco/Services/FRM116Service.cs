@@ -32,8 +32,21 @@ public class FRM116Service
     public string GetAllUsersInStationA(Form116Data formData)
     {
         var Assest = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Assest"); //行政承辦
-
         var nextUsers = formData.FRM116.QuitUser + ";" + Assest;
+        return nextUsers;
+    }
+    /// <summary>
+    /// 取得Finish行政承辦資訊
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <param name="loginUser"></param>
+    /// <returns></returns> 
+    public string GetAllUsersInStationFinish(Form116Data formData)
+    {
+        var Assest = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Assest"); //行政承辦
+
+        //task10659移除離職同仁QuitUser
+        var nextUsers = Assest;
         return nextUsers;
     }
     /// <summary>
