@@ -55,6 +55,8 @@ public class eForm220 : YZServiceHandler
                 break;
         }
 
+        var dtStartDate = new DateTime();
+        var dtEndDate = new DateTime();
         if (formData.FRM220_D1.Any())
         {
             var dts = new List<DateTime>();
@@ -66,6 +68,8 @@ public class eForm220 : YZServiceHandler
                     dts.Add(DateTime.Parse(string.Format("{0} {1}:00", model.leave_date, model.end_time)));
                 }
             }
+            dtStartDate = dts.Min();
+            dtEndDate = dts.Max();
             result.earliest_detail_date = string.Format("{0}({1}) {2}", dts.Min().ToString("yyyy/MM/dd"), _frmSrv.GetWeekByDate(dts.Min().ToString("yyyy/MM/dd")), dts.Min().ToString("HH:mm"));
             result.latest_detail_date = string.Format("{0}({1}) {2}", dts.Max().ToString("yyyy/MM/dd"), _frmSrv.GetWeekByDate(dts.Max().ToString("yyyy/MM/dd")), dts.Max().ToString("HH:mm"));
         }
@@ -106,11 +110,11 @@ public class eForm220 : YZServiceHandler
                 //3. 取消請假單 刪除EF與K2代理
                 if (formData.FRM220.FormName == "請假單")
                 {
-                    var details_group_by_leavedates = formData.FRM220_D1.GroupBy(g => g.leave_date).Select(s => new { leaveDate = s.Key, TotalHours = s.Sum(sum => Convert.ToDouble(sum.hours)) });
-                    //全部銷假
-                    foreach (var detail in details_group_by_leavedates)
+                    var allCancelForms = _frmSrv.GetCancelForms("004", empno);
+                    if (allCancelForms.Where(w => w.formInstID == essno).Any())
                     {
-                        if (detail.TotalHours >= 8)
+                        var cancelForm = allCancelForms.Where(w => w.formInstID == essno).First();
+                        if (cancelForm.startDate == result.earliest_detail_date && cancelForm.endDate == result.latest_detail_date)
                         {
                             //刪除代理設定
                             if (_frmSrv.DeleteDelegation_K2(essno, empno))
@@ -122,25 +126,19 @@ public class eForm220 : YZServiceHandler
                                 _logSrv.Log(LogLevel.Information, string.Format("刪除代理設定(EasyFlow)完成, forminstid= {0}, empno= {1}", essno, empno));
                             }
                         }
+                        else
+                        {
+                            if (_frmSrv.UpdateDelegation_K2(essno, empno, dtStartDate.ToString("yyyy/MM/dd HH:mm:ss"), dtEndDate.ToString("yyyy/MM/dd HH:mm:ss")))
+                            {
+                                _logSrv.Log(LogLevel.Information, string.Format("更新代理設定(K2)完成, forminstid= {0}, empno= {1}, startdate= {2}, startdate= {3}", essno, empno, dtStartDate.ToString("yyyyMMdd HH:mm:ss"), dtEndDate.ToString("yyyyMMdd HH:mm:ss")));
+                            }
+                            if (_frmSrv.UpdateDelegation_EasyFlow(essno, empno, dtStartDate.ToString("yyyyMMddHHmmss"), dtEndDate.ToString("yyyyMMddHHmmss")))
+                            {
+                                _logSrv.Log(LogLevel.Information, string.Format("更新代理設定(Easyflow)完成, forminstid= {0}, empno= {1}, startdate= {2}, startdate= {3}", essno, empno, dtStartDate.ToString("yyyyMMdd HH:mm:ss"), dtEndDate.ToString("yyyyMMdd HH:mm:ss")));
+                            }
+                        }
                     }
                 }
-            }
-            else
-            {
-                //foreach (var frm220d1 in formData.FRM220_D1)
-                //{
-                //    var revokeData = ConvertSetRevokeResultXML(new SetRevokeResultSchema
-                //    {
-                //        ef_form_id = "BPM220",
-                //        ef_sheet_no = forminstid,
-                //        detail = frm220d1
-                //    });
-                //    //1. 更新撤銷狀態SetRevokeResult
-                //    if (_frmSrv.SetRevokeResult(forminstid, revokeData, "Create", formData.APP_EFORM_COMMON.XUser, formData.FRM220.remark) == "N" && result.CallHRMResult == "Y")
-                //    {
-                //        result.CallHRMResult = "N";
-                //    }
-                //}
             }
         }
 
@@ -495,43 +493,6 @@ public class eForm220 : YZServiceHandler
                 return sr.ReadToEnd();
             }
         }
-    }
-    public List<DateRange> ConsolidateDateRanges(List<FRM220_D1> frm220d1s)
-    {
-        // 排序日期
-        var sortedDates = frm220d1s.OrderBy(o => Convert.ToDateTime(o.leave_date)).ToList();
-        var result = new List<DateRange>();
-
-        DateRange currentRange = new DateRange
-        {
-            StartDate = Convert.ToDateTime(sortedDates[0].leave_date),
-            EndDate = Convert.ToDateTime(sortedDates[0].leave_date)
-        };
-
-        for (int i = 1; i < sortedDates.Count; i++)
-        {
-            // 如果當前日期等於前一個範圍的結束日期加1天，則擴展範圍，否則建立新範圍
-            if ((Convert.ToDateTime(sortedDates[i].leave_date) - currentRange.EndDate).Days == 1)
-            {
-                currentRange.EndDate = Convert.ToDateTime(sortedDates[i].leave_date);
-            }
-            else
-            {
-                // 將當前範圍加入結果清單
-                result.Add(currentRange);
-                // 建立新的範圍
-                currentRange = new DateRange
-                {
-                    StartDate = Convert.ToDateTime(sortedDates[i].leave_date),
-                    EndDate = Convert.ToDateTime(sortedDates[i].leave_date)
-                };
-            }
-        }
-
-        // 加入最後一個範圍
-        result.Add(currentRange);
-
-        return result;
     }
     public string GetBPMFormID(string formName)
     {
