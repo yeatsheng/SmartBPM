@@ -59,6 +59,7 @@
         hidFormID.XDataBind = hidFormID.GetBPMBindingString(masterTable);
         hidFormName.XDataBind = hidFormName.GetBPMBindingString(masterTable);
         hidFormUrl.XDataBind = hidFormUrl.GetBPMBindingString(masterTable);
+        hidFRM130ApplyDate.XDataBind = hidFRM130ApplyDate.GetBPMBindingString(masterTable);
         hidClassAttribute.XDataBind = hidClassAttribute.GetBPMBindingString(masterTable);
         hidClassType.XDataBind = hidClassType.GetBPMBindingString(masterTable);
         lblClassTypeDesc.XDataBind = lblClassTypeDesc.GetBPMBindingString(masterTable);
@@ -121,7 +122,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform131.min.js?20150305"></script>
+    <script src="../../scripts/eForm/eform131.min.js?20250618001"></script>
 
 </head>
 <body>
@@ -143,6 +144,7 @@
                             <aspxform:XTextBox ID="hidFormID" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidFormName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidFormUrl" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="hidFRM130ApplyDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder">

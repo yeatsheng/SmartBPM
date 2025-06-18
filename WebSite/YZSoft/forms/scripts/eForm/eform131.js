@@ -430,6 +430,11 @@ function FormNameValueChange(val, e, target) {
 function FormUrlValueChange(val, e, target) {
     return $(target).parent().find('select option:selected').attr('FormUrl');
 }
+function FRM130ApplyDateValueChange(val, e, target) {
+    debugger;
+    return $(target).parent().find('select option:selected').attr('FRM130ApplyDate');
+}
+
 //變更上課時數(同步計算學分數)
 function ClassTimeChange(val, str, el) {
     debugger;

@@ -114,7 +114,8 @@ public class FRM131Service
                         //FormInstID = formData.APP_EFORM_COMMON.FormInstID,
                         //改教育訓練申請表130單號
                         FormInstID = formData.FRM131.FormID,
-                        Time = Convert.ToDateTime(formData.APP_EFORM_COMMON.ApplyDate).ToString("yyyy-MM-dd HH:mm:ss"),
+                        //Time = Convert.ToDateTime(formData.APP_EFORM_COMMON.ApplyDate).ToString("yyyy-MM-dd HH:mm:ss"),
+                        Time = formData.FRM131.FRM130ApplyDate,
                         doc_no3 = formData.APP_EFORM_COMMON.FormInstID,
                         doc_time3 = nowStr,
                         ClassName = formData.FRM131.ClassName,
@@ -180,18 +181,45 @@ public class FRM131Service
                 EmpNo = EmpNo
             };
             var sql = string.Format(@"
-                          WITH BPM as
-                            (SELECT FormInstID AS value, (CONVERT(varchar(20), SDateTime, 120) + '   ' + ApplyEmpName + '::' +  Folio) AS name ,ApplyEmpName + '::' +  Folio AS FormName,sdatetime,'/BPM/yzsoft/forms/Read.aspx?tid='+CONVERT(varchar(10), e.TaskID) as FormUrl from TOPCO_BPM.dbo.APP_EFORM_COMMON e INNER JOIN BPMDB.dbo.BPMInstTasks t ON e.TaskID=t.TaskID
-                            where t.State='Approved' AND ApplyEmpNo=@EmpNo AND FormInstID like '%130%'),
-                            K2 as(
-                            SELECT eFormInstID AS value, (CONVERT(varchar(20), SDateTime, 120) + '   ' + eFormInstFolio) AS name ,eFormInstFolio AS FormName,sdatetime,'/eForm/HR/eForm/eform130_v1_approve.aspx?FormStatus=FILED&FormInstSN='+eFormInstID+'&cocode='+CoCode as FormUrl FROM TOPCO_EFORM.dbo.APP_EFORM_HISTORY
-                            WHERE eFormAction='FINISH' AND eFormStatus='FILED' AND SUser=@EmpNo AND CoCode=@CoCode AND eFormInstID like '%130%')
-                            SELECT * FROM BPM
-                            UNION
-                            SELECT * FROM K2
-                            ORDER BY SDateTime desc
-                            ");
+    WITH BPM AS (
+        SELECT 
+            FormInstID AS value, 
+            (CONVERT(varchar(20), SDateTime, 120) + '   ' + ApplyEmpName + '::' + Folio) AS name,
+            ApplyEmpName + '::' + Folio AS FormName,
+            SDateTime,
+            '/BPM/yzsoft/forms/Read.aspx?tid=' + CONVERT(varchar(10), e.TaskID) AS FormUrl,
+            ApplyDate as FRM130ApplyDate  -- 來自 APP_EFORM_COMMON
+        FROM TOPCO_BPM.dbo.APP_EFORM_COMMON e 
+        INNER JOIN BPMDB.dbo.BPMInstTasks t ON e.TaskID = t.TaskID
+        WHERE t.State = 'Approved' 
+          AND ApplyEmpNo = @EmpNo 
+          AND FormInstID LIKE '%130%'
+    ),
+    K2 AS (
+        SELECT 
+            h.eFormInstID AS value, 
+            (CONVERT(varchar(20), h.SDateTime, 120) + '   ' + h.eFormInstFolio) AS name,
+            h.eFormInstFolio AS FormName,
+            h.SDateTime,
+            '/eForm/HR/eForm/eform130_v1_approve.aspx?FormStatus=FILED&FormInstSN=' + h.eFormInstID + '&cocode=' + h.CoCode AS FormUrl,
+            f.ApplyDate AS FRM130ApplyDate  -- 來自 FRM130
+        FROM TOPCO_EFORM.dbo.APP_EFORM_HISTORY h
+        LEFT JOIN TOPCO_EFORM.dbo.FRM130 f ON h.eFormInstID = f.FormInstID
+        WHERE h.eFormAction = 'FINISH' 
+          AND h.eFormStatus = 'FILED' 
+          AND h.SUser = @EmpNo 
+          AND h.CoCode = @CoCode 
+          AND h.eFormInstID LIKE '%130%'
+    )
+    SELECT * 
+    FROM BPM
+    UNION
+    SELECT * 
+    FROM K2
+    ORDER BY SDateTime DESC
+");
             result = ee.Query<FRM131_Form>(sql, sqlParams);
+
         }
         return result;
     }
