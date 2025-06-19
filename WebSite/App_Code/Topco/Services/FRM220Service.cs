@@ -232,7 +232,9 @@ select resck001, resck002, resck003, @resck004, @resck005, resck006, '', resck00
                 formName = s.FormName,
                 formInstID = s.EssNo,
                 startDate = !string.IsNullOrEmpty(s.leave_begin_date) ? string.Format("{0}({1}) {2}", s.leave_begin_date.Split(' ')[0], GetWeekByDate(s.leave_begin_date.Split(' ')[0]), s.leave_begin_date.Split(' ')[1]) : s.leave_begin_date,
+                dtStartDate = !string.IsNullOrEmpty(s.leave_begin_date) ? Convert.ToDateTime(s.leave_begin_date) : new DateTime(),
                 endDate = !string.IsNullOrEmpty(s.leave_end_date) ? string.Format("{0}({1}) {2}", s.leave_end_date.Split(' ')[0], GetWeekByDate(s.leave_end_date.Split(' ')[0]), s.leave_end_date.Split(' ')[1]) : s.leave_end_date,
+                dtEndDate = !string.IsNullOrEmpty(s.leave_end_date) ? Convert.ToDateTime(s.leave_end_date) : new DateTime(),
                 reason = s.Remark
             });
         }

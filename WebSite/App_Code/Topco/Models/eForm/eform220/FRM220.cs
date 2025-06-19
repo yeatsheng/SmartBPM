@@ -37,7 +37,9 @@ public class CancelForm
     public string formName { get; set; }
     public string formInstID { get; set; }
     public string startDate { get; set; }
+    public DateTime dtStartDate { get; set; }
     public string endDate { get; set; }
+    public DateTime dtEndDate { get; set; }
     public string reason { get; set; }
 }
 public class DateRange

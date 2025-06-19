@@ -128,11 +128,20 @@ public class eForm220 : YZServiceHandler
                         }
                         else
                         {
-                            if (_frmSrv.UpdateDelegation_K2(essno, empno, dtStartDate.ToString("yyyy/MM/dd HH:mm:ss"), dtEndDate.ToString("yyyy/MM/dd HH:mm:ss")))
+                            var cancelFormDatetimeList = GetDatetimeListByStartAndEnd(cancelForm.dtStartDate, cancelForm.dtEndDate);
+                            foreach (var frm220d1 in formData.FRM220_D1)
+                            {
+                                if (cancelFormDatetimeList.Where(w => w.ToString("yyyy/MM/dd") == frm220d1.leave_date).Any())
+                                {
+                                    cancelFormDatetimeList.Remove(cancelFormDatetimeList.Where(w => w.ToString("yyyy/MM/dd") == frm220d1.leave_date).First());
+                                }
+                            }
+
+                            if (_frmSrv.UpdateDelegation_K2(essno, empno, cancelFormDatetimeList.Min().ToString("yyyy/MM/dd HH:mm:ss"), cancelFormDatetimeList.Max().ToString("yyyy/MM/dd HH:mm:ss")))
                             {
                                 _logSrv.Log(LogLevel.Information, string.Format("更新代理設定(K2)完成, forminstid= {0}, empno= {1}, startdate= {2}, startdate= {3}", essno, empno, dtStartDate.ToString("yyyyMMdd HH:mm:ss"), dtEndDate.ToString("yyyyMMdd HH:mm:ss")));
                             }
-                            if (_frmSrv.UpdateDelegation_EasyFlow(essno, empno, dtStartDate.ToString("yyyyMMddHHmmss"), dtEndDate.ToString("yyyyMMddHHmmss")))
+                            if (_frmSrv.UpdateDelegation_EasyFlow(essno, empno, cancelFormDatetimeList.Min().ToString("yyyyMMddHHmmss"), cancelFormDatetimeList.Max().ToString("yyyyMMddHHmmss")))
                             {
                                 _logSrv.Log(LogLevel.Information, string.Format("更新代理設定(Easyflow)完成, forminstid= {0}, empno= {1}, startdate= {2}, startdate= {3}", essno, empno, dtStartDate.ToString("yyyyMMdd HH:mm:ss"), dtEndDate.ToString("yyyyMMdd HH:mm:ss")));
                             }
@@ -510,5 +519,23 @@ public class eForm220 : YZServiceHandler
             return "BPM009";
         }
         return formName;
+    }
+    private List<DateTime> GetDatetimeListByStartAndEnd(DateTime start, DateTime end)
+    {
+        // 檢查輸入參數
+        if (end < start)
+        {
+            throw new ArgumentException("結束日期不能早於開始日期");
+        }
+
+        var dateList = new List<DateTime>();
+
+        // 遍歷每一天並加入清單中
+        for (var date = start.Date; date <= end.Date; date = date.AddDays(1))
+        {
+            dateList.Add(date);
+        }
+
+        return dateList;
     }
 }
