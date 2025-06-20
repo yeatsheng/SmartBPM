@@ -18,11 +18,11 @@
             TOPCO.setFormValue('FRM004', key, val);
     }
     if (bpStation == '') {
-        if ($('#chkSetagent_0').is(':checked'))
+        if ($('#chkSetagent_0').is(':checked') === true)
             TOPCO.setFormValue('FRM004', 'Set_eflow_agent', 'Y');
         else
             TOPCO.setFormValue('FRM004', 'Set_eflow_agent', 'N');
-        if ($('#chkSetagent_1').is(':checked'))
+        if ($('#chkSetagent_1').is(':checked') === true)
             TOPCO.setFormValue('FRM004', 'Set_weberp_agent', 'Y');
         else
             TOPCO.setFormValue('FRM004', 'Set_weberp_agent', 'N');
@@ -51,6 +51,20 @@ function validation(data) {
         msg += (validateMsg['RemarksValue'] + '\n');
         result = false;
         $("div[id=lblRemarksTitle]").find('span').addClass('font-red');
+        if (msg != '') alert(msg);
+        return false;
+    }
+    if (frm004['Agentid'] == '') {
+        msg += (validateMsg['AgentValue'] + '\n');
+        result = false;
+        $("div[id=lblAgentTitle]").find('span').addClass('font-red');
+        if (msg != '') alert(msg);
+        return false;
+    }
+    if (frm004['Setagent'] == 'Y' && ($('#chkSetagent_0').is(':checked') === false && $('#chkSetagent_1').is(':checked') === false)) {
+        msg += (validateMsg['efAgentValue'] + '\n');
+        result = false;
+        $("div[id=lblefAgentTitle]").find('span').addClass('font-red');
         if (msg != '') alert(msg);
         return false;
     }
@@ -502,7 +516,7 @@ function getTotalAddDel() {
     });
     var latestItem = Array.isArray(eitems) && eitems.length > 0
         ? eitems.reduce((latest, current) =>
-            new Date(current.dateTime) < new Date(latest.dateTime) ? current : latest)
+            new Date(current.dateTime) > new Date(latest.dateTime) ? current : latest)
         : null;
     var latestdate = latestItem !== null ? latestItem.dateTime.split(' ')[0] : '';
     var latesttime = latestItem !== null ? latestItem.dateTime.split(' ')[1] : '';
@@ -556,31 +570,34 @@ function getTotalAddDel() {
             $('#hidIsMailtoWelfareMember input').val('Y');
         else $('#hidIsMailtoWelfareMember input').val('N');
     });
-    GetAgentList($('#ddlEmpno select').val(), earliestdate, earliesttime, latestdate, latesttime); //取得請假人代理的表單
+    GetIsAgent($('#ddlEmpno select').val(), earliestdate, earliesttime, latestdate, latesttime); //取得請假人代理的表單
 }
 function GetIsAgent(empno, begindate, begintime, enddate, endtime) {
-    var begin = new Date(begindate);
-    var begindayOfWeek = begin.getDay();
-    var end = new Date(enddate);
-    var enddayOfWeek = end.getDay();
-    var days = ['SunDay', 'MonDay', 'TuesDay', 'WednesDay', 'ThursDay', 'FriDay', 'SaturDay'];
-    var beginweek = validateMsg[days[begindayOfWeek]];
-    var endweek = validateMsg[days[enddayOfWeek]];
     var issetagent = validateMsg["NoSetAgent"];
     var data = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getIsAgent&EmpNo=' + empno + '&BeginDate=' + begindate + '&BeginTime=' + begintime + '&EndDate=' + enddate + '&EndTime=' + endtime);
-    if (data === null || data.length === 0) return;
+    if (data === null || data.length === 0) {
+        $('#divAgent').addClass('d-none');
+        return;
+    } 
     $('#divAgent').removeClass('d-none');
     $('#agentinfo').empty();
     for (var i = 0; i < data.length; i++) {
+        var begin = new Date(data[i]['Leave_begin_date']);
+        var begindayOfWeek = begin.getDay();
+        var end = new Date(data[i]['Leave_end_date']);
+        var enddayOfWeek = end.getDay();
+        var days = ['SunDay', 'MonDay', 'TuesDay', 'WednesDay', 'ThursDay', 'FriDay', 'SaturDay'];
+        var beginweek = validateMsg[days[begindayOfWeek]];
+        var endweek = validateMsg[days[enddayOfWeek]];
         if (data[i]["Set_eflow_agent"] === 'Y' || data[i]["Set_weberp_agent"] === 'Y')
             issetagent = validateMsg["SetAgent"];
         $('#agentinfo').append(`
     <tr class="bg-white text-center">
-      <td class="align-middle TBborder col-2">`+ data[i]['FormInstid'] + `</td>
+      <td class="align-middle TBborder col-2">`+ data[i]['FormInstID'] + `</td>
       <td class="align-middle TBborder col-2">`+ data[i]['Empnamec'] + '(' + data[i]['Empno'] + ')' + `</td>
       <td class="align-middle TBborder col-2">`+ data[i]['leave_type_name'] + `</td>
-      <td class="align-middle TBborder col-2">`+ begindate + '(' + beginweek + ')' + begintime + `</td>
-      <td class="align-middle TBborder col-2">`+ enddate + '(' + endweek + ')' + endtime + `</td>
+      <td class="align-middle TBborder col-2">`+ data[i]['Leave_begin_date'] + '(' + beginweek + ')' + data[i]['Leave_begin_time'] + `</td>
+      <td class="align-middle TBborder col-2">`+ data[i]['Leave_end_date'] + '(' + endweek + ')' + data[i]['Leave_end_time'] + `</td>
       <td class="align-middle TBborder col-1">`+ issetagent + `</td>
       <td class="align-middle TBborder col-1">`+ data[i]['State'] + `</td>
     </tr>

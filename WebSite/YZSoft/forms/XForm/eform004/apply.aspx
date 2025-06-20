@@ -588,6 +588,8 @@
                 IsWelfare: '<%= PageLangs.Get("eform004_validate_IsWelfare","若您符合相關福委會之補助資格，請自行至電子表單/禮金暨專案補助申請單提出申請！") %>',
                 NoSetAgent: '<%= PageLangs.Get("eform004_NoSetAgent","無") %>',
                 SetAgent: '<%= PageLangs.Get("eform004_SetAgent","有") %>',
+                AgentValue: '<%= PageLangs.Get("eform004_validate_Agent","請選擇職務代理人！") %>',
+                efAgentValue: '<%= PageLangs.Get("eform004_validate_efAgent","電子代理流程勾選需要請選擇電子表單或WebERP！") %>',
             };
         </script>
     </form>
