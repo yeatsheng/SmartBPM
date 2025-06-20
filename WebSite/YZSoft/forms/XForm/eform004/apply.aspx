@@ -101,7 +101,7 @@
         hidLeave_begin_time.XDataBind = hidLeave_begin_time.GetBPMBindingString(masterTable);
         hidLeave_end_date.XDataBind = hidLeave_end_date.GetBPMBindingString(masterTable);
         hidLeave_end_time.XDataBind = hidLeave_end_time.GetBPMBindingString(masterTable);
-        lblLeave_hours.XDataBind = lblLeave_hours.GetBPMBindingString(masterTable);
+        hidLeave_hours.XDataBind = hidLeave_hours.GetBPMBindingString(masterTable);
         txtRemarks.XDataBind = txtRemarks.GetBPMBindingString(masterTable);
         atcAgent.XDataBindText = atcAgent.GetBPMBindingString(tableName: masterTable, colName: "Agentidc");
         atcAgent.XDataBindValue = atcAgent.GetBPMBindingString(tableName: masterTable, colName: "Agentid");
@@ -163,7 +163,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform004.js?20250519001"></script>
+    <script src="../../scripts/eForm/eform004.js?20250619001"></script>
 
     <style>
         /* 預設顯示右箭頭 ⯈ */
@@ -227,6 +227,7 @@
                                 <aspxform:XTextBox ID="hidAdm_rank" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidEmployTypeId" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidGrade" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidJobCode" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
                         <div class="row TBborder" id="divproj" runat="server">
@@ -332,6 +333,7 @@
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
                                 <aspxform:XLabel ID="lblLeave_hours" runat="server" CssClass="me-3"></aspxform:XLabel>
+                                <aspxform:XTextBox ID="hidLeave_hours" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <button class="btn btn-secondary mx-auto" type="button" onclick="addD1Row()"><%=PageLangs.Get("EForm004_Add", "新增")%></button>
                             </div>
                         </div>
@@ -467,7 +469,7 @@
                                     <th class="TBborder bg-gray align-middle col-1"><%= PageLangs.Get("EForm004_", "表單狀態") %></th>
                                 </tr>
                             </thead>
-                            <tbody>
+                            <tbody id="agentinfo" style="border-top: none;">
                             </tbody>
                         </table>
                     </div>
@@ -527,6 +529,22 @@
 		
         TOPCO.FnsReady.push(function () {
             TOPCO.lockRejectForm();
+
+            var master = agent.FormTablesByName.FRM004.Rows[0];
+            var Leave_hours = master['Leave_hours'];
+            var Set_eflow_agent = master['Set_eflow_agent'];
+            var Set_weberp_agent = master['Set_weberp_agent'];
+            $('#lblLeave_hours span').text(Leave_hours);
+            if (Set_eflow_agent === 'Y' || Set_weberp_agent === 'Y') {
+                $('#rblSetagent_1').prop('checked', true);
+                if (Set_eflow_agent === 'Y')
+                    $('#chkSetagent_0').prop('checked', true);
+                if (Set_weberp_agent === 'Y')
+                    $('#chkSetagent_1').prop('checked', true);
+            }
+            else {
+                $('#rblSetagent_0').prop('checked', true);
+            }
         });
             validateMsg = {
                 AdjustBeginDateTitle: '<%= PageLangs.Get("eform004_title_adjustbegindate","起始日期") %>',
@@ -568,6 +586,8 @@
                 AgentIsFail1: '<%= PageLangs.Get("eform004_validate_AgentIsFail1","於") %>',
                 AgentIsFail2: '<%= PageLangs.Get("eform004_validate_AgentIsFail2","請假，請選擇別的職務代理人！") %>',
                 IsWelfare: '<%= PageLangs.Get("eform004_validate_IsWelfare","若您符合相關福委會之補助資格，請自行至電子表單/禮金暨專案補助申請單提出申請！") %>',
+                NoSetAgent: '<%= PageLangs.Get("eform004_NoSetAgent","無") %>',
+                SetAgent: '<%= PageLangs.Get("eform004_SetAgent","有") %>',
             };
         </script>
     </form>

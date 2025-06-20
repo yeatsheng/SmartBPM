@@ -40,7 +40,15 @@ public class eForm004 : YZServiceHandler
             case "":
                 result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData.APP_EFORM_COMMON.Cocode);
                 result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData.APP_EFORM_COMMON.Cocode, formData.FRM004.Project_id, formData.FRM004.Smempno, formData.FRM004.Pmempno);
-                result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData.APP_EFORM_COMMON.Cocode,formData.APP_EFORM_COMMON.ApplyDeptNO,formData.FRM004.Empno,formData.FRM004.Adm_rank,formData.FRM004.Leave_hours);
+                result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.FRM004.Empno, formData.FRM004.Adm_rank, formData.FRM004.Leave_hours);
+                result.DestinationUserH = _frmSrv.GetAllUsersInStationH(formData.APP_EFORM_COSIGN);
+                break;
+            case "A":
+                result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData.APP_EFORM_COMMON.Cocode);
+                result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData.APP_EFORM_COMMON.Cocode, formData.FRM004.Project_id, formData.FRM004.Smempno, formData.FRM004.Pmempno);
+                result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.FRM004.Empno, formData.FRM004.Adm_rank, formData.FRM004.Leave_hours);
+                break;
+            case "FINISH":
                 result.DestinationUserH = _frmSrv.GetAllUsersInStationH(formData.APP_EFORM_COSIGN);
                 break;
         }
@@ -173,6 +181,26 @@ public class eForm004 : YZServiceHandler
         var EndDate = yz.GetString("EndDate");
         var EndTime = yz.GetString("EndTIme");
         var result = _frmSrv.checkEmployeeAttendanceLeave(EmployeeId, BeginDate, BeginTime, EndDate, EndTime);
+        return result;
+    }
+    public object getIsAgent(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var EmpNo = yz.GetString("EmpNo");
+        var BeginDate = yz.GetString("BeginDate");
+        var BeginTime = yz.GetString("BeginTime");
+        var EndDate = yz.GetString("EndDate");
+        var EndTime = yz.GetString("EndTIme");
+        var Begin = BeginDate + " " + BeginTime;
+        var End = EndDate + " " + EndTime;
+        var result = _frmSrv.getIsAgent(EmpNo, Begin, End);
+        return result;
+    }
+    public object getDeptCount(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var EmpNo = yz.GetString("EmpNo");
+        var result = _frmSrv.getDeptCount(EmpNo);
         return result;
     }
 }

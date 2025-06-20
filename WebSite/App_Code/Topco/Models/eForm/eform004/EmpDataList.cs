@@ -4,5 +4,6 @@ public class EmpDataList
 	public string empguid { get; set; }
 	public string employtypeid { get; set; }
 	public string grade { get; set; }
+    public string jobcode { get; set; }
 }
 

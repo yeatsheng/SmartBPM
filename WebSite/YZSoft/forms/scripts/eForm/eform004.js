@@ -169,6 +169,8 @@ function IsAutoValueChange(val, e, target) {
         $('#txtRemark input').text(validateMsg['DisPre']);
         $('#atcAgent input').prop('disabled', true);
         $('#ucSelectCoSign_macCoSign').prop('disabled', true);
+        if ($('#hidJobCode input').val === '085')
+            $('#atcAgent_txt_Text').prop('disabled', true);
         return true;
     }
 }
@@ -246,10 +248,12 @@ function EmpData(val) {
     var admrank = data[0].admrank;
     var employtypeid = data[0].employtypeid;
     var grade = data[0].grade;
+    var jobcode = data[0].jobcode;
     $('#hidHrm_employee_id input').val(empguid);
     $('#hidAdm_rank input').val(admrank);
     $('#hidEmployTypeId input').val(employtypeid);
     $('#hidGrade input').val(grade);
+    $('#hidJobCode input').val(jobcode);
     GetEmpLeaveInfo(empguid,val);
     GetRecentBusinessDay(empguid);
     GetAgentList(val);
@@ -511,6 +515,7 @@ function getTotalAddDel() {
         totalhours += isNaN(hours) ? 0 : hours;
     });
     $('#lblLeave_hours span').text(totalhours);
+    $('#hidLeave_hours input').val(totalhours);
 
     if (earliestdate === '' || earliestdate === undefined) return;
     var cocode = YZSoft.LoginUser.CoCode;
@@ -551,9 +556,40 @@ function getTotalAddDel() {
             $('#hidIsMailtoWelfareMember input').val('Y');
         else $('#hidIsMailtoWelfareMember input').val('N');
     });
+    GetAgentList($('#ddlEmpno select').val(), earliestdate, earliesttime, latestdate, latesttime); //取得請假人代理的表單
+}
+function GetIsAgent(empno, begindate, begintime, enddate, endtime) {
+    var begin = new Date(begindate);
+    var begindayOfWeek = begin.getDay();
+    var end = new Date(enddate);
+    var enddayOfWeek = end.getDay();
+    var days = ['SunDay', 'MonDay', 'TuesDay', 'WednesDay', 'ThursDay', 'FriDay', 'SaturDay'];
+    var beginweek = validateMsg[days[begindayOfWeek]];
+    var endweek = validateMsg[days[enddayOfWeek]];
+    var issetagent = validateMsg["NoSetAgent"];
+    var data = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getIsAgent&EmpNo=' + empno + '&BeginDate=' + begindate + '&BeginTime=' + begintime + '&EndDate=' + enddate + '&EndTime=' + endtime);
+    if (data === null || data.length === 0) return;
+    $('#divAgent').removeClass('d-none');
+    $('#agentinfo').empty();
+    for (var i = 0; i < data.length; i++) {
+        if (data[i]["Set_eflow_agent"] === 'Y' || data[i]["Set_weberp_agent"] === 'Y')
+            issetagent = validateMsg["SetAgent"];
+        $('#agentinfo').append(`
+    <tr class="bg-white text-center">
+      <td class="align-middle TBborder col-2">`+ data[i]['FormInstid'] + `</td>
+      <td class="align-middle TBborder col-2">`+ data[i]['Empnamec'] + '(' + data[i]['Empno'] + ')' + `</td>
+      <td class="align-middle TBborder col-2">`+ data[i]['leave_type_name'] + `</td>
+      <td class="align-middle TBborder col-2">`+ begindate + '(' + beginweek + ')' + begintime + `</td>
+      <td class="align-middle TBborder col-2">`+ enddate + '(' + endweek + ')' + endtime + `</td>
+      <td class="align-middle TBborder col-1">`+ issetagent + `</td>
+      <td class="align-middle TBborder col-1">`+ data[i]['State'] + `</td>
+    </tr>
+  `);
+    }
 }
 //補滿公司別為3碼
 function padCompanyCode(code) {
+    if (code === undefined || code === '') return;
     if (code.length >= 3) {
         return code;
     } else {

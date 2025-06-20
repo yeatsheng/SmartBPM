@@ -262,7 +262,7 @@ public class FRM004Service
         if (issuccess.Equals("Y"))
         {
             var obj = data[0].@string[1]["EmployeeData"];
-            empdatalist.Add(new EmpDataList { admrank = obj["adm_rank"].ToString(), empguid = obj["EmployeeId"].ToString(), employtypeid = obj["EmployTypeId"], grade = obj["Grade"] });
+            empdatalist.Add(new EmpDataList { admrank = obj["adm_rank"].ToString(), empguid = obj["EmployeeId"].ToString(), employtypeid = obj["EmployTypeId"], grade = obj["Grade"], jobcode = obj["JobCode"] });
         }
         return empdatalist;
     }
@@ -539,7 +539,7 @@ public class FRM004Service
     /// <param name="begin"></param>
     /// <param name="end"></param>
     /// <returns></returns>
-    public IEnumerable<FRM004Agent> GetIsAgent(string empno,string begin,string end)
+    public IEnumerable<FRM004Agent> getIsAgent(string empno,string begin,string end)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
@@ -547,7 +547,7 @@ public class FRM004Service
             left join TOPCO_BPM.dbo.frm004_d1 d on m.TaskID=d.TaskID 
             left join BPMDB.dbo.BPMInstTasks b on m.TaskID=b.TaskID 
             where Agentid =@empno and leave_begin_date+' '+ leave_begin_time<=@end and leave_end_date+' '+ leave_end_time>=@begin and b.State='Approved'");
-            var sqlParams = new { };
+            var sqlParams = new { empno = empno, begin = begin, end = end };
             var result = new List<FRM004Agent>().AsEnumerable();
             result = ee.Query<FRM004Agent>(sql,sqlParams);
             return result;
@@ -606,6 +606,21 @@ public class FRM004Service
         listInputData.Add(checkEmployeeAttendanceLeave);
         var hRMWebService = new HRMWebService();
         var result = hRMWebService.CheckEmployeeAttendanceLeave(listInputData, out respContent);
+        return respContent;
+    }
+    /// <summary>
+    /// 部門請假人數上限
+    /// </summary>
+    /// <param name="empno"></param>
+    /// <returns></returns> 
+    public string getDeptCount(string empno)
+    {
+        var respContent = string.Empty;
+        var listInputData = new List<GetHighEducation>();
+        var getDeptCount = new GetHighEducation { pEmpCode = empno };
+        listInputData.Add(getDeptCount);
+        var hRMWebService = new HRMWebService();
+        var result = hRMWebService.GetDeptCount(listInputData, out respContent);
         return respContent;
     }
 }
