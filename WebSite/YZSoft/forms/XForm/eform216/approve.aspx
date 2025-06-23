@@ -50,7 +50,7 @@
             lblReqAccRange.Visible = false;
             lblReqSalesTarget.Visible = false;
             lblReqSalesSchedule.Visible = false;
-            lblRemark.Visible = false;
+            lblReqRemark.Visible = false;
             tableD1.Visible = false;
 
             //lbl欄位->內袋隱藏
@@ -157,7 +157,7 @@
                 txtReqAccRange.XDataBind = txtReqAccRange.GetBPMBindingString(d1TableF);
                 txtReqSalesTarget.XDataBind = txtReqSalesTarget.GetBPMBindingString(d1TableF);
                 txtReqSalesSchedule.XDataBind = txtReqSalesSchedule.GetBPMBindingString(d1TableF);
-                txtRemark.XDataBind = txtRemark.GetBPMBindingString(d1TableF);
+                txtReqRemark.XDataBind = txtReqRemark.GetBPMBindingString(d1TableF);
                 //貨運及出貨資料
                 tableD6F.SetGridAttr(d6TableF);
                 txtShipAddress.XDataBind = txtShipAddress.GetBPMBindingString(d6TableF);
@@ -181,7 +181,7 @@
             txtReqAccRange.Visible = false;
             txtReqSalesTarget.Visible = false;
             txtReqSalesSchedule.Visible = false;
-            txtRemark.Visible = false;
+            txtReqRemark.Visible = false;
             tableD1F.Visible = false;
             btnAddD1.Visible = false;
 
@@ -327,7 +327,7 @@
         lblReqAccRange.XDataBind = lblReqAccRange.GetBPMBindingString(d1Table);
         lblReqSalesTarget.XDataBind = lblReqSalesTarget.GetBPMBindingString(d1Table);
         lblReqSalesSchedule.XDataBind = lblReqSalesSchedule.GetBPMBindingString(d1Table);
-        lblRemark.XDataBind = lblRemark.GetBPMBindingString(d1Table);
+        lblReqRemark.XDataBind = lblReqRemark.GetBPMBindingString(d1Table);
 
         tableD2.SetGridAttr(d2Table);
         lblRawMat.XDataBind = lblRawMat.GetBPMBindingString(d2Table);
@@ -776,7 +776,7 @@
                                 <td class="tg-0pky"><uc3:ucHtmlText ID="lblReqAccRange" runat="server" /></td>
                                 <td class="tg-0pky"><uc3:ucHtmlText ID="lblReqSalesTarget" runat="server" /></td>
                                 <td class="tg-0pky"><uc3:ucHtmlText ID="lblReqSalesSchedule" runat="server" /></td>
-                                <td class="tg-0pky"><uc3:ucHtmlText ID="lblRemark" runat="server" /></td>
+                                <td class="tg-0pky"><uc3:ucHtmlText ID="lblReqRemark" runat="server" /></td>
                             </tr>
                         </tbody>
                     </table>
@@ -833,7 +833,7 @@
                                     <aspxform:XTextBox ID="txtReqSalesSchedule" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>
                                 </td>
                                 <td class="tg-0pky table-light" style="background-color:white">
-                                    <aspxform:XTextBox ID="txtRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>
+                                    <aspxform:XTextBox ID="txtReqRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>
                                 </td>
                                 <td class="text-start" style="background-color:white">
                                     <button class="btn btn-secondary" type="button" onclick="delD1Row(this);" ><%=PageLangs.Get("Delete", "刪除") %></button>
