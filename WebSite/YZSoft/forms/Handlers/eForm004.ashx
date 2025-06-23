@@ -203,4 +203,11 @@ public class eForm004 : YZServiceHandler
         var result = _frmSrv.getDeptCount(EmpNo);
         return result;
     }
+    public object getIsHaveStopDate(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var formData = yzReq.GetFromPostData<Form004Data>();
+        var result = _frmSrv.getIsHaveStopDate(formData.FRM004.CoCode, formData.FRM004.Empno,formData.FRM004.Leave_hours);
+        return result;
+    }
 }

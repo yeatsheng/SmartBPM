@@ -223,6 +223,7 @@
                                 <aspxform:XDropDownList ID="ddlEmpno" DataValueField="code" DataTextField="cnName" runat="server" CssClass="w-15"></aspxform:XDropDownList>
                                 <aspxform:XLabel ID="lblReplaceEmpTitle" runat="server" CssClass="font-red"></aspxform:XLabel>
                                 <aspxform:XTextBox ID="hidEmpnamec" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidCorporationCode" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidHrm_employee_id" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidAdm_rank" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidEmployTypeId" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -590,6 +591,12 @@
                 SetAgent: '<%= PageLangs.Get("eform004_SetAgent","有") %>',
                 AgentValue: '<%= PageLangs.Get("eform004_validate_Agent","請選擇職務代理人！") %>',
                 efAgentValue: '<%= PageLangs.Get("eform004_validate_efAgent","電子代理流程勾選需要請選擇電子表單或WebERP！") %>',
+                agentValue1: '<%= PageLangs.Get("eform004_validate_Agent1","您需代理") %>',
+                agentValue2: '<%= PageLangs.Get("eform004_validate_Agent2","的工作，請確認是否將代理工作移轉") %>',
+                HaveStopDateValue: '<%= PageLangs.Get("eform004_validate_HaveStopDate","已申請離職，不可連續請假！") %>',
+                CoCodeInValidValue1: '<%= PageLangs.Get("eform004_validate_CoCodeInValid1","您所屬公司別") %>',
+                CoCodeInValidValue2: '<%= PageLangs.Get("eform004_validate_CoCodeInValid2","與表單公司別") %>',
+                CoCodeInValidValue3: '<%= PageLangs.Get("eform004_validate_CoCodeInValid3","不符，請切換公司別！") %>',
             };
         </script>
     </form>

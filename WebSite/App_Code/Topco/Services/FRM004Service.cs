@@ -12,6 +12,7 @@ using System.Xml.Linq;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Extends;
 using Topco.Utility.Service.Authentication;
+using Topco.Utility.Services.Common;
 using ZXing.OneD;
 
 /// <summary>
@@ -85,10 +86,13 @@ public class FRM004Service
     /// <returns></returns> 
     public string GetAllUsersInStationF(string cocode,string deptno,string empno,string admrank,string leavehours)
     {
+        var emptsclist = getTSCData(empno);
+        var countryname = emptsclist.FirstOrDefault().CountryName;
         var bpChainId = "";
         var appendUserId = "";
-        var chairman = _procSrv.GetBPRoleUser(cocode, "Chairman");
-        var groupChairman = _procSrv.GetBPRoleUser(cocode, "GroupChairman");
+        var chairman = _procSrv.GetBPRoleUser(cocode, "Chairman"); //公司董事長
+        var groupChairman = _procSrv.GetBPRoleUser(cocode, "GroupChairman"); //集團董事長
+        var Financial_admin = _procSrv.GetBPRoleUser("A", "Financial_admin"); //崇越財務處主管
         var workhours = getWorkHours(empno);
         var leavedays = (int)Math.Round(Convert.ToDecimal(leavehours) / Convert.ToDecimal(workhours),0,MidpointRounding.AwayFromZero);
         int n;
@@ -105,26 +109,14 @@ public class FRM004Service
             {
                 if (leavedays <= 1) bpChainId = "supers-5";
                 if (leavedays > 1 && leavedays <= 3) bpChainId = "supers-4";
-                if (leavedays > 3)
-                {
-                    bpChainId = "supers-0";
-                    appendUserId = chairman;
-                }
+                if (leavedays > 3) bpChainId = "supers-0";
             }
             if (admranknew > 3 && admranknew <= 6)
             {
                 if (leavedays <= 3) bpChainId = "supers-1";
-                if (leavedays > 3)
-                {
-                    bpChainId = "supers-0";
-                    appendUserId = chairman;
-                }
+                if (leavedays > 3) bpChainId = "supers-0";
             }
-            if (admranknew <= 3)
-            {
-                bpChainId = "supers-0";
-                appendUserId = chairman;
-            }
+            if (admranknew <= 3) bpChainId = "supers-0";
         }
         else if (cocode.StartsWith("T"))
         {
@@ -139,9 +131,65 @@ public class FRM004Service
                 if (leavedays <= 1) bpChainId = "supers-4";
                 if (leavedays > 1) bpChainId = "supers-3";
             }
+            if (admranknew <= 4)
+            {
+                if (countryname.Equals("TW"))
+                {
+                    bpChainId = "supers-0";
+                    appendUserId = groupChairman;
+                }
+                else bpChainId = "supers-1";
+            }
         }
-        else bpChainId = "supers-6";
-            var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, cocode, bpChainId, deptno, empno, appendUserId);
+        else if (cocode.StartsWith("Z"))
+        {
+            if (admranknew > 6)
+            {
+                if (leavedays <= 1) bpChainId = "supers-5";
+                if (leavedays > 1) bpChainId = "supers-4";
+            }
+            if(admranknew.Equals(5) && admranknew.Equals(6))
+            {
+                if (leavedays <= 1) bpChainId = "supers-4";
+                if (leavedays > 1) bpChainId = "supers-3";
+            }
+            if (admranknew <= 4)
+            {
+                if (countryname.Equals("TW"))
+                {
+                    bpChainId = "supers-0";
+                    appendUserId = groupChairman;
+                }
+                else bpChainId = "supers-1";
+            }
+        }
+        else if (cocode.Equals("003"))
+        {
+            if (admranknew > 6)
+            {
+                bpChainId = "supers-0";
+                appendUserId = groupChairman;
+            }
+        }
+        else
+        {
+            if (admranknew > 6)
+            {
+                if (leavedays <= 1) bpChainId = "supers-6";
+                if (leavedays > 1 && leavedays <= 3) bpChainId = "supers-5";
+                if (leavedays > 3 && leavedays <= 5) bpChainId = "supers-4";
+                if (leavedays > 5) bpChainId = "supers-3";
+            }
+            if (admranknew.Equals(5) || admranknew.Equals(6))
+            {
+            }
+            if (admranknew <= 4)
+            {
+                bpChainId = "supers-0";
+                appendUserId = groupChairman;
+            }
+        }
+        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, cocode, bpChainId, deptno, empno, appendUserId);
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
@@ -262,7 +310,7 @@ public class FRM004Service
         if (issuccess.Equals("Y"))
         {
             var obj = data[0].@string[1]["EmployeeData"];
-            empdatalist.Add(new EmpDataList { admrank = obj["adm_rank"].ToString(), empguid = obj["EmployeeId"].ToString(), employtypeid = obj["EmployTypeId"], grade = obj["Grade"], jobcode = obj["JobCode"] });
+            empdatalist.Add(new EmpDataList { corporationcode = obj["CorporationCode>"].ToString(),admrank = obj["adm_rank"].ToString(), empguid = obj["EmployeeId"].ToString(), employtypeid = obj["EmployTypeId"], grade = obj["Grade"], jobcode = obj["JobCode"] });
         }
         return empdatalist;
     }
@@ -382,6 +430,12 @@ public class FRM004Service
     {
         var emptsclist = new List<EmpTscList>();
         var empno = _procSrv.GetBPRoleUser(cocode, "HR_Assist2");
+        emptsclist = getTSCData(empno).ToList();
+        return emptsclist;
+    }
+    public IEnumerable<EmpTscList> getTSCData(string empno)
+    {
+        var emptsclist = new List<EmpTscList>();
         var respContent = string.Empty;
         var listInputData = new List<GetEmployeeModel>();
         var getEmployee = new GetEmployeeModel { pEmployeeCode = empno, pStrWhere = "" };
@@ -390,7 +444,7 @@ public class FRM004Service
         var result = hRMWebService.GetEmployee(listInputData, out respContent);
         dynamic data = JsonConvert.DeserializeObject(respContent);
         var obj = data[0].@string[1]["diffgr:diffgram"]["NewDataSet"]["EmployeeData"];
-        emptsclist.Add(new EmpTscList { CnName = Convert.ToString(obj["CnName"]), Telephone = Convert.ToString(obj["Telephone"]) });
+        emptsclist.Add(new EmpTscList { CnName = Convert.ToString(obj["CnName"]), Telephone = Convert.ToString(obj["Telephone"]), CountryName = Convert.ToString(obj["CountryName"]) });
         return emptsclist;
     }
     /// <summary>
@@ -623,6 +677,40 @@ public class FRM004Service
         var hRMWebService = new HRMWebService();
         var result = hRMWebService.GetDeptCount(listInputData, out respContent);
         return respContent;
+    }
+    /// <summary>
+    /// 請假人已申請離職不可申請超過(含)2個工作天
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <param name="empno"></param>
+    /// <returns></returns> 
+    public bool getIsHaveStopDate(string cocode,string empno, string leavehours)
+    {
+        var IsHaveStopDate = false;
+        var workhours = getWorkHours(empno);
+        var leavedays = (int)Math.Round(Convert.ToDecimal(leavehours) / Convert.ToDecimal(workhours), 0, MidpointRounding.AwayFromZero);
+        var sql = string.Format(@"USE TOPCO_EFORM
+        SELECT TOP 1 FormInstID, CONVERT(NVARCHAR,StopDate,112) AS StopDate FROM FRM026
+        WHERE (Status <> 'DELETED' AND  Status <> 'TEMPORARY') AND Action <> 'REJECT'
+        AND (YEAR(QuitDate2)=YEAR(DATEADD(YY,-1,GETDATE())) OR YEAR(QuitDate2)=YEAR(GETDATE()) 
+        OR YEAR(QuitDate3)=YEAR(DATEADD(YY,-1,GETDATE())) OR YEAR(QuitDate3)=YEAR(GETDATE()))
+        AND Cocode=@cocode and ApplyEmpno=@empno
+        UNION ALL
+        SELECT TOP 1 FormInstID, CONVERT(NVARCHAR,SLeaveDate,112) AS StopDate FROM FRM042
+        WHERE (Status <> 'DELETED' AND Status <> 'TEMPORARY') AND Action <> 'REJECT'
+        AND (YEAR(SLeaveDate)=YEAR(DATEADD(YY,-1,GETDATE())) OR YEAR(SLeaveDate)=YEAR(GETDATE()) 
+        OR YEAR(ELeaveDate)=YEAR(DATEADD(YY,-1,GETDATE())) OR YEAR(ELeaveDate)=YEAR(GETDATE()))
+        AND Cocode=@cocode and LeaveEmpno=@empno
+        ORDER BY StopDate DESC");
+        var sqlParams = new { cocode = cocode, empno = empno };
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var result = ee.ExecuteScalar(sql, sqlParams);
+            //已申請離職不可申請超過(含)2個工作天
+            if (result != null && leavedays >= 2)
+                IsHaveStopDate = true;
+        }
+        return IsHaveStopDate;            
     }
 }
 

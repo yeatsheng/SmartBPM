@@ -150,6 +150,31 @@ function validation(data) {
             return false;
         }
     }
+    //是否擔任別人的代理人
+    if ($('#agentinfo tr').length > 0) {
+        var isConfirm = false;
+        $("#agentinfo tr").each(function (index) {
+            isConfirm = confirm($(this).find("td:eq(3)").text().trim() + '~' + $(this).find("td:eq(4)").text().trim() + validateMsg["agentValue1"] + '\n' + $(this).find("td:eq(1)").text().trim() + validateMsg["agentValue2"] + $('#atcAgent_txt_Text').val());
+        });
+        if (isConfirm) TOPCO.setFormValue('FRM004', 'Agent_transfer', 'Y');
+        else TOPCO.setFormValue('FRM004', 'Agent_transfer', 'N');
+        return true;
+    }
+    //已申請離職不可申請超過(含)2個工作天
+    var getIsHaveStopDatedata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getIsHaveStopDate');
+    if (getIsHaveStopDatedata) {
+        msg += (validateMsg["HaveStopDateValue"] + '\n');
+        result = false;
+        if (msg != '') alert(msg);
+        return false;
+    }
+    //避免因切換公司別誤發
+    if ($('#hidCorporationCode input').val() !== companycode) {
+        msg += (validateMsg["CoCodeInValidValue1"] + $('#hidCorporationCode input').val() + validateMsg["CoCodeInValidValue2"] + companycode + validateMsg["CoCodeInValidValue3"] + '\n');
+        result = false;
+        if (msg != '') alert(msg);
+        return false;
+    }
 
     if (msg != '') alert(msg);
 
@@ -258,11 +283,13 @@ function LeaveType(val) {
 function EmpData(val) {
     var data = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getEmpData&EmpNo=' + val);
     if (data === null || data.length === 0) return;
+    var corporationcode = data[0].corporationcode;
     var empguid = data[0].empguid;
     var admrank = data[0].admrank;
     var employtypeid = data[0].employtypeid;
     var grade = data[0].grade;
     var jobcode = data[0].jobcode;
+    $('#hidCorporationCode input').val(corporationcode);
     $('#hidHrm_employee_id input').val(empguid);
     $('#hidAdm_rank input').val(admrank);
     $('#hidEmployTypeId input').val(employtypeid);

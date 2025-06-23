@@ -1,5 +1,6 @@
 public class EmpDataList
 {
+	public string corporationcode { get; set; }
 	public string admrank { get; set; }
 	public string empguid { get; set; }
 	public string employtypeid { get; set; }
