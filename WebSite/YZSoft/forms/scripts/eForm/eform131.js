@@ -184,6 +184,7 @@ function FinishHandle(tempData) {
     return true;
 }
 function ApplyShowUI() {
+    debugger;
     var now = new Date();
     var Today = formatInputDate(now);
     //教育訓練申請表

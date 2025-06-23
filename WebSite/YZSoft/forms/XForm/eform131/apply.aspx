@@ -133,8 +133,9 @@
             listItem.Attributes.Add("FormUrl", item.FormUrl.ToString());
             listItem.Attributes.Add("FRM130ApplyDate",
             item.FRM130ApplyDate != null
-                ? item.FRM130ApplyDate.Value.ToString("yyyy-MM-dd")
-                : ""
+                //? item.FRM130ApplyDate.Value.ToString("yyyy-MM-dd")
+            ? item.FRM130ApplyDate.Value.ToString("yyyy-MM-dd HH:mm:ss.fff")    
+            : ""
         );
 
 
@@ -158,7 +159,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform131.min.js?20250618001"></script>
+    <script src="../../scripts/eForm/eform131.min.js?2025062300"></script>
 
 </head>
 <body>
