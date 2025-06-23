@@ -304,7 +304,7 @@
         txtReqAccRange.XDataBind = txtReqAccRange.GetBPMBindingString(d1Table);
         txtReqSalesTarget.XDataBind = txtReqSalesTarget.GetBPMBindingString(d1Table);
         txtReqSalesSchedule.XDataBind = txtReqSalesSchedule.GetBPMBindingString(d1Table);
-        txtRemark.XDataBind = txtRemark.GetBPMBindingString(d1Table);
+        txtReqRemark.XDataBind = txtReqRemark.GetBPMBindingString(d1Table);
 
         tableD2.SetGridAttr(d2Table);
         txtRawMat.XDataBind = txtRawMat.GetBPMBindingString(d2Table);
@@ -783,7 +783,7 @@
                                     <aspxform:XTextBox ID="txtReqSalesSchedule" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>
                                 </td>
                                 <td class="tg-0pky table-light" style="background-color:white">
-                                    <aspxform:XTextBox ID="txtRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>
+                                    <aspxform:XTextBox ID="txtReqRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>
                                 </td>
                                 <td class="text-start" style="background-color:white">
                                     <button class="btn btn-secondary" type="button" onclick="delD1Row(this);" ><%=PageLangs.Get("Delete", "刪除") %></button>
