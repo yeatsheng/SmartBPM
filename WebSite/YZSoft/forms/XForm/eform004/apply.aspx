@@ -536,6 +536,7 @@
             var Set_eflow_agent = master['Set_eflow_agent'];
             var Set_weberp_agent = master['Set_weberp_agent'];
             $('#lblLeave_hours span').text(Leave_hours);
+            GetIsAgent(master['Empno'], master['Leave_begin_date'], master['Leave_begin_time'], master['Leave_end_date'], master['Leave_end_time']); //取得請假人代理的表單
             if (Set_eflow_agent === 'Y' || Set_weberp_agent === 'Y') {
                 $('#rblSetagent_1').prop('checked', true);
                 if (Set_eflow_agent === 'Y')

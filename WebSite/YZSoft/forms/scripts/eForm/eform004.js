@@ -33,8 +33,9 @@
 }
 function validation(data) {
     var msg = '';
+    var common = data['FormData']['APP_EFORM_COMMON'];
     var frm004 = data['FormData']['FRM004'];
-    var cocode = frm004['CoCode'];
+    var cocode = common['Cocode'];
     var companycode = padCompanyCode(cocode); //公司別要3碼
     var emptypeid = $('#hidEmployTypeId input').val(); //判斷約聘員工
     var empgrade = $('#hidGrade input').val(); //員工職等
