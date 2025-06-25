@@ -129,21 +129,21 @@ public class eForm220 : YZServiceHandler
                         else
                         {
                             var cancelFormDatetimeList = GetDatetimeListByStartAndEnd(cancelForm.dtStartDate, cancelForm.dtEndDate);
+                            var updateFormDatetimeList = new List<DateTime>();
                             foreach (var frm220d1 in formData.FRM220_D1)
                             {
-                                if (cancelFormDatetimeList.Where(w => w.ToString("yyyy/MM/dd") == frm220d1.leave_date).Any())
-                                {
-                                    cancelFormDatetimeList.Remove(cancelFormDatetimeList.Where(w => w.ToString("yyyy/MM/dd") == frm220d1.leave_date).First());
-                                }
+                                updateFormDatetimeList.AddRange(cancelFormDatetimeList.Where(w => w.ToString("yyyy/MM/dd") != frm220d1.leave_date));
                             }
 
-                            if (_frmSrv.UpdateDelegation_K2(essno, empno, cancelFormDatetimeList.Min().ToString("yyyy/MM/dd HH:mm:ss"), cancelFormDatetimeList.Max().ToString("yyyy/MM/dd HH:mm:ss")))
+                            var updateEarliest = updateFormDatetimeList.Min().ToString("yyyy/MM/dd HH:mm:ss");
+                            var updateLatest = updateFormDatetimeList.Max().ToString("yyyy/MM/dd HH:mm:ss");
+                            if (_frmSrv.UpdateDelegation_K2(essno, empno, updateEarliest, updateLatest))
                             {
-                                _logSrv.Log(LogLevel.Information, string.Format("更新代理設定(K2)完成, forminstid= {0}, empno= {1}, startdate= {2}, startdate= {3}", essno, empno, dtStartDate.ToString("yyyyMMdd HH:mm:ss"), dtEndDate.ToString("yyyyMMdd HH:mm:ss")));
+                                _logSrv.Log(LogLevel.Information, string.Format("更新代理設定(K2)完成, forminstid= {0}, empno= {1}, startdate= {2}, startdate= {3}", essno, empno, updateEarliest, updateLatest));
                             }
-                            if (_frmSrv.UpdateDelegation_EasyFlow(essno, empno, cancelFormDatetimeList.Min().ToString("yyyyMMddHHmmss"), cancelFormDatetimeList.Max().ToString("yyyyMMddHHmmss")))
+                            if (_frmSrv.UpdateDelegation_EasyFlow(essno, empno, updateEarliest, updateLatest))
                             {
-                                _logSrv.Log(LogLevel.Information, string.Format("更新代理設定(Easyflow)完成, forminstid= {0}, empno= {1}, startdate= {2}, startdate= {3}", essno, empno, dtStartDate.ToString("yyyyMMdd HH:mm:ss"), dtEndDate.ToString("yyyyMMdd HH:mm:ss")));
+                                _logSrv.Log(LogLevel.Information, string.Format("更新代理設定(Easyflow)完成, forminstid= {0}, empno= {1}, startdate= {2}, startdate= {3}", essno, empno, updateEarliest, updateLatest));
                             }
                         }
                     }
