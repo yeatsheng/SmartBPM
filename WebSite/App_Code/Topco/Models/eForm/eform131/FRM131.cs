@@ -1,4 +1,6 @@
-	public class FRM131
+using System;
+
+public class FRM131
 	{
     public int TaskID { get; set; }
 	public string CoCode { get; set; }
@@ -29,6 +31,7 @@
     public string FormUrl { get; set; }
     public string FormID { get; set; }
     
+        public string FRM130ApplyDate { get; set; }
     public string FrmUpdateDate { get; set; }
 }
 public class FRM131_TrainUser
@@ -44,5 +47,8 @@ public class FRM131_Form
     public string value { get; set; }
     public string FormName { get; set; }
     public string FormUrl { get; set; }
+    //public string FRM130ApplyDate { get; set; }
+    //public DateTime? FRM130ApplyDate { get; set; }
+    public DateTime? FRM130ApplyDate { get; set; }
 }
 
