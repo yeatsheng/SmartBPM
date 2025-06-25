@@ -128,11 +128,18 @@ public class eForm220 : YZServiceHandler
                         }
                         else
                         {
-                            var cancelFormDatetimeList = GetDatetimeListByStartAndEnd(cancelForm.dtStartDate, cancelForm.dtEndDate);
+                            var cancelRecords = _frmSrv.GetFRM220_D1ByEssNo("004", essno);
                             var updateFormDatetimeList = new List<DateTime>();
-                            foreach (var frm220d1 in formData.FRM220_D1)
+                            foreach (var cancelRecord in cancelRecords)
                             {
-                                updateFormDatetimeList.AddRange(cancelFormDatetimeList.Where(w => w.ToString("yyyy/MM/dd") != frm220d1.leave_date));
+                                if (!string.IsNullOrEmpty(cancelRecord.leave_date) && !string.IsNullOrEmpty(cancelRecord.begin_time))
+                                {
+                                    updateFormDatetimeList.Add(Convert.ToDateTime(string.Format("{0} {1}:00", cancelRecord.leave_date, cancelRecord.begin_time)));
+                                }
+                                if (!string.IsNullOrEmpty(cancelRecord.leave_date) && !string.IsNullOrEmpty(cancelRecord.end_time))
+                                {
+                                    updateFormDatetimeList.Add(Convert.ToDateTime(string.Format("{0} {1}:00", cancelRecord.leave_date, cancelRecord.end_time)));
+                                }
                             }
 
                             var updateEarliest = updateFormDatetimeList.Min().ToString("yyyy/MM/dd HH:mm:ss");
@@ -519,23 +526,5 @@ public class eForm220 : YZServiceHandler
             return "BPM009";
         }
         return formName;
-    }
-    private List<DateTime> GetDatetimeListByStartAndEnd(DateTime start, DateTime end)
-    {
-        // 檢查輸入參數
-        if (end < start)
-        {
-            throw new ArgumentException("結束日期不能早於開始日期");
-        }
-
-        var dateList = new List<DateTime>();
-
-        // 遍歷每一天並加入清單中
-        for (var date = start.Date; date <= end.Date; date = date.AddDays(1))
-        {
-            dateList.Add(date);
-        }
-
-        return dateList;
     }
 }
