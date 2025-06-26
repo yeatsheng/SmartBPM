@@ -212,4 +212,15 @@ public class eForm004 : YZServiceHandler
             result = _frmSrv.getIsHaveStopDate(formData.FRM004.CoCode, formData.FRM004.Empno, formData.FRM004.Leave_hours);
         return result;
     }
+    public object getDepartmentLeaveData(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var EmployeeId = yz.GetString("EmployeeId");
+        var BeginDate = yz.GetString("BeginDate");
+        var BeginTime = yz.GetString("BeginTime");
+        var EndDate = yz.GetString("EndDate");
+        var EndTime = yz.GetString("EndTIme");
+        var result = _frmSrv.getDepartmentLeaveData(EmployeeId, BeginDate, BeginTime, EndDate, EndTime);
+        return result;
+    }
 }

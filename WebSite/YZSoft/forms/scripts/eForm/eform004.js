@@ -612,6 +612,13 @@ function GetIsLate(cocode,earliestdate) {
         $('#hidLate_applied_form input').val('N');
     }
 }
+function GetIsOverDeptCount(empno, begindate, begintime, enddate, endtime) {
+    var deptcount = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getDeptCount&EmpNo=' + empno); //部門人數
+    var raw = Number(deptcount) * 0.4; //部門請假人數上限
+    var overcount = raw < 1 ? Math.ceil(raw) : Math.round(raw); //部門請假人數上限<1無條件進位，>1四捨五入
+    var getdepartmentleaveData = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getDepartmentLeaveData&EmployeeId=' + $('#hidHrm_agent_id input').val() + '&BeginDate=' + $('#hidLeave_begin_date input').val() + '&BeginTime=' + $('#hidLeave_begin_time input').val() + '&EndDate=' + $('#hidLeave_end_date input').val() + '&EndTime=' + $('#hidLeave_end_time input').val());
+
+}
 function GetIsAgent(empno, begindate, begintime, enddate, endtime) {
     var issetagent = validateMsg["NoSetAgent"];
     var data = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getIsAgent&EmpNo=' + empno + '&BeginDate=' + begindate + '&BeginTime=' + begintime + '&EndDate=' + enddate + '&EndTime=' + endtime);
