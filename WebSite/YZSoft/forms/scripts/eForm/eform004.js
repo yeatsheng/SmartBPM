@@ -572,6 +572,21 @@ function getTotalAddDel() {
     if (earliestdate === '' || earliestdate === undefined) return;
     var cocode = YZSoft.LoginUser.CoCode;
     var companycode = padCompanyCode(cocode); //公司別要3碼
+    GetIsLate(cocode,earliestdate);
+    $("div[id=hidleave_type_code]").each(function () {
+        var leavetypecode = $(this).find('input').val();
+        //是否請公傷或謀職
+        if (leavetypecode === companycode + '006' || leavetypecode === companycode + '106')
+            $('#hidIsNotifyHR input').val('Y');
+        else $('#hidIsNotifyHR input').val('N');
+        //是否通知健檢承辦
+        if (leavetypecode === companycode + '018' || leavetypecode === companycode + '011' || leavetypecode === companycode + '010')
+            $('#hidIsMailtoWelfareMember input').val('Y');
+        else $('#hidIsMailtoWelfareMember input').val('N');
+    });
+    GetIsAgent($('#ddlEmpno select').val(), earliestdate, earliesttime, latestdate, latesttime); //取得請假人代理的表單
+}
+function GetIsLate(cocode,earliestdate) {
     var str = validateMsg["OverNoteValue"];
     var now = new Date(); //當前日期
     var today = formatInputDate(now); //取系統當天日期比較保險，誰知道是否先暫存後才發單，那申請日期直接抓當下較準
@@ -596,19 +611,6 @@ function getTotalAddDel() {
         $('#spanovernote').text('');
         $('#hidLate_applied_form input').val('N');
     }
-
-    $("div[id=hidleave_type_code]").each(function () {
-        var leavetypecode = $(this).find('input').val();
-        //是否請公傷或謀職
-        if (leavetypecode === companycode + '006' || leavetypecode === companycode + '106')
-            $('#hidIsNotifyHR input').val('Y');
-        else $('#hidIsNotifyHR input').val('N');
-        //是否通知健檢承辦
-        if (leavetypecode === companycode + '018' || leavetypecode === companycode + '011' || leavetypecode === companycode + '010')
-            $('#hidIsMailtoWelfareMember input').val('Y');
-        else $('#hidIsMailtoWelfareMember input').val('N');
-    });
-    GetIsAgent($('#ddlEmpno select').val(), earliestdate, earliesttime, latestdate, latesttime); //取得請假人代理的表單
 }
 function GetIsAgent(empno, begindate, begintime, enddate, endtime) {
     var issetagent = validateMsg["NoSetAgent"];
