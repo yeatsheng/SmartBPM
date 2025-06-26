@@ -17,7 +17,7 @@
         if (val !== null)
             TOPCO.setFormValue('FRM004', key, val);
     }
-    if (bpStation == '') {
+    if (bpStation === '' || bpStation === 'I') {
         if ($('#chkSetagent_0').is(':checked') === true)
             TOPCO.setFormValue('FRM004', 'Set_eflow_agent', 'Y');
         else
@@ -26,6 +26,14 @@
             TOPCO.setFormValue('FRM004', 'Set_weberp_agent', 'Y');
         else
             TOPCO.setFormValue('FRM004', 'Set_weberp_agent', 'N');
+        var leavedate = data['FormData']['FRM004']['Leave_begin_date'] === data['FormData']['FRM004']['Leave_end_date'] ? data['FormData']['FRM004']['Leave_begin_date'] + ' ' + data['FormData']['FRM004']['Leave_begin_time'] + '~' + data['FormData']['FRM004']['Leave_end_time'] : data['FormData']['FRM004']['Leave_begin_date'] + ' ' + data['FormData']['FRM004']['Leave_begin_time'] + '~' + data['FormData']['FRM004']['Leave_end_date'] + ' ' + data['FormData']['FRM004']['Leave_end_time'];
+        var leavearr = [];
+        $('#tableD1 tr #lblleave_type_name').each(function () {
+            leavearr.push($(this).find('span').text());
+        });
+        var leaveresult = leavearr.length > 1 ? leavearr.join('/') : leavearr[0]; //假別名稱
+        var latestr = $('#hidLate_applied_form input').val() === 'Y' ? validateMsg["OverNoteValue"] + ' ' : ''; //逾期申請顯示
+        TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', latestr + $('#uceFormHeader_lblFolio').text() + '-' + $('#hidCorporationName input').val() + ' ' + data['FormData']['FRM004']['Empnamec'] + ' ' + leavedate + ' ' + leaveresult); //收件匣主旨設定
     }
     
 
@@ -285,12 +293,14 @@ function EmpData(val) {
     var data = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getEmpData&EmpNo=' + val);
     if (data === null || data.length === 0) return;
     var corporationcode = data[0].corporationcode;
+    var corporationname = data[0].corporationname;
     var empguid = data[0].empguid;
     var admrank = data[0].admrank;
     var employtypeid = data[0].employtypeid;
     var grade = data[0].grade;
     var jobcode = data[0].jobcode;
     $('#hidCorporationCode input').val(corporationcode);
+    $('#hidCorporationName input').val(corporationname);
     $('#hidHrm_employee_id input').val(empguid);
     $('#hidAdm_rank input').val(admrank);
     $('#hidEmployTypeId input').val(employtypeid);
