@@ -110,6 +110,7 @@
         hidAdm_rank.XDataBind = hidAdm_rank.GetBPMBindingString(masterTable);
         hidIsNotifyHR.XDataBind = hidIsNotifyHR.GetBPMBindingString(masterTable);
         hidIsMailtoWelfareMember.XDataBind = hidIsMailtoWelfareMember.GetBPMBindingString(masterTable);
+        hidIsDisasterPrevention.XDataBind = hidIsDisasterPrevention.GetBPMBindingString(masterTable);
         hidLate_applied_form.XDataBind = hidLate_applied_form.GetBPMBindingString(masterTable);
         hidExceed_dept_limit.XDataBind = hidExceed_dept_limit.GetBPMBindingString(masterTable);
 
@@ -306,6 +307,7 @@
                                 <aspxform:XTextBox ID="hidLeave_begin_time" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidIsNotifyHR" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidIsMailtoWelfareMember" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidIsDisasterPrevention" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
                         <div class="row TBborder">

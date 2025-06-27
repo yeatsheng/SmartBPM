@@ -18,6 +18,7 @@
             TOPCO.setFormValue('FRM004', key, val);
     }
     if (bpStation === '' || bpStation === 'I') {
+        //電子代理流程
         if ($('#chkSetagent_0').is(':checked') === true)
             TOPCO.setFormValue('FRM004', 'Set_eflow_agent', 'Y');
         else
@@ -27,16 +28,17 @@
         else
             TOPCO.setFormValue('FRM004', 'Set_weberp_agent', 'N');
         var leavedate = data['FormData']['FRM004']['Leave_begin_date'] === data['FormData']['FRM004']['Leave_end_date'] ? data['FormData']['FRM004']['Leave_begin_date'] + ' ' + data['FormData']['FRM004']['Leave_begin_time'] + '~' + data['FormData']['FRM004']['Leave_end_time'] : data['FormData']['FRM004']['Leave_begin_date'] + ' ' + data['FormData']['FRM004']['Leave_begin_time'] + '~' + data['FormData']['FRM004']['Leave_end_date'] + ' ' + data['FormData']['FRM004']['Leave_end_time'];
+
+        //收件匣主旨設定
         var leavearr = [];
         $('#tableD1 tr #lblleave_type_name').each(function () {
             leavearr.push($(this).find('span').text());
         });
         var leaveresult = leavearr.length > 1 ? leavearr.join('/') : leavearr[0]; //假別名稱
         var latestr = $('#hidLate_applied_form input').val() === 'Y' ? validateMsg["OverNoteValue"] + ' ' : ''; //逾期申請顯示
-        TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', latestr + $('#uceFormHeader_lblFolio').text() + '-' + $('#hidCorporationName input').val() + ' ' + data['FormData']['FRM004']['Empnamec'] + ' ' + leavedate + ' ' + leaveresult); //收件匣主旨設定
+        TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', latestr + $('#uceFormHeader_lblFolio').text() + '-' + $('#hidCorporationName input').val() + ' ' + data['FormData']['FRM004']['Empnamec'] + ' ' + leavedate + ' ' + leaveresult);
     }
     
-
     return true;
 }
 function validation(data) {
@@ -585,9 +587,15 @@ function getTotalAddDel() {
             $('#hidIsMailtoWelfareMember input').val('Y');
         else $('#hidIsMailtoWelfareMember input').val('N');
     });
+    //明細是否僅為防災假
+    if ($("div[id=hidleave_type_code]").length === 1 && $("div[id=hidleave_type_code]").find('input').val() === companycode+'009') {
+        $('#hidIsDisasterPrevention input').val('Y');
+    }
+    else $('#hidIsDisasterPrevention input').val('N');
     GetIsAgent($('#ddlEmpno select').val(), earliestdate, earliesttime, latestdate, latesttime); //取得請假人代理的表單
 }
-function GetIsLate(cocode,earliestdate) {
+function GetIsLate(cocode, earliestdate) {
+    if (earliestdate === undefined || earliestdate === '') return;
     var str = validateMsg["OverNoteValue"];
     var now = new Date(); //當前日期
     var today = formatInputDate(now); //取系統當天日期比較保險，誰知道是否先暫存後才發單，那申請日期直接抓當下較準
