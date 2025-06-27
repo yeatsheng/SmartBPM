@@ -42,6 +42,7 @@ public class eForm004 : YZServiceHandler
                 result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData.APP_EFORM_COMMON.Cocode, formData.FRM004.Project_id, formData.FRM004.Smempno, formData.FRM004.Pmempno);
                 result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.FRM004.Empno, formData.FRM004.Adm_rank, formData.FRM004.Leave_hours);
                 result.DestinationUserH = _frmSrv.GetAllUsersInStationH(formData.APP_EFORM_COSIGN);
+                result.IsMailtoTChairman = _frmSrv.IsMailtoTChairman(formData.APP_EFORM_COMMON.Cocode, formData.FRM004.Empno, formData.FRM004.Leave_hours);
                 break;
             case "A":
                 result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData.APP_EFORM_COMMON.Cocode);
@@ -221,6 +222,13 @@ public class eForm004 : YZServiceHandler
         var EndDate = yz.GetString("EndDate");
         var EndTime = yz.GetString("EndTIme");
         var result = _frmSrv.getDepartmentLeaveData(EmployeeId, BeginDate, BeginTime, EndDate, EndTime);
+        return result;
+    }
+    public object getDepartment(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var DepartmentCode = yz.GetString("DepartmentCode");
+        var result = _frmSrv.getDepartment(DepartmentCode);
         return result;
     }
 }

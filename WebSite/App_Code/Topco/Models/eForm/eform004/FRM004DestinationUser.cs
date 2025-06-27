@@ -11,4 +11,5 @@ public class FRM004DestinationUser
     public string DestinationUserD { get; set; }
     public string DestinationUserF { get; set; }
     public string DestinationUserH { get; set; }
+    public string IsMailtoTChairman { get; set; }
 }

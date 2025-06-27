@@ -207,6 +207,22 @@ public class FRM004Service
         return nextUser;
     }
     /// <summary>
+    /// 通知董事長
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <param name="empno"></param>
+    /// <param name="leavehours"></param>
+    /// <returns></returns>
+    public string IsMailtoTChairman(string cocode,string empno, string leavehours)
+    {
+        var result = "N";
+        var workhours = getWorkHours(empno);
+        var leavedays = (int)Math.Round(Convert.ToDecimal(leavehours) / Convert.ToDecimal(workhours), 0, MidpointRounding.AwayFromZero);
+        if (cocode.StartsWith("T") && leavedays > 10)
+            result = "Y";
+        return result;
+    }
+    /// <summary>
     /// 取得員工年度特休及調休及特殊假及一般假的剩餘時數
     /// </summary>
     /// <param name="empguid"></param>
@@ -312,7 +328,7 @@ public class FRM004Service
         if (issuccess.Equals("Y"))
         {
             var obj = data[0].@string[1]["EmployeeData"];
-            empdatalist.Add(new EmpDataList { corporationcode = obj["CorporationCode"].ToString(), corporationname = obj["CorporationName"].ToString(), admrank = obj["adm_rank"].ToString(), empguid = obj["EmployeeId"].ToString(), employtypeid = obj["EmployTypeId"], grade = obj["Grade"], jobcode = obj["JobCode"] });
+            empdatalist.Add(new EmpDataList { corporationcode = obj["CorporationCode"], corporationname = obj["CorporationName"], admrank = obj["adm_rank"], empguid = obj["EmployeeId"], employtypeid = obj["EmployTypeId"], grade = obj["Grade"], jobcode = obj["JobCode"], departmentcode = obj["DepartmentCode"] });
         }
         return empdatalist;
     }
@@ -745,6 +761,22 @@ public class FRM004Service
                 IsHaveStopDate = true;
         }
         return IsHaveStopDate;            
+    }
+    /// <summary>
+    /// 判斷是否幕僚
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <param name="deptno"></param>
+    /// <returns></returns> 
+    public string getDepartment(string departmentcode)
+    {
+        var respContent = string.Empty;
+        var listInputData = new List<GetDepartment>();
+        var getDepartment = new GetDepartment { pDepartmentCode = departmentcode, pStrWhere = "" };
+        listInputData.Add(getDepartment);
+        var hRMWebService = new HRMWebService();
+        var result = hRMWebService.GetDepartment(listInputData, out respContent);
+        return respContent;
     }
 }
 

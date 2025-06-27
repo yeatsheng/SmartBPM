@@ -110,9 +110,11 @@
         hidAdm_rank.XDataBind = hidAdm_rank.GetBPMBindingString(masterTable);
         hidIsNotifyHR.XDataBind = hidIsNotifyHR.GetBPMBindingString(masterTable);
         hidIsMailtoWelfareMember.XDataBind = hidIsMailtoWelfareMember.GetBPMBindingString(masterTable);
+        hidRemotecreate_Serino.XDataBind = hidRemotecreate_Serino.GetBPMBindingString(masterTable);
         hidIsDisasterPrevention.XDataBind = hidIsDisasterPrevention.GetBPMBindingString(masterTable);
         hidLate_applied_form.XDataBind = hidLate_applied_form.GetBPMBindingString(masterTable);
         hidExceed_dept_limit.XDataBind = hidExceed_dept_limit.GetBPMBindingString(masterTable);
+        hidIsManagementFee.XDataBind = hidIsManagementFee.GetBPMBindingString(masterTable);
 
         //要express用的XDataBind
         dtpBeginDate.XDataBind = dtpBeginDate.GetBPMBindingString(masterTable);
@@ -120,7 +122,6 @@
         rblBeginTime.XDataBind = rblBeginTime.GetBPMBindingString(masterTable);
         rblEndTime.XDataBind = rblEndTime.GetBPMBindingString(masterTable);
         rblSetagent.XDataBind = rblSetagent.GetBPMBindingString(masterTable);
-        hidRemotecreate_Serino.XDataBind = hidRemotecreate_Serino.GetBPMBindingString(masterTable);
         /////////////////////////
 
         tableD1.SetGridAttr(d1Table);
@@ -233,6 +234,8 @@
                                 <aspxform:XTextBox ID="hidEmployTypeId" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidGrade" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidJobCode" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidDepartmentCode" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidIsManagementFee" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
                         <div class="row TBborder" id="divproj" runat="server">

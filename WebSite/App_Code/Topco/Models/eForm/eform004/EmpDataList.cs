@@ -7,5 +7,6 @@ public class EmpDataList
 	public string employtypeid { get; set; }
 	public string grade { get; set; }
     public string jobcode { get; set; }
+    public string departmentcode { get; set; }
 }
 

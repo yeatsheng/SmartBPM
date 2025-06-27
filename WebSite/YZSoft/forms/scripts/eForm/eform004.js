@@ -301,6 +301,7 @@ function EmpData(val) {
     var employtypeid = data[0].employtypeid;
     var grade = data[0].grade;
     var jobcode = data[0].jobcode;
+    var departmentcode = data[0].departmentcode;
     $('#hidCorporationCode input').val(corporationcode);
     $('#hidCorporationName input').val(corporationname);
     $('#hidHrm_employee_id input').val(empguid);
@@ -308,9 +309,19 @@ function EmpData(val) {
     $('#hidEmployTypeId input').val(employtypeid);
     $('#hidGrade input').val(grade);
     $('#hidJobCode input').val(jobcode);
+    $('#hidDepartmentCode input').val(departmentcode);
     GetEmpLeaveInfo(empguid,val);
     GetRecentBusinessDay(empguid);
     GetAgentList(val);
+    GetDepartment(departmentcode);
+}
+function GetDepartment(code) {
+    var data = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getDepartment&DepartmentCode=' + code);
+    var result = data[0]['string'][1]['diffgr:diffgram']['NewDataSet']["EmployeeData"]["CostTypeCode"];
+    if (result === 2)
+        $('#hidIsManagementFee input').val('Y');
+    else
+        $('#hidIsManagementFee input').val('N');
 }
 function atcAgentValueChange(e, row, text) {
     if (row === undefined) return;
@@ -575,7 +586,6 @@ function getTotalAddDel() {
     var cocode = YZSoft.LoginUser.CoCode;
     var companycode = padCompanyCode(cocode); //公司別要3碼
     GetIsLate(cocode, earliestdate); //逾期申請
-    GetIsOverDeptCount(earliestdate, earliesttime, latestdate, latesttime); //超過部門人數上限
     $("div[id=hidleave_type_code]").each(function () {
         var leavetypecode = $(this).find('input').val();
         //是否請公傷或謀職
@@ -592,6 +602,10 @@ function getTotalAddDel() {
         $('#hidIsDisasterPrevention input').val('Y');
     }
     else $('#hidIsDisasterPrevention input').val('N');
+
+    //請假明細只有防災假=Y或自動起單(Remotecreate_Serino有值)
+    if ($('#hidIsDisasterPrevention input').val() !== 'Y' && $('#hidRemotecreate_Serino input').val() === '')
+        GetIsOverDeptCount(earliestdate, earliesttime, latestdate, latesttime); //超過部門人數上限
     GetIsAgent($('#ddlEmpno select').val(), earliestdate, earliesttime, latestdate, latesttime); //取得請假人代理的表單
 }
 function GetIsLate(cocode, earliestdate) {
