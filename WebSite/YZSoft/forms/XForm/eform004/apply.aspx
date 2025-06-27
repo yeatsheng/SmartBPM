@@ -111,6 +111,7 @@
         hidIsNotifyHR.XDataBind = hidIsNotifyHR.GetBPMBindingString(masterTable);
         hidIsMailtoWelfareMember.XDataBind = hidIsMailtoWelfareMember.GetBPMBindingString(masterTable);
         hidLate_applied_form.XDataBind = hidLate_applied_form.GetBPMBindingString(masterTable);
+        hidExceed_dept_limit.XDataBind = hidExceed_dept_limit.GetBPMBindingString(masterTable);
 
         //要express用的XDataBind
         dtpBeginDate.XDataBind = dtpBeginDate.GetBPMBindingString(masterTable);
@@ -273,7 +274,9 @@
                                 <div class="row">
                                     <div class="col-12 text-start">
                                         <span id="spanovernote" class="font-red"></span>
+                                        <span id="spanovercountnote" class="font-red"></span>
                                         <aspxform:XTextBox ID="hidLate_applied_form" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                        <aspxform:XTextBox ID="hidExceed_dept_limit" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                     </div>
                                 </div>
                             </div>
@@ -538,7 +541,8 @@
             var Set_eflow_agent = master['Set_eflow_agent'];
             var Set_weberp_agent = master['Set_weberp_agent'];
             $('#lblLeave_hours span').text(Leave_hours);
-            GetIsLate(YZSoft.LoginUser.CoCode,master['Leave_begin_date']);
+            GetIsLate(YZSoft.LoginUser.CoCode, master['Leave_begin_date']); //逾期申請
+            GetIsOverDeptCount(master['Leave_begin_date'], master['Leave_begin_time'], master['Leave_end_date'], master['Leave_end_time']); //超過部門人數上限
             GetIsAgent(master['Empno'], master['Leave_begin_date'], master['Leave_begin_time'], master['Leave_end_date'], master['Leave_end_time']); //取得請假人代理的表單
             if (Set_eflow_agent === 'Y' || Set_weberp_agent === 'Y') {
                 $('#rblSetagent_1').prop('checked', true);
@@ -569,6 +573,7 @@
                 OverNoteSupers1Value: '<%= PageLangs.Get("eform004_overnotesupers1","需簽核至執行長層級") %>',
                 OverNoteSupers3Value: '<%= PageLangs.Get("eform004_overnotesupers3","需簽核至總經理層級") %>',
                 OverNoteNoDataValue: '<%= PageLangs.Get("eform004_overnotenodata","無法取得您的排班日資料!") %>',
+                OverCountNoteValue: '<%= PageLangs.Get("eform004_overcountnote","【超過部門人數上限】") %>',
                 SunDay: '<%= PageLangs.Get("eform004_sunday","日") %>',
                 MonDay: '<%= PageLangs.Get("eform004_monday","一") %>',
                 TuesDay: '<%= PageLangs.Get("eform004_tuesday","二") %>',
