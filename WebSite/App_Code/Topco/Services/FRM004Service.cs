@@ -778,6 +778,19 @@ public class FRM004Service
         var result = hRMWebService.GetDepartment(listInputData, out respContent);
         return respContent;
     }
+    public string IsCUSTOMIZED(string cocode,string empno)
+    {
+        var IsCUSTOMIZED = "N";
+        var sql = string.Format(@"select CustomizedApprovalPath from APP_BPAPPROVAL_CUSTOMIZED where CoCode=@cocode and eformid='004' and UserId=@empno");
+        var sqlParams = new { cocode = cocode, empno = empno };
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.SYSDBConnString))
+        {
+            var result = ee.ExecuteScalar(sql, sqlParams);
+            if (result != null)
+                IsCUSTOMIZED = "Y";
+        }
+        return IsCUSTOMIZED;
+    }
 }
 
 public class EFLeaveData

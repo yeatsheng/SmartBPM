@@ -43,6 +43,7 @@ public class eForm004 : YZServiceHandler
                 result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.FRM004.Empno, formData.FRM004.Adm_rank, formData.FRM004.Leave_hours);
                 result.DestinationUserH = _frmSrv.GetAllUsersInStationH(formData.APP_EFORM_COSIGN);
                 result.IsMailtoTChairman = _frmSrv.IsMailtoTChairman(formData.APP_EFORM_COMMON.Cocode, formData.FRM004.Empno, formData.FRM004.Leave_hours);
+                result.IsCustomizedApprovalPath = _frmSrv.IsCUSTOMIZED(formData.APP_EFORM_COMMON.Cocode, formData.FRM004.Empno);
                 break;
             case "A":
                 result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData.APP_EFORM_COMMON.Cocode);

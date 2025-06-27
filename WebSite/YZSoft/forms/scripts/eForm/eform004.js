@@ -119,10 +119,14 @@ function validation(data) {
             }
             //請假明細中有需要檢附證明之假別，而且附件數量為0
             var efleavedata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getEFLeaveIsHaveData&LeaveTypeCode=' + $("div[id=hidleave_type_code]").eq(i).find('input').val() + '&Hours=' + $("div[id=lblhours]").eq(i).find('span').text());
-            if (efleavedata.length > 0 && files.length === 0) {
-                var isConfirm = confirm(validateMsg["EFLeaveData1"] + efleavedata[0]['LeaveTypeName'] + validateMsg["EFLeaveData2"] + '\n');
-                if (!isConfirm) return;
+            if (efleavedata.length > 0) {
+                TOPCO.setFormValue('FRM004', 'NeedVoucher', 'Y');
+                if (files.length === 0) {
+                    var isConfirm = confirm(validateMsg["EFLeaveData1"] + efleavedata[0]['LeaveTypeName'] + validateMsg["EFLeaveData2"] + '\n');
+                    if (!isConfirm) return;
+                }
             }
+            else TOPCO.setFormValue('FRM004', 'NeedVoucher', 'N');
             //若符合相關福委會之補助資格
             var validCodes = ['101', '011', '018', '012', '103', '104', '105'].map(code => companycode + code);
             var validCocodes = ['003', 'A', 'A01', 'H', 'H01', 'J07', 'J09', 'J10', 'J17', 'J18', 'K', 'M', 'P'];
@@ -598,14 +602,14 @@ function getTotalAddDel() {
         else $('#hidIsMailtoWelfareMember input').val('N');
     });
     //明細是否僅為防災假
-    if ($("div[id=hidleave_type_code]").length === 1 && $("div[id=hidleave_type_code]").find('input').val() === companycode+'009') {
+    if ($("div[id=hidleave_type_code]").length === 1 && $("div[id=hidleave_type_code]").find('input').val() === companycode + '009') {
         $('#hidIsDisasterPrevention input').val('Y');
     }
     else $('#hidIsDisasterPrevention input').val('N');
 
     //請假明細只有防災假=Y或自動起單(Remotecreate_Serino有值)
     if ($('#hidIsDisasterPrevention input').val() !== 'Y' && $('#hidRemotecreate_Serino input').val() === '')
-        GetIsOverDeptCount(earliestdate, earliesttime, latestdate, latesttime); //超過部門人數上限
+        GetIsOverDeptCount($('#ddlEmpno select').val(), earliestdate, earliesttime, latestdate, latesttime); //超過部門人數上限
     GetIsAgent($('#ddlEmpno select').val(), earliestdate, earliesttime, latestdate, latesttime); //取得請假人代理的表單
 }
 function GetIsLate(cocode, earliestdate) {
@@ -635,12 +639,12 @@ function GetIsLate(cocode, earliestdate) {
         $('#hidLate_applied_form input').val('N');
     }
 }
-function GetIsOverDeptCount(begindate, begintime, enddate, endtime) {
+function GetIsOverDeptCount(empno, begindate, begintime, enddate, endtime) {
     var deptcount = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getDeptCount&EmpNo=' + empno); //部門人數
     var raw = Number(deptcount) * 0.4; //部門請假人數上限
     var overcount = raw < 1 ? Math.ceil(raw) : Math.round(raw); //部門請假人數上限<1無條件進位，>1四捨五入
     //該天部門請假人數(需要加自己，後端已處理好直接用)
-    var getdepartmentleaveData = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getDepartmentLeaveData&EmployeeId=' + $('#hidHrm_agent_id input').val() + '&BeginDate=' + begindate + '&BeginTime=' + begintime + '&EndDate=' + enddate + '&EndTime=' + endtime);
+    var getdepartmentleaveData = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getDepartmentLeaveData&EmployeeId=' + $('#hidHrm_employee_id input').val() + '&BeginDate=' + begindate + '&BeginTime=' + begintime + '&EndDate=' + enddate + '&EndTime=' + endtime);
     if (getdepartmentleaveData > overcount) {
         $('#spanovercountnote').text(str + validateMsg["OverCountNoteValue"]);
         $('#hidExceed_dept_limit input').val('Y');

@@ -547,7 +547,7 @@
             var Set_weberp_agent = master['Set_weberp_agent'];
             $('#lblLeave_hours span').text(Leave_hours);
             GetIsLate(YZSoft.LoginUser.CoCode, master['Leave_begin_date']); //逾期申請
-            GetIsOverDeptCount(master['Leave_begin_date'], master['Leave_begin_time'], master['Leave_end_date'], master['Leave_end_time']); //超過部門人數上限
+            GetIsOverDeptCount(master['Empno'], master['Leave_begin_date'], master['Leave_begin_time'], master['Leave_end_date'], master['Leave_end_time']); //超過部門人數上限
             GetIsAgent(master['Empno'], master['Leave_begin_date'], master['Leave_begin_time'], master['Leave_end_date'], master['Leave_end_time']); //取得請假人代理的表單
             if (Set_eflow_agent === 'Y' || Set_weberp_agent === 'Y') {
                 $('#rblSetagent_1').prop('checked', true);
