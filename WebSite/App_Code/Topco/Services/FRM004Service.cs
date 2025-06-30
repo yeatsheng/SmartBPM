@@ -705,28 +705,15 @@ public class FRM004Service
     /// <param name="enddate"></param>
     /// <param name="endtime"></param>
     /// <returns></returns> 
-    public int getDepartmentLeaveData(string empguid, string begindate, string begintime, string enddate, string endtime)
+    public string getDepartmentLeaveData(string empguid, string begindate, string begintime, string enddate, string endtime)
     {
-        var leavedatalist = new List<string>();
         var respContent = string.Empty;
         var listInputData = new List<CheckEmployeeAttendanceLeave>();
         var getDepartmentLeaveData = new CheckEmployeeAttendanceLeave { pEmployeeId = empguid, pBeginDate = begindate, pBeginTime = begintime, pEndDate = enddate, pEndTime = endtime };
         listInputData.Add(getDepartmentLeaveData);
         var hRMWebService = new HRMWebService();
         var result = hRMWebService.GetDepartmentLeaveData(listInputData, out respContent);
-        dynamic data = JsonConvert.DeserializeObject(respContent);
-        string issuccess = data[0].@string[0].ToString();
-        if (issuccess.Equals("Y"))
-        {
-            var obj = data[0].@string[1]["diffgr:diffgram"]["NewDataSet"]["Table1"];
-            foreach(var item in obj)
-            {
-                leavedatalist.Add(item["EmployeeCode"].ToString());
-            }
-        }
-        leavedatalist = leavedatalist.Distinct().ToList();
-        var count = leavedatalist.Count() + 1; //取得請假人數後，要加上自己
-        return count;
+        return respContent;
     }
     /// <summary>
     /// 請假人已申請離職不可申請超過(含)2個工作天

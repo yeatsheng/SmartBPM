@@ -641,12 +641,19 @@ function GetIsLate(cocode, earliestdate) {
 }
 function GetIsOverDeptCount(empno, begindate, begintime, enddate, endtime) {
     var deptcount = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getDeptCount&EmpNo=' + empno); //部門人數
-    var raw = Number(deptcount) * 0.4; //部門請假人數上限
+    var raw = Number(deptcount[0]['string'][1]) * 0.4; //部門請假人數上限
     var overcount = raw < 1 ? Math.ceil(raw) : Math.round(raw); //部門請假人數上限<1無條件進位，>1四捨五入
-    //該天部門請假人數(需要加自己，後端已處理好直接用)
+    //該天部門請假人數
     var getdepartmentleaveData = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getDepartmentLeaveData&EmployeeId=' + $('#hidHrm_employee_id input').val() + '&BeginDate=' + begindate + '&BeginTime=' + begintime + '&EndDate=' + enddate + '&EndTime=' + endtime);
-    if (getdepartmentleaveData > overcount) {
-        $('#spanovercountnote').text(str + validateMsg["OverCountNoteValue"]);
+    var result = getdepartmentleaveData[0]['string'][1]['diffgr:diffgram'];
+    if (result === null | result === '') return;
+    var obj = getdepartmentleaveData[0]['string'][1]['diffgr:diffgram']['NewDataSet']['Table1'];
+    var uniqueByEmployee = Array.from(
+        new Map(obj.map(item => [item.EmployeeCode, item])).values()
+    );
+    var count = uniqueByEmployee.length + 1; //該天部門請假人數需要加自己
+    if (count > overcount) {
+        $('#spanovercountnote').text(validateMsg["OverCountNoteValue"]);
         $('#hidExceed_dept_limit input').val('Y');
     }
     else {
