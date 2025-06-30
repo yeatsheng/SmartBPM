@@ -342,6 +342,7 @@ function excludeDeptChange() {
         //$('#Detail1D1').show();
         // 預設載入時顯示基本資料
         showColumnGroup('col-basic');
+        applyRed();//發單頁需要紅字
     }
 
 
@@ -481,7 +482,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     setTimeout(() => {
-        showColumnGroup('col-basic'); // 延遲執行
+        showColumnGroup('col-basic'); // 延遲執行(approve)
     }, 100); // 可依情況調整毫秒數（例如 200~300ms）
     // 預設載入時顯示基本資料
     showColumnGroup('col-basic');
