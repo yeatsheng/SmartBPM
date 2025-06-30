@@ -119,10 +119,10 @@ function validation(data) {
         msg += (validateMsg['txtSDATEValue'] + '\n');
         result = false;
     }
-    if (attachmentCount < 1) {//附件數量
-        msg += (validateMsg['attachmentCountValue'] + '\n');
-        result = false;
-    }
+    //if (attachmentCount < 1) {//附件數量
+    //    msg += (validateMsg['attachmentCountValue'] + '\n');
+    //    result = false;
+    //}
     ////附加表單
     //var attachFormInput = document.getElementById("ucUsereFormHistory_atcAttachForm_txt_Text");
     //var attachFormValue = attachFormInput?.value?.trim();  // 用 null-safe 寫法避免錯誤
@@ -216,7 +216,21 @@ function excludeDeptChange() {
     var year = ym.substring(0, 4);
     var month = ym.substring(4, 6);
 
+    // 拆出數字年、月
+    let year1 = parseInt(ym.slice(0, 4), 10);        // 2024
+    let month1 = parseInt(ym.slice(4, 6), 10);        // 12
 
+    //取得下一個月度
+    // 加 1 個月；若超過 12 就進位到下一年
+    month1 += 1;
+    if (month1 === 13) {
+        month1 = 1;
+        year1 += 1;
+    }
+
+    // 組成字串結果
+    const nextyear = String(year1);                  // "2025"
+    const nextmonth = String(month1).padStart(2, '0'); // "01"
 
     if (!ym) {
         alert("請輸入年月 (YYYYMM)");
@@ -234,7 +248,7 @@ function excludeDeptChange() {
 
 
     //範例
-    var resultValue = TOPCO.ajax('../../Handlers/eForm135.ashx?method=GetWSMonthlyLeaveDataSummary&cocode=' + cocode + '&year=' + year + '&month=' + month);
+    var resultValue = TOPCO.ajax('../../Handlers/eForm135.ashx?method=GetWSMonthlyLeaveDataSummary&cocode=' + cocode + '&year=' + nextyear + '&month=' + nextmonth);
     if (resultValue && resultValue.success && Array.isArray(resultValue.data)) {
         var grid = agent.findGridFromTableName('', 'FRM135_D1'); // 取得 BPM 明細物件
         grid.clearBlocks();
@@ -243,9 +257,15 @@ function excludeDeptChange() {
             let item = resultValue.data[i];
             grid.appendBlock(0);
 
+            //產生顯示離職日
+            let name = item.empnamec;
+            const leaveTag = formatLeaveDate(item.lastWorkDate);
+            if (leaveTag) name += "(" + leaveTag + "離職)";
+
             grid.Blocks[i].Eles[1].setValue(item.deptabbv);
             grid.Blocks[i].Eles[2].setValue(item.empno);
-            grid.Blocks[i].Eles[3].setValue(item.empnamec);
+            /*grid.Blocks[i].Eles[3].setValue(item.empnamec);*/
+            grid.Blocks[i].Eles[3].setValue(name);
             grid.Blocks[i].Eles[4].setValue(item.abs01);
             grid.Blocks[i].Eles[5].setValue(item.abs02);
             grid.Blocks[i].Eles[6].setValue(item.abs18);
@@ -332,6 +352,37 @@ function excludeDeptChange() {
 
 
 }
+//把格式化函式寫在迴圈外，方便重用(離職日期格式)
+function formatLeaveDate(raw) {
+    if (!raw) return null;
+
+    // 1）在職：只要年 9999 就視為在職
+    if (raw.indexOf("9999") !== -1) return null;
+
+    // 2）先試 ISO 8601：yyyy-MM-dd
+    let m = raw.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (m) return m[1] + m[2] + m[3];   // yyyyMMdd
+
+    // 3）再試美式 / 本地：M/d/yyyy 或 MM/dd/yyyy
+    m = raw.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+    if (m) {
+        const mm = m[1].padStart(2, "0");
+        const dd = m[2].padStart(2, "0");
+        return m[3] + mm + dd;          // yyyyMMdd
+    }
+
+    // 4）最後丟給 Date 嘗試；NaN 代表解析失敗
+    const d = new Date(raw);
+    if (!isNaN(d)) {
+        if (d.getFullYear() === 9999) return null;
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, "0");
+        const dd = String(d.getDate()).padStart(2, "0");
+        return "" + yyyy + mm + dd;
+    }
+    return null; // 無法解析
+}
+
 function applyRed() {
     var ge16 = ['ABS01', 'ABS18', 'ABS048', 'ABS03'];
     var gt0 = ['ABS01', 'ABS19', 'ABS10', 'ABS033', 'ABS09', 'ABS11'];
@@ -366,22 +417,52 @@ function applyRed() {
     });
 }
 
+//function showColumnGroup(group) {
+//    debugger;
+//    const allGroups = ['col-basic', 'col-leave', 'col-grid3', 'col-grid4', 'col-grid5'];
+
+//    // 隱藏所有群組
+//    allGroups.forEach(g => {
+//        document.querySelectorAll('#tableD1 .' + g).forEach(el => {
+//            el.style.display = 'none';
+//        });
+//    });
+
+//    // 顯示指定群組
+//    document.querySelectorAll('#tableD1 .' + group).forEach(el => {
+//        el.style.display = '';
+//    });
+//}
+
 function showColumnGroup(group) {
     debugger;
-    const allGroups = ['col-basic', 'col-leave', 'col-grid3', 'col-grid4', 'col-grid5'];
+    const allGroups = ['col-basic', 'col-leave', 'col-grid3',
+        'col-grid4', 'col-grid5'];
 
-    // 隱藏所有群組
+    /* ---------- 1. 切換欄位顯示 ---------- */
     allGroups.forEach(g => {
-        document.querySelectorAll('#tableD1 .' + g).forEach(el => {
-            el.style.display = 'none';
-        });
+        document.querySelectorAll('#tableD1 .' + g)
+            .forEach(el => el.style.display = 'none');
     });
+    document.querySelectorAll('#tableD1 .' + group)
+        .forEach(el => el.style.display = '');
 
-    // 顯示指定群組
-    document.querySelectorAll('#tableD1 .' + group).forEach(el => {
-        el.style.display = '';
+    /* ---------- 2. 逐列檢查並決定顯示 ---------- */
+    document.querySelectorAll('#tableD1 tbody tr').forEach(row => {
+        const cellsInGroup = row.querySelectorAll('.' + group);
+
+        // 判斷這列在「目前群組」是否全為 0 或空
+        const hasNonZero = Array.from(cellsInGroup).some(td => {
+            const txt = td.textContent.replace(/,/g, '').trim(); // 去掉千分位與空白
+            if (txt === '') return false;                       // 空值 → 視為 0
+            if (!isNaN(txt)) return parseFloat(txt) !== 0;      // 數字 → 檢查 ≠ 0
+            return true;                                        // 文字 → 視為有值
+        });
+
+        row.style.display = hasNonZero ? '' : 'none';
     });
 }
+
 
 document.addEventListener("DOMContentLoaded", () => {
     // 點擊 tab 時切換欄位
@@ -399,6 +480,9 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
+    setTimeout(() => {
+        showColumnGroup('col-basic'); // 延遲執行
+    }, 100); // 可依情況調整毫秒數（例如 200~300ms）
     // 預設載入時顯示基本資料
     showColumnGroup('col-basic');
 });

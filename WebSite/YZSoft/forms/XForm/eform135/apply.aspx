@@ -118,6 +118,7 @@
         lblLOCATION.XDataBind = lblLOCATION.GetBPMBindingString(d1Table);
         lblIO.XDataBind = lblIO.GetBPMBindingString(d1Table);
         lblYM.XDataBind = lblYM.GetBPMBindingString(d1Table);
+        lbllastWorkDate.XDataBind = lbllastWorkDate.GetBPMBindingString(d1Table);
         #endregion
 
         //hidSalaryKind.HiddenExpress = string.Format("javascript('rblSalaryKindIdValueChange',{0})", rblSalaryKindId.XDataBind);
@@ -150,7 +151,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624002"></script>
-    <script src="../../scripts/eForm/eform135.js?202505280001"></script>
+    <script src="../../scripts/eForm/eform135.js?202506270005"></script>
 
 
 
@@ -475,6 +476,7 @@
         <aspxform:XLabel ID="lblLOCATION" runat="server" />
         <aspxform:XLabel ID="lblIO" runat="server" />
     <aspxform:XLabel ID="lblYM" runat="server" />
+    <aspxform:XLabel ID="lbllastWorkDate" runat="server" />
     </td>
 
 

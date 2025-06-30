@@ -93,8 +93,28 @@ public class eForm135 : YZServiceHandler
 
         var list = new List<object>();
 
+
         foreach (DataRow row in dt.Rows)
         {
+            if (IsAllZero(row)) continue; // 檢查欄未全部為0即跳過
+            // 1取姓名
+            string empName = row["EMPNAMEC"].ToString().Trim();
+
+            // 取LastWorkDate
+            string lastWorkDate = row["LastWorkDate"].ToString().Trim(); // WebService 回傳值
+
+            // 判斷是否為預設在職日「9999-12-31…」
+            if (!string.IsNullOrEmpty(lastWorkDate) &&
+                !lastWorkDate.StartsWith("12/31/9999"))
+            {
+                // 把 yyyy-MM-dd 取前 10 碼，再去掉 -
+                string yyyymmdd = lastWorkDate.Substring(0, 10).Replace("-", ""); // 20250422
+                empName += "(" + yyyymmdd + "離職)";
+
+                //empName += $"({yyyymmdd}離職)";   // 附加標示
+            }
+
+
             list.Add(new
             {
                 deptabbv = row["DEPTABBV"].ToString().Trim(),
@@ -131,17 +151,26 @@ public class eForm135 : YZServiceHandler
                 abs19 = ToDecimal(row["ABS19"]).ToString("0.00"),
                 abs041 = ToDecimal(row["ABS041"]).ToString("0.00"),
 
-                // 特殊合計欄位
-                abs08 = (
+                //// 特殊合計欄位
+                //abs08 = (
+                //    ToDecimal(row["ABS11"]) +
+                //    ToDecimal(row["ABS037"]) +
+                //    ToDecimal(row["ABS038"]) +
+                //    ToDecimal(row["ABS039"])
+                //).ToString("0.00"),
+                abs08 = ToDecimal(row["ABS08"]).ToString("0.00"),//特休
+
+
+                // 加入新增欄位（也都是 ToDecimal）
+                abs024 = ToDecimal(row["ABS024"]).ToString("0.00"),
+                //abs11 = ToDecimal(row["ABS11"]).ToString("0.00"),
+                abs11 = (
                     ToDecimal(row["ABS11"]) +
                     ToDecimal(row["ABS037"]) +
                     ToDecimal(row["ABS038"]) +
                     ToDecimal(row["ABS039"])
-                ).ToString("0.00"),
+                ).ToString("0.00"), //喪假
 
-                // 加入新增欄位（也都是 ToDecimal）
-                abs024 = ToDecimal(row["ABS024"]).ToString("0.00"),
-                abs11 = ToDecimal(row["ABS11"]).ToString("0.00"),
                 abs09 = ToDecimal(row["ABS09"]).ToString("0.00"),
                 abs10 = ToDecimal(row["ABS10"]).ToString("0.00"),
                 abs033 = ToDecimal(row["ABS033"]).ToString("0.00"),
@@ -189,6 +218,7 @@ public class eForm135 : YZServiceHandler
                 location = row["LOCATION"].ToString().Trim(),
                 io = row["IO"].ToString().Trim(),
                 //ym = row["YM"].ToString().Trim(),
+                lastWorkDate = row["LastWorkDate"].ToString().Trim(),
 
             });
         }
@@ -200,7 +230,31 @@ public class eForm135 : YZServiceHandler
         };
     }
 
+    // 🔹 加在 class 裡（和 GetWSMonthlyLeaveDataSummary 同層）
+    private bool IsAllZero(DataRow row)
+    {
+        string[] valueCols = new[]{
+            "ABS01","ABS02","ABS18","ABS040","ABS028","ABS048",
+            "ABS042","ABS043","ABS08","ABS034","ABS035","ABS07","ABS057",
+            "ABS058","ABS059","ABS061","ABS098","ABS03","ABS04",
+            "ABS19","ABS041","ABS11","ABS037","ABS038","ABS039",
+            "ABS024","ABS09","ABS10","ABS033","ABS029","ABS12",
+            "ABS032","ABS026","ABS049","ABS05","ABS06","ABS14",
+            "ABS15","ABS16","ABS050","ABS051","ABS044","ABS045",
+            "ABS046","ABS036","NEW_PAY_HRS","OTTYPE4_ABS014",
+            "OTTYPE4_ABS015","OTTYPE4_ABS016","OTTYPE4_ABS052",
+            "OTTYPE4_ABS053","OTTYPE4_ABS044","OTTYPE4_ABS045",
+            "OTTYPE4_ABS046"
+        };//ABS047、OTTYPE4_ABS047
 
+        foreach (string col in valueCols)
+        {
+            if (ToDecimal(row[col]) != 0)
+                return false;
+        }
+
+        return true;
+    }
     private static decimal ToDecimal(object obj)
     {
         if (obj == DBNull.Value || obj == null)
