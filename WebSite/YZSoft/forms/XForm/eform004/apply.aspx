@@ -115,6 +115,7 @@
         hidLate_applied_form.XDataBind = hidLate_applied_form.GetBPMBindingString(masterTable);
         hidExceed_dept_limit.XDataBind = hidExceed_dept_limit.GetBPMBindingString(masterTable);
         hidIsManagementFee.XDataBind = hidIsManagementFee.GetBPMBindingString(masterTable);
+        hidIsOfficialLeave.XDataBind = hidIsOfficialLeave.GetBPMBindingString(masterTable);
 
         //要express用的XDataBind
         dtpBeginDate.XDataBind = dtpBeginDate.GetBPMBindingString(masterTable);
@@ -311,6 +312,7 @@
                                 <aspxform:XTextBox ID="hidIsNotifyHR" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidIsMailtoWelfareMember" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidIsDisasterPrevention" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidIsOfficialLeave" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
                         <div class="row TBborder">

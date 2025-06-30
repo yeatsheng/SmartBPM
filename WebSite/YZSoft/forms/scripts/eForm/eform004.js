@@ -175,6 +175,7 @@ function validation(data) {
         else TOPCO.setFormValue('FRM004', 'Agent_transfer', 'N');
         return true;
     }
+    else TOPCO.setFormValue('FRM004', 'Agent_transfer', 'N'); //沒有資料就是確定沒有
     //已申請離職不可申請超過(含)2個工作天
     var getIsHaveStopDatedata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getIsHaveStopDate');
     if (getIsHaveStopDatedata) {
@@ -322,7 +323,7 @@ function EmpData(val) {
 function GetDepartment(code) {
     var data = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getDepartment&DepartmentCode=' + code);
     var result = data[0]['string'][1]['diffgr:diffgram']['NewDataSet']["EmployeeData"]["CostTypeCode"];
-    if (result === 2)
+    if (result === "2")
         $('#hidIsManagementFee input').val('Y');
     else
         $('#hidIsManagementFee input').val('N');
@@ -600,6 +601,10 @@ function getTotalAddDel() {
         if (leavetypecode === companycode + '018' || leavetypecode === companycode + '011' || leavetypecode === companycode + '010')
             $('#hidIsMailtoWelfareMember input').val('Y');
         else $('#hidIsMailtoWelfareMember input').val('N');
+        //是否請公假方便階層主管流程判斷，統一在前端做掉不要一下前端一下後端做的，該開的資料表欄位還是要開
+        if (leavetypecode === companycode + '008')
+            $('#hidIsOfficialLeave input').val('Y');
+        else $('#hidIsOfficialLeave input').val('N');
     });
     //明細是否僅為防災假
     if ($("div[id=hidleave_type_code]").length === 1 && $("div[id=hidleave_type_code]").find('input').val() === companycode + '009') {
@@ -646,7 +651,10 @@ function GetIsOverDeptCount(empno, begindate, begintime, enddate, endtime) {
     //該天部門請假人數
     var getdepartmentleaveData = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getDepartmentLeaveData&EmployeeId=' + $('#hidHrm_employee_id input').val() + '&BeginDate=' + begindate + '&BeginTime=' + begintime + '&EndDate=' + enddate + '&EndTime=' + endtime);
     var result = getdepartmentleaveData[0]['string'][1]['diffgr:diffgram'];
-    if (result === null | result === '') return;
+    if (result === null | result === '') {
+        $('#hidExceed_dept_limit input').val('N'); //該天部門請假人數沒資料那就沒人請假，所以不會超過部門人數上限
+        return;
+    }
     var obj = getdepartmentleaveData[0]['string'][1]['diffgr:diffgram']['NewDataSet']['Table1'];
     var uniqueByEmployee = Array.from(
         new Map(obj.map(item => [item.EmployeeCode, item])).values()

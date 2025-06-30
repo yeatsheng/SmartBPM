@@ -86,7 +86,7 @@ public class FRM004Service
     /// <param name="admrank"></param>
     /// <param name="leavehours"></param>
     /// <returns></returns> 
-    public string GetAllUsersInStationF(string cocode,string deptno,string empno,string admrank,string leavehours)
+    public string GetAllUsersInStationF(string cocode,string deptno,string empno,string admrank,string leavehours,string IsManagementFee,string IsOfficialLeave)
     {
         var emptsclist = getTSCData(empno);
         var countryname = emptsclist.FirstOrDefault().CountryName;
@@ -150,7 +150,7 @@ public class FRM004Service
                 if (leavedays <= 1) bpChainId = "supers-5";
                 if (leavedays > 1) bpChainId = "supers-4";
             }
-            if(admranknew.Equals(5) && admranknew.Equals(6))
+            if (admranknew.Equals(5) && admranknew.Equals(6))
             {
                 if (leavedays <= 1) bpChainId = "supers-4";
                 if (leavedays > 1) bpChainId = "supers-3";
@@ -165,13 +165,10 @@ public class FRM004Service
                 else bpChainId = "supers-1";
             }
         }
-        else if (cocode.Equals("003"))
+        else if (cocode.Equals("003") && admranknew > 6 && IsOfficialLeave.Equals("Y"))
         {
-            if (admranknew > 6)
-            {
-                bpChainId = "supers-0";
-                appendUserId = groupChairman;
-            }
+            bpChainId = "supers-0";
+            appendUserId = groupChairman;
         }
         else
         {
@@ -184,6 +181,16 @@ public class FRM004Service
             }
             if (admranknew.Equals(5) || admranknew.Equals(6))
             {
+                if (IsManagementFee.Equals("Y"))
+                {
+                    if (leavedays <= 3) bpChainId = "supers-4";
+                    if (leavedays > 3) bpChainId = "supers-0";
+                }
+                else
+                {
+                    if (leavedays <= 3) bpChainId = "supers-3";
+                    if (leavedays > 3) bpChainId = "supers-2";
+                }
             }
             if (admranknew <= 4)
             {

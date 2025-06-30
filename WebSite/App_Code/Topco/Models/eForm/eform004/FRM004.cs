@@ -9,5 +9,7 @@ public class FRM004
 	public string Pmempno { get; set; }
 	public string Leave_hours { get; set; }
 	public string Adm_rank { get; set; }
+	public string IsManagementFee { get; set; }
+	public string IsOfficialLeave { get; set; }
 }
 
