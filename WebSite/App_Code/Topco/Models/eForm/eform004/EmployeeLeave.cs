@@ -1,6 +1,7 @@
 public class EmployeeLeave
 {
     public string LeaveTypeId { get; set; }
+    public string LeaveTypeCode { get; set; }
     public string LeaveTypeName { get; set; }
     public string BeginDate { get; set; }
 	public string EndDate { get; set; }

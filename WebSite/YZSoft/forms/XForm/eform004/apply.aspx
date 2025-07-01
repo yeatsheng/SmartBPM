@@ -206,6 +206,7 @@
                                     <th colspan="6" class="TBborder bg-gray text-left"><%= PageLangs.Get("EForm004_", "累計請假時數") %></th>
                                 </tr>
                                 <tr>
+                                    <th class="d-none"></th>
                                     <th class="TBborder bg-gray align-middle col-2"><%= PageLangs.Get("EForm004_", "假別") %></th>
                                     <th class="TBborder bg-gray align-middle col-2"><%= PageLangs.Get("EForm004_", "起始日期") %></th>
                                     <th class="TBborder bg-gray align-middle col-2"><%= PageLangs.Get("EForm004_", "截止日期") %></th>

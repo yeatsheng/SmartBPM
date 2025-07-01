@@ -253,7 +253,7 @@ public class FRM004Service
             {
                 string begindate = item["BeginDate"] == null ? "" : item["BeginDate"].ToString();
                 string enddate = item["EndDate"] == null ? "" : item["EndDate"].ToString();
-                empleave.Add(new EmployeeLeave { LeaveTypeId = item["LeaveTypeId"].ToString(), LeaveTypeName = item["LeaveTypeName"].ToString(), BeginDate = begindate, EndDate = enddate, TotalAmount = item["TotalAmount"].ToString(), RemainAmount = item["RemainAmount"].ToString(), ActualAmount = item["ActualAmount"].ToString() });
+                empleave.Add(new EmployeeLeave { LeaveTypeId = item["LeaveTypeId"].ToString(), LeaveTypeCode = item["LeaveTypeCode"].ToString(), LeaveTypeName = item["LeaveTypeName"].ToString(), BeginDate = begindate, EndDate = enddate, TotalAmount = item["TotalAmount"].ToString(), RemainAmount = item["RemainAmount"].ToString(), ActualAmount = item["ActualAmount"].ToString() });
             }
         }
         return empleave;

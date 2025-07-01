@@ -355,6 +355,7 @@ function GetEmpLeaveInfo(guid, empno) {
         var leavetypename = (detailId === '406' && data[i]['TotalAmount'] > 0) ? data[i]['LeaveTypeName'] + `<span class="icon-expand">⯈</span><span class="icon-collapse" >⯆</span>` : data[i]['LeaveTypeName'];
         $('#empleaveinfo').append(`
     <tr class="bg-white text-center" data-bs-toggle="collapse" data-bs-target="#detailRow${detailId}" aria-expanded="false" style="cursor:pointer;">
+      <td class="d-none">`+ data[i]['LeaveTypeCode'] +`</td>
       <td class="align-middle TBborder col-2">`+ leavetypename +`</td>
       <td class="align-middle TBborder col-2">`+ data[i]['BeginDate'] +`</td>
       <td class="align-middle TBborder col-2">`+ data[i]['EndDate'] +`</td>
@@ -419,7 +420,8 @@ function GetRecentBusinessDay(guid) {
     }
 }
 function addD1Row() {
-    var companycode = padCompanyCode(YZSoft.LoginUser.CoCode); //公司別要3碼
+    var cocode = YZSoft.LoginUser.CoCode;
+    var companycode = padCompanyCode(cocode); //公司別要3碼
     var attrankdata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getEmployeeAttendanceRank&EmployeeId=' + $('#hidHrm_employee_id input').val() + '&Date=' + $('#dtpBeginDate input').val());
     var attrankresult = attrankdata[0]['string'];
     var begintime = attrankresult[1];
@@ -474,6 +476,52 @@ function addD1Row() {
                 }
             }
         }
+        //上海崇誠或蘇州崇越，假別順序年假，年假請完才允許請特別假(調休)，特別假和年假請完才允許請事假
+        if (cocode === 'T' || cocode === 'Z') {
+            var leavepriority = false;
+            var tr408 = null;
+            var tr406 = null;
+            $('#empleaveinfo tr').each(function () {
+                var id = $(this).find('td.d-none').text().trim();
+                if (id === '408') {
+                    tr408 = $(this);
+                }
+                if (id === '406') {
+                    tr406 = $(this);
+                }
+            });
+            if ($('#ddlLeaveType select').val() === companycode + '001') {
+                // 先判斷特休
+                if (tr408) {
+                    var usable408 = parseFloat(tr408.find('td').eq(5).text().trim());
+                    if (usable408 > 0) {
+                        leavepriority = true;
+                        alert('先休特休');
+                    }
+                }
+                // 再判斷調休，只有當特休不可用時才進來
+                if (!leavepriority && tr406) {
+                    var usable406 = parseFloat(tr406.find('td').eq(5).text().trim());
+                    if (usable406 > 0) {
+                        leavepriority = true;
+                        alert('先休調休');
+                    }
+                }
+            }
+            if ($('#ddlLeaveType select').val() === '406') {
+                if (tr408) {
+                    var usable408 = parseFloat(tr408.find('td').eq(5).text().trim());
+                    if (usable408 > 0) {
+                        leavepriority = true;
+                        alert('先休特休');
+                    }
+                }
+            }
+            if (leavepriority) {
+                TOPCO.showLoading(false);
+                return;
+            }
+        }
 
         TOPCO.showLoading();
         var grid = agent.findGridFromTableName('', 'FRM004_D1');
@@ -511,7 +559,7 @@ function addD1Row() {
             alert(hoursresult);
             TOPCO.showLoading(false);
             return;
-        }
+        }        
         //一些要通知的欄位在這邊塞，要動態加減
         getTotalAddDel();
         //清空假別
@@ -522,7 +570,7 @@ function addD1Row() {
         alert(validateMsg["NoLeaveTypeValue"]);
         TOPCO.showLoading(false);
         return;
-    }  
+    }
     TOPCO.showLoading(false);
 }
 function delD1Row(obj) {
