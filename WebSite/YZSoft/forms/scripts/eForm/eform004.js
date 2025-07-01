@@ -476,27 +476,31 @@ function addD1Row() {
                 }
             }
         }
+        var tr408 = null;
+        var tr406 = null;
+        var tr101 = null;
+        $('#empleaveinfo tr').each(function () {
+            var id = $(this).find('td.d-none').text().trim();
+            if (id === '408') {
+                tr408 = $(this);
+            }
+            if (id === '406') {
+                tr406 = $(this);
+            }
+            if (id === '101') {
+                tr101 = $(this);
+            }
+        });
         //上海崇誠或蘇州崇越，假別順序年假，年假請完才允許請特別假(調休)，特別假和年假請完才允許請事假
         if (cocode === 'T' || cocode === 'Z') {
             var leavepriority = false;
-            var tr408 = null;
-            var tr406 = null;
-            $('#empleaveinfo tr').each(function () {
-                var id = $(this).find('td.d-none').text().trim();
-                if (id === '408') {
-                    tr408 = $(this);
-                }
-                if (id === '406') {
-                    tr406 = $(this);
-                }
-            });
             if ($('#ddlLeaveType select').val() === companycode + '001') {
                 // 先判斷特休
                 if (tr408) {
                     var usable408 = parseFloat(tr408.find('td').eq(5).text().trim());
                     if (usable408 > 0) {
                         leavepriority = true;
-                        alert('先休特休');
+                        alert(validateMsg["YearLeaveFirst"]);
                     }
                 }
                 // 再判斷調休，只有當特休不可用時才進來
@@ -504,7 +508,7 @@ function addD1Row() {
                     var usable406 = parseFloat(tr406.find('td').eq(5).text().trim());
                     if (usable406 > 0) {
                         leavepriority = true;
-                        alert('先休調休');
+                        alert(validateMsg["SpecialLeaveFirst"]);
                     }
                 }
             }
@@ -513,7 +517,7 @@ function addD1Row() {
                     var usable408 = parseFloat(tr408.find('td').eq(5).text().trim());
                     if (usable408 > 0) {
                         leavepriority = true;
-                        alert('先休特休');
+                        alert(validateMsg["YearLeaveFirst"]);
                     }
                 }
             }
@@ -541,6 +545,35 @@ function addD1Row() {
         var issuccess = hoursdata[0]['string'][0];
         var hoursresult = hoursdata[0]['string'][1];
         if (issuccess === 'Y') {
+            var newleavetype = $('#ddlLeaveType select').val().replace(companycode, '');
+            var data = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getFRM004R1&LeaveType=' + newleavetype);
+            if (data !== null) {
+                var minleavehours = data[0].MinLeaveHours; //最小時數
+                var minleave = false;
+                //調休
+                if ($('#ddlLeaveType select').val() === '406') {
+                    if (tr406) {
+                        var usable406 = parseFloat(tr406.find('td').eq(5).text().trim()); //剩餘時數
+                        //若剩餘時數小於最小時數且請假時數小於剩餘時數
+                        if (usable406 < minleavehours && hoursresult < usable406) {
+                            alert(validateMsg["MinLeave1"] + usable406 + validateMsg["MinLeave2"] + minleavehours + validateMsg["MinLeave3"]);
+                            minleave = true;
+                        }
+                    }
+                }
+                //蘇州崇越喪假，規格沒寫喪假剩餘時數怎撈，喪假要聯絡人事開放，不好測試，這段只能盲寫
+                if ($('#ddlLeaveType select').val() === '101') {
+                    var usable101 = parseFloat(tr101.find('td').eq(5).text().trim()); //剩餘時數
+                    if (usable101 < minleavehours && hoursresult < usable101) {
+                        alert(validateMsg["MinLeave1"] + usable101 + validateMsg["MinLeave2"] + minleavehours + validateMsg["MinLeave3"]);
+                        minleave = true;
+                    }
+                }
+                if (minleave) {
+                    TOPCO.showLoading(false);
+                    return;
+                }
+            }
             //取到請假時數才新增明細
             grid.appendBlock(0);//增加一行明細  
             $("div[id=lblleave_type_name]").eq(length).find('span').text($('#ddlLeaveType select').find('option:selected').text());

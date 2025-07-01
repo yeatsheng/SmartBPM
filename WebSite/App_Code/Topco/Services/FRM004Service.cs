@@ -646,7 +646,7 @@ public class FRM004Service
         using (var ee = _dbSrv.CreateExecutionEngine("HRMDBConnString"))
         {
             var result = ee.ExecuteScalar(sql, sqlParams);
-            return Convert.ToString(result);
+            return result != null ? result.ToString() : string.Empty;
         }
     }
     /// <summary>
@@ -784,6 +784,31 @@ public class FRM004Service
                 IsCUSTOMIZED = "Y";
         }
         return IsCUSTOMIZED;
+    }
+    /// <summary>
+    /// 撈取最小時數
+    /// </summary>
+    /// <param name="empno"></param>
+    /// <returns></returns> 
+    public IEnumerable<FRM004_R1> GetFRM004_R1(string cocode,string deptno,string leavetype)
+    {
+        var sql = string.Format(@"select MinLeaveHours from FRM004_R1 where cocode=@cocode and deptno=@deptno and AttendanceCode=@leavetype and status=1");
+        var sqlParams = new { cocode = cocode, deptno = deptno, leavetype = leavetype };
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var result = ee.Query<FRM004_R1>(sql, sqlParams);
+            if (result.Count().Equals(0))
+            {
+                sql = string.Format(@"select MinLeaveHours from FRM004_R1 where cocode=@cocode and deptno='*' and AttendanceCode=@leavetype and status=1");
+                result = ee.Query<FRM004_R1>(sql, sqlParams);
+                if (result.Count().Equals(0))
+                {
+                    sql = string.Format(@"select MinLeaveHours from FRM004_R1 where cocode='*' and deptno='*' and AttendanceCode=@leavetype and status=1");
+                    result = ee.Query<FRM004_R1>(sql, sqlParams);
+                }
+            }
+            return result;
+        }
     }
 }
 

@@ -614,6 +614,11 @@
                 CoCodeInValidValue1: '<%= PageLangs.Get("eform004_validate_CoCodeInValid1","您所屬公司別") %>',
                 CoCodeInValidValue2: '<%= PageLangs.Get("eform004_validate_CoCodeInValid2","與表單公司別") %>',
                 CoCodeInValidValue3: '<%= PageLangs.Get("eform004_validate_CoCodeInValid3","不符，請切換公司別！") %>',
+                YearLeaveFirst: '<%= PageLangs.Get("eform004_YearLeaveFirst","請先休年假！") %>',
+                SpecialLeaveFirst: '<%= PageLangs.Get("eform004_SpecialLeaveFirst","請先休特別假！") %>',
+                MinLeave1: '<%= PageLangs.Get("eform004_MinLeave1","您的請假剩餘時數") %>',
+                MinLeave2: '<%= PageLangs.Get("eform004_MinLeave2","低於請假基本時數") %>',
+                MinLeave3: '<%= PageLangs.Get("eform004_MinLeave3","小時，請一次將剩餘時數請完！") %>',
             };
         </script>
     </form>

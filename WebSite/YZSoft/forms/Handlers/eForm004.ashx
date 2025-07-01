@@ -232,4 +232,11 @@ public class eForm004 : YZServiceHandler
         var result = _frmSrv.getDepartment(DepartmentCode);
         return result;
     }
+    public object getFRM004R1(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var LeaveType = yz.GetString("LeaveType");
+        var result = _frmSrv.GetFRM004_R1(LoginUser.CoCode, LoginUser.UserDeptNo, LeaveType);
+        return result;
+    }
 }
