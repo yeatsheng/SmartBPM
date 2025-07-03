@@ -537,9 +537,9 @@
             return applyDoTransaction(data);
 		}
 
-		TOPCO.FnBeforeSubmit = function (data) {
-            return applyDoTransaction(data);
-		}
+        TOPCO.FnBeforeSubmit = function (data, action) {
+            return applyDoTransaction(data, action);
+        }
 		
         TOPCO.FnsReady.push(function () {
             TOPCO.lockRejectForm();

@@ -917,4 +917,28 @@ public class HRMWebService
 
         return jsonType;
     }
+    /// <summary>
+    /// SaveLeaveData_forBPM004
+    /// </summary>
+    /// <param name="inputData"></param>
+    /// <param name="jsonResult"></param>
+    /// <returns></returns>
+    public bool SaveLeaveData_forBPM004(List<SaveLeaveData> inputData, out string jsonResult)
+    {
+        jsonResult = string.Empty;
+        List<Dictionary<string, object>> input = new List<Dictionary<string, object>>();
+        var Url = string.Format("{0}/{1}", _configSrv.GetSetting("HRWebServiceUrl"), "Efintegration.asmx");
+        input = inputData.Select(x =>
+        new Dictionary<string, object>
+        {
+            { "pAction",x.pAction },
+            { "pXmlLeaveData",x.pXmlLeaveData }
+        }).ToList();
+
+        //呼叫WebService取得資料
+        bool jsonType = _commonSrv.CallWebService(Url, "SaveLeaveData_forBPM004", input, SoapVersion.Ver12, out jsonResult);
+        if (!jsonType) { _logSrv.Log(LogLevel.Warning, string.Format("{0}：{1}：{2}：", "HRMWebService", "SaveLeaveData_forBPM004", "取得JSON失敗!!")); jsonResult = string.Empty; return false; }
+
+        return jsonType;
+    }
 }

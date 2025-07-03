@@ -239,4 +239,12 @@ public class eForm004 : YZServiceHandler
         var result = _frmSrv.GetFRM004_R1(LoginUser.CoCode, LoginUser.UserDeptNo, LeaveType);
         return result;
     }
+    public object saveLeaveData(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var action = yzReq.GetString("Action");
+        var formData = yzReq.GetFromPostData<Form004Data>();
+        var result = _frmSrv.SaveLeaveData_forBPM004(action, formData);
+        return result;
+    }
 }

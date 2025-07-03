@@ -6,7 +6,9 @@ using System.Collections.Generic;
 using System.Data;
 using System.Globalization;
 using System.Linq;
+using System.Text;
 using System.Web;
+using System.Web.UI.WebControls;
 using System.Windows.Forms;
 using System.Xml.Linq;
 using Topco.DAL.Services.DB;
@@ -809,6 +811,126 @@ public class FRM004Service
             }
             return result;
         }
+    }
+    /// <summary>
+    /// 送件檢查資料合理性+請假單寫入資料庫
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns> 
+    public string SaveLeaveData_forBPM004(string action,Form004Data formData)
+    {
+        var respContent = string.Empty;
+        var listInputData = new List<SaveLeaveData>();
+        var saveleavedata = new SaveLeaveData { pAction = action, pXmlLeaveData = GetXmlLeaveData(formData)};
+        listInputData.Add(saveleavedata);
+        var hRMWebService = new HRMWebService();
+        var result = hRMWebService.SaveLeaveData_forBPM004(listInputData, out respContent);
+        return respContent;
+    }
+    public string GetXmlLeaveData(Form004Data formData)
+    {
+        var result = new StringBuilder();
+        result.Append(@"<?xml version=""1.0"" encoding=""utf-8""?>
+<DataSet>
+<xs:schema id=""NewDataSet"" xmlns="""" xmlns:xs=""http://www.w3.org/2001/XMLSchema"" xmlns:msdata=""urn:schemas-microsoft-com:xml-msdata"">
+<xs:element name=""NewDataSet"" msdata:IsDataSet=""true"" msdata:UseCurrentLocale=""true"">
+<xs:complexType>
+<xs:choice minOccurs=""0"" maxOccurs=""unbounded"">
+<xs:element name=""Table1"" msdata:CaseSensitive=""False"" msdata:Locale=""zh-TW"">
+<xs:complexType>
+<xs:sequence>
+<xs:element name=""odmes007d01001"" type=""xs:string"" minOccurs=""0"" />
+<xs:element name=""odmes007d01002"" type=""xs:string"" minOccurs=""0"" />
+<xs:element name=""odmes007d01003"" type=""xs:string"" minOccurs=""0"" />
+<xs:element name=""leave_type_id"" type=""xs:string"" minOccurs=""0"" />
+<xs:element name=""leave_type_code"" type=""xs:string"" minOccurs=""0"" />
+<xs:element name=""leave_type_name"" type=""xs:string"" minOccurs=""0"" />
+<xs:element name=""begin_date"" type=""xs:string"" minOccurs=""0"" />
+<xs:element name=""begin_time"" type=""xs:string"" minOccurs=""0"" />
+<xs:element name=""end_date"" type=""xs:string"" minOccurs=""0"" />
+<xs:element name=""end_time"" type=""xs:string"" minOccurs=""0"" />
+<xs:element name=""hours"" type=""xs:decimal"" minOccurs=""0"" />
+<xs:element name=""TargetFormId"" type=""xs:string"" minOccurs=""0"" />
+<xs:element name=""BeginDateTime"" type=""xs:dateTime"" minOccurs=""0"" />
+<xs:element name=""EndDateTime"" type=""xs:dateTime"" minOccurs=""0"" />
+<xs:element name=""hrm_employee_id"" type=""xs:string"" minOccurs=""0"" />
+<xs:element name=""hrm_agent_id"" type=""xs:string"" minOccurs=""0"" />
+<xs:element name=""remarks"" type=""xs:string"" minOccurs=""0"" />
+<xs:element name=""forminstid"" type=""xs:string"" minOccurs=""0"" />
+<xs:element name=""docseq"" type=""xs:string"" minOccurs=""0"" />
+</xs:sequence>
+</xs:complexType>
+</xs:element>
+</xs:choice>
+</xs:complexType>
+</xs:element>
+</xs:schema>
+<diffgr:diffgram xmlns:msdata=""urn:schemas-microsoft-com:xml-msdata"" xmlns:diffgr=""urn:schemas-microsoft-com:xml-diffgram-v1"">
+<NewDataSet>"
+        );
+
+        var index = 0;
+        foreach (var item in formData.FRM004_D1)
+        {
+            result.AppendFormat(@"
+<Table1 diffgr:id=""Table1{0}"" msdata:rowOrder=""{0}"" diffgr:hasChanges=""inserted"">
+<odmes007d01001>{1}</odmes007d01001>
+<odmes007d01002>{2}</odmes007d01002>
+<odmes007d01003>{3}</odmes007d01003>
+<leave_type_id>{4}</leave_type_id>
+<leave_type_code>{5}</leave_type_code>
+<leave_type_name>{6}</leave_type_name>
+<begin_date>{7}</begin_date>
+<begin_time>{8}</begin_time>
+<end_date>{9}</end_date>
+<end_time>{10}</end_time>
+<hours>{11}</hours>
+<TargetFormId />
+<BeginDateTime>{12}</BeginDateTime>
+<EndDateTime>{13}</EndDateTime>
+<hrm_employee_id>{14}</hrm_employee_id>
+<hrm_agent_id>{15}</hrm_agent_id>
+<remarks>{16}</remarks>
+<forminstid>{17}</forminstid>
+<docseq>{18}</docseq>
+</Table1>",
+
+            index++,
+            "BPM004",
+            item.FormInstID,
+            item.DocSeq.ToString("D4"),
+            item.leave_type_Id,
+            item.leave_type_code,
+            item.leave_type_name,
+            item.begin_date.Replace("/",""),
+            item.begin_time.Replace(":", ""),
+            item.end_date.Replace("/", ""),
+            item.end_time.Replace(":", ""),
+            item.hours,
+            formatdatetime(item.begin_date+" "+item.begin_time),
+            formatdatetime(item.end_date+" "+item.end_time),
+            formData.FRM004.Hrm_employee_id,
+            formData.FRM004.Hrm_agent_id,
+            formData.FRM004.Remarks,
+            item.FormInstID,
+            item.DocSeq
+            );
+        }
+        result.Append(@"</NewDataSet>
+</diffgr:diffgram>
+</DataSet>");
+        return result.ToString();
+    }
+    private string formatdatetime(string datetimestr)
+    {
+        var localTime = DateTime.Parse(datetimestr);
+
+        // 取得台灣時區資訊
+        TimeZoneInfo taiwanTimeZone = TimeZoneInfo.FindSystemTimeZoneById("Taipei Standard Time");
+        DateTimeOffset dto = new DateTimeOffset(localTime, taiwanTimeZone.GetUtcOffset(localTime));
+
+        var isoString = dto.ToString("yyyy-MM-ddTHH:mm:sszzz");
+        return isoString;
     }
 }
 

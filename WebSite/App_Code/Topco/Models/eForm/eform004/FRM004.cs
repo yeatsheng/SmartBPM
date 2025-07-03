@@ -11,5 +11,8 @@ public class FRM004
 	public string Adm_rank { get; set; }
 	public string IsManagementFee { get; set; }
 	public string IsOfficialLeave { get; set; }
+    public string Hrm_employee_id { get; set; }
+    public string Hrm_agent_id { get; set; }
+    public string Remarks { get; set; }
 }
 

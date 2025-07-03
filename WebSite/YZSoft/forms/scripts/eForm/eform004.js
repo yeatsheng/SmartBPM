@@ -1,4 +1,4 @@
-﻿function applyDoTransaction(data) {
+﻿function applyDoTransaction(data, action) {
     var bpStation = $("#hidBpStation").val();
     TOPCO.tempData = data;
 
@@ -37,8 +37,23 @@
         var leaveresult = leavearr.length > 1 ? leavearr.join('/') : leavearr[0]; //假別名稱
         var latestr = $('#hidLate_applied_form input').val() === 'Y' ? validateMsg["OverNoteValue"] + ' ' : ''; //逾期申請顯示
         TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', latestr + $('#uceFormHeader_lblFolio').text() + '-' + $('#hidCorporationName input').val() + ' ' + data['FormData']['FRM004']['Empnamec'] + ' ' + leavedate + ' ' + leaveresult);
+
+        if (action == '送件') {
+            var savedatacheck = TOPCO.ajax('../../Handlers/eForm004.ashx?method=saveLeaveData&Action=Check', data['FormData']);
+            if (savedatacheck[0]['string'][0] === 'Y') {
+                var savedata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=saveLeaveData&Action=Save', data['FormData']);
+                if (savedata[0]['string'][0] !== 'Y') {
+                    TOPCO.log(TOPCO.LogLevel.Information, savedata[0]['string'][1]);
+                    return false;
+                }
+            }
+            else {
+                TOPCO.log(TOPCO.LogLevel.Information, savedatacheck[0]['string'][1]);
+                return false;
+            }
+        }
     }
-    
+
     return true;
 }
 function validation(data) {
