@@ -247,15 +247,13 @@ function IsAutoValueChange(val, e, target) {
 function BeginDateValueChange(val, e, target) {
     var date = new Date(val);
     var dayOfWeek = date.getDay();
-    var days = ['SunDay', 'MonDay', 'TuesDay', 'WednesDay', 'ThursDay', 'FriDay', 'SaturDay'];
-    $(target).find('span').text(validateMsg[days[dayOfWeek]]);
+    $(target).find('span').text(GetWeek(dayOfWeek));
     $('#hidBeginWeek input').val(dayOfWeek);
 }
 function EndDateValueChange(val, e, target) {
     var date = new Date(val);
     var dayOfWeek = date.getDay();
-    var days = ['SunDay', 'MonDay', 'TuesDay', 'WednesDay', 'ThursDay', 'FriDay', 'SaturDay'];
-    $(target).find('span').text(validateMsg[days[dayOfWeek]]);
+    $(target).find('span').text(GetWeek(dayOfWeek));
     $('#hidEndWeek input').val(dayOfWeek);
 }
 function BeginTimeValueChange(val, e, target) {
@@ -779,9 +777,8 @@ function GetIsAgent(empno, begindate, begintime, enddate, endtime) {
         var begindayOfWeek = begin.getDay();
         var end = new Date(data[i]['Leave_end_date']);
         var enddayOfWeek = end.getDay();
-        var days = ['SunDay', 'MonDay', 'TuesDay', 'WednesDay', 'ThursDay', 'FriDay', 'SaturDay'];
-        var beginweek = validateMsg[days[begindayOfWeek]];
-        var endweek = validateMsg[days[enddayOfWeek]];
+        var beginweek = GetWeek(begindayOfWeek);
+        var endweek = GetWeek(enddayOfWeek);
         if (data[i]["Set_eflow_agent"] === 'Y' || data[i]["Set_weberp_agent"] === 'Y')
             issetagent = validateMsg["SetAgent"];
         $('#agentinfo').append(`
@@ -826,4 +823,19 @@ function isLeaveEndWithin1HourBeforeShiftEnd(shiftEnd, leaveEnd) {
 function GetEmpLeaveInfo004(guid){
     var data = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getEmployeeLeaveInfo&EmployeeId=' + guid);
     return data;
+}
+function BeginDateWeekTimeValue(date,week, time, e, target) {
+    var beginweektime = date + ' (' + GetWeek(week) + ') ' + time;
+    $(target).find('span').text(beginweektime);
+    return false;
+}
+function EndDateWeekTimeValue(date,week, time, e, target) {
+    var endweektime = date + ' (' + GetWeek(week) + ') ' + time;
+    $(target).find('span').text(endweektime);
+    return false;
+}
+function GetWeek(week) {
+    var dayOfWeek = week;
+    var days = ['SunDay', 'MonDay', 'TuesDay', 'WednesDay', 'ThursDay', 'FriDay', 'SaturDay'];
+    return validateMsg[days[dayOfWeek]];
 }
