@@ -544,6 +544,9 @@
         TOPCO.FnsReady.push(function () {
             TOPCO.lockRejectForm();
 
+            if (agent.urlParams.tid !== undefined && agent.urlParams.pid !== undefined)
+                $('a').css('pointer-events', 'none');
+
             var master = agent.FormTablesByName.FRM004.Rows[0];
             var Leave_hours = master['Leave_hours'];
             var Set_eflow_agent = master['Set_eflow_agent'];
@@ -552,16 +555,10 @@
             GetIsLate(YZSoft.LoginUser.CoCode, master['Leave_begin_date']); //逾期申請
             GetIsOverDeptCount(master['Empno'], master['Leave_begin_date'], master['Leave_begin_time'], master['Leave_end_date'], master['Leave_end_time']); //超過部門人數上限
             GetIsAgent(master['Empno'], master['Leave_begin_date'], master['Leave_begin_time'], master['Leave_end_date'], master['Leave_end_time']); //取得請假人代理的表單
-            if (Set_eflow_agent === 'Y' || Set_weberp_agent === 'Y') {
-                $('#rblSetagent_1').prop('checked', true);
-                if (Set_eflow_agent === 'Y')
-                    $('#chkSetagent_0').prop('checked', true);
-                if (Set_weberp_agent === 'Y')
-                    $('#chkSetagent_1').prop('checked', true);
-            }
-            else {
-                $('#rblSetagent_0').prop('checked', true);
-            }
+            if (Set_eflow_agent === 'Y')
+                $('#chkSetagent_0').prop('checked', true);
+            if (Set_weberp_agent === 'Y')
+                $('#chkSetagent_1').prop('checked', true);
         });
             validateMsg = {
                 AdjustBeginDateTitle: '<%= PageLangs.Get("eform004_title_adjustbegindate","起始日期") %>',

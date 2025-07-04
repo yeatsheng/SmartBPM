@@ -2,7 +2,7 @@
     var bpStation = $("#hidBpStation").val();
     TOPCO.tempData = data;
 
-    if (!validation(data)) return false;
+    if ((bpStation === '' || bpStation === 'I') && !validation(data)) return false;
 
     var resultData = TOPCO.ajax('../../Handlers/eForm004.ashx?method=DoTransaction', data['FormData']);
 
@@ -750,8 +750,9 @@ function GetIsOverDeptCount(empno, begindate, begintime, enddate, endtime) {
         return;
     }
     var obj = getdepartmentleaveData[0]['string'][1]['diffgr:diffgram']['NewDataSet']['Table1'];
+    var dataArray = Array.isArray(obj) ? obj : [obj];
     var uniqueByEmployee = Array.from(
-        new Map(obj.map(item => [item.EmployeeCode, item])).values()
+        new Map(dataArray.map(item => [item.EmployeeCode, item])).values()
     );
     var count = uniqueByEmployee.length + 1; //該天部門請假人數需要加自己
     if (count > overcount) {
@@ -824,18 +825,37 @@ function GetEmpLeaveInfo004(guid){
     var data = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getEmployeeLeaveInfo&EmployeeId=' + guid);
     return data;
 }
+//簽核員工名字及工號顯示
+function EmpnamecValue(empno, empname, e, target) {
+    var empnamec = empname + '(' + empno + ')';
+    $(target).find('span').text(empnamec);
+    return false;
+}
+//簽核代填才出現員工欄位並顯示代填文字
+function ReplaceEmpValueChange1(empno, applyempno, e, target) {
+    if (empno === applyempno) {
+        $('#divEmp').hide();
+        return true;
+    }
+    else {
+        $('#divEmp').show();
+        return false;
+    }
+}
+//簽核請假明細開始日期顯示
 function BeginDateWeekTimeValue(date,week, time, e, target) {
     var beginweektime = date + ' (' + GetWeek(week) + ') ' + time;
     $(target).find('span').text(beginweektime);
     return false;
 }
+//簽核請假明細結束日期顯示
 function EndDateWeekTimeValue(date,week, time, e, target) {
     var endweektime = date + ' (' + GetWeek(week) + ') ' + time;
     $(target).find('span').text(endweektime);
     return false;
 }
-function GetWeek(week) {
-    var dayOfWeek = week;
+//將取得的星期數字改為中文
+function GetWeek(dayOfWeek) {
     var days = ['SunDay', 'MonDay', 'TuesDay', 'WednesDay', 'ThursDay', 'FriDay', 'SaturDay'];
     return validateMsg[days[dayOfWeek]];
 }

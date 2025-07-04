@@ -11,16 +11,20 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcFlowMetro.ascx" TagName="ucFlowMetro" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcHtmlText.ascx" TagName="ucHtmlText" TagPrefix="uc3" %>
 <script runat="server">
 
     protected void Page_Load(object sender, EventArgs e)
     {
         var masterTable = "FRM004";
         var d1Table = "FRM004_D1";
+        var appcommon = "APP_EFORM_COMMON";
         var srv = new FRM004Service(_dbSrv);
         var formData = GetFormData<Form004Data>();
         var bpStation = GetBPstation();
         uceFormHeader.FormName = PageLangs.Get("eform004_FormName", "請假單");
+        ucSelectCoSign.TitleName= PageLangs.Get("eform004_Notificaobj", "通知對象");
+        lblReplaceEmpTitle.Text = PageLangs.Get("eform004_ReplaceEmp", "【代填】");
 
         if (formData.APP_EFORM_COMMON.Cocode.StartsWith("T") || formData.APP_EFORM_COMMON.Cocode.StartsWith("Z"))
         {
@@ -61,8 +65,25 @@
             hidBpStation.Value = bpStation;
         }
 
+        hidApplyEmpNo.XDataBind = hidApplyEmpNo.GetBPMBindingString(appcommon);
         hidEmpno.XDataBind = hidEmpno.GetBPMBindingString(masterTable);
+        hidEmpnamec.XDataBind = hidEmpnamec.GetBPMBindingString(masterTable);
         hidHrm_employee_id.XDataBind = hidHrm_employee_id.GetBPMBindingString(masterTable);
+        hidAdm_rank.XDataBind = hidAdm_rank.GetBPMBindingString(masterTable);
+        hidLeave_hours.XDataBind = hidLeave_hours.GetBPMBindingString(masterTable);
+        hidIsManagementFee.XDataBind = hidIsManagementFee.GetBPMBindingString(masterTable);
+        hidIsOfficialLeave.XDataBind = hidIsOfficialLeave.GetBPMBindingString(masterTable);
+        uctRemarks.XDataBind = uctRemarks.GetBPMBindingString(masterTable);
+        lblAgentidc.XDataBind = lblAgentidc.GetBPMBindingString(masterTable);
+        rblSetagent.XDataBind = rblSetagent.GetBPMBindingString(masterTable);
+        hidSet_eflow_agent.XDataBind = hidSet_eflow_agent.GetBPMBindingString(masterTable);
+        hidSet_weberp_agent.XDataBind = hidSet_weberp_agent.GetBPMBindingString(masterTable);
+        hidProject_id.XDataBind = hidProject_id.GetBPMBindingString(masterTable);
+        lblProject_idc.XDataBind = lblProject_idc.GetBPMBindingString(masterTable);
+        hidSmempno.XDataBind = hidSmempno.GetBPMBindingString(masterTable);
+        lblSmempname.XDataBind = lblSmempname.GetBPMBindingString(masterTable);
+        hidPmempno.XDataBind = hidPmempno.GetBPMBindingString(masterTable);
+        lblPmempname.XDataBind = lblPmempname.GetBPMBindingString(masterTable);
 
         tableD1.SetGridAttr(d1Table);
         lblleave_type_name.XDataBind = lblleave_type_name.GetBPMBindingString(d1Table);
@@ -74,6 +95,8 @@
         hidbegin_week.XDataBind = hidbegin_week.GetBPMBindingString(d1Table);
         hidend_week.XDataBind = hidend_week.GetBPMBindingString(d1Table);
 
+        lblEmpnamec.HiddenExpress = string.Format("javascript('EmpnamecValue',{0},{1})", hidEmpno.XDataBind, hidEmpnamec.XDataBind);
+        lblReplaceEmpTitle.HiddenExpress = string.Format("javascript('ReplaceEmpValueChange1',{0},{1})", hidEmpno.XDataBind, hidApplyEmpNo.XDataBind);
         lblbegin_dateweektime.HiddenExpress = string.Format("javascript('BeginDateWeekTimeValue',{0},{1},{2})", hidbegin_date.XDataBind,hidbegin_week.XDataBind,hidbegin_time.XDataBind);
         lblend_dateweektime.HiddenExpress = string.Format("javascript('EndDateWeekTimeValue',{0},{1},{2})", hidend_date.XDataBind,hidend_week.XDataBind,hidend_time.XDataBind);
 
@@ -131,25 +154,21 @@
                         </table>
                     </div>
                     <div class="mt-4">
-                        <div id="divEmp" class="row TBborder d-none" runat="server">
+                        <div id="divEmp" class="row TBborder" runat="server">
                             <div class="col-2 Title bg-gray">
-                                <span class="font-red">*</span>
-                                <aspxform:XLabel ID="lblEmpTitle" runat="server"></aspxform:XLabel>
+                                <%=PageLangs.Get("eform004_Emp", "員工")%>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XDropDownList ID="ddlEmpno" DataValueField="code" DataTextField="cnName" runat="server" CssClass="w-15"></aspxform:XDropDownList>
+                                <aspxform:XLabel ID="lblEmpnamec" runat="server"></aspxform:XLabel>
                                 <aspxform:XLabel ID="lblReplaceEmpTitle" runat="server" CssClass="font-red"></aspxform:XLabel>
                                 <aspxform:XTextBox ID="hidEmpno" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidEmpnamec" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                <aspxform:XTextBox ID="hidCorporationCode" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                <aspxform:XTextBox ID="hidCorporationName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidHrm_employee_id" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidApplyEmpNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidAdm_rank" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                <aspxform:XTextBox ID="hidEmployTypeId" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                <aspxform:XTextBox ID="hidGrade" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                <aspxform:XTextBox ID="hidJobCode" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                <aspxform:XTextBox ID="hidDepartmentCode" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidLeave_hours" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidIsManagementFee" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidIsOfficialLeave" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
                         <div class="row TBborder" id="divproj" runat="server">
@@ -157,8 +176,8 @@
                                 <%=PageLangs.Get("EForm004_Project", "專案資訊")%>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XDropDownList ID="ddlProject_id" DataValueField="PROJNO" DataTextField="PROJNAME" runat="server" CssClass="w-75"></aspxform:XDropDownList>
-                                <aspxform:XTextBox ID="hidProject_idc" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XLabel ID="lblProject_idc" runat="server"></aspxform:XLabel>
+                                <aspxform:XTextBox ID="hidProject_id" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
                         <div class="row TBborder" id="divsmepme" runat="server">
@@ -174,7 +193,7 @@
                             </div>
                             <div class="col-4 ContentB">
                                 <aspxform:XLabel ID="lblPmempname" runat="server"></aspxform:XLabel>
-                                <aspxform:XTextBox ID="hidPmempno" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                 <aspxform:XTextBox ID="hidPmempno" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>                       
                     </div>
@@ -214,6 +233,83 @@
                             </tr>
                         </tbody>
                     </table>
+                    <div class="row TBborder mt-4">
+                        <div class="col-2 Title bg-gray">
+                             <%=PageLangs.Get("EForm004_Remarks", "事由")%>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <uc3:ucHtmlText ID="uctRemarks" runat="server" />
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm004_Agent", "職務代理人")%>
+                        </div>
+                        <div class="col-9 pt-2 pb-2">
+                            <div class="row">
+                                <div class="col-1">
+                                    <aspxform:XLabel ID="lblAgentidc" runat="server"></aspxform:XLabel>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-12 ml-2 text-start">
+                                    <span class="text-primary"><%=PageLangs.Get("EForm004_AgentText", "提醒：各級主管經上級直屬主管同意，得將部分業務授權下級人員決行，但仍應負相應責任。")%></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm004_efAgent", "電子代理流程")%>
+                        </div>
+                        <div class="col-10 pt-2 pb-2">
+                            <div class="row">
+                                <div class="col-2">
+                                    <aspxform:XRadioButtonList ID="rblSetagent" runat="server" RepeatDirection="Horizontal" Enabled="false">
+                                        <asp:ListItem Value="N" Text="不需要"></asp:ListItem>
+                                        <asp:ListItem Value="Y" Text="需要"></asp:ListItem>
+                                    </aspxform:XRadioButtonList>
+                                </div>
+                                <div class="col-2">
+                                    <aspxform:XCheckBoxList ID="chkSetagent" runat="server" RepeatDirection="Horizontal" Enabled="false">
+                                        <asp:ListItem Value="1" Text="電子表單"></asp:ListItem>
+                                        <asp:ListItem Value="2" Text="WebERP"></asp:ListItem>
+                                    </aspxform:XCheckBoxList>
+                                    <aspxform:XTextBox ID="hidSet_eflow_agent" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                    <aspxform:XTextBox ID="hidSet_weberp_agent" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-12 text-start ml-2">
+                                    <span class="text-primary"><%=PageLangs.Get("EForm004_SetagentText", "(若需要電子代理時,請選擇代理項目)")%></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true" />
+                    </div>
+                    <div id="divAgent" class="mt-4 d-none">
+                        <div class="col-12">
+                            <h2 class="SubTitle"><%=PageLangs.Get("eform004_AgentDesc", "請假同仁於請假期間需代理的請假表單如下：")%>
+                            </h2>
+                        </div>
+                        <table id="tableAgent" class="table table-bordered">
+                            <thead class="table-secondary">
+                                <tr>
+                                    <th class="TBborder bg-gray align-middle col-2"><%= PageLangs.Get("EForm004_", "表單單號") %></th>
+                                    <th class="TBborder bg-gray align-middle col-2"><%= PageLangs.Get("EForm004_", "請假人員") %></th>
+                                    <th class="TBborder bg-gray align-middle col-2"><%= PageLangs.Get("EForm004_", "假別") %></th>
+                                    <th class="TBborder bg-gray align-middle col-2"><%= PageLangs.Get("EForm004_", "請假時間(起)") %></th>
+                                    <th class="TBborder bg-gray align-middle col-2"><%= PageLangs.Get("EForm004_", "請假時間(迄)") %></th>
+                                    <th class="TBborder bg-gray align-middle col-1"><%= PageLangs.Get("EForm004_", "代理簽核") %></th>
+                                    <th class="TBborder bg-gray align-middle col-1"><%= PageLangs.Get("EForm004_", "表單狀態") %></th>
+                                </tr>
+                            </thead>
+                            <tbody id="agentinfo" style="border-top: none;">
+                            </tbody>
+                        </table>
+                    </div>
                     <div class="mt-4">
                         <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true"></uc3:uceFormFileUpload>
                         <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="true"></uc3:ucUsereFormHistory>
@@ -266,15 +362,25 @@
         <uc3:loading id="ucLoading" runat="server"></uc3:loading>
         <script type="text/javascript">
 		TOPCO.FnBeforeDraft = function (data) {
-			//暫存前事件
+            return applyDoTransaction(data);
 		};
 
 		TOPCO.FnBeforeSubmit = function (data) {
-			//送件前事件
+            return applyDoTransaction(data);
 		};
 		
 		TOPCO.FnsReady.push(function () {
             GetEmpLeaveInfo($('#hidHrm_employee_id input').val(), $('#hidEmpno input').val());
+
+            if ($('#hidSet_eflow_agent input').val() === 'Y')
+                $('#chkSetagent_0').prop('checked', true);
+            if ($('#hidSet_weberp_agent input').val() === 'Y')
+                $('#chkSetagent_1').prop('checked', true);
+
+            if ($('#lblProject_idc span').text() === '')
+                $('#divproj').hide();
+            if ($('#lblSmempname span').text() === '' && $('#lblPmempname span').text() === '')
+                $('#divsmepme').hide();
         });
 		TOPCO.FnAfterPost = function (data) {
 			//送件提交後事件              
