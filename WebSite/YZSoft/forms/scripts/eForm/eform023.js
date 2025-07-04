@@ -68,7 +68,7 @@ function applyDoTransaction(data) {
         }
     }
 
-    if (Cocode == "Z" || Cocode == "T" || Cocode == "M") { //R2表沒有蘇州崇岳敏盛負責人
+    if (Cocode == "Z" || Cocode == "T") { //R2表沒有蘇州崇岳敏盛負責人
        
     }
     else {

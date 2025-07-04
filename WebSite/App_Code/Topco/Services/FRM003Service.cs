@@ -221,7 +221,7 @@ var fallbackSql = "SELECT *, Year_Subsidy AS YearSubsidy, Subsidy1 AS ApplySubsi
         var cocodeVal = formData.APP_EFORM_COMMON.Cocode;
         var doc_no3 = formData.APP_EFORM_COMMON.FormInstID;
         var docNo = formData.FRM003.AttachList;//這個抓的是002教育訓練請表單號
-        
+        var TotalScore = formData.FRM003.TotalScore;
 
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
@@ -248,9 +248,10 @@ var fallbackSql = "SELECT *, Year_Subsidy AS YearSubsidy, Subsidy1 AS ApplySubsi
                     UPDATE TOPCO_EFORM.dbo.Edureport
                     SET 
                         fee4 = @fee4,
-                        doc_time = @doc_time,
+                        --doc_time = @doc_time,
                         doc_no3 = @doc_no3,
-                        doc_time3 = @doc_time3
+                        doc_time3 = @doc_time3,
+                        credit = @credit
                     WHERE 
                         cocode = @cocode AND doc_no = @doc_no;
 
@@ -268,11 +269,12 @@ var fallbackSql = "SELECT *, Year_Subsidy AS YearSubsidy, Subsidy1 AS ApplySubsi
                 ee.Execute(sql, new
                 {
                     fee4 = ApplySubsidy,
-                    doc_time = docTime,
+                    //doc_time = docTime,
                     cocode = cocodeVal,
                     doc_no = docNo,
                     doc_time3 = doc_time3,
                     doc_no3 = doc_no3,
+                    credit = TotalScore
                 });
 
                 ee.Commit(); // 提交交易

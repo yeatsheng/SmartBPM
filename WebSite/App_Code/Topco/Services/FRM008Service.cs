@@ -216,7 +216,10 @@ public class FRM008Service
         if (appendChairman)
         {
             var chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");//公司董事長
-            nextUsers += chairman;
+            if (!nextUsers.Contains(chairman))
+            {
+                nextUsers += ";" + chairman;
+            }
         }
 
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
