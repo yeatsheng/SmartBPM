@@ -536,7 +536,7 @@ public class FRM023Service
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
-            var sql = "SELECT empno FROM dcd003$master WHERE cocode = :cocode AND empnamec = :empnamec";
+            var sql = "SELECT empno FROM dcd003$master WHERE cocode = :cocode AND empnamec = :empnamec AND QUITDATE IS NULL";
             var sqlParams = new { cocode, empnamec };
             var nameResult = ee.ExecuteDataTable(sql, sqlParams);
 
