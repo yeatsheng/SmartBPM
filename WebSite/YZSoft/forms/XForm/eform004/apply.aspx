@@ -441,15 +441,15 @@
                             <span class="font-red">*</span>
                             <aspxform:XLabel ID="lblefAgentTitle" runat="server"></aspxform:XLabel>
                         </div>
-                        <div class="col-10 pt-2 pb-2">
+                        <div class="col-10">
                             <div class="row">
-                                <div class="col-2">
+                                <div class="col-2 pl-3 ContentB">
                                     <aspxform:XRadioButtonList ID="rblSetagent" runat="server" RepeatDirection="Horizontal">
                                         <asp:ListItem Value="N" Text="不需要"></asp:ListItem>
                                         <asp:ListItem Value="Y" Text="需要"></asp:ListItem>
                                     </aspxform:XRadioButtonList>
                                 </div>
-                                <div class="col-2">
+                                <div class="col-2 pl-4 ContentB">
                                     <aspxform:XCheckBoxList ID="chkSetagent" runat="server" RepeatDirection="Horizontal">
                                         <asp:ListItem Value="1" Text="電子表單"></asp:ListItem>
                                         <asp:ListItem Value="2" Text="WebERP"></asp:ListItem>
@@ -457,7 +457,7 @@
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="col-12 text-start ml-2">
+                                <div class="col-12 ml-2 text-start">
                                     <span class="text-primary"><%=PageLangs.Get("EForm004_SetagentText", "(若需要電子代理時,請選擇代理項目)")%></span>
                                 </div>
                             </div>

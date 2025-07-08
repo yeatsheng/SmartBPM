@@ -85,6 +85,10 @@
         hidPmempno.XDataBind = hidPmempno.GetBPMBindingString(masterTable);
         lblPmempname.XDataBind = lblPmempname.GetBPMBindingString(masterTable);
         hidRemotecreate_Serino.XDataBind = hidRemotecreate_Serino.GetBPMBindingString(masterTable);
+        hidLeave_begin_date.XDataBind = hidLeave_begin_date.GetBPMBindingString(masterTable);
+        hidLeave_begin_time.XDataBind = hidLeave_begin_time.GetBPMBindingString(masterTable);
+        hidLeave_end_date.XDataBind = hidLeave_end_date.GetBPMBindingString(masterTable);
+        hidLeave_end_time.XDataBind = hidLeave_end_time.GetBPMBindingString(masterTable);
 
         tableD1.SetGridAttr(d1Table);
         lblleave_type_name.XDataBind = lblleave_type_name.GetBPMBindingString(d1Table);
@@ -123,6 +127,26 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
     <script src="../../scripts/eForm/eform004.js?20250704001"></script>
+
+    <style>
+        /* 預設顯示右箭頭 ⯈ */
+        [data-bs-target="#detailRow406"][aria-expanded="false"] .icon-expand {
+            display: inline;
+        }
+
+        [data-bs-target="#detailRow406"][aria-expanded="false"] .icon-collapse {
+            display: none;
+        }
+
+        /* 展開時顯示下箭頭 ⯆ */
+        [data-bs-target="#detailRow406"][aria-expanded="true"] .icon-expand {
+            display: none;
+        }
+
+        [data-bs-target="#detailRow406"][aria-expanded="true"] .icon-collapse {
+            display: inline;
+        }
+    </style>
 </head>
 <body>
     <form runat="server">
@@ -171,6 +195,10 @@
                                 <aspxform:XTextBox ID="hidIsManagementFee" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidIsOfficialLeave" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidRemotecreate_Serino" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidLeave_begin_date" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidLeave_begin_time" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidLeave_end_date" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidLeave_end_time" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
                         <div class="row TBborder" id="divproj" runat="server">
@@ -247,9 +275,9 @@
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm004_Agent", "職務代理人")%>
                         </div>
-                        <div class="col-9 pt-2 pb-2">
+                        <div class="col-10">
                             <div class="row">
-                                <div class="col-1">
+                                <div class="col-2 pl-3 ContentB">
                                     <aspxform:XLabel ID="lblAgentidc" runat="server"></aspxform:XLabel>
                                 </div>
                             </div>
@@ -264,15 +292,15 @@
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm004_efAgent", "電子代理流程")%>
                         </div>
-                        <div class="col-10 pt-2 pb-2">
+                        <div class="col-10">
                             <div class="row">
-                                <div class="col-2">
+                                <div class="col-2 pl-3 ContentB">
                                     <aspxform:XRadioButtonList ID="rblSetagent" runat="server" RepeatDirection="Horizontal" Enabled="false">
                                         <asp:ListItem Value="N" Text="不需要"></asp:ListItem>
                                         <asp:ListItem Value="Y" Text="需要"></asp:ListItem>
                                     </aspxform:XRadioButtonList>
                                 </div>
-                                <div class="col-2">
+                                <div class="col-2 pl-4 ContentB">
                                     <aspxform:XCheckBoxList ID="chkSetagent" runat="server" RepeatDirection="Horizontal" Enabled="false">
                                         <asp:ListItem Value="1" Text="電子表單"></asp:ListItem>
                                         <asp:ListItem Value="2" Text="WebERP"></asp:ListItem>
@@ -282,7 +310,7 @@
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="col-12 text-start ml-2">
+                                <div class="col-12 ml-2 text-start">
                                     <span class="text-primary"><%=PageLangs.Get("EForm004_SetagentText", "(若需要電子代理時,請選擇代理項目)")%></span>
                                 </div>
                             </div>
@@ -373,6 +401,7 @@
 		
 		TOPCO.FnsReady.push(function () {
             GetEmpLeaveInfo($('#hidHrm_employee_id input').val(), $('#hidEmpno input').val());
+            GetIsAgent($('#hidEmpno input').val(), $('#hidLeave_begin_date input').val(), $('#hidLeave_begin_time input').val(), $('#hidLeave_end_date input').val(), $('#hidLeave_end_time input').val());
 
             if ($('#hidSet_eflow_agent input').val() === 'Y')
                 $('#chkSetagent_0').prop('checked', true);
@@ -393,15 +422,24 @@
 		TOPCO.FnAfterRecedeOther = function (data) {
 			//退件給非申請人事件
             };
-            validateMsg = {                
-            SunDay: '<%= PageLangs.Get("eform004_sunday","日") %>',
-            MonDay: '<%= PageLangs.Get("eform004_monday","一") %>',
-            TuesDay: '<%= PageLangs.Get("eform004_tuesday","二") %>',
-            WednesDay: '<%= PageLangs.Get("eform004_wednesday","三") %>',
-            ThursDay: '<%= PageLangs.Get("eform004_thursday","四") %>',
-            FriDay: '<%= PageLangs.Get("eform004_friday","五") %>',
-            SaturDay: '<%= PageLangs.Get("eform004_saturday","六") %>',            
-        };
+            validateMsg = {
+                AdjustBeginDateTitle: '<%= PageLangs.Get("eform004_title_adjustbegindate","起始日期") %>',
+                AdjustDateTitle: '<%= PageLangs.Get("eform004_title_adjustdate","截止日期") %>',
+                AdjustHoursTitle: '<%= PageLangs.Get("eform004_title_adjusthours","可休時數") %>',
+                RemainTitle: '<%= PageLangs.Get("eform004_title_remain","剩餘時數") %>',
+                ActualAdjustHoursTitle: '<%= PageLangs.Get("eform004_title_actualadjusthours","已休時數") %>',
+                SunDay: '<%= PageLangs.Get("eform004_sunday","日") %>',
+                MonDay: '<%= PageLangs.Get("eform004_monday","一") %>',
+                TuesDay: '<%= PageLangs.Get("eform004_tuesday","二") %>',
+                WednesDay: '<%= PageLangs.Get("eform004_wednesday","三") %>',
+                ThursDay: '<%= PageLangs.Get("eform004_thursday","四") %>',
+                FriDay: '<%= PageLangs.Get("eform004_friday","五") %>',
+                SaturDay: '<%= PageLangs.Get("eform004_saturday","六") %>',
+                NoSetAgent: '<%= PageLangs.Get("eform004_NoSetAgent","無") %>',
+                SetAgent: '<%= PageLangs.Get("eform004_SetAgent","有") %>',
+                NoApproved: '<%= PageLangs.Get("eform004_NoApproved","簽核中") %>',
+                Approved: '<%= PageLangs.Get("eform004_Approved","已歸檔") %>',
+            };
         </script>
     </form>
 </body>

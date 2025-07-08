@@ -9,5 +9,7 @@ public class FRM004Agent
 	public string Leave_begin_time { get; set; }
 	public string Leave_end_date { get; set; }
 	public string Leave_end_time { get; set; }
+    public string Set_eflow_agent { get; set; }
+    public string Set_weberp_agent { get; set; }
 }
 
