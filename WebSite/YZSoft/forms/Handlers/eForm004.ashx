@@ -251,4 +251,12 @@ public class eForm004 : YZServiceHandler
         var result = _frmSrv.SaveLeaveData_forBPM004(action, formData);
         return result;
     }
+    public object getCreateAlert(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var CoCode = yz.GetString("CoCode");
+        var Serino = yz.GetString("Serino");
+        var result = _frmSrv.GetCreateAlert(CoCode, Serino);
+        return result;
+    }
 }

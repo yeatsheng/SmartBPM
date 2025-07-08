@@ -348,13 +348,12 @@ public class FRM004Service
     /// <returns></returns> 
     public IEnumerable<Proj> GetProject(string empno)
     {
+        var sql = string.Format(@"SELECT DISTINCT A.resaq001 AS PROJNO,A.resaq001 + ' ' + B.resao002 AS PROJNAME 
+                      FROM resaq A LEFT JOIN resao B ON A.resaq001=B.resao001 WHERE A.resaq003=@empno");
+        var sqlParams = new { empno = empno };
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
         {
-            var sql = string.Format(@"SELECT DISTINCT A.resaq001 AS PROJNO,A.resaq001 + ' ' + B.resao002 AS PROJNAME 
-                      FROM resaq A LEFT JOIN resao B ON A.resaq001=B.resao001 WHERE A.resaq003=@empno");
-            var sqlParams = new { empno = empno };
-            var result = new List<Proj>().AsEnumerable();
-            result = ee.Query<Proj>(sql, sqlParams);
+            var result = ee.Query<Proj>(sql, sqlParams);
             return result;
         }
     }
@@ -365,16 +364,15 @@ public class FRM004Service
     /// <returns></returns> 
     public IEnumerable<ProjLeader> GetSmemp(string projno)
     {
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
-        {
-            var sql = string.Format(@"SELECT A.resaq003 EMPNO, B.resak002 EMPNAMEC 
+        var sql = string.Format(@"SELECT A.resaq003 EMPNO, B.resak002 EMPNAMEC 
                       FROM resaq A , resak B 
                       WHERE A.resaq001 = @projno
                       AND A.resaq005 = '20'
                       AND A.resaq003 = B.resak001");
-            var sqlParams = new { projno = projno };
-            var result = new List<ProjLeader>().AsEnumerable();
-            result = ee.Query<ProjLeader>(sql, sqlParams);
+        var sqlParams = new { projno = projno };
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
+        {
+            var result = ee.Query<ProjLeader>(sql, sqlParams);
             return result;
         }
     }
@@ -385,16 +383,15 @@ public class FRM004Service
     /// <returns></returns> 
     public IEnumerable<ProjLeader> GetPmemp(string projno)
     {
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
-        {
-            var sql = string.Format(@"SELECT A.resaq003 EMPNO, B.resak002 EMPNAMEC 
+        var sql = string.Format(@"SELECT A.resaq003 EMPNO, B.resak002 EMPNAMEC 
                       FROM resaq A , resak B 
                       WHERE A.resaq001 = @projno
                       AND A.resaq005 = '30'
                       AND A.resaq003 = B.resak001");
-            var sqlParams = new { projno = projno };
-            var result = new List<ProjLeader>().AsEnumerable();
-            result = ee.Query<ProjLeader>(sql, sqlParams);
+        var sqlParams = new { projno = projno };
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
+        {
+            var result = ee.Query<ProjLeader>(sql, sqlParams);
             return result;
         }
     }
@@ -564,15 +561,14 @@ public class FRM004Service
     /// </summary>
     /// <param name="empno"></param>
     /// <returns></returns> 
-    public IEnumerable<WorkList> getodmes007(string empno)
+    private IEnumerable<WorkList> getodmes007(string empno)
     {
+        var sql = string.Format(@"select agent_id code,agent_idC cnName
+            from odmes007_r4d01 where employee_id=@empno");
+        var sqlParams = new { empno = empno };
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
         {
-            var sql = string.Format(@"select agent_id code,agent_idC cnName
-            from odmes007_r4d01 where employee_id=@empno");
-            var sqlParams = new { empno = empno };
-            var result = new List<WorkList>().AsEnumerable();
-            result = ee.Query<WorkList>(sql, sqlParams);
+            var result = ee.Query<WorkList>(sql, sqlParams);
             return result;
         }
     }
@@ -622,16 +618,15 @@ public class FRM004Service
     /// <returns></returns>
     public IEnumerable<FRM004Agent> getIsAgent(string empno,string begin,string end)
     {
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-        {
-            var sql = string.Format(@"select m.FormInstID,Empno,Empnamec,STRING_AGG(leave_type_name, '/') leave_type_name,State,Leave_begin_date,Leave_begin_time,Leave_end_date,Leave_end_time from TOPCO_BPM.dbo.frm004 m 
+        var sql = string.Format(@"select m.FormInstID,Empno,Empnamec,STRING_AGG(leave_type_name, '/') leave_type_name,State,Leave_begin_date,Leave_begin_time,Leave_end_date,Leave_end_time from TOPCO_BPM.dbo.frm004 m 
             left join TOPCO_BPM.dbo.frm004_d1 d on m.TaskID=d.TaskID 
             left join BPMDB.dbo.BPMInstTasks b on m.TaskID=b.TaskID 
             where Agentid =@empno and leave_begin_date+' '+ leave_begin_time<=@end and leave_end_date+' '+ leave_end_time>=@begin and b.State='Approved'
             group by m.FormInstID,Empno,Empnamec,State,Leave_begin_date,Leave_begin_time,Leave_end_date,Leave_end_time");
-            var sqlParams = new { empno = empno, begin = begin, end = end };
-            var result = new List<FRM004Agent>().AsEnumerable();
-            result = ee.Query<FRM004Agent>(sql,sqlParams);
+        var sqlParams = new { empno = empno, begin = begin, end = end };
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var result = ee.Query<FRM004Agent>(sql,sqlParams);
             return result;
         }
     }
@@ -640,7 +635,7 @@ public class FRM004Service
     /// </summary>
     /// <param name="empno"></param>
     /// <returns></returns>
-    public string getWorkHours(string empno)
+    private string getWorkHours(string empno)
     {
         var sql = string.Format(@"select b.WorkHours from AttendanceEmpRank a left join AttendanceRank b on a.AttendanceRankId=b.AttendanceRankId where date='2025-05-16'
         and employeeid=(select employeeid from employee where Code=@empno)");
@@ -932,6 +927,16 @@ public class FRM004Service
         var isoString = dto.ToString("yyyy-MM-ddTHH:mm:sszzz");
         return isoString;
     }
+    public IEnumerable<CreateAlert> GetCreateAlert(string cocode,string serino)
+    {
+        var sql = string.Format(@"select createalert from odmes215 where odmes215001=@serino and cocode=@cocode");
+        var sqlParams = new { cocode = cocode, serino = serino };
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
+        {
+            var result = ee.Query<CreateAlert>(sql, sqlParams);
+            return result;
+        }
+    }
 }
 
 public class EFLeaveData
@@ -940,4 +945,8 @@ public class EFLeaveData
     public string LeaveTypeName { get; set; }
     public string NeedVoucher { get; set; }
     public string NeedVoucherMinHours { get; set; }
+}
+public class CreateAlert
+{
+    public string createalert { get; set; }
 }

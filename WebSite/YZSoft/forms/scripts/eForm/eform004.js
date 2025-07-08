@@ -212,8 +212,16 @@ function validation(data) {
     return msg == '';
 }
 function ProjectValueChange(val, e, target) {
+    TOPCO.showLoading();
     $('#hidProject_idc input').val($('#ddlProject_id').find('select option:selected').text());
-    if (val === undefined || val === '') return;
+    if (val === undefined || val === '') {
+        $(target).parent().find('#lblSmempname span').text('');
+        $(target).parent().find('#hidSmempno input').val('');
+        $(target).parent().parent().find('#lblPmempname span').text('');
+        $(target).parent().parent().find('#hidPmempno input').val('');
+        TOPCO.showLoading(false);
+        return;
+    }
     var smempdata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getSmemp&ProjNo=' + val);
     if (smempdata.length === 0) return;
     $(target).parent().find('#lblSmempname span').text(smempdata[0].EMPNAMEC);
@@ -222,6 +230,7 @@ function ProjectValueChange(val, e, target) {
     if (pmempdata.length === 0) retun;
     $(target).parent().parent().find('#lblPmempname span').text(pmempdata[0].EMPNAMEC);
     $(target).parent().parent().find('#hidPmempno input').val(pmempdata[0].EMPNO);
+    TOPCO.showLoading(false);
     return false;
 }
 function ReplaceEmpValueChange(val, e, target) {
@@ -233,9 +242,13 @@ function ReplaceEmpValueChange(val, e, target) {
         return true;
     else return false;
 }
+//自動發起專用
 function IsAutoValueChange(val, e, target) {
+    var cocode = YZSoft.LoginUser.CoCode;
+    var companycode = padCompanyCode(cocode); //公司別要3碼
     if (val === '' || val === undefined) return false;
     else {
+        GetCreateAlert(companycode, val);
         $('#txtRemark input').text(validateMsg['DisPre']);
         $('#atcAgent input').prop('disabled', true);
         $('#ucSelectCoSign_macCoSign').prop('disabled', true);
@@ -765,7 +778,6 @@ function GetIsOverDeptCount(empno, begindate, begintime, enddate, endtime) {
     }       
 }
 function GetIsAgent(empno, begindate, begintime, enddate, endtime) {
-    var issetagent = validateMsg["NoSetAgent"];
     var data = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getIsAgent&EmpNo=' + empno + '&BeginDate=' + begindate + '&BeginTime=' + begintime + '&EndDate=' + enddate + '&EndTime=' + endtime);
     if (data === null || data.length === 0) {
         $('#divAgent').addClass('d-none');
@@ -774,6 +786,8 @@ function GetIsAgent(empno, begindate, begintime, enddate, endtime) {
     $('#divAgent').removeClass('d-none');
     $('#agentinfo').empty();
     for (var i = 0; i < data.length; i++) {
+        var issetagent = validateMsg["NoSetAgent"];
+        var isapproved = validateMsg["NoApproved"];
         var begin = new Date(data[i]['Leave_begin_date']);
         var begindayOfWeek = begin.getDay();
         var end = new Date(data[i]['Leave_end_date']);
@@ -782,6 +796,8 @@ function GetIsAgent(empno, begindate, begintime, enddate, endtime) {
         var endweek = GetWeek(enddayOfWeek);
         if (data[i]["Set_eflow_agent"] === 'Y' || data[i]["Set_weberp_agent"] === 'Y')
             issetagent = validateMsg["SetAgent"];
+        if (data[i]['State'].trim() === 'Approved')
+            isapproved = validateMsg["Approved"];
         $('#agentinfo').append(`
     <tr class="bg-white text-center">
       <td class="align-middle TBborder col-2">`+ data[i]['FormInstID'] + `</td>
@@ -790,7 +806,7 @@ function GetIsAgent(empno, begindate, begintime, enddate, endtime) {
       <td class="align-middle TBborder col-2">`+ data[i]['Leave_begin_date'] + '(' + beginweek + ')' + data[i]['Leave_begin_time'] + `</td>
       <td class="align-middle TBborder col-2">`+ data[i]['Leave_end_date'] + '(' + endweek + ')' + data[i]['Leave_end_time'] + `</td>
       <td class="align-middle TBborder col-1">`+ issetagent + `</td>
-      <td class="align-middle TBborder col-1">`+ data[i]['State'] + `</td>
+      <td class="align-middle TBborder col-1">`+ isapproved + `</td>
     </tr>
   `);
     }
@@ -824,6 +840,11 @@ function isLeaveEndWithin1HourBeforeShiftEnd(shiftEnd, leaveEnd) {
 function GetEmpLeaveInfo004(guid){
     var data = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getEmployeeLeaveInfo&EmployeeId=' + guid);
     return data;
+}
+function GetCreateAlert(cocode, serino) {
+    var companycode = padCompanyCode(cocode); //公司別要3碼
+    var data = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getCreateAlert&CoCode=' + companycode + '&Serino=' + serino);
+    alert(data[0].createalert);
 }
 //簽核員工名字及工號顯示
 function EmpnamecValue(empno, empname, e, target) {

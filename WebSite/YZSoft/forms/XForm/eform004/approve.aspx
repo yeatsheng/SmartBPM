@@ -84,6 +84,7 @@
         lblSmempname.XDataBind = lblSmempname.GetBPMBindingString(masterTable);
         hidPmempno.XDataBind = hidPmempno.GetBPMBindingString(masterTable);
         lblPmempname.XDataBind = lblPmempname.GetBPMBindingString(masterTable);
+        hidRemotecreate_Serino.XDataBind = hidRemotecreate_Serino.GetBPMBindingString(masterTable);
 
         tableD1.SetGridAttr(d1Table);
         lblleave_type_name.XDataBind = lblleave_type_name.GetBPMBindingString(d1Table);
@@ -169,6 +170,7 @@
                                 <aspxform:XTextBox ID="hidLeave_hours" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidIsManagementFee" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidIsOfficialLeave" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidRemotecreate_Serino" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
                         <div class="row TBborder" id="divproj" runat="server">
