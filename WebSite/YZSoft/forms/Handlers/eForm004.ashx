@@ -259,4 +259,31 @@ public class eForm004 : YZServiceHandler
         var result = _frmSrv.GetCreateAlert(CoCode, Serino);
         return result;
     }
+    public object getFirstSignerBer(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var formData = GetFormData<Form004Data>();
+        var CoCode = yz.GetString("CoCode");
+        var result = _frmSrv.GetFirstSignerBer(formData, LoginUser, CoCode);
+        return new eform004RespData
+        {
+            resultdata = result
+        };
+    }
+    public object getFirstSignerSick(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var formData = GetFormData<Form004Data>();
+        var CoCode = yz.GetString("CoCode");
+        var result = _frmSrv.GetFirstSignerSick(formData,LoginUser, CoCode);
+        return new eform004RespData
+        {
+            resultdata = result
+        };
+    }
+}
+
+class eform004RespData
+{
+    public string resultdata { get; set; }
 }

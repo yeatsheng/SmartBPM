@@ -846,6 +846,18 @@ function GetCreateAlert(cocode, serino) {
     var data = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getCreateAlert&CoCode=' + companycode + '&Serino=' + serino);
     alert(data[0].createalert);
 }
+function GetFirstSignerBer(cocode) {
+    var companycode = padCompanyCode(cocode); //公司別要3碼
+    var data = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getFirstSignerBer&CoCode=' + companycode);
+    if (data.resultdata === 'Y')
+        alert(validateMsg["BerValue"]);
+}
+function GetFirstSignerSick(cocode) {
+    var companycode = padCompanyCode(cocode); //公司別要3碼
+    var data = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getFirstSignerSick&CoCode=' + companycode);
+    if (data.resultdata === 'Y')
+        alert(validateMsg["SickValue"]);
+}
 //簽核員工名字及工號顯示
 function EmpnamecValue(empno, empname, e, target) {
     var empnamec = empname + '(' + empno + ')';

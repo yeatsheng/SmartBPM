@@ -14,5 +14,6 @@ public class FRM004
     public string Hrm_employee_id { get; set; }
     public string Hrm_agent_id { get; set; }
     public string Remarks { get; set; }
+    public string DestinationUserF { get; set; }
 }
 

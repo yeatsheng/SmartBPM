@@ -38,7 +38,7 @@
             N2.Visible = false;
             Z3.Visible = false;
             HRDescData.Visible = false;
-            if (LoginUser.CoCode.StartsWith("Z"))
+            if (formData.APP_EFORM_COMMON.Cocode.StartsWith("Z"))
             {
                 Z3.Visible = true;
                 T3.Visible = false;
@@ -56,7 +56,7 @@
             N2.Visible = true;
             Z3.Visible = false;
             HRDescData.Visible = true;
-            var TscData = srv.getTSC(LoginUser.CoCode);
+            var TscData = srv.getTSC(formData.APP_EFORM_COMMON.Cocode);
             HRDescData.InnerText = PageLangs.Get("eform004_Exp3_1", "3.累計時數請假區為及時紀錄，若您要申請婚假/喪假，請先聯絡 人事: ") + TscData.FirstOrDefault().CnName + PageLangs.Get("eform004_Exp3_2", " ， 分機: ") + TscData.FirstOrDefault().Telephone + PageLangs.Get("eform004_Exp3_3", " 設定。");
         }
 
@@ -66,6 +66,7 @@
         }
 
         hidApplyEmpNo.XDataBind = hidApplyEmpNo.GetBPMBindingString(appcommon);
+        hidCoCode.XDataBind = hidCoCode.GetBPMBindingString(masterTable);
         hidEmpno.XDataBind = hidEmpno.GetBPMBindingString(masterTable);
         hidEmpnamec.XDataBind = hidEmpnamec.GetBPMBindingString(masterTable);
         hidHrm_employee_id.XDataBind = hidHrm_employee_id.GetBPMBindingString(masterTable);
@@ -186,6 +187,7 @@
                             <div class="col-10 ContentB">
                                 <aspxform:XLabel ID="lblEmpnamec" runat="server"></aspxform:XLabel>
                                 <aspxform:XLabel ID="lblReplaceEmpTitle" runat="server" CssClass="font-red"></aspxform:XLabel>
+                                <aspxform:XTextBox ID="hidCoCode" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidEmpno" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidEmpnamec" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidHrm_employee_id" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -402,6 +404,10 @@
 		TOPCO.FnsReady.push(function () {
             GetEmpLeaveInfo($('#hidHrm_employee_id input').val(), $('#hidEmpno input').val());
             GetIsAgent($('#hidEmpno input').val(), $('#hidLeave_begin_date input').val(), $('#hidLeave_begin_time input').val(), $('#hidLeave_end_date input').val(), $('#hidLeave_end_time input').val());
+            if ($('#hidBpStation').val() === 'C') {
+                GetFirstSignerBer($('#hidCoCode input').val());
+                GetFirstSignerSick($('#hidCoCode input').val());
+            }
 
             if ($('#hidSet_eflow_agent input').val() === 'Y')
                 $('#chkSetagent_0').prop('checked', true);
@@ -439,6 +445,8 @@
                 SetAgent: '<%= PageLangs.Get("eform004_SetAgent","有") %>',
                 NoApproved: '<%= PageLangs.Get("eform004_NoApproved","簽核中") %>',
                 Approved: '<%= PageLangs.Get("eform004_Approved","已歸檔") %>',
+                BerValue: '<%= PageLangs.Get("eform004_Ber","該同仁請喪假，建議主管表達慰問之意！") %>',
+                SickValue: '<%= PageLangs.Get("eform004_Sick","該同仁請病假超過三天，建議主管表達關心之意！") %>',
             };
         </script>
     </form>

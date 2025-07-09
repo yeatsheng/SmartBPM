@@ -927,6 +927,12 @@ public class FRM004Service
         var isoString = dto.ToString("yyyy-MM-ddTHH:mm:sszzz");
         return isoString;
     }
+    /// <summary>
+    /// 防災假提醒
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <param name="serino"></param>
+    /// <returns></returns> 
     public IEnumerable<CreateAlert> GetCreateAlert(string cocode,string serino)
     {
         var sql = string.Format(@"select createalert from odmes215 where odmes215001=@serino and cocode=@cocode");
@@ -936,6 +942,46 @@ public class FRM004Service
             var result = ee.Query<CreateAlert>(sql, sqlParams);
             return result;
         }
+    }
+    /// <summary>
+    /// 喪假簽核提醒
+    /// </summary>
+    /// <returns></returns> 
+    public string GetFirstSignerBer(Form004Data formData, UserInfoModel loginUser, string companycode)
+    {
+        var isalert = "N";
+        foreach (var item in formData.FRM004_D1)
+        {
+            if (GetFirstSigner(formData.APP_EFORM_COMMON.Cocode, loginUser.UserID, formData.FRM004.DestinationUserF) && new List<string> { companycode + "103", companycode + "104", companycode + "105" }.Any(x => item.leave_type_code == x))
+                isalert = "Y";
+        }
+        return isalert;
+    }
+    /// <summary>
+    /// 病假簽核提醒
+    /// </summary>
+    /// <returns></returns> 
+    public string GetFirstSignerSick(Form004Data formData, UserInfoModel loginUser, string companycode)
+    {
+        var isalert = "N";
+        var workhours = getWorkHours(formData.FRM004.Empno);
+        foreach (var item in formData.FRM004_D1)
+        {
+            var leavedays = (int)Math.Round(Convert.ToDecimal(item.hours) / Convert.ToDecimal(workhours), 0, MidpointRounding.AwayFromZero);
+            if (GetFirstSigner(formData.APP_EFORM_COMMON.Cocode, loginUser.UserID, formData.FRM004.DestinationUserF) && new List<string> { companycode + "002", companycode + "003" }.Any(x => item.leave_type_code == x) && leavedays > 3)
+                isalert = "Y";
+        }
+        return isalert;
+    }
+    private bool GetFirstSigner(string cocode,string empno,string destinationUserF)
+    {
+        var issigner = false;
+        var groupChairman = _procSrv.GetBPRoleUser(cocode, "GroupChairman"); //集董
+        List<string> stationASigners = destinationUserF.Split(';').ToList();
+        var firstsigner = stationASigners[0];
+        if (!empno.Equals(groupChairman) && empno.Equals(firstsigner))
+            issigner = true;
+        return issigner;
     }
 }
 
