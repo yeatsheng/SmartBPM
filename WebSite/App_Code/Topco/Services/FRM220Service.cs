@@ -288,7 +288,7 @@ select resck001, resck002, resck003, @resck004, @resck005, resck006, '', resck00
                 at_type_name = s.at_type_name,
                 leave_date = s.leave_date.ToString("yyyy/MM/dd"),
                 begin_time = s.begin_time,
-                end_time = s.end_tme,
+                end_time = s.end_time,
                 hours = s.Hours.ToString("0.00"),
                 leave_unit = s.leave_unit,
                 week = GetWeekByDate(s.leave_date.ToString("yyyy/MM/dd")),

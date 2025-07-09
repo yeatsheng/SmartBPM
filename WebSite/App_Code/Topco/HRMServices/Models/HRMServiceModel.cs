@@ -210,7 +210,7 @@ namespace HRMWebServiceModel
         public string at_type_name { get; set; }
         public DateTime leave_date { get; set; }
         public string begin_time { get; set; }
-        public string end_tme { get; set; }
+        public string end_time { get; set; }
         public float Hours { get; set; }
         public string leave_unit { get; set; }
         public string hrm_at_type_id { get; set; }
