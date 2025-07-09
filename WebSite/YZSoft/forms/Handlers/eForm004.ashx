@@ -257,7 +257,10 @@ public class eForm004 : YZServiceHandler
         var CoCode = yz.GetString("CoCode");
         var Serino = yz.GetString("Serino");
         var result = _frmSrv.GetCreateAlert(CoCode, Serino);
-        return result;
+        return new eform004RespData
+        {
+            resultdata = result
+        };
     }
     public object getFirstSignerBer(HttpContext context)
     {

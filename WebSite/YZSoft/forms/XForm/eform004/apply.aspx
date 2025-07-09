@@ -27,6 +27,8 @@
         lblReplaceEmpTitle.Text = PageLangs.Get("eform004_ReplaceEmp", "【代填】");
         ucSelectCoSign.TitleName= PageLangs.Get("eform004_Notificaobj", "通知對象");
 
+         hidCoCode.Value = LoginUser.CoCode;
+
         if (new List<string> { "J07", "J10", "J17" }.Any(x => LoginUser.CoCode == x))
         {
             var classAttr = divEmp.Attributes["class"] ?? "";
@@ -529,6 +531,7 @@
             </footer>
             <div>
                 <input type="hidden" id="hidBpStation" runat="server">
+                <input type="hidden" id="hidCoCode" runat="server">
             </div>
         </div>
         <uc3:loading id="ucLoading" runat="server"></uc3:loading>

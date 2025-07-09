@@ -933,19 +933,22 @@ public class FRM004Service
     /// <param name="cocode"></param>
     /// <param name="serino"></param>
     /// <returns></returns> 
-    public IEnumerable<CreateAlert> GetCreateAlert(string cocode,string serino)
+    public string GetCreateAlert(string cocode,string serino)
     {
         var sql = string.Format(@"select createalert from odmes215 where odmes215001=@serino and cocode=@cocode");
         var sqlParams = new { cocode = cocode, serino = serino };
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
         {
-            var result = ee.Query<CreateAlert>(sql, sqlParams);
-            return result;
+            var result = ee.ExecuteScalar(sql, sqlParams);
+            return result != null ? result.ToString() : string.Empty;
         }
     }
     /// <summary>
     /// 喪假簽核提醒
     /// </summary>
+    /// <param name="formData"></param>
+    /// <param name="loginUser"></param>
+    /// <param name="companycode"></param>
     /// <returns></returns> 
     public string GetFirstSignerBer(Form004Data formData, UserInfoModel loginUser, string companycode)
     {
@@ -960,6 +963,9 @@ public class FRM004Service
     /// <summary>
     /// 病假簽核提醒
     /// </summary>
+    /// <param name="formData"></param>
+    /// <param name="loginUser"></param>
+    /// <param name="companycode"></param>
     /// <returns></returns> 
     public string GetFirstSignerSick(Form004Data formData, UserInfoModel loginUser, string companycode)
     {
@@ -973,6 +979,13 @@ public class FRM004Service
         }
         return isalert;
     }
+    /// <summary>
+    /// 取得目前簽核者非集團董事長且第一位階層主管
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <param name="empno"></param>
+    /// <param name="destinationUserF"></param>
+    /// <returns></returns> 
     private bool GetFirstSigner(string cocode,string empno,string destinationUserF)
     {
         var issigner = false;
@@ -991,8 +1004,4 @@ public class EFLeaveData
     public string LeaveTypeName { get; set; }
     public string NeedVoucher { get; set; }
     public string NeedVoucherMinHours { get; set; }
-}
-public class CreateAlert
-{
-    public string createalert { get; set; }
 }

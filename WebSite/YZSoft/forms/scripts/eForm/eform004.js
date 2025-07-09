@@ -244,7 +244,7 @@ function ReplaceEmpValueChange(val, e, target) {
 }
 //自動發起專用
 function IsAutoValueChange(val, e, target) {
-    var cocode = YZSoft.LoginUser.CoCode;
+    var cocode = YZSoft.LoginUser.CoCode != undefined ? YZSoft.LoginUser.CoCode : $('#hidCoCode').val();
     var companycode = padCompanyCode(cocode); //公司別要3碼
     if (val === '' || val === undefined) return false;
     else {
@@ -844,7 +844,7 @@ function GetEmpLeaveInfo004(guid){
 function GetCreateAlert(cocode, serino) {
     var companycode = padCompanyCode(cocode); //公司別要3碼
     var data = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getCreateAlert&CoCode=' + companycode + '&Serino=' + serino);
-    alert(data[0].createalert);
+    alert(data.resultdata);
 }
 function GetFirstSignerBer(cocode) {
     var companycode = padCompanyCode(cocode); //公司別要3碼
