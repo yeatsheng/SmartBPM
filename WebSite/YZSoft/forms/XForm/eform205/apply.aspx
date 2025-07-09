@@ -50,6 +50,7 @@
             ddlComputer.XDataBind = ddlComputer.GetBPMBindingString(masterTable);
             hidComputerText.XDataBind = hidComputerText.GetBPMBindingString(masterTable);
             txtMobilePhone.XDataBind = txtMobilePhone.GetBPMBindingString(masterTable);
+            txtRemark.XDataBind = txtRemark.GetBPMBindingString(masterTable);
             rblGender.XDataBind = rblGender.GetBPMBindingString(masterTable);
             hidGenderText.XDataBind = hidGenderText.GetBPMBindingString(masterTable);
             rblMailRequire.XDataBind = rblMailRequire.GetBPMBindingString(masterTable);
@@ -79,6 +80,7 @@
             txtCardDutyScript.XDataBind = txtCardDutyScript.GetBPMBindingString(masterTable);
             txtCardExtNumber.XDataBind = txtCardExtNumber.GetBPMBindingString(masterTable);
             txtCardMobile.XDataBind = txtCardMobile.GetBPMBindingString(masterTable);
+
 
             tableD1.SetGridAttr(d1Table);
             txtJob.XDataBind = txtJob.GetBPMBindingString(d1Table);
@@ -177,7 +179,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform205.js?20241030001"></script>
+    <script src="../../scripts/eForm/eform205.js?20250709001"></script>
     <style>
         .Title1 {
             background-color: #f0ffff;
@@ -386,6 +388,14 @@
                                 <asp:ListItem Value="N" Text="不需要"></asp:ListItem>
                             </aspxform:XRadioButtonList>
                             <aspxform:XTextBox ID="hidMailRequireText" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <span><%=PageLangs.Get("eform205_Remark", "備註")%></span>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XTextBox ID="txtRemark" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                         </div>
                     </div>
                     <%--報到前置作業--%>

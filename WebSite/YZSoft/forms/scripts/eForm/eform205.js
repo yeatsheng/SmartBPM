@@ -25,11 +25,7 @@ function applyDoTransaction(data) {
 }
 function approveDoTransaction(data) {
     UpdateD1Table(data);
-
     TOPCO.tempData = data;
-
-    TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', Common['FormTitle'] + ':' + data.FormData.FRM205.EmpNameC + '(' + data.FormData.FRM205.EmpNo + ')'
-        + data.FormData.FRM205.HireDate + '(' + data.FormData.FRM205.HireDateDayOfWeek + ')');
 
     return true;
 }
