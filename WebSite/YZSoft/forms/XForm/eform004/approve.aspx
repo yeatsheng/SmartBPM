@@ -90,6 +90,9 @@
         hidLeave_begin_time.XDataBind = hidLeave_begin_time.GetBPMBindingString(masterTable);
         hidLeave_end_date.XDataBind = hidLeave_end_date.GetBPMBindingString(masterTable);
         hidLeave_end_time.XDataBind = hidLeave_end_time.GetBPMBindingString(masterTable);
+        hidLate_applied_form.XDataBind = hidLate_applied_form.GetBPMBindingString(masterTable);
+        hidExceed_dept_limit.XDataBind = hidExceed_dept_limit.GetBPMBindingString(masterTable);
+        hidAgent_transfer.XDataBind = hidAgent_transfer.GetBPMBindingString(masterTable);
 
         tableD1.SetGridAttr(d1Table);
         lblleave_type_name.XDataBind = lblleave_type_name.GetBPMBindingString(d1Table);
@@ -225,9 +228,19 @@
                             </div>
                             <div class="col-4 ContentB">
                                 <aspxform:XLabel ID="lblPmempname" runat="server"></aspxform:XLabel>
-                                 <aspxform:XTextBox ID="hidPmempno" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidPmempno" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
-                        </div>                       
+                        </div>     
+                        <div id="divspan" class="row TBborder d-none">
+                            <div class="col-12 ContentB bg-gray">
+                                <span id="spanovernote" class="font-red"></span>
+                                <span id="spanovercountnote" class="font-red"></span>
+                                <span id="spanagentnote" class="font-red"></span>
+                                <aspxform:XTextBox ID="hidLate_applied_form" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidExceed_dept_limit" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidAgent_transfer" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            </div>
+                        </div>
                     </div>
                     <table id="tableD1" runat="server" class="table table-bordered mt-4" emptygrid="keepempty">
                         <thead class="table-secondary">
@@ -418,6 +431,44 @@
                 $('#divproj').hide();
             if ($('#lblSmempname span').text() === '' && $('#lblPmempname span').text() === '')
                 $('#divsmepme').hide();
+            //逾期申請
+            if ($('#hidLate_applied_form input').val() === 'Y') {
+                var cocode = $('#hidCoCode input').val();
+                var str = validateMsg["OverNoteValue"];
+                $('#divspan').removeClass('d-none');
+                $('#spanovernote').text(str);
+                var d1length = agent.FormTablesByName.FRM004_D1.Rows.length;
+                if (cocode === '003') {
+                    var has008 = false;
+                    for (var i = 0; i < d1length; i++) {
+                        var row = agent.FormTablesByName.FRM004_D1.Rows[i];
+                        var leavetypecode = row['leave_type_code'];
+                        if (leavetypecode === '008') {
+                            has008 = true;
+                            break; // 找到就跳出循環
+                        }
+                    }
+                }
+                if (cocode === 'A01' || cocode === 'J18' || cocode === 'J07' || cocode === 'J10' || (cocode === '003' && has008)) {
+                    $('#spanovernote').text(str + validateMsg["OverNoteSupers3Value"]);
+                    alert(str + validateMsg["OverNoteSupers3Value"]); //總經理層級
+                }
+                else {
+                    $('#spanovernote').text(str + validateMsg["OverNoteSupers1Value"]);
+                    alert(str + validateMsg["OverNoteSupers1Value"]); //執行長層級
+                } 
+            }
+            //超過部門人數上限
+            if ($('#hidExceed_dept_limit input').val() === 'Y') {
+                $('#divspan').removeClass('d-none');
+                $('#spanovercountnote').text(validateMsg['OverCountNoteValue']);
+                alert(validateMsg['OverCountNoteValue1']);
+            }
+            //移轉代理工作
+            if ($('#hidAgent_transfer input').val() === 'Y') {
+                $('#divspan').removeClass('d-none');
+                $('#spanagentnote').text(validateMsg['AgentTranValue']);
+            }
         });
 		TOPCO.FnAfterPost = function (data) {
 			//送件提交後事件              
@@ -447,6 +498,12 @@
                 Approved: '<%= PageLangs.Get("eform004_Approved","已歸檔") %>',
                 BerValue: '<%= PageLangs.Get("eform004_Ber","該同仁請喪假，建議主管表達慰問之意！") %>',
                 SickValue: '<%= PageLangs.Get("eform004_Sick","該同仁請病假超過三天，建議主管表達關心之意！") %>',
+                OverNoteValue: '<%= PageLangs.Get("eform004_overnote","【逾期申請】") %>',
+                OverCountNoteValue: '<%= PageLangs.Get("eform004_overcountnote","【超過部門人數上限】") %>',
+                OverCountNoteValue1: '<%= PageLangs.Get("eform004_overcountnote1","已違反公司人數上限規定, 簽核流程將再上呈一階") %>',
+                AgentTranValue: '<%= PageLangs.Get("eform004_AgentTran","【移轉代理工作】") %>',
+                OverNoteSupers1Value: '<%= PageLangs.Get("eform004_overnotesupers1","需簽核至執行長層級") %>',
+                OverNoteSupers3Value: '<%= PageLangs.Get("eform004_overnotesupers3","需簽核至總經理層級") %>',
             };
         </script>
     </form>

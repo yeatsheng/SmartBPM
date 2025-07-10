@@ -40,16 +40,16 @@ public class eForm004 : YZServiceHandler
             case "":
                 result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData.APP_EFORM_COMMON.Cocode);
                 result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData.APP_EFORM_COMMON.Cocode, formData.FRM004.Project_id, formData.FRM004.Smempno, formData.FRM004.Pmempno);
-                result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.FRM004.Empno, formData.FRM004.Adm_rank, formData.FRM004.Leave_hours, formData.FRM004.IsManagementFee, formData.FRM004.IsOfficialLeave);
+                result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.FRM004.Empno, formData.FRM004.Adm_rank,formData.FRM004.Leave_begin_date, formData.FRM004.Leave_hours, formData.FRM004.IsManagementFee, formData.FRM004.IsOfficialLeave);
                 result.DestinationUserH = _frmSrv.GetAllUsersInStationH(formData.APP_EFORM_COSIGN);
                 result.DestinationUserFINISH = _frmSrv.GetAllUsersInStationB(formData.APP_EFORM_COMMON.Cocode);
-                result.IsMailtoTChairman = _frmSrv.IsMailtoTChairman(formData.APP_EFORM_COMMON.Cocode, formData.FRM004.Empno, formData.FRM004.Leave_hours);
+                result.IsMailtoTChairman = _frmSrv.IsMailtoTChairman(formData.APP_EFORM_COMMON.Cocode, formData.FRM004.Empno,formData.FRM004.Leave_begin_date, formData.FRM004.Leave_hours);
                 result.IsCustomizedApprovalPath = _frmSrv.IsCUSTOMIZED(formData.APP_EFORM_COMMON.Cocode, formData.FRM004.Empno);
                 break;
             case "A":
                 result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData.APP_EFORM_COMMON.Cocode);
                 result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData.APP_EFORM_COMMON.Cocode, formData.FRM004.Project_id, formData.FRM004.Smempno, formData.FRM004.Pmempno);
-                result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.FRM004.Empno, formData.FRM004.Adm_rank, formData.FRM004.Leave_hours, formData.FRM004.IsManagementFee, formData.FRM004.IsOfficialLeave);
+                result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.FRM004.Empno, formData.FRM004.Adm_rank,formData.FRM004.Leave_begin_date, formData.FRM004.Leave_hours, formData.FRM004.IsManagementFee, formData.FRM004.IsOfficialLeave);
                 break;
             case "F":
                 result.DestinationUserFINISH = _frmSrv.GetAllUsersInStationB(formData.APP_EFORM_COMMON.Cocode);
@@ -215,7 +215,7 @@ public class eForm004 : YZServiceHandler
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form004Data>();
         if (formData != null)
-            result = _frmSrv.getIsHaveStopDate(formData.FRM004.CoCode, formData.FRM004.Empno, formData.FRM004.Leave_hours);
+            result = _frmSrv.getIsHaveStopDate(formData.FRM004.CoCode, formData.FRM004.Empno, formData.FRM004.Leave_begin_date, formData.FRM004.Leave_hours);
         return result;
     }
     public object getDepartmentLeaveData(HttpContext context)

@@ -27,9 +27,9 @@
             TOPCO.setFormValue('FRM004', 'Set_weberp_agent', 'Y');
         else
             TOPCO.setFormValue('FRM004', 'Set_weberp_agent', 'N');
-        var leavedate = data['FormData']['FRM004']['Leave_begin_date'] === data['FormData']['FRM004']['Leave_end_date'] ? data['FormData']['FRM004']['Leave_begin_date'] + ' ' + data['FormData']['FRM004']['Leave_begin_time'] + '~' + data['FormData']['FRM004']['Leave_end_time'] : data['FormData']['FRM004']['Leave_begin_date'] + ' ' + data['FormData']['FRM004']['Leave_begin_time'] + '~' + data['FormData']['FRM004']['Leave_end_date'] + ' ' + data['FormData']['FRM004']['Leave_end_time'];
 
         //收件匣主旨設定
+        var leavedate = data['FormData']['FRM004']['Leave_begin_date'] === data['FormData']['FRM004']['Leave_end_date'] ? data['FormData']['FRM004']['Leave_begin_date'] + ' ' + data['FormData']['FRM004']['Leave_begin_time'] + '~' + data['FormData']['FRM004']['Leave_end_time'] : data['FormData']['FRM004']['Leave_begin_date'] + ' ' + data['FormData']['FRM004']['Leave_begin_time'] + '~' + data['FormData']['FRM004']['Leave_end_date'] + ' ' + data['FormData']['FRM004']['Leave_end_time'];
         var leavearr = [];
         $('#tableD1 tr #lblleave_type_name').each(function () {
             leavearr.push($(this).find('span').text());
@@ -51,6 +51,27 @@
                 TOPCO.log(TOPCO.LogLevel.Information, savedatacheck[0]['string'][1]);
                 return false;
             }
+        }
+        //逾期申請跳提示訊息
+        if (data['FormData']['FRM004']['Late_applied_form'] === 'Y') {
+            var cocode = data['FormData']['APP_EFORM_COMMON']['Cocode'];
+            var str = validateMsg["OverNoteValue"];
+            if (cocode === '003') {
+                var has008 = false;
+                $('#tableD1 tr #hidleave_type_code').each(function () {
+                    if ($(this).find('input').val() === '008') {
+                        has008 = true;
+                        return false;
+                    }
+                });
+            }
+            if (cocode === 'A01' || cocode === 'J18' || cocode === 'J07' || cocode === 'J10' || (cocode === '003' && has008))
+                return confirm(str + validateMsg["OverNoteSupers3Value"]); //總經理層級
+            else return confirm(str + validateMsg["OverNoteSupers1Value"]); //執行長層級
+        }
+        //超過部門人數上限跳提示訊息
+        if (data['FormData']['FRM004']['Exceed_dept_limit'] === 'Y') {
+            return confirm(validateMsg['OverCountNoteValue1']);
         }
     }
 

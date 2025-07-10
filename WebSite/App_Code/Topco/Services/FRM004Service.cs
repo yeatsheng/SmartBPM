@@ -88,7 +88,7 @@ public class FRM004Service
     /// <param name="admrank"></param>
     /// <param name="leavehours"></param>
     /// <returns></returns> 
-    public string GetAllUsersInStationF(string cocode,string deptno,string empno,string admrank,string leavehours,string IsManagementFee,string IsOfficialLeave)
+    public string GetAllUsersInStationF(string cocode,string deptno,string empno,string admrank,string date,string leavehours,string IsManagementFee,string IsOfficialLeave)
     {
         var emptsclist = getTSCData(empno);
         var countryname = emptsclist.FirstOrDefault().CountryName;
@@ -97,7 +97,7 @@ public class FRM004Service
         var chairman = _procSrv.GetBPRoleUser(cocode, "Chairman"); //公司董事長
         var groupChairman = _procSrv.GetBPRoleUser(cocode, "GroupChairman"); //集團董事長
         var Financial_admin = _procSrv.GetBPRoleUser("A", "Financial_admin"); //崇越財務處主管
-        var workhours = getWorkHours(empno);
+        var workhours = getWorkHours(date, empno);
         var leavedays = (int)Math.Round(Convert.ToDecimal(leavehours) / Convert.ToDecimal(workhours),0,MidpointRounding.AwayFromZero);
         int n;
         var admranknew = int.TryParse(admrank, out n) ? n : 0;
@@ -222,10 +222,10 @@ public class FRM004Service
     /// <param name="empno"></param>
     /// <param name="leavehours"></param>
     /// <returns></returns>
-    public string IsMailtoTChairman(string cocode,string empno, string leavehours)
+    public string IsMailtoTChairman(string cocode,string empno,string date, string leavehours)
     {
         var result = "N";
-        var workhours = getWorkHours(empno);
+        var workhours = getWorkHours(date,empno);
         var leavedays = (int)Math.Round(Convert.ToDecimal(leavehours) / Convert.ToDecimal(workhours), 0, MidpointRounding.AwayFromZero);
         if (cocode.StartsWith("T") && leavedays > 10)
             result = "Y";
@@ -635,11 +635,11 @@ public class FRM004Service
     /// </summary>
     /// <param name="empno"></param>
     /// <returns></returns>
-    private string getWorkHours(string empno)
+    private string getWorkHours(string date,string empno)
     {
-        var sql = string.Format(@"select b.WorkHours from AttendanceEmpRank a left join AttendanceRank b on a.AttendanceRankId=b.AttendanceRankId where date='2025-05-16'
+        var sql = string.Format(@"select b.WorkHours from AttendanceEmpRank a left join AttendanceRank b on a.AttendanceRankId=b.AttendanceRankId where date=@date
         and employeeid=(select employeeid from employee where Code=@empno)");
-        var sqlParams = new { empno = empno };
+        var sqlParams = new { date = date, empno = empno };
         using (var ee = _dbSrv.CreateExecutionEngine("HRMDBConnString"))
         {
             var result = ee.ExecuteScalar(sql, sqlParams);
@@ -725,10 +725,10 @@ public class FRM004Service
     /// <param name="cocode"></param>
     /// <param name="empno"></param>
     /// <returns></returns> 
-    public bool getIsHaveStopDate(string cocode,string empno, string leavehours)
+    public bool getIsHaveStopDate(string cocode,string empno,string date, string leavehours)
     {
         var IsHaveStopDate = false;
-        var workhours = getWorkHours(empno);
+        var workhours = getWorkHours(date, empno);
         var leavedays = (int)Math.Round(Convert.ToDecimal(leavehours) / Convert.ToDecimal(workhours), 0, MidpointRounding.AwayFromZero);
         var sql = string.Format(@"USE TOPCO_EFORM
         SELECT TOP 1 FormInstID, CONVERT(NVARCHAR,StopDate,112) AS StopDate FROM FRM026
@@ -970,7 +970,7 @@ public class FRM004Service
     public string GetFirstSignerSick(Form004Data formData, UserInfoModel loginUser, string companycode)
     {
         var isalert = "N";
-        var workhours = getWorkHours(formData.FRM004.Empno);
+        var workhours = getWorkHours(formData.FRM004.Leave_begin_date, formData.FRM004.Empno);
         foreach (var item in formData.FRM004_D1)
         {
             var leavedays = (int)Math.Round(Convert.ToDecimal(item.hours) / Convert.ToDecimal(workhours), 0, MidpointRounding.AwayFromZero);
