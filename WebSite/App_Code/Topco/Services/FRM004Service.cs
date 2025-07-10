@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Globalization;
 using System.Linq;
+using System.Numerics;
 using System.Text;
 using System.Web;
 using System.Web.UI.WebControls;
@@ -15,6 +16,7 @@ using Topco.DAL.Services.DB;
 using Topco.Utility.Extends;
 using Topco.Utility.Service.Authentication;
 using Topco.Utility.Services.Common;
+using UAParser;
 using ZXing.OneD;
 
 /// <summary>
@@ -995,6 +997,84 @@ public class FRM004Service
         if (!empno.Equals(groupChairman) && empno.Equals(firstsigner))
             issigner = true;
         return issigner;
+    }
+    /// <summary>
+    /// 階層主管關卡的最後1位主管簽核同意 且「電子代理流程」勾選"需要"，才寫入代理資料
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <param name="empno"></param>
+    /// <param name="loginuser"></param>
+    /// <param name="destinationUserF"></param>
+    /// <param name="setagent"></param>
+    /// <param name="efagent"></param>
+    /// <param name="weberpagent"></param>
+    /// <param name="forminstid"></param>
+    /// <param name="agentempno"></param>
+    /// <param name="begindate"></param>
+    /// <param name="begintime"></param>
+    /// <param name="enddate"></param>
+    /// <param name="endtime"></param>
+    /// <returns></returns> 
+    public string InsertAgentData(string cocode,string empno,string loginuser,string destinationUserF, string setagent,string efagent,string weberpagent,string forminstid,string agentempno,string begindate,string begintime,string enddate,string endtime)
+    {
+        var agentlist = new List<string>();
+        List<string> stationASigners = destinationUserF.Split(';').ToList();
+        var endsigner = stationASigners[stationASigners.Count - 1];
+        var sql = string.Format(@"INSERT INTO APP_DELEGATION (CoCode, EmpNo, SysID, SetFrom, DelegateEmpNo, DelegateStartDate, DelegateEndDate, Status, XDatetime)
+        VALUES (@CoCode, @EmpNo, @SysID, @SetFrom, @DelegateEmpNo, @DelegateStartDate, @DelegateEndDate, @Status, GETDATE())");
+        if (loginuser.Equals(endsigner) && setagent.Equals("Y"))
+        {
+            if (efagent.Equals("Y"))
+                agentlist.Add("eForm");
+            if (weberpagent.Equals("Y"))
+                agentlist.Add("WebERP");
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
+            {
+                ee.BeginTransaction();
+                foreach (var item in agentlist)
+                {
+                    ee.Execute(sql, new
+                    {
+                        CoCode = cocode,
+                        EmpNo = empno,
+                        SysID = item,
+                        SetFrom = forminstid,
+                        DelegateEmpNo = agentempno,
+                        DelegateStartDate = begindate.Replace("/", "-") + " " + begintime,
+                        DelegateEndDate = enddate.Replace("/", "-") + " " + endtime,
+                        Status = "0"
+                    });
+                }
+                ee.Commit();
+            }
+        }
+        
+        return "Y";
+    }
+    public string InsertAgentDataNewAgent(string cocode, string empno, string loginuser, string destinationUserF,string agentempno, string begindate, string begintime, string enddate, string endtime)
+    {
+        List<string> stationASigners = destinationUserF.Split(';').ToList();
+        var endsigner = stationASigners[stationASigners.Count - 1];
+        var sql = string.Format(@"insert into APP_DELEGATION(CoCode, EmpNo, SysID, SetFrom, DelegateEmpNo, DelegateStartDate, DelegateEndDate, Status, XDatetime)
+        select CoCode, EmpNo, SysID, SetFrom, @NewAgent as DelegateEmpNo, DelegateStartDate, DelegateEndDate, Status, getdate() XDatetime from APP_DELEGATION 
+        where DelegateEmpNo=@DelegateEmpNo and DelegateStartDate<=@DelegateEndDate and DelegateEndDate>=@DelegateStartDate and status=0");
+        if (loginuser.Equals(endsigner))
+        {
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
+            {
+                ee.BeginTransaction();
+                ee.Execute(sql, new
+                {
+                    NewAgent = agentempno,
+                    DelegateEmpNo = empno,
+                    DelegateStartDate = begindate.Replace("/", "-") + " " + begintime,
+                    DelegateEndDate = enddate.Replace("/", "-") + " " + endtime,
+                });
+                ee.Commit();
+            }
+        }
+
+        return "Y";
     }
 }
 

@@ -8,6 +8,9 @@ public class FRM004
 	public string Smempno { get; set; }
 	public string Pmempno { get; set; }
     public string Leave_begin_date { get; set; }
+    public string Leave_begin_time { get; set; }
+    public string Leave_end_date { get; set; }
+    public string Leave_end_time { get; set; }
     public string Leave_hours { get; set; }
 	public string Adm_rank { get; set; }
 	public string IsManagementFee { get; set; }
@@ -16,5 +19,9 @@ public class FRM004
     public string Hrm_agent_id { get; set; }
     public string Remarks { get; set; }
     public string DestinationUserF { get; set; }
+	public string Setagent { get; set; }
+	public string Set_eflow_agent { get; set; }
+	public string Set_weberp_agent { get; set; }
+	public string Agentid { get; set; }
 }
 

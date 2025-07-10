@@ -74,6 +74,12 @@
             return confirm(validateMsg['OverCountNoteValue1']);
         }
     }
+    if (bpStation === 'C') {
+        var insertdata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=InsertAgentData');
+        if (!$('#divAgent').hasClass('d-none')) {
+            var insertdatanew = TOPCO.ajax('../../Handlers/eForm004.ashx?method=InsertAgentDataNewAgent');
+        }
+    }
 
     return true;
 }
