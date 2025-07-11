@@ -90,7 +90,7 @@ public class FRM004Service
     /// <param name="admrank"></param>
     /// <param name="leavehours"></param>
     /// <returns></returns> 
-    public string GetAllUsersInStationF(string cocode,string deptno,string empno,string admrank,string date,string leavehours,string IsManagementFee,string IsOfficialLeave)
+    public string GetAllUsersInStationC(string cocode,string deptno,string empno,string admrank,string date,string leavehours,string IsManagementFee,string IsOfficialLeave)
     {
         var emptsclist = getTSCData(empno);
         var countryname = emptsclist.FirstOrDefault().CountryName;
@@ -957,7 +957,7 @@ public class FRM004Service
         var isalert = "N";
         foreach (var item in formData.FRM004_D1)
         {
-            if (GetFirstSigner(formData.APP_EFORM_COMMON.Cocode, loginUser.UserID, formData.FRM004.DestinationUserF) && new List<string> { companycode + "103", companycode + "104", companycode + "105" }.Any(x => item.leave_type_code == x))
+            if (GetFirstSigner(formData.APP_EFORM_COMMON.Cocode, loginUser.UserID, formData.FRM004.DestinationUserC) && new List<string> { companycode + "103", companycode + "104", companycode + "105" }.Any(x => item.leave_type_code == x))
                 isalert = "Y";
         }
         return isalert;
@@ -976,7 +976,7 @@ public class FRM004Service
         foreach (var item in formData.FRM004_D1)
         {
             var leavedays = (int)Math.Round(Convert.ToDecimal(item.hours) / Convert.ToDecimal(workhours), 0, MidpointRounding.AwayFromZero);
-            if (GetFirstSigner(formData.APP_EFORM_COMMON.Cocode, loginUser.UserID, formData.FRM004.DestinationUserF) && new List<string> { companycode + "002", companycode + "003" }.Any(x => item.leave_type_code == x) && leavedays > 3)
+            if (GetFirstSigner(formData.APP_EFORM_COMMON.Cocode, loginUser.UserID, formData.FRM004.DestinationUserC) && new List<string> { companycode + "002", companycode + "003" }.Any(x => item.leave_type_code == x) && leavedays > 3)
                 isalert = "Y";
         }
         return isalert;
@@ -986,14 +986,14 @@ public class FRM004Service
     /// </summary>
     /// <param name="cocode"></param>
     /// <param name="empno"></param>
-    /// <param name="destinationUserF"></param>
+    /// <param name="destinationUserC"></param>
     /// <returns></returns> 
-    private bool GetFirstSigner(string cocode,string empno,string destinationUserF)
+    private bool GetFirstSigner(string cocode,string empno,string destinationUserC)
     {
         var issigner = false;
         var groupChairman = _procSrv.GetBPRoleUser(cocode, "GroupChairman"); //集董
-        List<string> stationASigners = destinationUserF.Split(';').ToList();
-        var firstsigner = stationASigners[0];
+        List<string> stationCSigners = destinationUserC.Split(';').ToList();
+        var firstsigner = stationCSigners[0];
         if (!empno.Equals(groupChairman) && empno.Equals(firstsigner))
             issigner = true;
         return issigner;
@@ -1004,7 +1004,7 @@ public class FRM004Service
     /// <param name="cocode"></param>
     /// <param name="empno"></param>
     /// <param name="loginuser"></param>
-    /// <param name="destinationUserF"></param>
+    /// <param name="destinationUserC"></param>
     /// <param name="setagent"></param>
     /// <param name="efagent"></param>
     /// <param name="weberpagent"></param>
@@ -1015,11 +1015,11 @@ public class FRM004Service
     /// <param name="enddate"></param>
     /// <param name="endtime"></param>
     /// <returns></returns> 
-    public string InsertAgentData(string cocode,string empno,string loginuser,string destinationUserF, string setagent,string efagent,string weberpagent,string forminstid,string agentempno,string begindate,string begintime,string enddate,string endtime)
+    public string InsertAgentData(string cocode,string empno,string loginuser,string destinationUserC, string setagent,string efagent,string weberpagent,string forminstid,string agentempno,string begindate,string begintime,string enddate,string endtime)
     {
         var agentlist = new List<string>();
-        List<string> stationASigners = destinationUserF.Split(';').ToList();
-        var endsigner = stationASigners[stationASigners.Count - 1];
+        List<string> stationCSigners = destinationUserC.Split(';').ToList();
+        var endsigner = stationCSigners[stationCSigners.Count - 1];
         var sql = string.Format(@"INSERT INTO APP_DELEGATION (CoCode, EmpNo, SysID, SetFrom, DelegateEmpNo, DelegateStartDate, DelegateEndDate, Status, XDatetime)
         VALUES (@CoCode, @EmpNo, @SysID, @SetFrom, @DelegateEmpNo, @DelegateStartDate, @DelegateEndDate, @Status, GETDATE())");
         if (loginuser.Equals(endsigner) && setagent.Equals("Y"))
@@ -1051,9 +1051,22 @@ public class FRM004Service
         
         return "Y";
     }
-    public string InsertAgentDataNewAgent(string cocode, string empno, string loginuser, string destinationUserF,string agentempno, string begindate, string begintime, string enddate, string endtime)
+    /// <summary>
+    /// 階層主管關卡的最後1位主管簽核同意請假期間需代理的表單區有資料, 則再寫1組至代理資料
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <param name="empno"></param>
+    /// <param name="loginuser"></param>
+    /// <param name="destinationUserC"></param>
+    /// <param name="agentempno"></param>
+    /// <param name="begindate"></param>
+    /// <param name="begintime"></param>
+    /// <param name="enddate"></param>
+    /// <param name="endtime"></param>
+    /// <returns></returns> 
+    public string InsertAgentDataNewAgent(string cocode, string empno, string loginuser, string destinationUserC,string agentempno, string begindate, string begintime, string enddate, string endtime)
     {
-        List<string> stationASigners = destinationUserF.Split(';').ToList();
+        List<string> stationASigners = destinationUserC.Split(';').ToList();
         var endsigner = stationASigners[stationASigners.Count - 1];
         var sql = string.Format(@"insert into APP_DELEGATION(CoCode, EmpNo, SysID, SetFrom, DelegateEmpNo, DelegateStartDate, DelegateEndDate, Status, XDatetime)
         select CoCode, EmpNo, SysID, SetFrom, @NewAgent as DelegateEmpNo, DelegateStartDate, DelegateEndDate, Status, getdate() XDatetime from APP_DELEGATION 

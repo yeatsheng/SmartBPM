@@ -18,7 +18,7 @@ public class FRM004
     public string Hrm_employee_id { get; set; }
     public string Hrm_agent_id { get; set; }
     public string Remarks { get; set; }
-    public string DestinationUserF { get; set; }
+    public string DestinationUserC { get; set; }
 	public string Setagent { get; set; }
 	public string Set_eflow_agent { get; set; }
 	public string Set_weberp_agent { get; set; }
