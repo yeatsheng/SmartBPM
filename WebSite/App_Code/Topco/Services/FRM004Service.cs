@@ -1,5 +1,7 @@
-﻿using Newtonsoft.Json;
+﻿using iTextSharp.text.pdf.parser.clipper;
+using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
+using NPOI.SS.Formula.Functions;
 using Org.BouncyCastle.Ocsp;
 using System;
 using System.Collections.Generic;
@@ -90,7 +92,7 @@ public class FRM004Service
     /// <param name="admrank"></param>
     /// <param name="leavehours"></param>
     /// <returns></returns> 
-    public string GetAllUsersInStationC(string cocode,string deptno,string empno,string admrank,string date,string leavehours,string IsManagementFee,string IsOfficialLeave)
+    public string GetAllUsersInStationC(string cocode,string deptno,string empno,string admrank,string date,string leavehours,string IsManagementFee,string IsOfficialLeave,string overdeptcount)
     {
         var emptsclist = getTSCData(empno);
         var countryname = emptsclist.FirstOrDefault().CountryName;
@@ -105,21 +107,21 @@ public class FRM004Service
         var admranknew = int.TryParse(admrank, out n) ? n : 0;
         if (cocode.Equals("J21"))
         {
-            if (leavedays <= 3) bpChainId = "supers-6";
-            if (leavedays > 3 && leavedays <= 7) bpChainId = "supers-4";
-            if (leavedays > 7) bpChainId = "supers-3";
+            if (leavedays <= 3) bpChainId = overdeptcount.Equals("Y") ? "supers-5" : "supers-6";
+            if (leavedays > 3 && leavedays <= 7) bpChainId = overdeptcount.Equals("Y") ? "supers-3" : "supers-4";
+            if (leavedays > 7) bpChainId = overdeptcount.Equals("Y") ? "supers-2" : "supers-3";
         }
         else if (cocode.Equals("J23"))
         {
             if (admranknew > 6)
             {
-                if (leavedays <= 1) bpChainId = "supers-5";
-                if (leavedays > 1 && leavedays <= 3) bpChainId = "supers-4";
+                if (leavedays <= 1) bpChainId = overdeptcount.Equals("Y") ? "supers-4" : "supers-5";
+                if (leavedays > 1 && leavedays <= 3) bpChainId = overdeptcount.Equals("Y") ? "supers-3" : "supers-4";
                 if (leavedays > 3) bpChainId = "supers-0";
             }
             if (admranknew > 3 && admranknew <= 6)
             {
-                if (leavedays <= 3) bpChainId = "supers-1";
+                if (leavedays <= 3) bpChainId = overdeptcount.Equals("Y") ? "supers-0" : "supers-1";
                 if (leavedays > 3) bpChainId = "supers-0";
             }
             if (admranknew <= 3) bpChainId = "supers-0";
@@ -128,14 +130,14 @@ public class FRM004Service
         {
             if (admranknew > 6)
             {
-                if (leavedays <= 1) bpChainId = "supers-5";
-                if (leavedays > 1 && leavedays <= 3) bpChainId = "supers-4";
-                if (leavedays > 3) bpChainId = "supers-3";
+                if (leavedays <= 1) bpChainId = overdeptcount.Equals("Y") ? "supers-4" : "supers-5";
+                if (leavedays > 1 && leavedays <= 3) bpChainId = overdeptcount.Equals("Y") ? "supers-3" : "supers-4";
+                if (leavedays > 3) bpChainId = overdeptcount.Equals("Y") ? "supers-2" : "supers-3";
             }
             if (admranknew.Equals(5) && admranknew.Equals(6))
             {
-                if (leavedays <= 1) bpChainId = "supers-4";
-                if (leavedays > 1) bpChainId = "supers-3";
+                if (leavedays <= 1) bpChainId = overdeptcount.Equals("Y") ? "supers-3" : "supers-4";
+                if (leavedays > 1) bpChainId = overdeptcount.Equals("Y") ? "supers-2" : "supers-3";
             }
             if (admranknew <= 4)
             {
@@ -144,20 +146,20 @@ public class FRM004Service
                     bpChainId = "supers-0";
                     appendUserId = groupChairman;
                 }
-                else bpChainId = "supers-1";
+                else bpChainId = overdeptcount.Equals("Y") ? "supers-0" : "supers-1";
             }
         }
         else if (cocode.StartsWith("Z"))
         {
             if (admranknew > 6)
             {
-                if (leavedays <= 1) bpChainId = "supers-5";
-                if (leavedays > 1) bpChainId = "supers-4";
+                if (leavedays <= 1) bpChainId = overdeptcount.Equals("Y") ? "supers-4" : "supers-5";
+                if (leavedays > 1) bpChainId = overdeptcount.Equals("Y") ? "supers-3" : "supers-4";
             }
             if (admranknew.Equals(5) && admranknew.Equals(6))
             {
-                if (leavedays <= 1) bpChainId = "supers-4";
-                if (leavedays > 1) bpChainId = "supers-3";
+                if (leavedays <= 1) bpChainId = overdeptcount.Equals("Y") ? "supers-3" : "supers-4";
+                if (leavedays > 1) bpChainId = overdeptcount.Equals("Y") ? "supers-2" : "supers-3";
             }
             if (admranknew <= 4)
             {
@@ -166,7 +168,7 @@ public class FRM004Service
                     bpChainId = "supers-0";
                     appendUserId = groupChairman;
                 }
-                else bpChainId = "supers-1";
+                else bpChainId = overdeptcount.Equals("Y") ? "supers-0" : "supers-1";
             }
         }
         else if (cocode.Equals("003") && admranknew > 6 && IsOfficialLeave.Equals("Y"))
@@ -178,22 +180,22 @@ public class FRM004Service
         {
             if (admranknew > 6)
             {
-                if (leavedays <= 1) bpChainId = "supers-6";
-                if (leavedays > 1 && leavedays <= 3) bpChainId = "supers-5";
-                if (leavedays > 3 && leavedays <= 5) bpChainId = "supers-4";
-                if (leavedays > 5) bpChainId = "supers-3";
+                if (leavedays <= 1) bpChainId = overdeptcount.Equals("Y") ? "supers-5" : "supers-6";
+                if (leavedays > 1 && leavedays <= 3) bpChainId = overdeptcount.Equals("Y") ? "supers-4" : "supers-5";
+                if (leavedays > 3 && leavedays <= 5) bpChainId = overdeptcount.Equals("Y") ? "supers-3" : "supers-4";
+                if (leavedays > 5) bpChainId = overdeptcount.Equals("Y") ? "supers-2" : "supers-3";
             }
             if (admranknew.Equals(5) || admranknew.Equals(6))
             {
                 if (IsManagementFee.Equals("Y"))
                 {
-                    if (leavedays <= 3) bpChainId = "supers-4";
+                    if (leavedays <= 3) bpChainId = overdeptcount.Equals("Y") ? "supers-3" : "supers-4";
                     if (leavedays > 3) bpChainId = "supers-0";
                 }
                 else
                 {
-                    if (leavedays <= 3) bpChainId = "supers-3";
-                    if (leavedays > 3) bpChainId = "supers-2";
+                    if (leavedays <= 3) bpChainId = overdeptcount.Equals("Y") ? "supers-2" : "supers-3";
+                    if (leavedays > 3) bpChainId = overdeptcount.Equals("Y") ? "supers-1" : "supers-2";
                 }
             }
             if (admranknew <= 4)
@@ -1002,7 +1004,7 @@ public class FRM004Service
     /// 階層主管關卡的最後1位主管簽核同意 且「電子代理流程」勾選"需要"，才寫入代理資料
     /// </summary>
     /// <param name="cocode"></param>
-    /// <param name="empno"></param>
+    /// <param name="applyempno"></param>
     /// <param name="loginuser"></param>
     /// <param name="destinationUserC"></param>
     /// <param name="setagent"></param>
@@ -1015,7 +1017,7 @@ public class FRM004Service
     /// <param name="enddate"></param>
     /// <param name="endtime"></param>
     /// <returns></returns> 
-    public string InsertAgentData(string cocode,string empno,string loginuser,string destinationUserC, string setagent,string efagent,string weberpagent,string forminstid,string agentempno,string begindate,string begintime,string enddate,string endtime)
+    public string InsertAgentData(string cocode,string applyempno,string loginuser,string destinationUserC, string setagent,string efagent,string weberpagent,string forminstid,string agentempno,string begindate,string begintime,string enddate,string endtime)
     {
         var agentlist = new List<string>();
         List<string> stationCSigners = destinationUserC.Split(';').ToList();
@@ -1036,7 +1038,7 @@ public class FRM004Service
                     ee.Execute(sql, new
                     {
                         CoCode = cocode,
-                        EmpNo = empno,
+                        EmpNo = applyempno,
                         SysID = item,
                         SetFrom = forminstid,
                         DelegateEmpNo = agentempno,
@@ -1047,6 +1049,8 @@ public class FRM004Service
                 }
                 ee.Commit();
             }
+            if(efagent.Equals("Y"))
+                InsertAgentDataEF(applyempno, agentempno, forminstid, begindate, begintime, enddate, endtime);
         }
         
         return "Y";
@@ -1055,7 +1059,7 @@ public class FRM004Service
     /// 階層主管關卡的最後1位主管簽核同意請假期間需代理的表單區有資料, 則再寫1組至代理資料
     /// </summary>
     /// <param name="cocode"></param>
-    /// <param name="empno"></param>
+    /// <param name="applyempno"></param>
     /// <param name="loginuser"></param>
     /// <param name="destinationUserC"></param>
     /// <param name="agentempno"></param>
@@ -1064,7 +1068,7 @@ public class FRM004Service
     /// <param name="enddate"></param>
     /// <param name="endtime"></param>
     /// <returns></returns> 
-    public string InsertAgentDataNewAgent(string cocode, string empno, string loginuser, string destinationUserC,string agentempno, string begindate, string begintime, string enddate, string endtime)
+    public string InsertAgentDataNewAgent(string cocode, string applyempno, string loginuser, string destinationUserC,string agentempno, string begindate, string begintime, string enddate, string endtime, string efagent)
     {
         List<string> stationASigners = destinationUserC.Split(';').ToList();
         var endsigner = stationASigners[stationASigners.Count - 1];
@@ -1079,15 +1083,82 @@ public class FRM004Service
                 ee.Execute(sql, new
                 {
                     NewAgent = agentempno,
-                    DelegateEmpNo = empno,
+                    DelegateEmpNo = applyempno,
                     DelegateStartDate = begindate.Replace("/", "-") + " " + begintime,
-                    DelegateEndDate = enddate.Replace("/", "-") + " " + endtime,
+                    DelegateEndDate = enddate.Replace("/", "-") + " " + endtime
+                });
+                ee.Commit();
+            }
+            if (efagent.Equals("Y"))
+                UpdateAgentDataNewAgentEF(agentempno,begindate,begintime,enddate,endtime);
+        }
+
+        return "Y";
+    }
+    /// <summary>
+    /// 階層主管關卡的最後1位主管簽核同意 且「電子代理流程」勾選"需要"，才寫入代理資料，EF
+    /// </summary>
+    /// <param name="applyempno"></param>
+    /// <param name="agentempno"></param>
+    /// <param name="forminstid"></param>
+    /// <param name="begindate"></param>
+    /// <param name="begintime"></param>
+    /// <param name="enddate"></param>
+    /// <param name="endtime"></param>
+    /// <returns></returns> 
+    private bool InsertAgentDataEF(string applyempno, string agentempno, string forminstid, string begindate, string begintime, string enddate, string endtime)
+    {
+        var rescasql = string.Format(@"select * from resca where resca086=2  and (resca089>@date or resca089 is null or resca089 ='')");
+        var rescasqlParams = new { date = begindate };
+        var insertrescksql = string.Format(@"insert into resck(resck001,resck002,resck003,resck004,resck005,resck006,resck007,resck008,resck009,resck010,COMPANY,CREATOR,USER_GROUP,CREATE_DATE,MODI_DATE,FLAG,resck069)
+        values (@resck001,@resck002,'0001',@resck004,@resck005,@resck006,'',@resck008,@resck009,'1','EFNETDB',@CREATOR,'0000',CONVERT(varchar, GETDATE(), 112),CONVERT(varchar, GETDATE(), 112),1,'1')");
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
+        {
+            var resca = ee.ExecuteDataTable(rescasql, rescasqlParams);
+            foreach (DataRow row in resca.Rows)
+            {
+                ee.BeginTransaction();
+                ee.Execute(insertrescksql, new
+                {
+                    resck001 = applyempno,
+                    resck002 = row["resca001"].ToString(),
+                    resck004 = begindate.Replace("/", "") + begintime.Replace(":", ""),
+                    resck005 = enddate.Replace("/", "") + endtime.Replace(":", ""),
+                    resck006 = agentempno,
+                    resck008 = "請假(" + forminstid + ")",
+                    resck009 = forminstid,
+                    CREATOR = applyempno
                 });
                 ee.Commit();
             }
         }
 
-        return "Y";
+        return true;
+    }
+    /// <summary>
+    /// 階層主管關卡的最後1位主管簽核同意請假期間需代理的表單區有資料, 則再寫1組至代理資料，EF
+    /// </summary>
+    /// <param name="agentempno"></param>
+    /// <param name="begindate"></param>
+    /// <param name="begintime"></param>
+    /// <param name="enddate"></param>
+    /// <param name="endtime"></param>
+    /// <returns></returns> 
+    private bool UpdateAgentDataNewAgentEF(string agentempno, string begindate, string begintime, string enddate, string endtime)
+    {
+        var sql = string.Format(@"update resck set resck006='' where resck006=@resck006 and resck004<=@resck004 and resck005>=@resck005");
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
+        {
+            ee.BeginTransaction();
+            ee.Execute(sql, new
+            {
+                resck006 = agentempno,
+                resck005 = begindate.Replace("/", "") + begintime.Replace(":", ""),
+                resck004 = enddate.Replace("/", "") + endtime.Replace(":", "")
+            });
+            ee.Commit();
+        }
+        return true;
     }
 }
 

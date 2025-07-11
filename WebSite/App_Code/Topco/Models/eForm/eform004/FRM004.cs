@@ -23,5 +23,6 @@ public class FRM004
 	public string Set_eflow_agent { get; set; }
 	public string Set_weberp_agent { get; set; }
 	public string Agentid { get; set; }
+	public string Exceed_dept_limit { get; set; }
 }
 
