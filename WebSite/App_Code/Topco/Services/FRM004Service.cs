@@ -1109,8 +1109,8 @@ public class FRM004Service
     private bool InsertAgentDataEF(string applyempno, string agentempno, string forminstid, string begindate, string begintime, string enddate, string endtime)
     {
         var rescasql = string.Format(@"select * from resca where resca086=2  and (resca089>@date or resca089 is null or resca089 ='')");
-        var rescasqlParams = new { date = begindate };
-        var insertrescksql = string.Format(@"insert into resck(resck001,resck002,resck003,resck004,resck005,resck006,resck007,resck008,resck009,resck010,COMPANY,CREATOR,USER_GROUP,CREATE_DATE,MODI_DATE,FLAG,resck069)
+        var rescasqlParams = new { date = begindate.Replace("/","") };
+        var insertrescksql = string.Format(@"insert into resck(resck001,resck002,resck003,resck004,resck005,resck006,resck007,resck008,resck009,resck010,COMPANY,CREATOR,USR_GROUP,CREATE_DATE,MODI_DATE,FLAG,resck069)
         values (@resck001,@resck002,'0001',@resck004,@resck005,@resck006,'',@resck008,@resck009,'1','EFNETDB',@CREATOR,'0000',CONVERT(varchar, GETDATE(), 112),CONVERT(varchar, GETDATE(), 112),1,'1')");
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
         {
