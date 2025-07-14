@@ -29,7 +29,7 @@ function validationD1(data) {
 
     var SalarySupport = $("#lblSalarySupport span");//薪資扣款金額
     $("label[id=lblNumTitle]").removeClass('font-red');
-    var Type = ["D0", "D7", "D9","D12"];
+    var Type = ["D0", "D7", "D9"];
     for (let i = 0; i < Type.length; i++) {
         if (Number(SalarySupport.text()) > 0 && $("#ddlData_Type select").val() == Type[i]) {
             alert(validateMsg['NoSalarySupportValue'] + "[" + $("#ddlData_Type").find('select option:selected').text() +"]" + validateMsg['NoSalarySupport2Value']+ '\n');
