@@ -494,4 +494,94 @@ public class HRMWebService
 
         return "N";
     }
+    public IEnumerable<GetFormId_forBPM220Data> GetFormId_forBPM220(string formName, string empno)
+    {
+        var jsonString = string.Empty;
+        var inputData = new List<GetFormId_forBPM220Input> { new GetFormId_forBPM220Input { pFormName = formName, pEmpNo = empno } };
+        if (CallHRMWebService("GetFormId_forBPM220", inputData, out jsonString))
+        {
+            var outputs = JsonConvert.DeserializeObject<List<HRMWebServiceOutput>>(jsonString);
+            foreach (var output in outputs)
+            {
+                if (output.String[0].ToString() == "Y")
+                {
+                    var outputString = output.String[1].ToString();
+
+                    if (outputString != "{}")
+                    {
+                        if (!outputString.Contains("["))
+                        {
+                            // 反序列化為 JObject 來處理結果
+                            var data = JsonConvert.DeserializeObject<JObject>(outputString)["Result"];
+                            return new List<GetFormId_forBPM220Data> { data.ToObject<GetFormId_forBPM220Data>() };
+                        }
+
+                        return JsonConvert.DeserializeObject<JObject>(outputString)["Result"].ToObject<List<GetFormId_forBPM220Data>>();
+                    }
+                }
+            }
+        }
+
+        return null;
+    }
+    public IEnumerable<GetDetailId_forBPM220Data> GetDetailId_forBPM220(string formName, string docNo)
+    {
+        var jsonString = string.Empty;
+        var inputData = new List<GetDetailId_forBPM220Input> { new GetDetailId_forBPM220Input { pFormName = formName, pDocNo = docNo } };
+        if (CallHRMWebService("GetDetailId_forBPM220", inputData, out jsonString))
+        {
+            var outputs = JsonConvert.DeserializeObject<List<HRMWebServiceOutput>>(jsonString);
+            foreach (var output in outputs)
+            {
+                if (output.String[0].ToString() == "Y")
+                {
+                    var outputString = output.String[1].ToString();
+
+                    if (outputString != "{}")
+                    {
+                        if (!outputString.Contains("["))
+                        {
+                            // 反序列化為 JObject 來處理結果
+                            var data = JsonConvert.DeserializeObject<JObject>(outputString)["Result"];
+                            return new List<GetDetailId_forBPM220Data> { data.ToObject<GetDetailId_forBPM220Data>() };
+                        }
+
+                        return JsonConvert.DeserializeObject<JObject>(outputString)["Result"].ToObject<List<GetDetailId_forBPM220Data>>();
+                    }
+                }
+            }
+        }
+
+        return null;
+    }
+    public string SetRevokeResult(string formId, string sheetNo, string xmlRevokeData, string action, string approveEmployeeCode, string remark)
+    {
+        var jsonString = string.Empty;
+        var inputData = new List<SetRevokeResultInput> { new SetRevokeResultInput { pFormId = formId, pSheetNo = sheetNo, pXmlRevokeData = xmlRevokeData, pAction = action, pApproveEmployeeCode = approveEmployeeCode, pRevokeRemark = remark } };
+        if (CallHRMWebService("SetRevokeResult", inputData, out jsonString))
+        {
+            var outputs = JsonConvert.DeserializeObject<List<HRMWebServiceOutput>>(jsonString);
+            foreach (var output in outputs)
+            {
+                return output.String[0].ToString();
+            }
+        }
+
+        return "N";
+    }
+    public string DoRollCall(string employeeId, DateTime beginDate, DateTime endDate)
+    {
+        var jsonString = string.Empty;
+        var inputData = new List<DoRollCallInput> { new DoRollCallInput { pEmployeeId = employeeId, pBeginDate = beginDate, pEndDate = endDate } };
+        if (CallHRMWebService("DoRollCall", inputData, out jsonString))
+        {
+            var outputs = JsonConvert.DeserializeObject<List<HRMWebServiceOutput>>(jsonString);
+            foreach (var output in outputs)
+            {
+                return output.String[0].ToString();
+            }
+        }
+
+        return "N";
+    }
 }

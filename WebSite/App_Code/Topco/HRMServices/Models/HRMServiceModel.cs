@@ -185,4 +185,53 @@ namespace HRMWebServiceModel
     {
         public string pEmpCode { get; set; }
     }
+    public class GetFormId_forBPM220Input
+    {
+        public string pFormName { get; set; }
+        public string pEmpNo { get; set; }
+    }
+    public class GetFormId_forBPM220Data
+    {
+        public string EssNo { get; set; }
+        public string FormName { get; set; }
+        public string leave_begin_date { get; set; }
+        public string leave_end_date { get; set; }
+        public string Remark { get; set; }
+    }
+    public class GetDetailId_forBPM220Input
+    {
+        public string pFormName { get; set; }
+        public string pDocNo { get; set; }
+    }
+    public class GetDetailId_forBPM220Data
+    {
+        public string EmpCode { get; set; }
+        public string EmpNamec { get; set; }
+        public string at_type_name { get; set; }
+        public DateTime leave_date { get; set; }
+        public string begin_time { get; set; }
+        public string end_time { get; set; }
+        public float Hours { get; set; }
+        public string leave_unit { get; set; }
+        public string hrm_at_type_id { get; set; }
+        public string hrm_source_form_id { get; set; }
+        public string hrm_source_form_detail_id { get; set; }
+        public string EmployeeId { get; set; }
+        public string ClassCode { get; set; }
+    }
+    public class SetRevokeResultInput
+    {
+        public string pFormId { get; set; }
+        public string pSheetNo { get; set; }
+        public string pXmlRevokeData { get; set; }
+        public string pAction { get; set; }
+        public string pApproveEmployeeCode { get; set; }
+        public string pRevokeRemark { get; set; }
+    }
+    public class DoRollCallInput
+    {
+        public string pEmployeeId { get; set; }
+        public DateTime pBeginDate { get; set; }
+        public DateTime pEndDate { get; set; }
+    }
 }
