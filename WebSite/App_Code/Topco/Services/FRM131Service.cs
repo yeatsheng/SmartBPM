@@ -57,24 +57,32 @@ public class FRM131Service
     }
     public string SetDataStationFinish(Form131Data formData)
     {
-        if (formData.FRM131.ClassAttribute.Equals("0"))
-        {
-            return "true";
-        }
+        //TASK10671移除內訓外訓判斷
+        //if (formData.FRM131.ClassAttribute.Equals("0"))
+        //{
+        //    return "true";
+        //}
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             try
             {
+                var nowStr = System.DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
                 //檢查是否已有新增資料
                 var checksqlParams = new
                 {
                     //FormInstID = formData.APP_EFORM_COMMON.FormInstID,
                     //改教育訓練申請表130單號
-                    FormInstID = formData.FRM131.FormID,
-                    Cocode = formData.APP_EFORM_COMMON.Cocode
+                    FormInstID = formData.FRM131.FormID,//存130單號
+                    Cocode = formData.APP_EFORM_COMMON.Cocode,
+                    doc_no3 = formData.APP_EFORM_COMMON.FormInstID,
+                    doc_time3 = nowStr
                 };
-                var checksql = string.Format(@"select 1 from TOPCO_EFORM.dbo.Edureport where cocode=@Cocode and doc_no=@FormInstID");
-                var CheckCnt = ee.Execute(checksql, checksqlParams);
+                //var checksql = string.Format(@"select 1 from TOPCO_EFORM.dbo.Edureport where cocode=@Cocode and doc_no=@FormInstID");
+                var checksql = @"select count(*) from TOPCO_EFORM.dbo.Edureport where cocode=@Cocode and doc_no=@FormInstID";
+                //int CheckCnt = ee.ExecuteScalar<int>(checksql, checksqlParams);
+                var resultObj = ee.ExecuteScalar(checksql, checksqlParams);
+                int CheckCnt = Convert.ToInt32(resultObj);
+                //var CheckCnt = ee.Execute(checksql, checksqlParams);
                 if (CheckCnt > 0)
                 {
                     checksql = string.Format(@"delete from TOPCO_EFORM.dbo.Edureport where cocode=@Cocode and doc_no=@FormInstID");
@@ -93,12 +101,12 @@ public class FRM131Service
                         {
                             SQLTEMP += ",";
                         }
-                        SQLTEMP += string.Format(@"(@CoCode,@FormInstID,@Time,'{0}','{1}','{2}','{3}','','0',@ClassName,@Unit,@ClassTime,@SClassDate,@EClassDate,@ClassAmt,@Subsidy)"
+                        SQLTEMP += string.Format(@"(@CoCode,@FormInstID,@Time,@doc_no3,@doc_time3,'{0}','{1}','{2}','{3}','','0',@ClassName,@Unit,@ClassTime,@SClassDate,@EClassDate,@ClassAmt,@Subsidy,@priority,@area,@credit)"
                                     , a.TrainEmpno, a.TrainEmpname, a.TrainDeptno, a.TrainDeptname);
                     }
                 }
                 //新增資料
-                var sql = string.Format(@"insert into TOPCO_EFORM.dbo.Edureport (cocode,doc_no,doc_time,empno, empnamec ,deptno,deptno_des,cmark,doc_no2,coursename,institute ,studyhour,date1,date2,fee1,fee4) 
+                var sql = string.Format(@"insert into TOPCO_EFORM.dbo.Edureport (cocode,doc_no,doc_time,doc_no3,doc_time3,empno, empnamec ,deptno,deptno_des,cmark,doc_no2,coursename,institute ,studyhour,date1,date2,fee1,fee4,priority,area,credit) 
                                     values {0}", SQLTEMP);
                     var sqlParams = new
                     {
@@ -106,14 +114,20 @@ public class FRM131Service
                         //FormInstID = formData.APP_EFORM_COMMON.FormInstID,
                         //改教育訓練申請表130單號
                         FormInstID = formData.FRM131.FormID,
-                        Time = Convert.ToDateTime(formData.APP_EFORM_COMMON.ApplyDate).ToString("yyyy-MM-dd HH:mm:ss"),
+                        //Time = Convert.ToDateTime(formData.APP_EFORM_COMMON.ApplyDate).ToString("yyyy-MM-dd HH:mm:ss"),
+                        Time = formData.FRM131.FRM130ApplyDate,
+                        doc_no3 = formData.APP_EFORM_COMMON.FormInstID,
+                        doc_time3 = nowStr,
                         ClassName = formData.FRM131.ClassName,
                         Unit = formData.FRM131.Unit,
                         ClassTime = formData.FRM131.ClassTime,
                         SClassDate = Convert.ToDateTime(formData.FRM131.SClassDate).ToString("yyyy-MM-dd HH:mm:ss"),
                         EClassDate = Convert.ToDateTime(formData.FRM131.EClassDate).ToString("yyyy-MM-dd HH:mm:ss"),
                         ClassAmt= formData.FRM131.ClassAmt,
-                        Subsidy= formData.FRM131.Subsidy
+                        Subsidy= formData.FRM131.Subsidy,
+                        priority = Convert.ToString(formData.APP_EFORM_COMMON.Priority),
+                        area = Convert.ToString(formData.FRM131.Area),
+                        credit = formData.FRM131.Score
                     };
                     ee.Execute(sql, sqlParams);
                     ee.Commit();
@@ -167,18 +181,45 @@ public class FRM131Service
                 EmpNo = EmpNo
             };
             var sql = string.Format(@"
-                          WITH BPM as
-                            (SELECT FormInstID AS value, (CONVERT(varchar(20), SDateTime, 120) + '   ' + ApplyEmpName + '::' +  Folio) AS name ,ApplyEmpName + '::' +  Folio AS FormName,sdatetime,'/BPM/yzsoft/forms/Read.aspx?tid='+CONVERT(varchar(10), e.TaskID) as FormUrl from TOPCO_BPM.dbo.APP_EFORM_COMMON e INNER JOIN BPMDB.dbo.BPMInstTasks t ON e.TaskID=t.TaskID
-                            where t.State='Approved' AND ApplyEmpNo=@EmpNo AND FormInstID like '%130%'),
-                            K2 as(
-                            SELECT eFormInstID AS value, (CONVERT(varchar(20), SDateTime, 120) + '   ' + eFormInstFolio) AS name ,eFormInstFolio AS FormName,sdatetime,'/eForm/HR/eForm/eform130_v1_approve.aspx?FormStatus=FILED&FormInstSN='+eFormInstID+'&cocode='+CoCode as FormUrl FROM TOPCO_EFORM.dbo.APP_EFORM_HISTORY
-                            WHERE eFormAction='FINISH' AND eFormStatus='FILED' AND SUser=@EmpNo AND CoCode=@CoCode AND eFormInstID like '%130%')
-                            SELECT * FROM BPM
-                            UNION
-                            SELECT * FROM K2
-                            ORDER BY SDateTime desc
-                            ");
+    WITH BPM AS (
+        SELECT 
+            FormInstID AS value, 
+            (CONVERT(varchar(20), SDateTime, 120) + '   ' + ApplyEmpName + '::' + Folio) AS name,
+            ApplyEmpName + '::' + Folio AS FormName,
+            SDateTime,
+            '/BPM/yzsoft/forms/Read.aspx?tid=' + CONVERT(varchar(10), e.TaskID) AS FormUrl,
+            ApplyDate as FRM130ApplyDate  -- 來自 APP_EFORM_COMMON
+        FROM TOPCO_BPM.dbo.APP_EFORM_COMMON e 
+        INNER JOIN BPMDB.dbo.BPMInstTasks t ON e.TaskID = t.TaskID
+        WHERE t.State = 'Approved' 
+          AND ApplyEmpNo = @EmpNo 
+          AND FormInstID LIKE '%130%'
+    ),
+    K2 AS (
+        SELECT 
+            h.eFormInstID AS value, 
+            (CONVERT(varchar(20), h.SDateTime, 120) + '   ' + h.eFormInstFolio) AS name,
+            h.eFormInstFolio AS FormName,
+            h.SDateTime,
+            '/eForm/HR/eForm/eform130_v1_approve.aspx?FormStatus=FILED&FormInstSN=' + h.eFormInstID + '&cocode=' + h.CoCode AS FormUrl,
+            f.ApplyDate AS FRM130ApplyDate  -- 來自 FRM130
+        FROM TOPCO_EFORM.dbo.APP_EFORM_HISTORY h
+        LEFT JOIN TOPCO_EFORM.dbo.FRM130 f ON h.eFormInstID = f.FormInstID
+        WHERE h.eFormAction = 'FINISH' 
+          AND h.eFormStatus = 'FILED' 
+          AND h.SUser = @EmpNo 
+          AND h.CoCode = @CoCode 
+          AND h.eFormInstID LIKE '%130%'
+    )
+    SELECT * 
+    FROM BPM
+    UNION
+    SELECT * 
+    FROM K2
+    ORDER BY SDateTime DESC
+");
             result = ee.Query<FRM131_Form>(sql, sqlParams);
+
         }
         return result;
     }

@@ -60,6 +60,8 @@
         hidFormName.XDataBind = hidFormName.GetBPMBindingString(masterTable);
         hidFormUrl.XDataBind = hidFormUrl.GetBPMBindingString(masterTable);
         hidFormID.XDataBind = hidFormID.GetBPMBindingString(masterTable);
+        //新增使用130發單日期
+        hidFRM130ApplyDate.XDataBind = hidFRM130ApplyDate.GetBPMBindingString(masterTable);
 
         hidClassAttribute.XDataBind = hidClassAttribute.GetBPMBindingString(masterTable);
         hidClassType.XDataBind = hidClassType.GetBPMBindingString(masterTable);
@@ -91,8 +93,11 @@
         hidFormID.Express = string.Format("javascript('FormIDValueChange',{0})", ddlForm.XDataBind);
         hidFormName.Express = string.Format("javascript('FormNameValueChange',{0})", ddlForm.XDataBind);
         hidFormUrl.Express = string.Format("javascript('FormUrlValueChange',{0})", ddlForm.XDataBind);
+        hidFRM130ApplyDate.Express = string.Format("javascript('FRM130ApplyDateValueChange',{0})", ddlForm.XDataBind);
         hidCalClassAmt.Express = string.Format("javascript('ClassAmtChange',{0})", txtClassAmt.XDataBind);
-        hidTempClassTime.Express = string.Format("javascript('ClassTimeChange',{0})", txtClassTime.XDataBind);
+        //hidTempClassTime.Express = string.Format("javascript('ClassTimeChange',{0})", txtClassTime.XDataBind);
+        hidTempClassTime.Express = string.Format("javascript('ClassTimeChange','{0}')", txtClassTime.XDataBind);
+
         FormBind(srv);
         UserBind(srv);
     }
@@ -126,6 +131,14 @@
             var listItem = new ListItem(item.name.ToString(), item.value.ToString());
             listItem.Attributes.Add("FormName", item.FormName.ToString());
             listItem.Attributes.Add("FormUrl", item.FormUrl.ToString());
+            listItem.Attributes.Add("FRM130ApplyDate",
+            item.FRM130ApplyDate != null
+                //? item.FRM130ApplyDate.Value.ToString("yyyy-MM-dd")
+            ? item.FRM130ApplyDate.Value.ToString("yyyy-MM-dd HH:mm:ss.fff")    
+            : ""
+        );
+
+
             return listItem;
         })
         .ToArray());
@@ -146,7 +159,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform131.min.js?20150305"></script>
+    <script src="../../scripts/eForm/eform131.min.js?2025062300"></script>
 
 </head>
 <body>
@@ -171,6 +184,8 @@
                                 <aspxform:XTextBox ID="hidFormID" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidFormName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidFormUrl" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidFRM130ApplyDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                
                                 </div>
                            <p class="ListText font-red w-100" runat="server">                            
                                      <label id="lblFormNote" runat="server" style="margin-left: 14px;"/>                        
@@ -518,6 +533,15 @@
                 NoClassTimeNumberValue: "<%= PageLangs.Get("eform131_NoClassTimeNumber","實際訓練時數為必填！") %>",
                 NoQuitScriptValue: "<%= PageLangs.Get("eform131_NoQuitScript","離職扣款說明為必填！") %>", 
             };
+            $(document).ready(function () {
+                // 綁定 change 和 blur 事件
+                $('#txtClassTime input').on('change blur', function () {
+                    let val = parseFloat($(this).val());
+                    if (!isNaN(val)) {
+                        $(this).val(val.toFixed(1));
+                    }
+                });
+            });
         </script>
     </form>
 </body>

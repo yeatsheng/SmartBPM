@@ -250,14 +250,14 @@
             ddlSealDepartment.SelectedValue = "上海、蘇州";
 
             // 同步隱藏欄位值
-            ddlSealDepartment.Text = "5";//hidSealDepartment.Text = "蘇州"; //改存數字避免撈取R2表時轉換錯誤，R2表沒有TZM公司資料
+            ddlSealDepartment.Text = "6";//hidSealDepartment.Text = "蘇州"; //改存數字避免撈取R2表時轉換錯誤，R2表沒有TZM公司資料
             //ddlSealDepartment.Enabled = false;
         }
         else if (LoginUser.CoCode == "M") {
             ddlSealDepartment.Items.Clear();
-            ddlSealDepartment.Items.Add(new ListItem("敏盛", "敏盛"));
+            ddlSealDepartment.Items.Add(new ListItem("敏盛", "5"));
             ddlSealDepartment.SelectedValue = "敏盛";
-            ddlSealDepartment.Text = "6";//hidSealDepartment.Text = "敏盛"; //改存數字避免撈取R2表時轉換錯誤，R2表沒有TZM公司資料
+            ddlSealDepartment.Text = "5";//hidSealDepartment.Text = "敏盛"; //改存數字避免撈取R2表時轉換錯誤，R2表沒有TZM公司資料
             //ddlSealDepartment.Enabled = false;
         }
         else
@@ -336,7 +336,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform023.js?20250324001"></script>
+    <script src="../../scripts/eForm/eform023.js?20250617001"></script>
 
 </head>
 <body>

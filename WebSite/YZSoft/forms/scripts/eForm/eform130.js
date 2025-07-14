@@ -10,6 +10,11 @@
 function applyDoTransaction(data) {   
     TimeUpdate(data);
     AreaRadioUpdate(data);
+    debugger;
+    var subsidy = numeral($("#lblSubsidy span")[0].innerText).value();
+    if (isNaN(subsidy)) subsidy = 0;
+    
+
     TrainAmtUpdate(data);
 
     if (!validation(data)) return false;
@@ -27,6 +32,9 @@ function applyDoTransaction(data) {
             TOPCO.setFormValue('FRM130', key, val);
         }
     }
+
+    TOPCO.setFormValue('FRM130', 'subsidy', subsidy);
+
     return true;
 }
 function approveDoTransaction(data) {
@@ -262,6 +270,13 @@ function ApplyShowUI() {
     if (TOPCO.RecedeStep != '') {//針對退件
         $("a[name='DelD1Link']").removeAttr('onclick');
     }
+
+    //小數點一位
+    const input = $('#txtClassTime input');
+    const val = parseFloat(input.val());
+    if (!isNaN(val)) {
+        input.val(val.toFixed(1));
+    }
 }
 function ApproveShowUI() {
     var bpStation = $("#hidBpStation").val();
@@ -283,6 +298,7 @@ function ApproveShowUI() {
     for (var i = 0; i < d1length; i++) {
         $("div[name='lblTrainAmt']").find('span')[i].innerText = numeral(agent.FormTablesByName.FRM130.Rows[0].Subsidy).format('0,0');
     }
+    debugger;
     $("#lblClassAmt span")[0].innerText = numeral($("#lblClassAmt span")[0].innerText).format('0,0');
     $("#lblSubsidy span")[0].innerText = numeral($("#lblSubsidy span")[0].innerText).format('0,0');
     $("input[name='rdoClassAttribute']").removeAttr("disabled");
@@ -308,6 +324,12 @@ function ApproveShowUI() {
         if ($("#hidClassType input").val() == '5') {
             $("#hidClassTypeDesc").removeClass('d-none');
         }
+    }
+    //小數點一位
+    const span = $('#lblClassTime .yz-xform-field-label');
+    const num = parseFloat(span.text());
+    if (!isNaN(num)) {
+        span.text(num.toFixed(1));
     }
     IsShowDeferNote();
 }
@@ -386,6 +408,7 @@ function delD1Row(obj) {
     if (count < 1) {
         $("#D1_UI").hide();
     }
+    debugger;
     CalNumberOfPeople();//計算受訓總人數
     calSubsidy();
 }
@@ -418,6 +441,7 @@ function ClassAmtChange(val, str, el) {
     calSubsidy();
 }
 function calSubsidy() {
+    debugger;
     if ($("#txtClassAmt input").val() != '') {
         var realval = Number($("#txtClassAmt input").val());
         if (isNaN(realval) == true || realval < 0 ) {          
@@ -463,6 +487,7 @@ function ClassAttributeRadioUpdate(data) {
     }
 }
 function TrainAmtUpdate(data) {
+    debugger;
     var count = data.FormData.FRM130_D1.length;
     for (var i = 0; i < count; i++) {
         data.FormData.FRM130_D1[i].TrainAmt = numeral($("#lblSubsidy span")[0].innerText).value();

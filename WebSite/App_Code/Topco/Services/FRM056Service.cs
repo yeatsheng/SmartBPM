@@ -169,7 +169,9 @@ ORDER BY E.QUITDATE DESC, E.XDATE DESC, E.XTIME DESC
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
             var result = ee.ExecuteScalar(sql);
-            return result.ToString();
+            return result != null ? result.ToString() : string.Empty;
+            //var result = ee.ExecuteScalar(sql);
+            //return result.ToString();
         }
     }
 

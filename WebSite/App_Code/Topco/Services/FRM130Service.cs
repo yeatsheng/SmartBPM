@@ -57,10 +57,11 @@ public class FRM130Service
    
     public string SetDataStationFinish(Form130Data formData)
     {
-        if (formData.FRM130.ClassAttribute.Equals("0"))
-        {
-            return "true";
-        }
+        //TASK10683移除內訓外訓判斷
+        //if (formData.FRM130.ClassAttribute.Equals("0"))
+        //{
+        //    return "true";
+        //}
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             try
@@ -87,25 +88,28 @@ public class FRM130Service
                         {
                             SQLTEMP += ",";
                         }
-                        SQLTEMP += string.Format(@"(@CoCode,@FormInstID,@Time,'{0}','{1}','{2}','{3}','','0',@ClassName,@Unit,@ClassTime,@SClassDate,@EClassDate,@ClassAmt,@Subsidy)"
+                        SQLTEMP += string.Format(@"(@CoCode,@FormInstID,@Time,'{0}','{1}','{2}','{3}','','0',@ClassName,@Unit,@ClassTime,@SClassDate,@EClassDate,@ClassAmt,@Subsidy,@priority,@area,@credit)"
                                     , a.TrainEmpno, a.TrainEmpname, a.TrainDeptno, a.TrainDeptname);
                     }
                 }
                 //新增資料
-                var sql = string.Format(@"insert into TOPCO_EFORM.dbo.Edureport (cocode,doc_no,doc_time,empno, empnamec ,deptno,deptno_des,cmark,doc_no2,coursename,institute ,studyhour,date1,date2,fee1,fee4) 
+                var sql = string.Format(@"insert into TOPCO_EFORM.dbo.Edureport (cocode,doc_no,doc_time,empno, empnamec ,deptno,deptno_des,cmark,doc_no2,coursename,institute ,studyhour,date1,date2,fee1,fee4,priority,area,credit) 
                                     values {0}", SQLTEMP);
-                    var sqlParams = new
-                    {
-                        CoCode = formData.APP_EFORM_COMMON.Cocode,
-                        FormInstID = formData.APP_EFORM_COMMON.FormInstID,
-                        Time = formData.APP_EFORM_COMMON.ApplyDate,
-                        ClassName = formData.FRM130.ClassName,
-                        Unit = formData.FRM130.Unit,
-                        ClassTime = formData.FRM130.ClassTime,
-                        SClassDate = Convert.ToDateTime(formData.FRM130.SClassDate).ToString("yyyy-MM-dd HH:mm:ss"),
-                        EClassDate = Convert.ToDateTime(formData.FRM130.EClassDate).ToString("yyyy-MM-dd HH:mm:ss"),
-                        ClassAmt= formData.FRM130.ClassAmt,
-                        Subsidy= formData.FRM130.Subsidy
+                var sqlParams = new
+                {
+                    CoCode = formData.APP_EFORM_COMMON.Cocode,
+                    FormInstID = formData.APP_EFORM_COMMON.FormInstID,
+                    Time = formData.APP_EFORM_COMMON.ApplyDate,
+                    ClassName = formData.FRM130.ClassName,
+                    Unit = formData.FRM130.Unit,
+                    ClassTime = formData.FRM130.ClassTime,
+                    SClassDate = Convert.ToDateTime(formData.FRM130.SClassDate).ToString("yyyy-MM-dd HH:mm:ss"),
+                    EClassDate = Convert.ToDateTime(formData.FRM130.EClassDate).ToString("yyyy-MM-dd HH:mm:ss"),
+                    ClassAmt = formData.FRM130.ClassAmt,
+                    Subsidy = formData.FRM130.Subsidy,
+                    priority = Convert.ToString(formData.APP_EFORM_COMMON.Priority),
+                    area = Convert.ToString(formData.FRM130.Area),
+                    credit = "0"
                     };
                     ee.Execute(sql, sqlParams);
                     ee.Commit();

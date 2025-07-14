@@ -35,6 +35,7 @@ public class FRM014
     public string Japanese { get; set; }
     public string Others { get; set; }
     public string ComputeSkill { get; set; }
+
     public string Item3 { get; set; }
     public string DefectiveItem1 { get; set; }
     public string DefectiveItem2 { get; set; }
