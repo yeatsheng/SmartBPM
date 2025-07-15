@@ -79,6 +79,8 @@
         if (!$('#divAgent').hasClass('d-none')) {
             var insertdatanew = TOPCO.ajax('../../Handlers/eForm004.ashx?method=InsertAgentDataNewAgent');
         }
+        if ($('#uceFormComment_txtComment').val() !== '')
+            TOPCO.setFormValue('FRM004', 'IsHaveComments', 'Y');
     }
 
     return true;
