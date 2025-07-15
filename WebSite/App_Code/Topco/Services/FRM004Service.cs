@@ -91,8 +91,13 @@ public class FRM004Service
     /// <param name="empno"></param>
     /// <param name="admrank"></param>
     /// <param name="leavehours"></param>
+    /// <param name="IsManagementFee"></param>
+    /// <param name="IsOfficialLeave"></param>
+    /// <param name="overdeptcount"></param>
+    /// <param name="lateform"></param>
+    /// <param name="d1"></param>
     /// <returns></returns> 
-    public string GetAllUsersInStationC(string cocode,string deptno,string empno,string admrank,string date,string leavehours,string IsManagementFee,string IsOfficialLeave,string overdeptcount)
+    public string GetAllUsersInStationC(string cocode,string deptno,string empno,string admrank,string date,string leavehours,string IsManagementFee,string IsOfficialLeave,string overdeptcount,string lateform,List<FRM004_D1> d1)
     {
         var emptsclist = getTSCData(empno);
         var countryname = emptsclist.FirstOrDefault().CountryName;
@@ -203,6 +208,24 @@ public class FRM004Service
                 bpChainId = "supers-0";
                 appendUserId = groupChairman;
             }
+        }
+        //逾期申請簽核層級
+        if (lateform.Equals("Y"))
+        {
+            //表單公司別為台北分公司(A01)或表單公司別為全越運動(J18)或表單公司別為生技(J07)或表單公司別為生活(J10)
+            if (new List<string> { "A01", "J18", "J07", "J10" }.Any(x => cocode == x))
+                bpChainId = "supers-3";
+            //表單公司別為運表協會(003)且申請假別無公假)(公假:公司別3碼+008)
+            else if (cocode.Equals("003"))
+            {
+                if (!d1.Any(item => item.leave_type_code == cocode + "008"))
+                {
+                    bpChainId = "supers-3";
+                }
+            }
+            //非上述狀況(含T*、Z*公司)
+            else
+                bpChainId = "supers-1";
         }
         var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, cocode, bpChainId, deptno, empno, appendUserId);
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;

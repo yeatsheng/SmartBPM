@@ -59,11 +59,15 @@
             if (cocode === '003') {
                 var has008 = false;
                 $('#tableD1 tr #hidleave_type_code').each(function () {
-                    if ($(this).find('input').val() === '008') {
+                    if ($(this).find('input').val() !== cocode + '008') {
                         has008 = true;
                         return false;
                     }
                 });
+            }
+            if (cocode === 'H' || cocode === 'H01') {
+                alert(str + validateMsg["OverNotePassValue"]);
+                return false; //逾期不可送審
             }
             if (cocode === 'A01' || cocode === 'J18' || cocode === 'J07' || cocode === 'J10' || (cocode === '003' && has008))
                 return confirm(str + validateMsg["OverNoteSupers3Value"]); //總經理層級
@@ -768,9 +772,9 @@ function GetIsLate(cocode, earliestdate) {
         alert(validateMsg["OverNoteNoDataValue"]);
     }
     if (today > availablebusresult) {
-        if (cocode === 'H' || cocode === 'H01' || cocode.startsWith('T') || cocode.startsWith('Z'))
+        if (cocode === 'H' || cocode === 'H01')
             $('#spanovernote').text(str + validateMsg["OverNotePassValue"]);
-        else if (cocode === 'A01' || cocode === 'J18' || cocode === 'J07' || cocode === 'J10' || (cocode === '003' && $('#ddlLeaveType select').val() === '003008'))
+        else if (cocode === 'A01' || cocode === 'J18' || cocode === 'J07' || cocode === 'J10' || (cocode === '003' && $('#ddlLeaveType select').val() !== '003008'))
             $('#spanovernote').text(str + validateMsg["OverNoteSupers3Value"]);
         else $('#spanovernote').text(str + validateMsg["OverNoteSupers1Value"]);
         $('#hidLate_applied_form input').val('Y'); //逾期申請

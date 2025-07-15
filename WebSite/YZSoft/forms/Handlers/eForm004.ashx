@@ -40,7 +40,7 @@ public class eForm004 : YZServiceHandler
             case "":
                 result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData.APP_EFORM_COMMON.Cocode);
                 result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData.APP_EFORM_COMMON.Cocode, formData.FRM004.Project_id, formData.FRM004.Smempno, formData.FRM004.Pmempno);
-                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.FRM004.Empno, formData.FRM004.Adm_rank,formData.FRM004.Leave_begin_date, formData.FRM004.Leave_hours, formData.FRM004.IsManagementFee, formData.FRM004.IsOfficialLeave,formData.FRM004.Exceed_dept_limit);
+                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.FRM004.Empno, formData.FRM004.Adm_rank,formData.FRM004.Leave_begin_date, formData.FRM004.Leave_hours, formData.FRM004.IsManagementFee, formData.FRM004.IsOfficialLeave,formData.FRM004.Exceed_dept_limit,formData.FRM004.Late_applied_form,formData.FRM004_D1);
                 result.DestinationUserH = _frmSrv.GetAllUsersInStationH(formData.APP_EFORM_COSIGN);
                 result.DestinationUserFINISH = _frmSrv.GetAllUsersInStationB(formData.APP_EFORM_COMMON.Cocode);
                 result.IsMailtoTChairman = _frmSrv.IsMailtoTChairman(formData.APP_EFORM_COMMON.Cocode, formData.FRM004.Empno,formData.FRM004.Leave_begin_date, formData.FRM004.Leave_hours);
@@ -49,7 +49,7 @@ public class eForm004 : YZServiceHandler
             case "A":
                 result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData.APP_EFORM_COMMON.Cocode);
                 result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData.APP_EFORM_COMMON.Cocode, formData.FRM004.Project_id, formData.FRM004.Smempno, formData.FRM004.Pmempno);
-                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.FRM004.Empno, formData.FRM004.Adm_rank,formData.FRM004.Leave_begin_date, formData.FRM004.Leave_hours, formData.FRM004.IsManagementFee, formData.FRM004.IsOfficialLeave,formData.FRM004.Exceed_dept_limit);
+                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.FRM004.Empno, formData.FRM004.Adm_rank,formData.FRM004.Leave_begin_date, formData.FRM004.Leave_hours, formData.FRM004.IsManagementFee, formData.FRM004.IsOfficialLeave,formData.FRM004.Exceed_dept_limit,formData.FRM004.Late_applied_form,formData.FRM004_D1);
                 break;
             case "C":
                 result.DestinationUserFINISH = _frmSrv.GetAllUsersInStationB(formData.APP_EFORM_COMMON.Cocode);
