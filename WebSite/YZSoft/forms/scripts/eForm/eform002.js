@@ -157,7 +157,7 @@ function approveDoTransaction(data, action) {//簽核加上
     }
 
 
-
+    if (!Confirm(data, bpStation)) return false;
     //塞完資料再檢查
     if (!ValidationApprove(data)) return false;
     //action為送件、瞭解則略過集董簽核
@@ -442,13 +442,13 @@ function ValidationApprove(data) {
         }
         //result = false;
     }
-    if (bpStation === 'FINISH' && cocode === "T") {
-        //「若屬國外受訓需請受訓者填寫切結書－訓練，完成後才能歸檔，謝謝。」
-        alert(validateMsg['confirm1']);
-    }
-    if (bpStation === 'FINISH' && cocode !== "T") {
-        alert(validateMsg['confirm2']);
-    }
+    //if (bpStation === 'FINISH' && cocode === "T") {
+    //    //「若屬國外受訓需請受訓者填寫切結書－訓練，完成後才能歸檔，謝謝。」
+    //    alert(validateMsg['confirm1']);
+    //}
+    //if (bpStation === 'FINISH' && cocode !== "T") {
+    //    alert(validateMsg['confirm2']);
+    //}
 
 
     if (msg != '') alert(msg);
@@ -456,7 +456,17 @@ function ValidationApprove(data) {
     return result;
 
 }
-
+function Confirm(data, bpStation) {
+    if (bpStation == "FINISH") {
+        var CocodeReminder = validateMsg['Reminders'];
+        if (data['FormData']['APP_EFORM_COMMON']['Cocode'].startsWith('T')) {
+            CocodeReminder = validateMsg['TReminders'];//「若屬國外受訓需請受訓者填寫切結書－訓練，完成後才能歸檔，謝謝。」
+        }
+        var isConfirm = confirm(CocodeReminder);
+        if (!isConfirm) return false;
+    }
+    return true;
+}
 function AreaNameValueChange(val, e, target) {
 
     // 获取所有的radio元素
