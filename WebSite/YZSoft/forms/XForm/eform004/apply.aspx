@@ -27,7 +27,10 @@
         lblReplaceEmpTitle.Text = PageLangs.Get("eform004_ReplaceEmp", "【代填】");
         ucSelectCoSign.TitleName= PageLangs.Get("eform004_Notificaobj", "通知對象");
 
-         hidCoCode.Value = LoginUser.CoCode;
+        hidCoCode.Value = LoginUser.CoCode;
+
+        var preSiteURL = new Topco.DAL.ConfigService().GetSetting("PreSiteURL");
+        hidpreSiteURL.Value = preSiteURL;
 
         if (new List<string> { "J07", "J10", "J17" }.Any(x => LoginUser.CoCode == x))
         {
@@ -276,7 +279,7 @@
                                     <div class="col-11 ContentB d-flex justify-content-between align-items-center">
                                         <aspxform:XDropDownList ID="ddlLeaveType" DataValueField="Code" DataTextField="Name" runat="server" CssClass="w-50 pl-2"></aspxform:XDropDownList>
                                         <aspxform:XTextBox ID="hidRemotecreate_Serino" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                        <a href=""><%=PageLangs.Get("EForm004_LeaveRegular", "請假相關規定")%></a>
+                                        <a id="ReferenceUrl" href="#"><%=PageLangs.Get("EForm004_LeaveRegular", "請假相關規定")%></a>
                                     </div>
                                 </div>
                                 <div class="row">
@@ -532,6 +535,7 @@
             <div>
                 <input type="hidden" id="hidBpStation" runat="server">
                 <input type="hidden" id="hidCoCode" runat="server">
+                <input type="hidden" id="hidpreSiteURL" runat="server">
             </div>
         </div>
         <uc3:loading id="ucLoading" runat="server"></uc3:loading>
@@ -546,6 +550,24 @@
 		
         TOPCO.FnsReady.push(function () {
             TOPCO.lockRejectForm();
+
+            var cocode = YZSoft.LoginUser.CoCode != undefined ? YZSoft.LoginUser.CoCode : $('#hidCoCode').val();
+            var companycode = padCompanyCode(cocode); //公司別要3碼
+            var url = $('#hidpreSiteURL').val() + 'BPM/YZSoft/Forms/XForm/eform004/' + companycode + '_LeaveRule.aspx';
+            var commonurl = $('#hidpreSiteURL').val() + 'BPM/YZSoft/Forms/XForm/eform004/AXX_LeaveRule.aspx';
+            $('#ReferenceUrl').on('click', function (e) {
+                e.preventDefault(); // 暫時不要跳轉
+                $.ajax({
+                    url: url,
+                    type: 'HEAD',
+                    success: function () {
+                        window.open(url, '_blank'); // 成功打開自己公司的請假相關規定
+                    },
+                    error: function () {
+                        window.open(commonurl, '_blank'); // 找不到自己公司的找A公司的請假相關規定
+                    }
+                });
+            });
 
             if (agent.urlParams.tid !== undefined && agent.urlParams.pid !== undefined)
                 $('a').css('pointer-events', 'none');
