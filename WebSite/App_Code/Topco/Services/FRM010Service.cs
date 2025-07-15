@@ -113,13 +113,14 @@ public class FRM010Service
         var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
         var originalChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");//所屬公司董事長
         var ParentCompanyCFO = _procSrv.GetBPRoleUser("A", "CFO");//母公司財務長
+        var FinancialAdmin = _procSrv.GetBPRoleUser("A", "Financial_admin");//母公司財務處主管
         var originalGM = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GM");//所屬公司總經理
         var appendUserId = "";
         var currentUser = formData.APP_EFORM_COMMON.ApplyEmpNo;
         var bpchainnextuser = "";
 
 
-            if (formData.APP_EFORM_COMMON.Cocode == "P" || formData.APP_EFORM_COMMON.Cocode == "J10" || formData.APP_EFORM_COMMON.Cocode == "T" || formData.APP_EFORM_COMMON.Cocode == "B" || formData.APP_EFORM_COMMON.Cocode == "T03" || formData.APP_EFORM_COMMON.Cocode == "T01" || formData.APP_EFORM_COMMON.Cocode == "T02" || formData.APP_EFORM_COMMON.Cocode.StartsWith("Z"))
+        if (formData.APP_EFORM_COMMON.Cocode == "P" || formData.APP_EFORM_COMMON.Cocode == "J10" || formData.APP_EFORM_COMMON.Cocode == "T" || formData.APP_EFORM_COMMON.Cocode == "B" || formData.APP_EFORM_COMMON.Cocode == "T03" || formData.APP_EFORM_COMMON.Cocode == "T01" || formData.APP_EFORM_COMMON.Cocode == "T02" || formData.APP_EFORM_COMMON.Cocode.StartsWith("Z"))
         {
             if (formData.APP_EFORM_COMMON.Cocode == "P")
             {
@@ -130,8 +131,8 @@ public class FRM010Service
                 {
                     bpChainId = "supers-6";
                 }
-                //文件性質：銀行往來-財會人員專用(15)& SealTypeId=財務印鑑3 簽核至「supers-4(副總級)」
-                if (formData.FRM010.DocumentTypeId == "17" && formData.FRM010.SealTypeId == "3")
+                //文件性質：銀行往來-財會人員專用(15)=>移除。 SealTypeId=財務印鑑3 簽核至「supers-4(副總級)」
+                if (formData.FRM010.SealTypeId == "3")
                 {
                     bpChainId = "supers-4";
                 }
@@ -145,10 +146,15 @@ public class FRM010Service
                 {
                     bpChainId = "supers-6";
                 }
-                //文件性質：銀行往來-財會人員專用(15)& SealTypeId=財務印鑑3 簽核至「supers-4(副總級)」
-                if (formData.FRM010.DocumentTypeId == "17" && formData.FRM010.SealTypeId == "3")
+                //文件性質：銀行往來-財會人員專用(15)=>移除。 SealTypeId=財務印鑑3 簽核至「supers-4(副總級)」
+                if (formData.FRM010.SealTypeId == "3")
                 {
                     bpChainId = "supers-4";
+                }
+                //20250617新增文件性質：銀行往來-財會人員專用(17)supers-0(董事長級)
+                if (formData.FRM010.DocumentTypeId == "17")
+                {
+                    bpChainId = "supers-0";
                 }
             }
 
@@ -226,10 +232,16 @@ public class FRM010Service
             {
                 bpChainId = "supers-1";
             }
-            //文件性質：銀行往來-財會人員專用(15)& SealTypeId=財務印鑑3 簽核至「supers-4(副總級)」
-            if (formData.FRM010.DocumentTypeId == "17" && formData.FRM010.SealTypeId == "3")
+            //文件性質：銀行往來-財會人員專用(15)=>20250617移除。留下SealTypeId=財務印鑑3 簽核至「supers-4(副總級)」
+            if (formData.FRM010.SealTypeId == "3")
             {
                 bpChainId = "supers-4";
+            }
+            //20250617新增，預設：簽核至「supers-1(執行長級)」
+            if (formData.FRM010.DocumentTypeId == "17")
+            {
+                bpChainId = "supers-1";
+
             }
         }
 
@@ -240,7 +252,7 @@ public class FRM010Service
         }
 
             //文件信質為以下條件增加該公司董事長:
-            if (formData.APP_EFORM_COMMON.Cocode == "P" || formData.APP_EFORM_COMMON.Cocode == "J10" || formData.APP_EFORM_COMMON.Cocode == "T" || formData.APP_EFORM_COMMON.Cocode == "B" || formData.APP_EFORM_COMMON.Cocode == "T03" || formData.APP_EFORM_COMMON.Cocode == "T01" || formData.APP_EFORM_COMMON.Cocode == "T02" || formData.APP_EFORM_COMMON.Cocode.StartsWith("Z"))
+        if (formData.APP_EFORM_COMMON.Cocode == "P" || formData.APP_EFORM_COMMON.Cocode == "J10" || formData.APP_EFORM_COMMON.Cocode == "T" || formData.APP_EFORM_COMMON.Cocode == "B" || formData.APP_EFORM_COMMON.Cocode == "T03" || formData.APP_EFORM_COMMON.Cocode == "T01" || formData.APP_EFORM_COMMON.Cocode == "T02" || formData.APP_EFORM_COMMON.Cocode.StartsWith("Z"))
         {
             if (formData.APP_EFORM_COMMON.Cocode == "P")
             {
@@ -261,6 +273,8 @@ public class FRM010Service
                 }
                 else if (formData.FRM010.DocumentTypeId == "17" && formData.FRM010.SealTypeId == "3") {
                     //文件性質選擇「銀行往來-財會人員專用」=> 移除加入公司董事長
+                    //20250617加入公司董事長
+                    appendUserId += originalChairman + ";";
                 }
                 else
                 {
@@ -329,7 +343,60 @@ public class FRM010Service
         var foodchainuserleader = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
         List<string> foodchainuserleaderlist = foodchainuserleader.Split(';').ToList();
 
-       
+        //20250617新增：預設公司別、嘉益能源、生活(J10)，文件性質：銀行往來-財會人員專用(17)
+        //如果foodchainuserlist裡面有FinancialAdmin=>ParentCompanyCFO的排序，將ParentCompanyCFO的排序替換為FinancialAdmin
+
+        if (formData.APP_EFORM_COMMON.Cocode == "P" || formData.APP_EFORM_COMMON.Cocode == "J10")
+        {
+            if (formData.FRM010.DocumentTypeId == "17")
+            {
+
+                int indexCFO = foodchainuserlist.IndexOf(ParentCompanyCFO);//母公司財務長00569
+                int indexAdmin = foodchainuserlist.IndexOf(FinancialAdmin);//母公司財務處主管00148
+
+                // 確保兩者都存在，且 FinancialAdmin 在 ParentCompanyCFO 前面
+                if (indexAdmin >= 0 && indexCFO > indexAdmin)
+                {
+                    // 將 ParentCompanyCFO 移除
+                    foodchainuserlist.RemoveAt(indexCFO);
+
+                    // 確保 FinancialAdmin 取代原本 CFO 的排序
+                    // 可以先移除 FinancialAdmin 再插入新的位置，以防重複
+                    foodchainuserlist.RemoveAt(indexAdmin);
+                    foodchainuserlist.Insert(indexCFO - 1, FinancialAdmin); // 插入原本 CFO 的位置
+                    foodchainuserlist.Add(originalChairman);//簽核至「supers-0(董事長級)」和董事長。
+
+                }
+            }
+        }
+        else if (formData.APP_EFORM_COMMON.Cocode == "T" || formData.APP_EFORM_COMMON.Cocode == "B" || formData.APP_EFORM_COMMON.Cocode == "T03" || formData.APP_EFORM_COMMON.Cocode == "T01" || formData.APP_EFORM_COMMON.Cocode == "T02" || formData.APP_EFORM_COMMON.Cocode == "T04") { 
+        
+        }
+        else
+        { //預設公司別
+
+            if (formData.FRM010.DocumentTypeId == "17")
+            {
+
+                int indexCFO = foodchainuserlist.IndexOf(ParentCompanyCFO);
+                int indexAdmin = foodchainuserlist.IndexOf(FinancialAdmin);
+
+                // 確保兩者都存在，且 FinancialAdmin 在 ParentCompanyCFO 前面
+                if (indexAdmin >= 0 && indexCFO > indexAdmin)
+                {
+                    // 將 ParentCompanyCFO 移除
+                    foodchainuserlist.RemoveAt(indexCFO);
+
+                    // 確保 FinancialAdmin 取代原本 CFO 的排序
+                    // 可以先移除 FinancialAdmin 再插入新的位置，以防重複
+                    foodchainuserlist.RemoveAt(indexAdmin);
+                    foodchainuserlist.Insert(indexCFO - 1, FinancialAdmin); // 插入原本 CFO 的位置
+                }
+            }
+        }
+
+
+
         //將撈取的人重新排序，這作法為了確保集董在最後一個簽核
         if (foodchainuserlist.Contains(groupChairman))
         {
