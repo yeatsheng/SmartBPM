@@ -142,6 +142,8 @@ function formatInputDate(date) {
     return year + "/" + (mon < 10 ? ('0' + mon) : mon) + "/" + (day < 10 ? ('0' + day) : day);
 }
 function CocodeValueChange(val, e, target) {
+    TOPCO.showLoading(true);
+
     $(target).find('input').val($(target).parent().find('select option:selected').text());
 
     let cocode = val;
@@ -162,6 +164,7 @@ function CocodeValueChange(val, e, target) {
     TOPCO.clearAutoComplete($('#atcAssistList'));
     TOPCO.ajax('../../Handlers/eForm205.ashx?method=SetAssistListCache&cacheName=' + assistCacheName + '&newcocode=' + cocode);
 
+    TOPCO.showLoading(false);
     return true;
 }
 function SelectValueChange(val, e, target) {
