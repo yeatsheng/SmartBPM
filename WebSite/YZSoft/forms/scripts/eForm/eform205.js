@@ -2,9 +2,14 @@
 function applyDoTransaction(data) {
     TOPCO.tempData = data;
 
+    TOPCO.setFormValue('FRM205', 'EmpNo', frm205.EmpNo.trim());
+    TOPCO.setFormValue('FRM205', 'EmpNameC', frm205.EmpNameC.trim());
+    TOPCO.setFormValue('FRM205', 'EmpNameE', frm205.EmpNameE.trim());
+
     fillD1Table(data);
 
     if (!validation(data)) return false;
+
 
     var resultData = TOPCO.ajax('../../Handlers/eForm205.ashx?method=DoTransaction', data['FormData']);
     TOPCO.setFormValue('FRM205', 'DestinationUserA', resultData.DestinationUserA);
@@ -13,7 +18,7 @@ function applyDoTransaction(data) {
     TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', Common['FormTitle'] + ':' + data.FormData.FRM205.EmpNameC + '(' + data.FormData.FRM205.EmpNo + ')'
         + data.FormData.FRM205.HireDate + '(' + data.FormData.FRM205.HireDateDayOfWeek + ')');
 
-
+    var frm205 = data.FRM205;
     var bpStation = $("#hidBpStation").val();
     var hfDataTid = $("#hidTaskId").val();
     //重送要把EIP_IsAdded改回預設值
