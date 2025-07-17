@@ -1,7 +1,9 @@
 ﻿var formId = "FRM205";
 function applyDoTransaction(data) {
+
     TOPCO.tempData = data;
 
+    var frm205 = data.FormData.FRM205;
     TOPCO.setFormValue('FRM205', 'EmpNo', frm205.EmpNo.trim());
     TOPCO.setFormValue('FRM205', 'EmpNameC', frm205.EmpNameC.trim());
     TOPCO.setFormValue('FRM205', 'EmpNameE', frm205.EmpNameE.trim());
