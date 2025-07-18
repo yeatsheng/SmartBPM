@@ -925,3 +925,41 @@ function GetWeek(dayOfWeek) {
     var days = ['SunDay', 'MonDay', 'TuesDay', 'WednesDay', 'ThursDay', 'FriDay', 'SaturDay'];
     return validateMsg[days[dayOfWeek]];
 }
+function FinishHandle() {
+    TOPCO.showLoading();
+    if (SetLeaveApproveResult() && DoRollCall())
+        return true;
+    else
+        TOPCO.log(TOPCO.LogLevel.Information, '歸檔寫入資料失敗'); //Log紀錄免多語化
+    TOPCO.showLoading(false);
+}
+function SetLeaveApproveResult() {
+    var type = false;
+    var Proj_Name = 'FRM004';
+    try {
+        var data = TOPCO.ajax('../../Handlers/eForm004.ashx?method=SetLeaveApproveResult');
+        if (data === null) return false;//其他錯誤回傳null
+        var result = JSON.parse(data['result'])[0]['string'][0];
+        if (result === "Y") type = true;
+        else TOPCO.log(TOPCO.LogLevel.Information, JSON.parse(data['result'])[0]['string'][1]);
+    } catch (e) {
+        var msg = Proj_Name + ':' + 'SetLeaveApproveResult' + ':' + e.toString();
+        TOPCO.log(TOPCO.LogLevel.Information, msg);
+    }
+    return type;
+}
+function DoRollCall() {
+    var type = false;
+    var Proj_Name = 'FRM004';
+    try {
+        var data = TOPCO.ajax('../../Handlers/eForm004.ashx?method=DoRollCall');
+        if (data === null) return false;//其他錯誤回傳null
+        var result = JSON.parse(data['result'])[0]['string'][0];
+        if (result === "Y") type = true;
+        else TOPCO.log(TOPCO.LogLevel.Information, JSON.parse(data['result'])[0]['string'][1]);
+    } catch (e) {
+        var msg = Proj_Name + ':' + 'DoRollCall' + ':' + e.toString();
+        TOPCO.log(TOPCO.LogLevel.Information, msg);
+    }
+    return type;
+}

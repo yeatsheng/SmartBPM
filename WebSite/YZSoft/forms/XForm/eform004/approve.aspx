@@ -471,7 +471,11 @@
             }
         });
 		TOPCO.FnAfterPost = function (data) {
-			//送件提交後事件              
+            if (data.success === false) return;
+            if (agent.StepName.split('-')[0] === 'FINISH') {
+                var dResult = FinishHandle();
+                return dResult;
+            }         
         };
 		TOPCO.FnAfterRecedeApply = function (data) {
 			//退件給申請人事件  

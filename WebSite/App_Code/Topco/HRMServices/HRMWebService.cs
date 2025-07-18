@@ -940,6 +940,57 @@ public class HRMWebService
         if (!jsonType) { _logSrv.Log(LogLevel.Warning, string.Format("{0}：{1}：{2}：", "HRMWebService", "SaveLeaveData_forBPM004", "取得JSON失敗!!")); jsonResult = string.Empty; return false; }
 
         return jsonType;
+    }
+    /// <summary>
+    /// SetLeaveApproveResult
+    /// </summary>
+    /// <param name="inputData"></param>
+    /// <param name="jsonResult"></param>
+    /// <returns></returns>
+    public bool SetLeaveApproveResult(List<SetLeaveApproveResult> inputData, out string jsonResult)
+    {
+        jsonResult = string.Empty;
+        List<Dictionary<string, object>> input = new List<Dictionary<string, object>>();
+        var Url = string.Format("{0}/{1}", _configSrv.GetSetting("HRWebServiceUrl"), "Efintegration.asmx");
+        input = inputData.Select(x =>
+        new Dictionary<string, object>
+        {
+            { "pXml",x.pXml },
+            { "pApproveEmployeeCode",x.pApproveEmployeeCode },
+            { "pApproveStatus",x.pApproveStatus }
+        }).ToList();
+
+        //呼叫WebService取得資料
+        bool jsonType = _commonSrv.CallWebService(Url, "SetLeaveApproveResult", input, SoapVersion.Ver12, out jsonResult);
+        if (!jsonType) { _logSrv.Log(LogLevel.Warning, string.Format("{0}：{1}：{2}：", "HRMWebService", "SetLeaveApproveResult", "取得JSON失敗!!")); jsonResult = string.Empty; return false; }
+
+        return jsonType;
+    }
+    /// <summary>
+    /// DoRollCall
+    /// </summary>
+    /// <param name="inputData"></param>
+    /// <param name="jsonResult"></param>
+    /// <returns></returns>
+    public bool DoRollCall(List<DoRollCall> inputData, out string jsonResult)
+    {
+        jsonResult = string.Empty;
+        List<Dictionary<string, object>> input = new List<Dictionary<string, object>>();
+        var Url = string.Format("{0}/{1}", _configSrv.GetSetting("HRWebServiceUrl"), "Efintegration.asmx");
+        input = inputData.Select(x =>
+        new Dictionary<string, object>
+        {
+            { "pEmployeeId",x.pEmployeeId },
+            { "pBeginDate",x.pBeginDate },
+            { "pEndDate",x.pEndDate }
+        }).ToList();
+
+        //呼叫WebService取得資料
+        bool jsonType = _commonSrv.CallWebService(Url, "DoRollCall", input, SoapVersion.Ver12, out jsonResult);
+        if (!jsonType) { _logSrv.Log(LogLevel.Warning, string.Format("{0}：{1}：{2}：", "HRMWebService", "DoRollCall", "取得JSON失敗!!")); jsonResult = string.Empty; return false; }
+
+        return jsonType;
+    }
 
     public IEnumerable<GetFormId_forBPM220Data> GetFormId_forBPM220(string formName, string empno)
     {

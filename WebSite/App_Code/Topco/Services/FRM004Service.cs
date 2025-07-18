@@ -849,6 +849,38 @@ public class FRM004Service
         var result = hRMWebService.SaveLeaveData_forBPM004(listInputData, out respContent);
         return respContent;
     }
+    /// <summary>
+    /// 歸檔確認/審核請假資料
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns> 
+    public string SetLeaveApproveResult(Form004Data formData)
+    {
+        var respContent = string.Empty;
+        var listInputData = new List<SetLeaveApproveResult>();
+        var saveleaveapprovedata = new SetLeaveApproveResult { pXml = GetXmlApproveLeaveData(formData), pApproveEmployeeCode = formData.FRM004.Empno, pApproveStatus = 1 };
+        listInputData.Add(saveleaveapprovedata);
+        var hRMWebService = new HRMWebService();
+        var result = hRMWebService.SetLeaveApproveResult(listInputData, out respContent);
+        return respContent;
+    }
+    /// <summary>
+    /// 歸檔執行點名
+    /// </summary>
+    /// <param name="empguid"></param>
+    /// <param name="begndate"></param>
+    /// <param name="enddate"></param>
+    /// <returns></returns> 
+    public string DoRollCall(string empguid,string begndate,string enddate)
+    {
+        var respContent = string.Empty;
+        var listInputData = new List<DoRollCall>();
+        var dorollcalldata = new DoRollCall { pEmployeeId = empguid, pBeginDate = begndate, pEndDate = enddate };
+        listInputData.Add(dorollcalldata);
+        var hRMWebService = new HRMWebService();
+        var result = hRMWebService.DoRollCall(listInputData, out respContent);
+        return respContent;
+    }
     public string GetXmlLeaveData(Form004Data formData)
     {
         var result = new StringBuilder();
@@ -936,6 +968,61 @@ public class FRM004Service
             formData.FRM004.Remarks,
             item.FormInstID,
             item.DocSeq
+            );
+        }
+        result.Append(@"</NewDataSet>
+</diffgr:diffgram>
+</DataSet>");
+        return result.ToString();
+    }
+    public string GetXmlApproveLeaveData(Form004Data formData)
+    {
+        var result = new StringBuilder();
+        result.Append(@"<?xml version=""1.0"" encoding=""utf-8""?> 
+<DataSet>
+  <xs:schema id=""NewDataSet"" xmlns="""" xmlns:xs=""http://www.w3.org/2001/XMLSchema"" 
+             xmlns:msdata=""urn:schemas-microsoft-com:xml-msdata"">
+    <xs:element name=""NewDataSet"" msdata:IsDataSet=""true"" msdata:UseCurrentLocale=""true"">
+      <xs:complexType>
+        <xs:choice minOccurs=""0"" maxOccurs=""unbounded"">
+          <xs:element name=""Table1"">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name=""FormId"" type=""xs:string"" minOccurs=""0"" />
+                <xs:element name=""SheetNo"" type=""xs:string"" minOccurs=""0"" />
+                <xs:element name=""SerialNo"" type=""xs:string"" minOccurs=""0"" />
+                <xs:element name=""LeaveTypeId"" type=""xs:string"" minOccurs=""0"" />
+                <xs:element name=""TargetFormId"" type=""xs:string"" minOccurs=""0"" />
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:choice>
+      </xs:complexType>
+    </xs:element>
+  </xs:schema>
+
+  <diffgr:diffgram xmlns:msdata=""urn:schemas-microsoft-com:xml-msdata"" 
+                   xmlns:diffgr=""urn:schemas-microsoft-com:xml-diffgram-v1"">
+    <NewDataSet>");
+
+        var index = 0;
+        foreach (var item in formData.FRM004_D1)
+        {
+            result.AppendFormat(@"
+<Table1 diffgr:id=""Table1{0}"" msdata:rowOrder=""{0}"" diffgr:hasChanges=""inserted"">
+<FormId>{1}</FormId>
+        <SheetNo>{2}</SheetNo>
+        <SerialNo>{3}</SerialNo>
+        <LeaveTypeId>{4}</LeaveTypeId>
+        <TargetFormId>{5}</TargetFormId>
+</Table1>",
+
+            index++,
+            "BPM004",
+            item.FormInstID,
+            item.DocSeq.ToString("D4"),
+            item.leave_type_Id,
+            GetLeaveId(item.leave_type_Id,formData.FRM004.Hrm_employee_id,item.begin_date,item.begin_time,item.end_date,item.end_time)
             );
         }
         result.Append(@"</NewDataSet>
@@ -1182,6 +1269,22 @@ public class FRM004Service
             ee.Commit();
         }
         return true;
+    }
+    private string GetLeaveId(string type,string empguid,string begindate,string begintime,string enddate,string endtime)
+    {
+        var sql = "";
+        var sqlParams = new { EmployeeId = empguid, BeginDate = begindate, BeginTime = begintime, EndDate = enddate, EndTime = endtime };
+        if (type.Equals("406"))
+            sql = string.Format(@"select AttendanceOverTimeRestId as LeaveId from AttendanceOTRest where EmployeeId=@EmployeeId and BeginDate=@BeginDate and BeginTime=@BeginTime and EndDate=@EndDate and EndTime=@EndTime");
+        else if (type.Equals("408"))
+            sql = string.Format(@"select TWALRegId as LeaveId from TWALReg where EmployeeId=@EmployeeId and BeginDate=@BeginDate and BeginTime=@BeginTime and EndDate=@EndDate and EndTime=@EndTime");
+        else
+            sql = string.Format(@"select AttendanceLeaveId as LeaveId from AttendanceLeave where EmployeeId=@EmployeeId and BeginDate=@BeginDate and BeginTime=@BeginTime and EndDate=@EndDate and EndTime=@EndTime");
+        using (var ee = _dbSrv.CreateExecutionEngine("HRMDBConnString"))
+        {
+            var result = ee.ExecuteScalar(sql, sqlParams);
+            return result != null ? result.ToString() : string.Empty;
+        }
     }
 }
 

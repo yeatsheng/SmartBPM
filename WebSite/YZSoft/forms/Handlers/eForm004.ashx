@@ -286,7 +286,6 @@ public class eForm004 : YZServiceHandler
     }
     public object InsertAgentData(HttpContext context)
     {
-        var yz = new YZRequest(context);
         var formData = GetFormData<Form004Data>();
         var result = _frmSrv.InsertAgentData(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyEmpNo, LoginUser.UserID, formData.FRM004.DestinationUserC, formData.FRM004.Setagent, formData.FRM004.Set_eflow_agent, formData.FRM004.Set_weberp_agent, formData.FRM004.FormInstID, formData.FRM004.Agentid, formData.FRM004.Leave_begin_date, formData.FRM004.Leave_begin_time, formData.FRM004.Leave_end_date, formData.FRM004.Leave_end_time);
         return new eform004RespData
@@ -296,13 +295,24 @@ public class eForm004 : YZServiceHandler
     }
     public object InsertAgentDataNewAgent(HttpContext context)
     {
-        var yz = new YZRequest(context);
         var formData = GetFormData<Form004Data>();
         var result = _frmSrv.InsertAgentDataNewAgent(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyEmpNo, LoginUser.UserID, formData.FRM004.DestinationUserC, formData.FRM004.Agentid, formData.FRM004.Leave_begin_date, formData.FRM004.Leave_begin_time, formData.FRM004.Leave_end_date, formData.FRM004.Leave_end_time,formData.FRM004.Set_eflow_agent);
         return new eform004RespData
         {
             resultdata = result
         };
+    }
+    public object SetLeaveApproveResult(HttpContext context)
+    {
+        var formData = GetFormData<Form004Data>();
+        var result = _frmSrv.SetLeaveApproveResult(formData);
+        return new { result };
+    }
+    public object DoRollCall(HttpContext context)
+    {
+        var formData = GetFormData<Form004Data>();
+        var result = _frmSrv.DoRollCall(formData.FRM004.Hrm_employee_id, formData.FRM004.Leave_begin_date, formData.FRM004.Leave_end_date);
+        return new { result };
     }
 }
 
