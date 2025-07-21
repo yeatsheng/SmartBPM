@@ -383,8 +383,16 @@ public class FRM004Service
         var sqlParams = new { empno = empno };
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
         {
-            var result = ee.Query<Proj>(sql, sqlParams);
-            return result;
+            try
+            {
+                var result = ee.Query<Proj>(sql, sqlParams);
+                return result;
+            }
+            catch (Exception ex)
+            {
+                _logSrv.Log(LogLevel.Information, ex);
+                return null;
+            }
         }
     }
     /// <summary>
@@ -402,8 +410,16 @@ public class FRM004Service
         var sqlParams = new { projno = projno };
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
         {
-            var result = ee.Query<ProjLeader>(sql, sqlParams);
-            return result;
+            try
+            {
+                var result = ee.Query<ProjLeader>(sql, sqlParams);
+                return result;
+            }
+            catch (Exception ex)
+            {
+                _logSrv.Log(LogLevel.Information, ex);
+                return null;
+            }
         }
     }
     /// <summary>
@@ -421,8 +437,16 @@ public class FRM004Service
         var sqlParams = new { projno = projno };
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
         {
-            var result = ee.Query<ProjLeader>(sql, sqlParams);
-            return result;
+            try
+            {
+                var result = ee.Query<ProjLeader>(sql, sqlParams);
+                return result;
+            }
+            catch (Exception ex)
+            {
+                _logSrv.Log(LogLevel.Information, ex);
+                return null;
+            }
         }
     }
     /// <summary>

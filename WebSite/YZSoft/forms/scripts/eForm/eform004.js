@@ -483,6 +483,11 @@ function addD1Row() {
     var companycode = padCompanyCode(cocode); //公司別要3碼
     var attrankdata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getEmployeeAttendanceRank&EmployeeId=' + $('#hidHrm_employee_id input').val() + '&Date=' + $('#dtpBeginDate input').val());
     var attrankresult = attrankdata[0]['string'];
+    if (attrankdata[0]['string'][0] === 'N') {
+        alert(attrankdata[0]['string'][1]);
+        TOPCO.log(TOPCO.LogLevel.Information, attrankdata[0]['string'][1]);
+        return;
+    }
     var begintime = attrankresult[1];
     var endtime = attrankresult[2];
     var attrankrestdata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getEmployeeAttendanceRankRest&EmployeeId=' + $('#hidHrm_employee_id input').val() + '&Date=' + $('#dtpBeginDate input').val());
