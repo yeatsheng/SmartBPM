@@ -79,9 +79,9 @@
         }
     }
     if (bpStation === 'C') {
-        var insertdata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=InsertAgentData');
+        InsertAgentData();
         if (!$('#divAgent').hasClass('d-none')) {
-            var insertdatanew = TOPCO.ajax('../../Handlers/eForm004.ashx?method=InsertAgentDataNewAgent');
+            InsertAgentDataNewAgent();
         }
         if ($('#uceFormComment_txtComment').val() !== '')
             TOPCO.setFormValue('FRM004', 'IsHaveComments', 'Y');
@@ -647,8 +647,8 @@ function addD1Row() {
             $("div[id=hidend_week]").eq(length).find('input').val($('#hidEndWeek input').val());
         } 
         else {
-            //沒請假時數的假別跳訊息
-            alert(hoursresult);
+            //沒請假時數的假別
+            TOPCO.log(TOPCO.LogLevel.Information, hoursresult);
             TOPCO.showLoading(false);
             return;
         }        
@@ -877,18 +877,18 @@ function GetEmpLeaveInfo004(guid){
 function GetCreateAlert(cocode, serino) {
     var companycode = padCompanyCode(cocode); //公司別要3碼
     var data = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getCreateAlert&CoCode=' + companycode + '&Serino=' + serino);
-    alert(data.resultdata);
+    alert(data.result);
 }
 function GetFirstSignerBer(cocode) {
     var companycode = padCompanyCode(cocode); //公司別要3碼
     var data = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getFirstSignerBer&CoCode=' + companycode);
-    if (data.resultdata === 'Y')
+    if (data.result === 'Y')
         alert(validateMsg["BerValue"]);
 }
 function GetFirstSignerSick(cocode) {
     var companycode = padCompanyCode(cocode); //公司別要3碼
     var data = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getFirstSignerSick&CoCode=' + companycode);
-    if (data.resultdata === 'Y')
+    if (data.result === 'Y')
         alert(validateMsg["SickValue"]);
 }
 //簽核員工名字及工號顯示
@@ -924,6 +924,34 @@ function EndDateWeekTimeValue(date,week, time, e, target) {
 function GetWeek(dayOfWeek) {
     var days = ['SunDay', 'MonDay', 'TuesDay', 'WednesDay', 'ThursDay', 'FriDay', 'SaturDay'];
     return validateMsg[days[dayOfWeek]];
+}
+function InsertAgentData() {
+    var type = false;
+    var Proj_Name = 'FRM004';
+    try {
+        var data = TOPCO.ajax('../../Handlers/eForm004.ashx?method=InsertAgentData');
+        if (data === null) return false;//其他錯誤回傳null
+        if (data.result === "Y") type = true;
+        else TOPCO.log(TOPCO.LogLevel.Information, Proj_Name + ':' + 'InsertAgentData' + ':' + '新增資料失敗！');
+    } catch (e) {
+        var msg = Proj_Name + ':' + 'InsertAgentData' + ':' + e.toString();
+        TOPCO.log(TOPCO.LogLevel.Information, msg);
+    }
+    return type;
+}
+function InsertAgentDataNewAgent() {
+    var type = false;
+    var Proj_Name = 'FRM004';
+    try {
+        var data = TOPCO.ajax('../../Handlers/eForm004.ashx?method=InsertAgentDataNewAgent');
+        if (data === null) return false;//其他錯誤回傳null
+        if (data.result === "Y") type = true;
+        else TOPCO.log(TOPCO.LogLevel.Information, Proj_Name + ':' + 'InsertAgentDataNewAgent' + ':' + '新增資料失敗！');
+    } catch (e) {
+        var msg = Proj_Name + ':' + 'InsertAgentDataNewAgent' + ':' + e.toString();
+        TOPCO.log(TOPCO.LogLevel.Information, msg);
+    }
+    return type;
 }
 function FinishHandle() {
     TOPCO.showLoading();

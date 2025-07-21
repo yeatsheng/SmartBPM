@@ -17,6 +17,7 @@ using System.Xml.Linq;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Extends;
 using Topco.Utility.Service.Authentication;
+using Topco.Utility.Services;
 using Topco.Utility.Services.Common;
 using UAParser;
 using ZXing.OneD;
@@ -27,11 +28,13 @@ using ZXing.OneD;
 public class FRM004Service
 {
     private readonly IDbService _dbSrv;
+    private readonly ILogService _logSrv;
     private readonly ProcessService _procSrv;
     private const string FORM_ID = "004";
     public FRM004Service(IDbService dbSrv)
     {
         _dbSrv = dbSrv;
+        _logSrv = new LogService();
         _procSrv = new ProcessService();
     }
     /// <summary>
@@ -1053,8 +1056,16 @@ public class FRM004Service
         var sqlParams = new { cocode = cocode, serino = serino };
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
         {
-            var result = ee.ExecuteScalar(sql, sqlParams);
-            return result != null ? result.ToString() : string.Empty;
+            try
+            {
+                var result = ee.ExecuteScalar(sql, sqlParams);
+                return result != null ? result.ToString() : string.Empty;
+            }
+            catch (Exception ex)
+            {
+                _logSrv.Log(LogLevel.Information, ex);
+                return string.Empty;
+            }
         }
     }
     /// <summary>
@@ -1142,22 +1153,29 @@ public class FRM004Service
                 agentlist.Add("WebERP");
             using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
             {
-                ee.BeginTransaction();
-                foreach (var item in agentlist)
+                try
                 {
-                    ee.Execute(sql, new
+                    ee.BeginTransaction();
+                    foreach (var item in agentlist)
                     {
-                        CoCode = cocode,
-                        EmpNo = applyempno,
-                        SysID = item,
-                        SetFrom = forminstid,
-                        DelegateEmpNo = agentempno,
-                        DelegateStartDate = begindate.Replace("/", "-") + " " + begintime,
-                        DelegateEndDate = enddate.Replace("/", "-") + " " + endtime,
-                        Status = "0"
-                    });
+                        ee.Execute(sql, new
+                        {
+                            CoCode = cocode,
+                            EmpNo = applyempno,
+                            SysID = item,
+                            SetFrom = forminstid,
+                            DelegateEmpNo = agentempno,
+                            DelegateStartDate = begindate.Replace("/", "-") + " " + begintime,
+                            DelegateEndDate = enddate.Replace("/", "-") + " " + endtime,
+                            Status = "0"
+                        });
+                    }
+                    ee.Commit();
                 }
-                ee.Commit();
+                catch (Exception ex)
+                {
+                    _logSrv.Log(LogLevel.Information, ex);
+                }
             }
             if(efagent.Equals("Y"))
                 InsertAgentDataEF(applyempno, agentempno, forminstid, begindate, begintime, enddate, endtime);
@@ -1189,15 +1207,22 @@ public class FRM004Service
         {
             using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
             {
-                ee.BeginTransaction();
-                ee.Execute(sql, new
+                try
                 {
-                    NewAgent = agentempno,
-                    DelegateEmpNo = applyempno,
-                    DelegateStartDate = begindate.Replace("/", "-") + " " + begintime,
-                    DelegateEndDate = enddate.Replace("/", "-") + " " + endtime
-                });
-                ee.Commit();
+                    ee.BeginTransaction();
+                    ee.Execute(sql, new
+                    {
+                        NewAgent = agentempno,
+                        DelegateEmpNo = applyempno,
+                        DelegateStartDate = begindate.Replace("/", "-") + " " + begintime,
+                        DelegateEndDate = enddate.Replace("/", "-") + " " + endtime
+                    });
+                    ee.Commit();
+                }
+                catch (Exception ex)
+                {
+                    _logSrv.Log(LogLevel.Information, ex);
+                }
             }
             if (efagent.Equals("Y"))
                 UpdateAgentDataNewAgentEF(agentempno,begindate,begintime,enddate,endtime);
@@ -1224,26 +1249,32 @@ public class FRM004Service
         values (@resck001,@resck002,'0001',@resck004,@resck005,@resck006,'',@resck008,@resck009,'1','EFNETDB',@CREATOR,'0000',CONVERT(varchar, GETDATE(), 112),CONVERT(varchar, GETDATE(), 112),1,'1')");
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
         {
-            var resca = ee.ExecuteDataTable(rescasql, rescasqlParams);
-            foreach (DataRow row in resca.Rows)
+            try
             {
-                ee.BeginTransaction();
-                ee.Execute(insertrescksql, new
+                var resca = ee.ExecuteDataTable(rescasql, rescasqlParams);
+                foreach (DataRow row in resca.Rows)
                 {
-                    resck001 = applyempno,
-                    resck002 = row["resca001"].ToString(),
-                    resck004 = begindate.Replace("/", "") + begintime.Replace(":", ""),
-                    resck005 = enddate.Replace("/", "") + endtime.Replace(":", ""),
-                    resck006 = agentempno,
-                    resck008 = "請假(" + forminstid + ")",
-                    resck009 = forminstid,
-                    CREATOR = applyempno
-                });
-                ee.Commit();
+                    ee.BeginTransaction();
+                    ee.Execute(insertrescksql, new
+                    {
+                        resck001 = applyempno,
+                        resck002 = row["resca001"].ToString(),
+                        resck004 = begindate.Replace("/", "") + begintime.Replace(":", ""),
+                        resck005 = enddate.Replace("/", "") + endtime.Replace(":", ""),
+                        resck006 = agentempno,
+                        resck008 = "請假(" + forminstid + ")",
+                        resck009 = forminstid,
+                        CREATOR = applyempno
+                    });
+                    ee.Commit();
+                }
+            }
+            catch (Exception ex)
+            {
+                _logSrv.Log(LogLevel.Information, ex);
             }
         }
-
-        return true;
+            return true;
     }
     /// <summary>
     /// 階層主管關卡的最後1位主管簽核同意請假期間需代理的表單區有資料, 則再寫1組至代理資料，EF
@@ -1259,14 +1290,21 @@ public class FRM004Service
         var sql = string.Format(@"update resck set resck006='' where resck006=@resck006 and resck004<=@resck004 and resck005>=@resck005");
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
         {
-            ee.BeginTransaction();
-            ee.Execute(sql, new
+            try
             {
-                resck006 = agentempno,
-                resck005 = begindate.Replace("/", "") + begintime.Replace(":", ""),
-                resck004 = enddate.Replace("/", "") + endtime.Replace(":", "")
-            });
-            ee.Commit();
+                ee.BeginTransaction();
+                ee.Execute(sql, new
+                {
+                    resck006 = agentempno,
+                    resck005 = begindate.Replace("/", "") + begintime.Replace(":", ""),
+                    resck004 = enddate.Replace("/", "") + endtime.Replace(":", "")
+                });
+                ee.Commit();
+            }
+            catch (Exception ex)
+            {
+                _logSrv.Log(LogLevel.Information, ex);
+            }
         }
         return true;
     }
