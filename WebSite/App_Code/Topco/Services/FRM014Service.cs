@@ -1316,8 +1316,8 @@ order by duty_type,dutyno
         string url = "";
         var cocodeDept = cocodeVal + deptno;
         string currentUrl = HttpContext.Current.Request.Url.ToString().ToLower();
-        if (currentUrl.Contains("portal.topco-global.com/bpm"))
-        {
+        //if (currentUrl.Contains("portal.topco-global.com/bpm"))
+        //{
             //var url = "";
             // 正式區網址
             //url = "https://app.talentonline.io/tsc/talent-server/extension/requisitions";
@@ -1338,31 +1338,31 @@ order by duty_type,dutyno
                 url = "https://app.talentonline.io/tsc/talent-server/extension/requisitions";
             }
 
-        }
-        else
-        {
-            // 測試區網址
-            url = "https://uatapp.talentonline.io/tsc/talent-server/extension/requisitions";
+        //}
+        //else
+        //{
+        //    // 測試區網址
+        //    url = "https://uatapp.talentonline.io/tsc/talent-server/extension/requisitions";
 
-            ////測試
-            //if (cocodeVal == "J18" || cocodeVal == "A01" || cocodeVal == "J18" || cocodeDept == "AXX00G50")
-            //{
-            //    url = "https://uatapp.talentonline.io/tsc/talent-server/extension/requisitions";
-            //}
-            //else if (cocodeVal == "J10" || cocodeVal == "J17" || cocodeVal == "J07")
-            //{
-            //    url = "https://uatapp.talentonline.io/tsc/talent-server/extension/requisitions";
-            //}
-            //else if (cocodeVal == "H" || cocodeVal == "HXX" || cocodeVal == "P" || cocodeVal == "PXX" || cocodeVal == "J23" || cocodeVal == "J24" || cocodeVal == "J27")
-            //{
-            //    url = "https://uatapp.talentonline.io/tsc/talent-server/extension/requisitions";
-            //}
-            //else
-            //{
-            //    url = "https://uatapp.talentonline.io/tsc/talent-server/extension/requisitions";
-            //}
+        //    ////測試
+        //    //if (cocodeVal == "J18" || cocodeVal == "A01" || cocodeVal == "J18" || cocodeDept == "AXX00G50")
+        //    //{
+        //    //    url = "https://uatapp.talentonline.io/tsc/talent-server/extension/requisitions";
+        //    //}
+        //    //else if (cocodeVal == "J10" || cocodeVal == "J17" || cocodeVal == "J07")
+        //    //{
+        //    //    url = "https://uatapp.talentonline.io/tsc/talent-server/extension/requisitions";
+        //    //}
+        //    //else if (cocodeVal == "H" || cocodeVal == "HXX" || cocodeVal == "P" || cocodeVal == "PXX" || cocodeVal == "J23" || cocodeVal == "J24" || cocodeVal == "J27")
+        //    //{
+        //    //    url = "https://uatapp.talentonline.io/tsc/talent-server/extension/requisitions";
+        //    //}
+        //    //else
+        //    //{
+        //    //    url = "https://uatapp.talentonline.io/tsc/talent-server/extension/requisitions";
+        //    //}
 
-        }
+        //}
 
 
         // 使用 StringBuilder 建立 JSON
