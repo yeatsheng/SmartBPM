@@ -643,6 +643,7 @@
                 MinLeave1: '<%= PageLangs.Get("eform004_MinLeave1","您的請假剩餘時數") %>',
                 MinLeave2: '<%= PageLangs.Get("eform004_MinLeave2","低於請假基本時數") %>',
                 MinLeave3: '<%= PageLangs.Get("eform004_MinLeave3","小時，請一次將剩餘時數請完！") %>',
+                rblSetagentValue: '<%= PageLangs.Get("eform004_validate_Setagent","請選擇電子代理流程！") %>',
             };
         </script>
     </form>

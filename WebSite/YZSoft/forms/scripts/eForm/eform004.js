@@ -97,6 +97,7 @@ function validation(data) {
     var companycode = padCompanyCode(cocode); //公司別要3碼
     var emptypeid = $('#hidEmployTypeId input').val(); //判斷約聘員工
     var empgrade = $('#hidGrade input').val(); //員工職等
+    var isdisaster = true;
     //取得附加檔案
     var files = TOPCO.getUploadFiles().map(function (file) {
         return file.fileid;
@@ -113,14 +114,28 @@ function validation(data) {
         if (msg != '') alert(msg);
         return false;
     }
-    if (frm004['Agentid'] == '') {
+    $("div[id=hidleave_type_code]").each(function () {
+        var leavetypecode = $(this).find('input').val();
+        if (leavetypecode !== companycode + 'AXX009') {
+            isdisaster = false;
+            return false; // 提早跳出 each 迴圈
+        }
+    });
+    if ((frm004['Remotecreate_Serino'] == '' && frm004['Agentid'] == '') || $('#hidJobCode input').val() !== '085' || !isdisaster) {
         msg += (validateMsg['AgentValue'] + '\n');
         result = false;
         $("div[id=lblAgentTitle]").find('span').addClass('font-red');
         if (msg != '') alert(msg);
         return false;
     }
-    if (frm004['Setagent'] == 'Y' && ($('#chkSetagent_0').is(':checked') === false && $('#chkSetagent_1').is(':checked') === false)) {
+    if (frm004['Remotecreate_Serino'] == '' && frm004['Setagent'] == '') {
+        msg += (validateMsg['rblSetagentValue'] + '\n');
+        result = false;
+        $("div[id=lblefAgentTitle]").find('span').addClass('font-red');
+        if (msg != '') alert(msg);
+        return false;
+    }
+    if (frm004['Remotecreate_Serino'] == '' && frm004['Setagent'] == 'Y' && ($('#chkSetagent_0').is(':checked') === false && $('#chkSetagent_1').is(':checked') === false)) {
         msg += (validateMsg['efAgentValue'] + '\n');
         result = false;
         $("div[id=lblefAgentTitle]").find('span').addClass('font-red');
@@ -279,14 +294,18 @@ function ReplaceEmpValueChange(val, e, target) {
 function IsAutoValueChange(val, e, target) {
     var cocode = YZSoft.LoginUser.CoCode != undefined ? YZSoft.LoginUser.CoCode : $('#hidCoCode').val();
     var companycode = padCompanyCode(cocode); //公司別要3碼
-    if (val === '' || val === undefined) return false;
+    if (val === '' || val === undefined) {
+        //請假人職稱為司機職務代理人設為唯讀，不開放填寫
+        if ($('#hidJobCode input').val() === '085')
+            $('#atcAgent_txt_Text').prop('disabled', true);
+        return false;
+    }
     else {
         GetCreateAlert(companycode, val);
         $('#txtRemark input').text(validateMsg['DisPre']);
         $('#atcAgent input').prop('disabled', true);
         $('#ucSelectCoSign_macCoSign').prop('disabled', true);
-        if ($('#hidJobCode input').val === '085')
-            $('#atcAgent_txt_Text').prop('disabled', true);
+        $('#atcAgent_txt_Text').prop('disabled', true);
         return true;
     }
 }
