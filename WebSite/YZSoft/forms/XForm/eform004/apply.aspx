@@ -25,6 +25,7 @@
         lblAgentTitle.Text = PageLangs.Get("EForm004_Agent", "職務代理人");
         lblefAgentTitle.Text = PageLangs.Get("EForm004_efAgent", "電子代理流程");
         lblReplaceEmpTitle.Text = PageLangs.Get("eform004_ReplaceEmp", "【代填】");
+        lblProjectTitle.Text = PageLangs.Get("EForm004_Project", "專案資訊");
         ucSelectCoSign.TitleName= PageLangs.Get("eform004_Notificaobj", "通知對象");
 
         hidCoCode.Value = LoginUser.CoCode;
@@ -247,7 +248,8 @@
                         </div>
                         <div class="row TBborder" id="divproj" runat="server">
                             <div class="col-2 Title bg-gray">
-                                <%=PageLangs.Get("EForm004_Project", "專案資訊")%>
+                                <span class="font-red">*</span>
+                                <aspxform:XLabel ID="lblProjectTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XDropDownList ID="ddlProject_id" DataValueField="PROJNO" DataTextField="PROJNAME" runat="server" CssClass="w-75"></aspxform:XDropDownList>
@@ -644,6 +646,7 @@
                 MinLeave2: '<%= PageLangs.Get("eform004_MinLeave2","低於請假基本時數") %>',
                 MinLeave3: '<%= PageLangs.Get("eform004_MinLeave3","小時，請一次將剩餘時數請完！") %>',
                 rblSetagentValue: '<%= PageLangs.Get("eform004_validate_Setagent","請選擇電子代理流程！") %>',
+                ProjectValue: '<%= PageLangs.Get("eform004_validate_Project","請選擇專案資訊！") %>',
             };
         </script>
     </form>

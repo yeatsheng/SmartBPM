@@ -107,6 +107,23 @@ function validation(data) {
     $("div[id=lblAgentTitle]").find('span').removeClass('font-red');
     $("div[id=lblefAgentTitle]").find('span').removeClass('font-red');
     $("div[id=lblReplaceEmpTitle]").find('span').removeClass('font-red');
+    $("div[id=lblProjectTitle]").find('span').removeClass('font-red');
+    //請假明細只有防災假就是true，若還有其他的會是false
+    $("div[id=hidleave_type_code]").each(function () {
+        var leavetypecode = $(this).find('input').val();
+        if (leavetypecode !== companycode + '009') {
+            isdisaster = false;
+            return false; // 提早跳出 each 迴圈
+        }
+    });
+    //不是防災假且專案資訊為空且有顯示專案資訊欄位或請假明細不只防災假才檢核專案資訊
+    if ((frm004['Remotecreate_Serino'] == '' && frm004['Project_id'] == '' && $('#divproj').is(':visible')) || !isdisaster) {
+        msg += (validateMsg['ProjectValue'] + '\n');
+        result = false;
+        $("div[id=lblProjectTitle]").find('span').addClass('font-red');
+        if (msg != '') alert(msg);
+        return false;
+    }
     if (frm004['Remarks'] == '' || frm004['Remarks'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
         msg += (validateMsg['RemarksValue'] + '\n');
         result = false;
@@ -114,13 +131,7 @@ function validation(data) {
         if (msg != '') alert(msg);
         return false;
     }
-    $("div[id=hidleave_type_code]").each(function () {
-        var leavetypecode = $(this).find('input').val();
-        if (leavetypecode !== companycode + 'AXX009') {
-            isdisaster = false;
-            return false; // 提早跳出 each 迴圈
-        }
-    });
+    //不是防災假且職務代理人為空或請假明細不只防災假或職位不是司機才檢核職務代理人
     if ((frm004['Remotecreate_Serino'] == '' && frm004['Agentid'] == '') || $('#hidJobCode input').val() !== '085' || !isdisaster) {
         msg += (validateMsg['AgentValue'] + '\n');
         result = false;
@@ -128,6 +139,7 @@ function validation(data) {
         if (msg != '') alert(msg);
         return false;
     }
+    //不是防災假且電子代理流程為空才檢核
     if (frm004['Remotecreate_Serino'] == '' && frm004['Setagent'] == '') {
         msg += (validateMsg['rblSetagentValue'] + '\n');
         result = false;
