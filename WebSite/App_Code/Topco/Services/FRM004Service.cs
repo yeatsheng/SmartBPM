@@ -1270,7 +1270,7 @@ public class FRM004Service
         var rescasql = string.Format(@"select * from resca where resca086=2  and (resca089>@date or resca089 is null or resca089 ='')");
         var rescasqlParams = new { date = begindate.Replace("/","") };
         var insertrescksql = string.Format(@"insert into resck(resck001,resck002,resck003,resck004,resck005,resck006,resck007,resck008,resck009,resck010,COMPANY,CREATOR,USR_GROUP,CREATE_DATE,MODI_DATE,FLAG,resck069)
-        values (@resck001,@resck002,'0001',@resck004,@resck005,@resck006,'',@resck008,@resck009,'1','EFNETDB',@CREATOR,'0000',CONVERT(varchar, GETDATE(), 112),CONVERT(varchar, GETDATE(), 112),1,'1')");
+        values (@resck001,@resck002,@resck003,@resck004,@resck005,@resck006,'',@resck008,@resck009,'1','EFNETDB',@CREATOR,'0000',CONVERT(varchar, GETDATE(), 112),CONVERT(varchar, GETDATE(), 112),1,'1')");
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
         {
             try
@@ -1283,6 +1283,7 @@ public class FRM004Service
                     {
                         resck001 = applyempno,
                         resck002 = row["resca001"].ToString(),
+                        resck003 = GetresckNo(applyempno, row["resca001"].ToString()),
                         resck004 = begindate.Replace("/", "") + begintime.Replace(":", ""),
                         resck005 = enddate.Replace("/", "") + endtime.Replace(":", ""),
                         resck006 = agentempno,
@@ -1331,6 +1332,19 @@ public class FRM004Service
             }
         }
         return true;
+    }
+    private string GetresckNo(string empno,string efid)
+    {
+        var sql = string.Format(@"SELECT ISNULL(MAX(CAST(resck003 AS INT)), 0) + 1 AS NextSerial
+                  FROM resck
+                  WHERE resck001 = @empno AND resck002 = @efid");
+        var sqlParams = new { empno = empno, efid = efid };
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
+        {
+            var result = ee.ExecuteScalar(sql, sqlParams);
+            var resckNo = Convert.ToInt32(result).ToString("D4");
+            return resckNo;
+        }
     }
     private string GetLeaveId(string type,string empguid,string begindate,string begintime,string enddate,string endtime)
     {
