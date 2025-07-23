@@ -116,8 +116,8 @@ function validation(data) {
             return false; // 提早跳出 each 迴圈
         }
     });
-    //不是防災假且專案資訊為空且有顯示專案資訊欄位或請假明細不只防災假才檢核專案資訊
-    if ((frm004['Remotecreate_Serino'] == '' && frm004['Project_id'] == '' && $('#divproj').is(':visible')) || !isdisaster) {
+    //不是防災假且專案資訊為空且有顯示專案資訊欄位且請假明細不只防災假才檢核專案資訊
+    if (frm004['Remotecreate_Serino'] == '' && frm004['Project_id'] == '' && $('#divproj').is(':visible') && !isdisaster) {
         msg += (validateMsg['ProjectValue'] + '\n');
         result = false;
         $("div[id=lblProjectTitle]").find('span').addClass('font-red');
@@ -131,8 +131,8 @@ function validation(data) {
         if (msg != '') alert(msg);
         return false;
     }
-    //不是防災假且職務代理人為空或請假明細不只防災假或職位不是司機才檢核職務代理人
-    if ((frm004['Remotecreate_Serino'] == '' && frm004['Agentid'] == '') || $('#hidJobCode input').val() !== '085' || !isdisaster) {
+    //不是防災假且職務代理人為空且職位不是司機且請假明細不只防災假才檢核職務代理人
+    if (frm004['Remotecreate_Serino'] == '' && frm004['Agentid'] == '' && $('#hidJobCode input').val() !== '085' && !isdisaster) {
         msg += (validateMsg['AgentValue'] + '\n');
         result = false;
         $("div[id=lblAgentTitle]").find('span').addClass('font-red');
