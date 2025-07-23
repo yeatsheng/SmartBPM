@@ -131,11 +131,11 @@ public class FRM010Service
                 {
                     bpChainId = "supers-6";
                 }
-                //文件性質：銀行往來-財會人員專用(15)=>移除。 SealTypeId=財務印鑑3 簽核至「supers-4(副總級)」
-                if (formData.FRM010.SealTypeId == "3")
-                {
-                    bpChainId = "supers-4";
-                }
+                ////文件性質：銀行往來-財會人員專用(15)=>移除。 SealTypeId=財務印鑑3 簽核至「supers-4(副總級)」
+                //if (formData.FRM010.SealTypeId == "3")
+                //{
+                //    bpChainId = "supers-4";
+                //}
             }
             if (formData.APP_EFORM_COMMON.Cocode == "J10")
             {
@@ -146,11 +146,11 @@ public class FRM010Service
                 {
                     bpChainId = "supers-6";
                 }
-                //文件性質：銀行往來-財會人員專用(15)=>移除。 SealTypeId=財務印鑑3 簽核至「supers-4(副總級)」
-                if (formData.FRM010.SealTypeId == "3")
-                {
-                    bpChainId = "supers-4";
-                }
+                ////文件性質：銀行往來-財會人員專用(15)=>移除。 SealTypeId=財務印鑑3 簽核至「supers-4(副總級)」
+                //if (formData.FRM010.SealTypeId == "3")
+                //{
+                //    bpChainId = "supers-4";
+                //}
                 //20250617新增文件性質：銀行往來-財會人員專用(17)supers-0(董事長級)
                 if (formData.FRM010.DocumentTypeId == "17")
                 {
@@ -232,11 +232,11 @@ public class FRM010Service
             {
                 bpChainId = "supers-1";
             }
-            //文件性質：銀行往來-財會人員專用(15)=>20250617移除。留下SealTypeId=財務印鑑3 簽核至「supers-4(副總級)」
-            if (formData.FRM010.SealTypeId == "3")
-            {
-                bpChainId = "supers-4";
-            }
+            ////文件性質：銀行往來-財會人員專用(15)=>20250617移除。留下SealTypeId=財務印鑑3 簽核至「supers-4(副總級)」
+            //if (formData.FRM010.SealTypeId == "3")
+            //{
+            //    bpChainId = "supers-4";
+            //}
             //20250617新增，預設：簽核至「supers-1(執行長級)」
             if (formData.FRM010.DocumentTypeId == "17")
             {
