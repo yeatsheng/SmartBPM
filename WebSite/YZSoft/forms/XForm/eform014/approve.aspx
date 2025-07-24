@@ -258,7 +258,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform014.js?20250425001"></script>
+    <script src="../../scripts/eForm/eform014.js?20250425004"></script>
 </head>
 <body>
     <form runat="server">
@@ -282,7 +282,7 @@
 
                     <div class="SubTitle" id="div_h2" style="display: none; vertical-align: bottom; padding-left: 25px;">
                         <aspxform:XLabel ID="XLabel10" runat="server" Text="單位年度提報之預算人數" ></aspxform:XLabel>
-                    <aspxform:XTextBox ID="txtYearQty" runat="server" BorderColor="#DCDCDC" Style="width: 30px; height: 25px; border-width: 1px; text-align: left;" BorderWidth="1"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="txtYearQty" runat="server" BorderColor="#DCDCDC" Style="width: 50px; height: 25px; border-width: 1px; text-align: left;" BorderWidth="1"></aspxform:XTextBox>
 
                         </div>
                         
@@ -844,6 +844,7 @@
                 chkAttributeItemValue: '<%= PageLangs.Get("eform014_AttributeItemValue","期望特質描述必填") %>',
                 atcODValue: '<%= PageLangs.Get("eform014_ODValue","招募人員必填") %>',
                 txtYearQtyValue: '<%= PageLangs.Get("eform014_YearQtyValue","單位年度提報之預算人數必填") %>',
+                txtYearQtyTESTValue: '<%= PageLangs.Get("eform014_txtYearQtyTESTValue","單位年度提報之預算人數欄位有全形字元請轉換！") %>',
 };
         </script>
     </form>

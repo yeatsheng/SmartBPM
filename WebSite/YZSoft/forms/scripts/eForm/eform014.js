@@ -639,6 +639,11 @@ function validation(data) { //必填欄位控卡
             msg += (validateMsg['txtYearQtyValue'] + '\n');
             result = false;
         }
+        else if (/[！-～]/.test(frm014['YearQty'])) {
+            //msg += '「年度數量」欄位請勿輸入全形字元\n';
+            msg += (validateMsg['txtYearQtyTESTValue'] + '\n');
+            result = false;
+        }
     }
 
     if (msg != '') alert(msg);
