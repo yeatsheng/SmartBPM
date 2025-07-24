@@ -409,6 +409,25 @@ function EmpData(val) {
     GetRecentBusinessDay(empguid);
     GetAgentList(val);
     GetDepartment(departmentcode);
+
+    //代填重新選人初始化開始結束日期時間、請假時數、請假明細
+    agent.findGridFromTableName('', 'FRM004_D1').clearBlocks();
+    $('#spanovernote').text('');
+    $('#spanovercountnote').text('');
+    BeginDateValueChange($('#dtpBeginDate input').val(), '', $('#lblBeginWeek'));
+    EndDateValueChange($('#dtpEndDate input').val(), '', $('#lblEndWeek'));
+    $("input[name*='rblBeginTime']").prop("checked", false);
+    $("input[name*='rblEndTime']").prop("checked", false);
+    $('#ddlBeginH select').val('');
+    $('#ddlBeginM select').val('');
+    $('#ddlBeginH select').prop('disabled', true);
+    $('#ddlBeginM select').prop('disabled', true);
+    $('#ddlEndH select').val('');
+    $('#ddlEndM select').val('');
+    $('#ddlEndH select').prop('disabled', true);
+    $('#ddlEndM select').prop('disabled', true);
+    $('#lblLeave_hours span').text(0);
+    $('#hidLeave_hours input').val(0);
 }
 function GetDepartment(code) {
     var data = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getDepartment&DepartmentCode=' + code);
@@ -821,6 +840,7 @@ function GetIsLate(cocode, earliestdate) {
     }
 }
 function GetIsOverDeptCount(empno, begindate, begintime, enddate, endtime) {
+    $('#spanovercountnote').text('');
     var deptcount = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getDeptCount&EmpNo=' + empno); //部門人數
     var raw = Number(deptcount[0]['string'][1]) * 0.4; //部門請假人數上限
     var overcount = raw < 1 ? Math.ceil(raw) : Math.round(raw); //部門請假人數上限<1無條件進位，>1四捨五入

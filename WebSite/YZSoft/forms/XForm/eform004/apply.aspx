@@ -602,6 +602,7 @@
                 RemarksValue: '<%= PageLangs.Get("eform004_validate_remarks","請填寫事由！") %>',
                 OverNoteValue: '<%= PageLangs.Get("eform004_overnote","【逾期申請】") %>',
                 OverCountNoteValue: '<%= PageLangs.Get("eform004_overcountnote","【超過部門人數上限】") %>',
+                OverCountNoteValue1: '<%= PageLangs.Get("eform004_overcountnote1","已違反公司人數上限規定, 簽核流程將再上呈一階") %>',
                 OverNotePassValue: '<%= PageLangs.Get("eform004_overnotepass","逾期不可送審") %>',
                 OverNoteSupers1Value: '<%= PageLangs.Get("eform004_overnotesupers1","需簽核至執行長層級") %>',
                 OverNoteSupers3Value: '<%= PageLangs.Get("eform004_overnotesupers3","需簽核至總經理層級") %>',
