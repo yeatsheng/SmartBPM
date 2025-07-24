@@ -992,7 +992,7 @@ public class ProcessService
                 }));
             }
 
-            result = result.OrderBy(x => x.XLEVEL);
+            result = result.GroupBy(x => x.SUPERVISOR).Select(g => g.OrderBy(x => x.SURANK).First()).OrderBy(x => x.XLEVEL);
 
             FoodChainDic.Add(dicKey, result);
             return result;
