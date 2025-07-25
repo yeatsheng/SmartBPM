@@ -288,7 +288,6 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
                             <span><%=PageLangs.Get("eform205_Remark", "備註")%></span>
                         </div>
                         <div class="col-10 ContentB">
