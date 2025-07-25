@@ -1,4 +1,4 @@
-﻿var formId = "FRM014";
+var formId = "FRM014";
 
 $(document).ready(function () {
 
@@ -79,11 +79,19 @@ function FinishHandle(tempData) {
 function APIHandle(tempData) {
     debugger;
     var resultData = TOPCO.ajax('../../Handlers/eForm014.ashx?method=APIHandle', tempData['FormData']);
+    
+    // 檢查回傳資料是否為空
+    if (!resultData) {
+        alert("錯誤訊息：API呼叫失敗，未收到回應資料");
+        return false;
+    }
+    
     if (resultData.PostAPIFinish != "true") {
         // 先跳出自己的錯誤提示
-        alert("錯誤訊息：" + resultData.PostAPIFinish);
+        var errorMsg = resultData.PostAPIFinish || "未知錯誤";
+        alert("錯誤訊息：" + errorMsg);
         // 直接丟例外，後面不會再執行，也不會被 BPM 底層接住
-        //throw new Error("APIHandle 停止流程：" + resultData.PostAPIFinish);
+        //throw new Error("APIHandle 停止流程：" + errorMsg);
 
         return false
     }
@@ -656,6 +664,273 @@ function sendHR(data) {
 
 }
 function setValue() {//寫入db
+    $("#hfJsonFormData").val(JSON.stringify(TOPCO.getFormData()));
+}
 
+// ==================== PostAPI 重試功能 ====================
+
+/**
+ * 初始化PostAPI重試按鈕
+ * 在頁面載入完成後自動執行
+ */
+function initPostAPIRetryButton() {
+    // 檢查是否為approve.aspx頁面
+    if (window.location.pathname.indexOf('approve.aspx') === -1) {
+        return;
+    }
     
+    // 檢查按鈕是否已存在
+    if (document.getElementById('postapi-retry-container')) {
+        return;
+    }
+    
+    // 權限控制：只有特定員工編號才能看到此功能
+    var allowedEmpNos = ['03052']; // 可以新增更多員工編號
+    var currentEmpNo = $('#hfloginuserEmpmo').val() || '';
+    
+    console.log('當前登入使用者員工編號:', currentEmpNo);
+    
+    if (allowedEmpNos.indexOf(currentEmpNo) === -1) {
+        console.log('PostAPI重試功能權限不足，員工編號:', currentEmpNo, '不在允許清單中:', allowedEmpNos);
+        return;
+    }
+    
+    console.log('PostAPI重試功能權限驗證通過，員工編號:', currentEmpNo);
+    
+    // 尋找合適的插入位置
+    var targetSelectors = [
+        '.main-box .container-fluid',
+        '.bpm-form .main-box',
+        'form[runat="server"] .main-box'
+    ];
+    
+    var targetElement = null;
+    for (var i = 0; i < targetSelectors.length; i++) {
+        targetElement = document.querySelector(targetSelectors[i]);
+        if (targetElement) break;
+    }
+    
+    if (!targetElement) {
+        console.log('找不到適合的位置插入PostAPI重試按鈕');
+        return;
+    }
+    
+    // 建立按鈕HTML
+    var buttonHTML = 
+        '<div id="postapi-retry-container" style="' +
+            'margin: 20px 0; ' +
+            'padding: 15px; ' +
+            'border: 2px solid #007bff; ' +
+            'border-radius: 8px; ' +
+            'background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); ' +
+            'text-align: center; ' +
+            'box-shadow: 0 2px 4px rgba(0,0,0,0.1);' +
+        '">'
+        + '<div style="margin-bottom: 10px;">'
+        + '<strong style="color: #495057; font-size: 14px;">📡 PostAPI 重新呼叫功能</strong>'
+        + '</div>'
+        + '<button type="button" id="btn-retry-postapi" class="btn btn-primary" style="' +
+            'background: linear-gradient(45deg, #007bff, #0056b3); ' +
+            'border: none; ' +
+            'padding: 10px 20px; ' +
+            'font-size: 14px; ' +
+            'font-weight: bold; ' +
+            'border-radius: 5px; ' +
+            'cursor: pointer; ' +
+            'margin-right: 15px;' +
+        '">'
+        + '🔄 重新呼叫 PostAPI'
+        + '</button>'
+        + '<span id="postapi-status" style="font-weight: bold; font-size: 13px;"></span>'
+        + '<div id="postapi-response-body" style="' +
+            'margin-top: 15px; ' +
+            'padding: 10px; ' +
+            'background: #f8f9fa; ' +
+            'border: 1px solid #dee2e6; ' +
+            'border-radius: 4px; ' +
+            'text-align: left; ' +
+            'font-family: monospace; ' +
+            'font-size: 12px; ' +
+            'white-space: pre-wrap; ' +
+            'word-break: break-all; ' +
+            'max-height: 200px; ' +
+            'overflow-y: auto; ' +
+            'display: none;' +
+        '"></div>'
+        + '</div>';
+    
+    // 插入按鈕
+    targetElement.insertAdjacentHTML('beforeend', buttonHTML);
+    
+    // 綁定點擊事件
+    var retryButton = document.getElementById('btn-retry-postapi');
+    if (retryButton) {
+        retryButton.onclick = executePostAPIRetry;
+        console.log('PostAPI重試按鈕已成功新增');
+    }
+}
+
+/**
+ * 執行PostAPI重試
+ */
+function executePostAPIRetry() {
+    var statusElement = document.getElementById('postapi-status');
+    var buttonElement = document.getElementById('btn-retry-postapi');
+    var responseBodyElement = document.getElementById('postapi-response-body');
+    
+    if (!statusElement || !buttonElement || !responseBodyElement) {
+        alert('找不到狀態顯示元素');
+        return;
+    }
+    
+    // 設定處理中狀態
+    updatePostAPIStatus('processing', '⏳ 處理中...', statusElement);
+    buttonElement.disabled = true;
+    buttonElement.style.opacity = '0.6';
+    
+    try {
+        // 檢查必要的物件是否存在
+        if (typeof TOPCO === 'undefined') {
+            throw new Error('TOPCO物件未定義');
+        }
+        
+        // 檢查是否有暫存的表單資料
+        var tempData = null;
+        if (TOPCO.tempData && TOPCO.tempData.FormData) {
+            // 使用已存在的tempData
+            tempData = TOPCO.tempData;
+            console.log('使用現有的TOPCO.tempData:', tempData);
+        } else {
+            // 嘗試從頁面重新收集表單資料
+            console.log('TOPCO.tempData不存在，嘗試重新收集表單資料...');
+            
+            // 檢查是否有TOPCO.getFormData函數
+            if (typeof TOPCO.getFormData === 'function') {
+                var formData = TOPCO.getFormData();
+                tempData = { 'FormData': formData };
+            } else {
+                // 手動建立基本的表單資料結構
+                var formData = {
+                    'FRM014': {},
+                    'APP_EFORM_COMMON': {}
+                };
+                
+                // 從頁面元素收集基本資料
+                var bpStation = $('#hfBpStation').val() || '';
+                var cocode = $('#hfcocode').val() || '';
+                var folio = $('#hfFolio').val() || '';
+                
+                formData.APP_EFORM_COMMON.Cocode = cocode;
+                formData.APP_EFORM_COMMON.FormInstID = folio;
+                
+                tempData = { 'FormData': formData };
+                console.log('手動建立tempData:', tempData);
+            }
+        }
+        
+        if (!tempData || !tempData.FormData) {
+            throw new Error('無法取得表單資料');
+        }
+        
+        console.log('開始重新呼叫PostAPI...', tempData);
+        
+        // 直接呼叫TOPCO.ajax取得詳細回應
+        var resultData = TOPCO.ajax('../../Handlers/eForm014.ashx?method=APIHandle', tempData.FormData);
+        
+        // 顯示完整的ResponseBody
+        showResponseBody(resultData, responseBodyElement);
+        
+        if (!resultData) {
+            updatePostAPIStatus('error', '❌ API呼叫失敗，未收到回應資料', statusElement);
+        } else if (resultData.PostAPIFinish === "true") {
+            updatePostAPIStatus('success', '✅ PostAPI執行成功！', statusElement);
+            // 3秒後清除成功訊息
+            setTimeout(function() {
+                updatePostAPIStatus('', '', statusElement);
+            }, 3000);
+        } else {
+            // 直接顯示後端回應的錯誤訊息
+            var errorMsg = resultData.PostAPIFinish || '未知錯誤';
+            updatePostAPIStatus('error', '❌ PostAPI失敗：' + errorMsg, statusElement);
+            console.log('後端回應詳細:', resultData);
+        }
+        
+    } catch (error) {
+        console.error('PostAPI重試發生錯誤:', error);
+        updatePostAPIStatus('error', '❌ 執行錯誤：' + error.message, statusElement);
+    } finally {
+        // 恢復按鈕狀態
+        buttonElement.disabled = false;
+        buttonElement.style.opacity = '1';
+    }
+}
+
+/**
+ * 更新PostAPI狀態顯示
+ */
+function updatePostAPIStatus(type, message, element) {
+    var colors = {
+        'processing': '#ffc107',
+        'success': '#28a745',
+        'error': '#dc3545',
+        '': '#6c757d'
+    };
+    
+    element.textContent = message;
+    element.style.color = colors[type] || colors[''];
+    
+    if (type === 'processing') {
+        element.style.animation = 'pulse 1.5s infinite';
+    } else {
+        element.style.animation = 'none';
+    }
+}
+
+/**
+ * 顯示ResponseBody內容
+ */
+function showResponseBody(responseData, element) {
+    if (!element) return;
+    
+    try {
+        if (responseData) {
+            // 格式化JSON顯示
+            var formattedResponse = JSON.stringify(responseData, null, 2);
+            element.textContent = '📝 ResponseBody:\n' + formattedResponse;
+            element.style.display = 'block';
+            
+            // 根據內容長度調整高度
+            var lineCount = formattedResponse.split('\n').length;
+            if (lineCount > 10) {
+                element.style.maxHeight = '300px';
+            } else {
+                element.style.maxHeight = 'auto';
+            }
+        } else {
+            element.textContent = '📝 ResponseBody: null (無回應資料)';
+            element.style.display = 'block';
+        }
+    } catch (error) {
+        element.textContent = '📝 ResponseBody: 無法解析回應資料 - ' + error.message;
+        element.style.display = 'block';
+    }
+}
+
+// 頁面載入完成後初始化PostAPI重試功能
+$(document).ready(function() {
+    // 延遲執行以確保頁面完全載入
+    setTimeout(function() {
+        initPostAPIRetryButton();
+    }, 1000);
+});
+
+// 如果jQuery尚未載入，使用原生JavaScript
+if (typeof $ === 'undefined') {
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(initPostAPIRetryButton, 1000);
+        });
+    } else {
+        setTimeout(initPostAPIRetryButton, 1000);
+    }
 }
