@@ -792,8 +792,8 @@ function getTotalAddDel() {
         if (leavetypecode === companycode + '006' || leavetypecode === companycode + '106')
             $('#hidIsNotifyHR input').val('Y');
         else $('#hidIsNotifyHR input').val('N');
-        //是否通知健檢承辦
-        if (leavetypecode === companycode + '018' || leavetypecode === companycode + '011' || leavetypecode === companycode + '010')
+        //是否通知健檢承辦(表單公司別為崇越(A))
+        if (cocode === 'A' && (leavetypecode === companycode + '018' || leavetypecode === companycode + '011' || leavetypecode === companycode + '010'))
             $('#hidIsMailtoWelfareMember input').val('Y');
         else $('#hidIsMailtoWelfareMember input').val('N');
         //是否請公假方便階層主管流程判斷，統一在前端做掉不要一下前端一下後端做的，該開的資料表欄位還是要開
