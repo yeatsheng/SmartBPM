@@ -44,6 +44,7 @@
         lblCardExtNumber.XDataBind = lblCardExtNumber.GetBPMBindingString(masterTable);
         lblCardMobile.XDataBind = lblCardMobile.GetBPMBindingString(masterTable);
         lblHireDateDayOfWeek.XDataBind = lblHireDateDayOfWeek.GetBPMBindingString(masterTable);
+        lblRemark.XDataBind = lblRemark.GetBPMBindingString(masterTable);
 
         tableD1.SetGridAttr(d1Table);
         txtJob.XDataBind = txtJob.GetBPMBindingString(d1Table);
@@ -123,7 +124,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform205.js?20241029018"></script>
+    <script src="../../scripts/eForm/eform205.js?20250709001"></script>
     <style>
         .Title1 {
             background-color: #f0ffff;
@@ -283,6 +284,14 @@
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblMailRequireText" runat="server"></aspxform:XLabel>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <span><%=PageLangs.Get("eform205_Remark", "備註")%></span>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XLabel ID="lblRemark" runat="server"></aspxform:XLabel>
                         </div>
                     </div>
                     <%--報到前置作業--%>

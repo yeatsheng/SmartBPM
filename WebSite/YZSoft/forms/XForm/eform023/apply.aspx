@@ -83,7 +83,7 @@
             hidApplyScriptName.HiddenExpress = string.Format("javascript('ApplyScriptFORTZValueChange',{0})", ddlApplyScript.XDataBind);
 
         }
-        else if (LoginUser.CoCode == "M") {
+        else if (LoginUser.CoCode == "M" || LoginUser.CoCode == "J23") {//TASK11892-光宇承辦刻印單位與崇越不同，選單預設帶入行政(光宇)，作法同敏盛
             hidApplySealName.HiddenExpress = string.Format("javascript('ApplySealFORMValueChange',{0})", ddlApplySeal.XDataBind);
             hidApplyScriptName.HiddenExpress = string.Format("javascript('ApplyScriptFORMValueChange',{0})", ddlApplyScript.XDataBind);
         }
@@ -259,6 +259,13 @@
             ddlSealDepartment.SelectedValue = "敏盛";
             ddlSealDepartment.Text = "5";//hidSealDepartment.Text = "敏盛"; //改存數字避免撈取R2表時轉換錯誤，R2表沒有TZM公司資料
             //ddlSealDepartment.Enabled = false;
+        }
+        else if (LoginUser.CoCode == "J23") {
+            ddlSealDepartment.Items.Clear();
+            ddlSealDepartment.Items.Add(new ListItem("光宇", "6"));
+            ddlSealDepartment.SelectedValue = "光宇";
+            ddlSealDepartment.Text = "6";
+
         }
         else
         {
