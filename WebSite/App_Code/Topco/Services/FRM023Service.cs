@@ -146,17 +146,13 @@ public class FRM023Service
         var appendUserId = "";
         var nextUsers = "";
         var nextUser = "";
-
-
         var StationCUsers = "";
         var cocode = formData.APP_EFORM_COMMON.Cocode;
 
-        // 去撈 r1CheckLeader 的 bpChainId
         var ApplySealName = formData.FRM023.ApplySealName;
         var COCODE = formData.APP_EFORM_COMMON.Cocode;
-
         var CheckLeader = GetCheckLeader(COCODE, ApplySealName);
-        var ddlApplyScript = formData.FRM023.ApplyScript; // 等於3、4
+        var ddlApplyScript = formData.FRM023.ApplyScript;
 
         if (ddlApplyScript == "3" || ddlApplyScript == "4")
         {
@@ -167,23 +163,43 @@ public class FRM023Service
             bpChainId = CheckLeader;
         }
 
-        // 如果 bpChainId = supers-0，取得 StationCUsers 並移除 excludeUsers 人員
+        // 如果 bpChainId = supers-0，先撈原本 C 的階層名單（未過濾），再排除已用過的 excludeUsers
+        var removedByC = new List<string>();
         if (bpChainId == "supers-0")
         {
+            // 取得 D 本來會抓的 StationCUsers（董事長層級）
             StationCUsers = _procSrv.GetFoodChainAllUsers(
-                FORM_ID, cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO,
-                formData.APP_EFORM_COMMON.ApplyEmpNo, appendUserId);
-
+                FORM_ID, cocode, bpChainId,
+                formData.APP_EFORM_COMMON.ApplyDeptNO,
+                formData.APP_EFORM_COMMON.ApplyEmpNo,
+                appendUserId
+            );
+            // 排除掉 C 已出現的
             StationCUsers = RemoveDuplicateUsers(StationCUsers, excludeUsers);
+
+        }
+        else
+        {
+            //取得原始未過濾的 C 名單（通常是 supers-1）
+            var rawCUsers = _procSrv.GetFoodChainAllUsers(
+                FORM_ID,
+                cocode,
+                "supers-1",  // 這邊請保持與 GetAllUsersInStationC 裡強制轉換的一致
+                formData.APP_EFORM_COMMON.ApplyDeptNO,
+                formData.APP_EFORM_COMMON.ApplyEmpNo,
+                appendUserId
+            );
+            // 取得 C 過濾掉的名單（差集）
+            var rawList = rawCUsers.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries).ToList();
+            var excludeList = excludeUsers.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries).ToList();
+            removedByC = rawList.Except(excludeList).ToList();
+
+
         }
 
-        // 取得 CEO、supers0NO6、Chairman 和 GroupChairman
-        var ceo = _procSrv.GetBPRoleUser(cocode, "CEO");
-        var supers0NO6 = "00006"; // 直接指定值
-        var chairman = _procSrv.GetBPRoleUser(cocode, "Chairman");
-        var groupChairman = _procSrv.GetBPRoleUser(cocode, "GroupChairman");
 
-        // 獲取 nextUsers
+
+        // 取得核准角色（可能是 BPROLE）
         var SealNo = formData.FRM023.ApplySeal;
         var ApproveTypeBPROLE = GetApproveTypeBPROLE(cocode, SealNo);
         bpChainId = ApproveTypeBPROLE;
@@ -198,87 +214,49 @@ public class FRM023Service
                 nextUsers = appendUserId;
             }
         }
-        else
+        else if (bpChainId == "supers-0")
         {
-            if (bpChainId == "supers-0")//只取高階
-            {
-                nextUsers = _procSrv.GetFoodChainAllUsers(
-                    FORM_ID, cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO,
-                    formData.APP_EFORM_COMMON.ApplyEmpNo, appendUserId);
-            }
-            else {
-                nextUsers = "";
-            }
-            
+            nextUsers = _procSrv.GetFoodChainAllUsers(
+                FORM_ID, cocode, bpChainId,
+                formData.APP_EFORM_COMMON.ApplyDeptNO,
+                formData.APP_EFORM_COMMON.ApplyEmpNo,
+                appendUserId
+            );
         }
 
-        // 合併 StationCUsers 和 nextUsers，去重複
+        // 取得角色帳號
+        var ceo = _procSrv.GetBPRoleUser(cocode, "CEO");
+        var supers0NO6 = "00006";
+        var chairman = _procSrv.GetBPRoleUser(cocode, "Chairman");
+        var groupChairman = _procSrv.GetBPRoleUser(cocode, "GroupChairman");
+
+        // ✅ 合併所有來源並去除重複
         var allUsers = new List<string>();
         if (!string.IsNullOrEmpty(StationCUsers))
-        {
             allUsers.AddRange(StationCUsers.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries));
-        }
         if (!string.IsNullOrEmpty(nextUsers))
-        {
             allUsers.AddRange(nextUsers.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries));
-        }
+        allUsers.AddRange(removedByC); // ✅ 加上 C 被排除掉的原始名單
 
-        allUsers = allUsers.Distinct().ToList(); // 去重複
+        allUsers = allUsers.Distinct().ToList();
 
-        
-        // 確保其他成員在 ceo 之前的順序，並將 groupChairman 排在最後
+        // ✅ 排序邏輯
         allUsers = allUsers.OrderBy(x =>
         {
-            if (x == groupChairman) return 5; // 設定較高的值以確保排在最後
+            if (x == groupChairman) return 5;
             if (x == ceo) return 1;
             if (x == supers0NO6) return 3;
-            //if (x == chairmanBranch) return 4;
             if (x == chairman) return 4;
-            return 2; // 其他成員
-
+            return 2;
         }).ToList();
-        // 再次確認 groupChairman 在最後
-        if (allUsers.Contains(groupChairman))
-        {
-            allUsers.Remove(groupChairman);
-            allUsers.Add(groupChairman);
-        }
-        //J10生活不簽核集董改為該公司別董事長，若兩者相等則加入?
+
         if (COCODE == "J10" && allUsers.Contains(groupChairman))
         {
             allUsers.Remove(groupChairman);
         }
 
-        //nextUser = string.Join(";", orderedUsers);
-        // 過濾掉重複值
-        nextUser = string.Join(";", allUsers.Distinct());
-        if (string.IsNullOrEmpty(nextUser)) return string.Empty;
-
+        nextUser = string.Join(";", allUsers);
         return nextUser;
-
-
-        //// 固定順序人員列表
-        //var fixedUsers = new List<string> { ceo, supers0NO6, chairman, groupChairman  };
-        //// 最終輸出清單
-        //var finalUsers = new List<string>();
-
-        //// 先處理其他人員：不在固定順序中的人員
-        //var otherUsers = allUsers.Where(user => !fixedUsers.Contains(user)).ToList();
-        //finalUsers.AddRange(otherUsers);
-
-        //// 再按順序加入固定人員（若存在）
-        //foreach (var user in fixedUsers)
-        //{
-        //    if (!string.IsNullOrEmpty(user) && allUsers.Contains(user))
-        //    {
-        //        finalUsers.Add(user);
-        //    }
-        //}
-
-        //// 組合結果並回傳
-        //return string.Join(";", finalUsers);
-
-
     }
 
     /// <summary>
@@ -532,29 +510,73 @@ public class FRM023Service
     /// <param name="cocode">公司別</param>
     /// <param name="empnamec">姓名</param>
     /// <returns>empnamec</returns>
+    /// <summary>
+    /// 查詢員工工號的輔助方法
+    /// </summary>
+    /// <param name="cocode">公司別</param>
+    /// <param name="empnamec">姓名</param>
+    /// <returns>empno</returns>
     public string GetEmployeeNo(string cocode, string empnamec)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
+            // 第一階段：使用 cocode + empnamec
             var sql = "SELECT empno FROM dcd003$master WHERE cocode = :cocode AND empnamec = :empnamec AND QUITDATE IS NULL";
             var sqlParams = new { cocode, empnamec };
             var nameResult = ee.ExecuteDataTable(sql, sqlParams);
+
+            if (nameResult.Rows.Count == 0)
+            {
+                // 第二階段：只使用 empnamec 查詢
+                sql = "SELECT empno FROM dcd003$master WHERE empnamec = :empnamec AND QUITDATE IS NULL";
+                var sqlParams2 = new { empnamec };  // 這裡使用新的匿名型別
+                nameResult = ee.ExecuteDataTable(sql, sqlParams2);
+            }
 
             if (nameResult.Rows.Count > 0)
             {
                 var empNo = nameResult.Rows[0]["empno"].ToString();
 
-                // 判斷第一個字元是 '?'，補 '0' 替換
+                // 特殊字元處理：開頭是 '?' 則補 '0'
                 if (!string.IsNullOrEmpty(empNo) && empNo[0] == '?')
                 {
-                    empNo = "0" + empNo.Substring(1);  // 例: ?0003 → 00003
+                    empNo = "0" + empNo.Substring(1);
                 }
 
                 return empNo;
             }
         }
+
         return "";  // 查不到回傳空字串
     }
+
+
+
+    //public string GetEmployeeNo(string cocode, string empnamec)
+    //{
+    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+    //    {
+    //        var sql = "SELECT empno FROM dcd003$master WHERE cocode = :cocode AND empnamec = :empnamec AND QUITDATE IS NULL";
+    //        var sqlParams = new { cocode, empnamec };
+    //        var nameResult = ee.ExecuteDataTable(sql, sqlParams);
+
+    //        if (nameResult.Rows.Count > 0)
+    //        {
+    //            var empNo = nameResult.Rows[0]["empno"].ToString();
+
+    //            // 判斷第一個字元是 '?'，補 '0' 替換
+    //            if (!string.IsNullOrEmpty(empNo) && empNo[0] == '?')
+    //            {
+    //                empNo = "0" + empNo.Substring(1);  // 例: ?0003 → 00003
+    //            }
+
+    //            return empNo;
+    //        }
+    //    }
+    //    return "";  // 查不到回傳空字串
+    //}
+
+
 
     /// <summary>
     /// 查詢TOPCO_SYS CFO財務長角色(MemberEmpNo)
