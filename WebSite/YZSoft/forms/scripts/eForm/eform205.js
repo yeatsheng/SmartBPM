@@ -1,10 +1,17 @@
 ﻿var formId = "FRM205";
 function applyDoTransaction(data) {
+
     TOPCO.tempData = data;
+
+    var frm205 = data.FormData.FRM205;
+    TOPCO.setFormValue('FRM205', 'EmpNo', frm205.EmpNo.trim());
+    TOPCO.setFormValue('FRM205', 'EmpNameC', frm205.EmpNameC.trim());
+    TOPCO.setFormValue('FRM205', 'EmpNameE', frm205.EmpNameE.trim());
 
     fillD1Table(data);
 
     if (!validation(data)) return false;
+
 
     var resultData = TOPCO.ajax('../../Handlers/eForm205.ashx?method=DoTransaction', data['FormData']);
     TOPCO.setFormValue('FRM205', 'DestinationUserA', resultData.DestinationUserA);
@@ -13,7 +20,7 @@ function applyDoTransaction(data) {
     TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', Common['FormTitle'] + ':' + data.FormData.FRM205.EmpNameC + '(' + data.FormData.FRM205.EmpNo + ')'
         + data.FormData.FRM205.HireDate + '(' + data.FormData.FRM205.HireDateDayOfWeek + ')');
 
-
+    var frm205 = data.FRM205;
     var bpStation = $("#hidBpStation").val();
     var hfDataTid = $("#hidTaskId").val();
     //重送要把EIP_IsAdded改回預設值
@@ -25,11 +32,7 @@ function applyDoTransaction(data) {
 }
 function approveDoTransaction(data) {
     UpdateD1Table(data);
-
     TOPCO.tempData = data;
-
-    TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', Common['FormTitle'] + ':' + data.FormData.FRM205.EmpNameC + '(' + data.FormData.FRM205.EmpNo + ')'
-        + data.FormData.FRM205.HireDate + '(' + data.FormData.FRM205.HireDateDayOfWeek + ')');
 
     return true;
 }
@@ -146,6 +149,8 @@ function formatInputDate(date) {
     return year + "/" + (mon < 10 ? ('0' + mon) : mon) + "/" + (day < 10 ? ('0' + day) : day);
 }
 function CocodeValueChange(val, e, target) {
+    TOPCO.showLoading(true);
+
     $(target).find('input').val($(target).parent().find('select option:selected').text());
 
     let cocode = val;
@@ -166,6 +171,7 @@ function CocodeValueChange(val, e, target) {
     TOPCO.clearAutoComplete($('#atcAssistList'));
     TOPCO.ajax('../../Handlers/eForm205.ashx?method=SetAssistListCache&cacheName=' + assistCacheName + '&newcocode=' + cocode);
 
+    TOPCO.showLoading(false);
     return true;
 }
 function SelectValueChange(val, e, target) {
