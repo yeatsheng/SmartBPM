@@ -1,6 +1,105 @@
 ﻿var formId = "FRM135";
 debugger;
 
+
+
+function addTableToSheet(workbook, sheetName, tableElement, coName, calYM) {
+    debugger;
+    const safeSheetName = sheetName.substring(0, 31).replace(/[\]\\\/\?\*\[\]]/g, '');
+    const sheet = workbook.addWorksheet(safeSheetName);
+    // ✅ 設定欄寬（A：部門，B：工號，C：姓名，D：彙總時數）
+    sheet.getColumn('A').width = 20;
+    sheet.getColumn('B').width = 15;
+    sheet.getColumn('C').width = 25;
+    sheet.getColumn('D').width = 12;
+
+    // A1：公司名稱
+    sheet.mergeCells('A1:H1');
+    sheet.getCell('A1').value = coName;
+    sheet.getCell('A1').font = { bold: true, size: 12 };
+    sheet.getCell('A1').alignment = { horizontal: 'left' };
+
+    // A2：計算年月
+    sheet.mergeCells('A2:H2');
+    sheet.getCell('A2').value = '計算年月：' + calYM;
+    sheet.getCell('A2').font = { italic: true, size: 11 };
+    sheet.getCell('A2').alignment = { horizontal: 'left' };
+
+    const sourceSheet = workbook.worksheets[0];
+
+
+    // 假別分類與對應欄位
+    const categories = [
+        { title: '無薪假', columns: ['D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'AW', 'AX', 'AY', 'AZ'] },
+        { title: '半薪假', columns: ['L', 'M', 'N', 'O'] },
+        { title: '全薪假', columns: ['P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'] },
+        { title: '出勤加班', columns: ['AA', 'AB', 'AC', 'AD', 'AE', 'AF', 'AG', 'AH', 'AI', 'AJ', 'AK', 'AL'] },
+        { title: '特休補休結薪', columns: ['AM', 'AN', 'AO', 'AP', 'AQ', 'AR', 'AS', 'AT', 'AU', 'AV'] }
+    ];
+
+    let writeRow = 3; // 起始列位置
+
+    categories.forEach(cat => {
+        // ➤ 顯示小標題（如：無薪假）
+        sheet.mergeCells(`A${writeRow}:D${writeRow}`);
+        sheet.getCell(`A${writeRow}`).value = cat.title;
+        sheet.getCell(`A${writeRow}`).font = { bold: true, size: 12 };
+        sheet.getCell(`A${writeRow}`).alignment = { horizontal: 'left' };
+
+        writeRow++;
+
+        // ➤ 欄位標題列
+        const headerRow = sheet.getRow(writeRow);
+        headerRow.values = [, '部門', '工號', '姓名', '總時數'];
+        headerRow.font = { bold: true };
+        headerRow.alignment = { horizontal: 'center' };
+
+        writeRow++;
+
+        // ➤ 寫入資料列
+        let sourceRow = 4;
+        while (true) {
+            const aVal = sourceSheet.getCell(`A${sourceRow}`).value;
+            if (aVal === undefined || aVal === null || String(aVal).trim() === "") break;
+
+            // 加總此分類對應欄位
+            let total = 0;
+            cat.columns.forEach(col => {
+                const val = parseFloat(sourceSheet.getCell(`${col}${sourceRow}`).value);
+                if (!isNaN(val)) total += val;
+            });
+
+            // ➤ 若加總為 0 則略過
+            if (total === 0) {
+                sourceRow++;
+                continue;
+            }
+
+            // ➤ 寫入 A~C 欄（部門、工號、姓名）
+            ['A', 'B', 'C'].forEach((col, idx) => {
+                sheet.getCell(`${col}${writeRow}`).value = sourceSheet.getCell(`${col}${sourceRow}`).value;
+            });
+
+            // ➤ 寫入 D 欄（彙總時數）
+            const dCell = sheet.getCell(`D${writeRow}`);
+            //const dCell = sheet.getRow(writeRow).getCell('D');
+
+            dCell.value = total;
+            dCell.font = { bold: true };
+            dCell.numFmt = '#,##0.00';
+
+            sourceRow++;
+            writeRow++;
+        }
+
+        // 多一行空白分隔
+        writeRow++;
+    });
+
+
+    return sheet;
+}
+
 function applyDoTransaction(data) {
     debugger;
     TOPCO.tempData = data;

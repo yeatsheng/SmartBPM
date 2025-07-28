@@ -169,7 +169,7 @@
     <script src="../../scripts/eForm/Base.min.js?20220624005"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
-    <script src="../../scripts/eForm/eform135.js?202506300003"></script>
+    <script src="../../scripts/eForm/eform135.js?20250728001"></script>
 
     <!-- 保留 exceljs + FileSaver -->
 <%--<script src="https://unpkg.com/exceljs/dist/exceljs.min.js"></script>
@@ -589,7 +589,7 @@
         </script>
         <script>
             document.getElementById('btnExport').addEventListener('click', async function () {
-                //debugger;
+                debugger;
                 //// 如果 ExcelJS 尚未載入，先載入必要 script
                 //if (typeof ExcelJS === 'undefined') {
                 //    await loadScript('https://unpkg.com/exceljs/dist/exceljs.min.js');
@@ -608,12 +608,19 @@
 
                 const workbook = new ExcelJS.Workbook();
 
+
+                
+
+
                 const coName = document.getElementById('hidCoCodeName').value;
                 const calYM = document.getElementById('hidCalYM').value;
                 let sheetName = (coName + '-' + calYM)
                     .substring(0, 31)                     // 限制長度
                     .replace(/[\]\\\/\?\*\[\]]/g, '');    // 過濾非法字元
                 const sheet = workbook.addWorksheet(sheetName);
+
+
+
 
                 // ⛔ 先刪除 HTML 表格的 A 欄（每列的第 0 欄）：
                 for (let row of tbl.rows) {
@@ -744,7 +751,8 @@
                 //    });
                 //}
 
-
+                // ➤ 頁簽2：彙總（來源一樣是 tableD1，可依需求換來源）
+                addTableToSheet(workbook, "彙總", tbl, coName, calYM);
 
                 // 匯出下載
                 const buffer = await workbook.xlsx.writeBuffer();
