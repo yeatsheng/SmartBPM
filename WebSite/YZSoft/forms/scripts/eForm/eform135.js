@@ -1,101 +1,190 @@
 ﻿var formId = "FRM135";
 debugger;
-
-
-
 function addTableToSheet(workbook, sheetName, tableElement, coName, calYM) {
-    debugger;
+    const sourceSheet = workbook.getWorksheet('人員名單') || workbook.worksheets[0]; // 更保險的方式
     const safeSheetName = sheetName.substring(0, 31).replace(/[\]\\\/\?\*\[\]]/g, '');
     const sheet = workbook.addWorksheet(safeSheetName);
-    // ✅ 設定欄寬（A：部門，B：工號，C：姓名，D：彙總時數）
-    sheet.getColumn('A').width = 20;
-    sheet.getColumn('B').width = 15;
-    sheet.getColumn('C').width = 25;
-    sheet.getColumn('D').width = 12;
 
-    // A1：公司名稱
+    // 工具函式：取欄位值
+    function getVal(col, row) {
+        const val = parseFloat(sourceSheet.getCell(`${col}${row}`)?.value ?? 0);
+        return isNaN(val) ? 0 : val;
+    }
+
+    // 工具函式：欄位加總
+    function sumCols(cols, row) {
+        return cols.reduce((sum, col) => sum + getVal(col, row), 0);
+    }
+
+    // 設定欄寬
+    ['A', 'B', 'C', 'D'].forEach((col, idx) => {
+        /*const widths = [12, 10, 16, 8];*/
+        const widths = [12, 8, 12, 8];
+        sheet.getColumn(col).width = widths[idx];
+    });
+
+    // 表頭公司名稱與計算年月
     sheet.mergeCells('A1:H1');
     sheet.getCell('A1').value = coName;
     sheet.getCell('A1').font = { bold: true, size: 12 };
     sheet.getCell('A1').alignment = { horizontal: 'left' };
 
-    // A2：計算年月
     sheet.mergeCells('A2:H2');
     sheet.getCell('A2').value = '計算年月：' + calYM;
     sheet.getCell('A2').font = { italic: true, size: 11 };
     sheet.getCell('A2').alignment = { horizontal: 'left' };
 
-    const sourceSheet = workbook.worksheets[0];
-
-
-    // 假別分類與對應欄位
     const categories = [
-        { title: '無薪假', columns: ['D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'AW', 'AX', 'AY', 'AZ'] },
-        { title: '半薪假', columns: ['L', 'M', 'N', 'O'] },
-        { title: '全薪假', columns: ['P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'] },
-        { title: '出勤加班', columns: ['AA', 'AB', 'AC', 'AD', 'AE', 'AF', 'AG', 'AH', 'AI', 'AJ', 'AK', 'AL'] },
-        { title: '特休補休結薪', columns: ['AM', 'AN', 'AO', 'AP', 'AQ', 'AR', 'AS', 'AT', 'AU', 'AV'] }
+        {
+            title: '無薪假',
+            columns: ['D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'AW', 'AX', 'AY', 'AZ'],
+            headers: ['部門', '工號', '姓名', '總時數']
+        },
+        {
+            title: '半薪假',
+            columns: ['L', 'M', 'N', 'O'],
+            headers: ['部門', '工號', '姓名', '總時數']
+        },
+        {
+            title: '出勤加班',
+            columns: ['AC', 'AF', 'AH', 'AD', 'AG', 'AK', 'AE', 'AJ', 'AK'], // 所有可能欄位
+            headers: [
+                '部門', '工號', '姓名',
+                '加班\n(1.34)', '加班\n(1.67)',
+                '國定假日\n加班(1+1)',
+                '休息日加\n班(2.67)',
+                '特殊加班\n(1+2)'
+            ]
+        },
+        {
+            title: '特休補休結薪',
+            columns: ['AM', 'AN', 'AO', 'AP', 'AQ', 'AR', 'AS', 'AT', 'AU', 'AV'],
+            headers: ['部門', '工號', '姓名', '特休', '補休結薪(1.34)', '補休結薪(1.67)', '補休結薪國定(1+1)', '補休結薪休息日(2.67)','補休結薪特殊(1+2)']
+        }
     ];
 
-    let writeRow = 3; // 起始列位置
+    let writeRow = 3;
 
     categories.forEach(cat => {
-        // ➤ 顯示小標題（如：無薪假）
+        // 小標題列
         sheet.mergeCells(`A${writeRow}:D${writeRow}`);
         sheet.getCell(`A${writeRow}`).value = cat.title;
         sheet.getCell(`A${writeRow}`).font = { bold: true, size: 12 };
         sheet.getCell(`A${writeRow}`).alignment = { horizontal: 'left' };
-
         writeRow++;
 
-        // ➤ 欄位標題列
+        // 欄位標題列
         const headerRow = sheet.getRow(writeRow);
-        headerRow.values = [, '部門', '工號', '姓名', '總時數'];
+        headerRow.values = [, ...cat.headers]; // 留出空白欄位 A
         headerRow.font = { bold: true };
-        headerRow.alignment = { horizontal: 'center' };
-
+        // 加入換行設定
+        headerRow.eachCell(cell => {
+            cell.alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
+        });
         writeRow++;
 
-        // ➤ 寫入資料列
+        // 資料列
         let sourceRow = 4;
         while (true) {
             const aVal = sourceSheet.getCell(`A${sourceRow}`).value;
             if (aVal === undefined || aVal === null || String(aVal).trim() === "") break;
 
-            // 加總此分類對應欄位
-            let total = 0;
-            cat.columns.forEach(col => {
-                const val = parseFloat(sourceSheet.getCell(`${col}${sourceRow}`).value);
-                if (!isNaN(val)) total += val;
-            });
+            if (cat.title === '出勤加班') {
+                // 各類加班加總
+                const otValues = {
+                    ot134: sumCols(['AC', 'AF', 'AH'], sourceRow),
+                    ot167: sumCols(['AD', 'AG', 'AK'], sourceRow),
+                    otNatl: sumCols(['AE'], sourceRow),
+                    otRest: sumCols(['AJ'], sourceRow),
+                    otSpec: sumCols(['AK'], sourceRow)
+                };
+                const totalOT = Object.values(otValues).reduce((a, b) => a + b, 0);
+                if (totalOT === 0) {
+                    sourceRow++;
+                    continue;
+                }
 
-            // ➤ 若加總為 0 則略過
-            if (total === 0) {
-                sourceRow++;
-                continue;
+                // 寫入部門、工號、姓名
+                ['A', 'B', 'C'].forEach(col => {
+                    sheet.getCell(`${col}${writeRow}`).value = sourceSheet.getCell(`${col}${sourceRow}`).value;
+                    sheet.getCell(`${col}${writeRow}`).alignment = { wrapText: true };
+                });
+
+                // 寫入加班資料
+                sheet.getCell(`D${writeRow}`).value = otValues.ot134;
+                sheet.getCell(`E${writeRow}`).value = otValues.ot167;
+                sheet.getCell(`F${writeRow}`).value = otValues.otNatl;
+                sheet.getCell(`G${writeRow}`).value = otValues.otRest;
+                sheet.getCell(`H${writeRow}`).value = otValues.otSpec;
+
+                ['D', 'E', 'F', 'G', 'H'].forEach(col => {
+                    const cell = sheet.getCell(`${col}${writeRow}`);
+                    cell.font = { bold: true };
+                    cell.numFmt = '#,##0.00';
+                });
+
             }
+            else if (cat.title === '特休補休結薪') {
+                // 特休補休結薪加總
+                const otValues = {
+                    otspeHo: sumCols(['AM'], sourceRow),
+                    otsp134: sumCols(['AN', 'AQ', 'AS'], sourceRow),
+                    otsp167: sumCols(['AO', 'AR', 'AT'], sourceRow),
+                    otspNatl: sumCols(['AP'], sourceRow),
+                    otspRest: sumCols(['AU'], sourceRow),
+                    otspSpec: sumCols(['AV'], sourceRow)
+                };
+                const totalSPOT = Object.values(otValues).reduce((a, b) => a + b, 0);
+                if (totalSPOT === 0) {
+                    sourceRow++;
+                    continue;
+                }
 
-            // ➤ 寫入 A~C 欄（部門、工號、姓名）
-            ['A', 'B', 'C'].forEach((col, idx) => {
-                sheet.getCell(`${col}${writeRow}`).value = sourceSheet.getCell(`${col}${sourceRow}`).value;
-            });
+                // 寫入部門、工號、姓名
+                ['A', 'B', 'C'].forEach(col => {
+                    sheet.getCell(`${col}${writeRow}`).value = sourceSheet.getCell(`${col}${sourceRow}`).value;
+                    sheet.getCell(`${col}${writeRow}`).alignment = { wrapText: true };
+                });
 
-            // ➤ 寫入 D 欄（彙總時數）
-            const dCell = sheet.getCell(`D${writeRow}`);
-            //const dCell = sheet.getRow(writeRow).getCell('D');
+                // 寫入加班資料
+                sheet.getCell(`D${writeRow}`).value = otValues.otspeHo;
+                sheet.getCell(`E${writeRow}`).value = otValues.otsp134;
+                sheet.getCell(`F${writeRow}`).value = otValues.otsp167;
+                sheet.getCell(`G${writeRow}`).value = otValues.otspNatl;
+                sheet.getCell(`H${writeRow}`).value = otValues.otspRest;
+                sheet.getCell(`I${writeRow}`).value = otValues.otspSpec;
 
-            dCell.value = total;
-            dCell.font = { bold: true };
-            dCell.numFmt = '#,##0.00';
+                ['D', 'E', 'F', 'G', 'H','I'].forEach(col => {
+                    const cell = sheet.getCell(`${col}${writeRow}`);
+                    cell.font = { bold: true };
+                    cell.numFmt = '#,##0.00';
+                });
+
+            }
+            else {
+                const total = sumCols(cat.columns, sourceRow);
+                if (total === 0) {
+                    sourceRow++;
+                    continue;
+                }
+
+                ['A', 'B', 'C'].forEach(col => {
+                    sheet.getCell(`${col}${writeRow}`).value = sourceSheet.getCell(`${col}${sourceRow}`).value;
+                    sheet.getCell(`${col}${writeRow}`).alignment = { wrapText: true };
+                });
+
+                const dCell = sheet.getCell(`D${writeRow}`);
+                dCell.value = total;
+                dCell.font = { bold: true };
+                dCell.numFmt = '#,##0.00';
+            }
 
             sourceRow++;
             writeRow++;
         }
 
-        // 多一行空白分隔
-        writeRow++;
+        writeRow++; // 區隔空一行
     });
-
 
     return sheet;
 }
@@ -218,40 +307,6 @@ function validation(data) {
         msg += (validateMsg['txtSDATEValue'] + '\n');
         result = false;
     }
-    //if (attachmentCount < 1) {//附件數量
-    //    msg += (validateMsg['attachmentCountValue'] + '\n');
-    //    result = false;
-    //}
-    ////附加表單
-    //var attachFormInput = document.getElementById("ucUsereFormHistory_atcAttachForm_txt_Text");
-    //var attachFormValue = attachFormInput?.value?.trim();  // 用 null-safe 寫法避免錯誤
-    //if (!attachFormValue) {
-    //    msg += (validateMsg['attachFormValueValue'] + '\n');
-    //    result = false;
-    //}
-    ////會簽人員
-    //var coSignTextarea = document.getElementById("ucSelectCoSign_macCoSign");
-    //var coSignValue = coSignTextarea?.value?.trim();
-    //if (!coSignValue) {
-    //    msg += (validateMsg['coSignTextareaValue'] + '\n');
-    //    result = false;
-    //}
-
-
-    //for (var i = 0; i < frm135d1row; i++) {
-    //    debugger;
-    //    var frm135D1 = data['FormData']['FRM135_D1'][i];
-    //    var serialNumber = parseInt(i + 1);
-
-    //    if (frm135D1['Deptno'] == '') {
-    //        msg += formatErrorMessage(serialNumber, validateMsg['txtDeptNoValue']);
-    //        result = false;
-    //    }
-
-
-    //}
-
-    //msg += ("測試d1" + '\n');
 
     if (msg != '') {
         displayErrorMessages(msg);
@@ -502,8 +557,6 @@ function applyRed() {
             val = 0; // 若不是有效數字則視為 0
         }
 
-
-
         // 2. 往上找到那個真正有 id 的 div[id^='lblABS']
         var $container = $span.closest("div[id^='lblABS']");    // :contentReference[oaicite:0]{index=0}
         var id = $container.attr("id");                // e.g. "lblABS19"
@@ -516,24 +569,6 @@ function applyRed() {
         }
     });
 }
-
-//function showColumnGroup(group) {
-//    debugger;
-//    const allGroups = ['col-basic', 'col-leave', 'col-grid3', 'col-grid4', 'col-grid5'];
-
-//    // 隱藏所有群組
-//    allGroups.forEach(g => {
-//        document.querySelectorAll('#tableD1 .' + g).forEach(el => {
-//            el.style.display = 'none';
-//        });
-//    });
-
-//    // 顯示指定群組
-//    document.querySelectorAll('#tableD1 .' + group).forEach(el => {
-//        el.style.display = '';
-//    });
-//}
-
 function showColumnGroup(group) {
     debugger;
     const allGroups = ['col-basic', 'col-leave', 'col-grid3',
@@ -562,8 +597,6 @@ function showColumnGroup(group) {
         row.style.display = hasNonZero ? '' : 'none';
     });
 }
-
-
 document.addEventListener("DOMContentLoaded", () => {
     // 點擊 tab 時切換欄位
     document.querySelectorAll('.nav-link').forEach(tab => {
@@ -586,8 +619,6 @@ document.addEventListener("DOMContentLoaded", () => {
     // 預設載入時顯示基本資料
     showColumnGroup('col-basic');
 });
-
-
 function setXTextBoxValue(ctrlId, rowIndex, value) {
     debugger;
     var inputId = ctrlId + "_" + rowIndex;
@@ -597,7 +628,6 @@ function setXTextBoxValue(ctrlId, rowIndex, value) {
         if ($input[0]) $input[0]._changed = true; // 通知 BPM 控制項有變更
     }
 }
-
 function addD1Row(e, row, val) {
 
     var grid = agent.findGridFromTableName('', 'FRM135_D1');
@@ -605,8 +635,6 @@ function addD1Row(e, row, val) {
     everyDataRow = row;
 
 }
-
-
 function removeD1(obj) {
     debugger;
     var index = parseInt($(obj).parent().parent().find('td span').first().html());
@@ -627,14 +655,4 @@ function FinishHandle(tempData) {
     }
     return true;
 }
-//function loadScript(url) {
-//    debugger;
-//    return new Promise(function (resolve, reject) {
-//        const script = document.createElement('script');
-//        script.src = url;
-//        script.onload = resolve;
-//        script.onerror = reject;
-//        document.head.appendChild(script);
-//    });
-//}
 
