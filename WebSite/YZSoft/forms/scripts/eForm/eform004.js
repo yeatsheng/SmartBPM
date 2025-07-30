@@ -232,12 +232,14 @@ function validation(data) {
             if (!isConfirm) return;
         }
         //請假期間所選擇的職務代理人是否也休假
-        var checkempattleavedata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=checkEmployeeAttendanceLeave&EmployeeId=' + $('#hidHrm_agent_id input').val() + '&BeginDate=' + $('#hidLeave_begin_date input').val() + '&BeginTime=' + $('#hidLeave_begin_time input').val() + '&EndDate=' + $('#hidLeave_end_date input').val() + '&EndTime=' + $('#hidLeave_end_time input').val());
-        if (checkempattleavedata[0]['string'][0] !== 'Y') {
-            msg += ($('#atcAgent_txt_Text').val() + validateMsg["AgentIsFail1"] + $('#hidLeave_begin_date input').val() + ' ' + $('#hidLeave_begin_time input').val() + '~' + $('#hidLeave_end_date input').val() + ' ' + $('#hidLeave_end_time input').val() + validateMsg["AgentIsFail2"] + '\n');
-            result = false;
-            if (msg != '') alert(msg);
-            return false;
+        if ($('#hidRemotecreate_Serino input').val() === '') {
+            var checkempattleavedata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=checkEmployeeAttendanceLeave&EmployeeId=' + $('#hidHrm_agent_id input').val() + '&BeginDate=' + $('#hidLeave_begin_date input').val() + '&BeginTime=' + $('#hidLeave_begin_time input').val() + '&EndDate=' + $('#hidLeave_end_date input').val() + '&EndTime=' + $('#hidLeave_end_time input').val());
+            if (checkempattleavedata[0]['string'][0] !== 'Y') {
+                msg += ($('#atcAgent_txt_Text').val() + validateMsg["AgentIsFail1"] + $('#hidLeave_begin_date input').val() + ' ' + $('#hidLeave_begin_time input').val() + '~' + $('#hidLeave_end_date input').val() + ' ' + $('#hidLeave_end_time input').val() + validateMsg["AgentIsFail2"] + '\n');
+                result = false;
+                if (msg != '') alert(msg);
+                return false;
+            }
         }
     }
     //是否擔任別人的代理人
@@ -293,11 +295,11 @@ function ProjectValueChange(val, e, target) {
     TOPCO.showLoading(false);
     return false;
 }
-function ReplaceEmpValueChange(val, e, target) {
+function ReplaceEmpValueChange(val,serino, e, target) {
     $('#hidEmpnamec input').val($('#ddlEmpno').find('select option:selected').text());
     EmpData(val);
     GetProjects(val);
-    LeaveType(val);
+    LeaveType(val,serino);
     if (val === YZSoft.LoginUser.Account)
         return true;
     else return false;
@@ -314,10 +316,16 @@ function IsAutoValueChange(val, e, target) {
     }
     else {
         GetCreateAlert(companycode, val);
-        $('#txtRemark input').text(validateMsg['DisPre']);
+        $('#txtRemarks textarea').val(validateMsg['DisPre']);
+        $('#ddlEmpno select').prop('disabled', true);
         $('#atcAgent input').prop('disabled', true);
         $('#ucSelectCoSign_macCoSign').prop('disabled', true);
         $('#atcAgent_txt_Text').prop('disabled', true);
+        $('#dtpBeginDate input').prop('disabled', true);
+        $('#dtpEndDate input').prop('disabled', true);
+        $('div.yz-xform-field-trigger-date').remove();
+        $('#dtpBeginDate input').val($('#hidLeave_begin_date input').val());
+        $('#dtpEndDate input').val($('#hidLeave_end_date input').val());
         return true;
     }
 }
@@ -377,13 +385,20 @@ function GetProjects(val) {
         }
     }
 }
-function LeaveType(val) {
+function LeaveType(val,serino) {
     var data = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getLeaveType&EmpNo=' + val);
     $('#ddlLeaveType select').empty();
     $('#ddlLeaveType select').append($('<option>').val('').text(''));
-    if (data===null || data.length === 0) return;
-    for (var i = 0; i < data.length; i++) {
-        $('#ddlLeaveType select').append($('<option>').val(data[i].Code).text(data[i].Name).attr('atid', data[i].AttendanceTypeId));
+    if (data === null || data.length === 0) return;
+    var finalData = data;
+    var cocode = $('#hidCoCode').val();
+    var companycode = padCompanyCode(cocode); //公司別要3碼
+    if (serino !== '') {
+        var allowedCodes = ['408', '406', companycode + '009'];
+        finalData = data.filter(item => allowedCodes.includes(item.Code));
+    }
+    for (var i = 0; i < finalData.length; i++) {
+        $('#ddlLeaveType select').append($('<option>').val(finalData[i].Code).text(finalData[i].Name).attr('atid', finalData[i].AttendanceTypeId));
     }
 }
 function EmpData(val) {
@@ -411,7 +426,7 @@ function EmpData(val) {
     GetDepartment(departmentcode);
 
     //代填重新選人初始化開始結束日期時間、請假時數、請假明細
-    agent.findGridFromTableName('', 'FRM004_D1').clearBlocks();
+    //agent.findGridFromTableName('', 'FRM004_D1').clearBlocks();
     $('#spanovernote').text('');
     $('#spanovercountnote').text('');
     BeginDateValueChange($('#dtpBeginDate input').val(), '', $('#lblBeginWeek'));

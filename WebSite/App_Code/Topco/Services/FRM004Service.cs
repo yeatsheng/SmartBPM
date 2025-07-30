@@ -283,9 +283,15 @@ public class FRM004Service
             var list = obj["Result"];
             foreach (var item in list)
             {
+                string leavetypeid = item["LeaveTypeId"] == null ? "" : item["LeaveTypeId"].ToString();
+                string leavetypecode = item["LeaveTypeCode"] == null ? "" : item["LeaveTypeCode"].ToString();
+                string leavetypename = item["LeaveTypeName"] == null ? "" : item["LeaveTypeName"].ToString();
                 string begindate = item["BeginDate"] == null ? "" : item["BeginDate"].ToString();
                 string enddate = item["EndDate"] == null ? "" : item["EndDate"].ToString();
-                empleave.Add(new EmployeeLeave { LeaveTypeId = item["LeaveTypeId"].ToString(), LeaveTypeCode = item["LeaveTypeCode"].ToString(), LeaveTypeName = item["LeaveTypeName"].ToString(), BeginDate = begindate, EndDate = enddate, TotalAmount = item["TotalAmount"].ToString(), RemainAmount = item["RemainAmount"].ToString(), ActualAmount = item["ActualAmount"].ToString() });
+                string totalamount = item["TotalAmount"] == null ? "" : item["TotalAmount"].ToString();
+                string remainamount = item["RemainAmount"] == null ? "" : item["RemainAmount"].ToString();
+                string actualamount = item["ActualAmount"] == null ? "" : item["ActualAmount"].ToString();
+                empleave.Add(new EmployeeLeave { LeaveTypeId = leavetypeid, LeaveTypeCode = leavetypecode, LeaveTypeName = leavetypename, BeginDate = begindate, EndDate = enddate, TotalAmount = totalamount, RemainAmount = remainamount, ActualAmount = actualamount });
             }
         }
         return empleave;

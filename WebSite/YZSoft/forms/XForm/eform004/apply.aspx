@@ -30,6 +30,18 @@
 
         hidCoCode.Value = LoginUser.CoCode;
 
+        if (formData != null && formData.APP_EFORM_COMMON.IsBatchHandler == true)
+        {
+            hidIsBatchHandler.Text = "true";
+            uceFormApply.HasSave = true;
+            uceFormApply.HasApprove = false;
+        }
+
+        if (Request["tid"] != null)
+        {
+            hidBpStation.Value = GetBPstation();
+        }
+
         var preSiteURL = new Topco.DAL.ConfigService().GetSetting("PreSiteURL");
         hidpreSiteURL.Value = preSiteURL;
 
@@ -143,7 +155,7 @@
         hidbegin_week.XDataBind = hidbegin_week.GetBPMBindingString(d1Table);
         hidend_week.XDataBind = hidend_week.GetBPMBindingString(d1Table);
 
-        lblReplaceEmpTitle.HiddenExpress = string.Format("javascript('ReplaceEmpValueChange',{0})", ddlEmpno.XDataBind);
+        lblReplaceEmpTitle.HiddenExpress = string.Format("javascript('ReplaceEmpValueChange',{0},{1})", ddlEmpno.XDataBind, hidRemotecreate_Serino.XDataBind);
         lblSmempname.HiddenExpress = string.Format("javascript('ProjectValueChange',{0})", ddlProject_id.XDataBind);
         lblBeginWeek.HiddenExpress = string.Format("javascript('BeginDateValueChange',{0})", dtpBeginDate.XDataBind);
         lblEndWeek.HiddenExpress = string.Format("javascript('EndDateValueChange',{0})", dtpEndDate.XDataBind);
@@ -153,6 +165,8 @@
         rblSetagent.DisableExpress = string.Format("javascript('IsAutoValueChange',{0})", hidRemotecreate_Serino.XDataBind);
         if (!string.IsNullOrEmpty(hidRemotecreate_Serino.Text)) ucSelectCoSign.ReadOnly = true;
 
+        dtpBeginDate.DisableCssClass = string.Format("javascript('IsAutoValueChange',{0})", hidRemotecreate_Serino.XDataBind);
+        dtpEndDate.DisableCssClass = string.Format("javascript('IsAutoValueChange',{0})", hidRemotecreate_Serino.XDataBind);
         ddlBeginH.DisableExpress = string.Format("javascript('BeginTimeValueChange',{0})", rblBeginTime.XDataBind);
         ddlBeginM.DisableExpress = string.Format("javascript('BeginTimeValueChange',{0})", rblBeginTime.XDataBind);
         ddlEndH.DisableExpress = string.Format("javascript('EndTimeValueChange',{0})", rblEndTime.XDataBind);
@@ -174,7 +188,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform004.min.js?20250725001"></script>
+    <script src="../../scripts/eForm/eform004.js?20250725001"></script>
 
     <style>
         /* 預設顯示右箭頭 ⯈ */
@@ -244,6 +258,7 @@
                                 <aspxform:XTextBox ID="hidJobCode" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidDepartmentCode" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidIsManagementFee" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidIsBatchHandler" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
                         <div class="row TBborder" id="divproj" runat="server">
@@ -551,7 +566,11 @@
         }
 		
         TOPCO.FnsReady.push(function () {
-            TOPCO.lockRejectForm();
+            if ($('#hidIsBatchHandler input').val() != 'true')
+                TOPCO.lockRejectForm();
+            else if ($('#hidIsBatchHandler input').val() == 'true') {
+                $('#Custom_Approve_XButton').removeClass('d-none');
+            }
 
             var cocode = YZSoft.LoginUser.CoCode != undefined ? YZSoft.LoginUser.CoCode : $('#hidCoCode').val();
             var companycode = padCompanyCode(cocode); //公司別要3碼
@@ -571,7 +590,7 @@
                 });
             });
 
-            if (agent.urlParams.tid !== undefined && agent.urlParams.pid !== undefined)
+            if (agent.urlParams.tid !== undefined && agent.urlParams.pid !== undefined && $('#hidIsBatchHandler input').val() != 'true')
                 $('a').css('pointer-events', 'none');
 
             var master = agent.FormTablesByName.FRM004.Rows[0];
@@ -579,9 +598,11 @@
             var Set_eflow_agent = master['Set_eflow_agent'];
             var Set_weberp_agent = master['Set_weberp_agent'];
             $('#lblLeave_hours span').text(Leave_hours);
-            GetIsLate(YZSoft.LoginUser.CoCode, master['Leave_begin_date']); //逾期申請
-            GetIsOverDeptCount(master['Empno'], master['Leave_begin_date'], master['Leave_begin_time'], master['Leave_end_date'], master['Leave_end_time']); //超過部門人數上限
-            GetIsAgent(master['Empno'], master['Leave_begin_date'], master['Leave_begin_time'], master['Leave_end_date'], master['Leave_end_time']); //取得請假人代理的表單
+            if (master['Remotecreate_Serino'] === '') {
+                GetIsLate(YZSoft.LoginUser.CoCode, master['Leave_begin_date']); //逾期申請
+                GetIsOverDeptCount(master['Empno'], master['Leave_begin_date'], master['Leave_begin_time'], master['Leave_end_date'], master['Leave_end_time']); //超過部門人數上限
+                GetIsAgent(master['Empno'], master['Leave_begin_date'], master['Leave_begin_time'], master['Leave_end_date'], master['Leave_end_time']); //取得請假人代理的表單
+            }
             if (Set_eflow_agent === 'Y')
                 $('#chkSetagent_0').prop('checked', true);
             if (Set_weberp_agent === 'Y')
