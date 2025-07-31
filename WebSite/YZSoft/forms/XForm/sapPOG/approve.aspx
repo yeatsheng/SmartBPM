@@ -15,57 +15,30 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/sapPOG/MasterView.ascx" TagPrefix="uc3" TagName="MasterView" %>
 
 <script runat="server">
-    const string masterTable = "SAPPOG";
     protected void Page_Load(object sender, EventArgs e)
     {
-        uceFormHeader.FormName = PageLangs.Get("eformsap_sapPOG_FormName", "\u975e\u696d\u52d9\u6027\u63a1\u8cfc\u55ae");  // 非業務性採購單
-
-        // Setup data binding
-        SetupDataBinding();
+        string masterTable = "SAPPOG";
+        uceFormHeader.FormName = PageLangs.Get("eformsap_sapPOG_FormName", "\u975e\u696d\u52d9\u6027\u63a1\u8cfc\u55ae");
+        //uceFormHeader.FormName = "\u63a1\u8cfc\u55ae\u865f";
         
-        // Initialize MasterView control
-        InitializeMasterView();
-
-        // Assign purchasing personnel logic
-        divAssignEmpNo.Visible = (GetBPstation() == "P");
-        //if (divAssignEmpNo.Visible)
-        //{
-        //    var frmSrv = new sapPOGService();
-        //    ddlDestinationUserE.DataSource = frmSrv.GetOptionsForStationE(erpCoCode);
-        //    ddlDestinationUserE.DataBind();
-        //}
-    }
-
-    /// <summary>
-    /// Setup data binding for form controls
-    /// </summary>
-    private void SetupDataBinding()
-    {
-        // Hidden field binding
+        // Setup data binding
         hidCocode.XDataBind = hidCocode.GetBPMBindingString(masterTable);
         hidFormInstID.XDataBind = hidFormInstID.GetBPMBindingString(masterTable);
         hidDocType.XDataBind = hidDocType.GetBPMBindingString(masterTable);
-
-        // Approval input field binding (審核意見輸入)
-        txtApprovalInput.XDataBind = txtApprovalInput.GetBPMBindingString(masterTable, "APPROVAL_INPUT");
-
-        // Assign purchasing personnel field binding
-        ddlDestinationUserE.XDataBind = ddlDestinationUserE.GetBPMBindingString(masterTable);
-    }
-    
-    /// <summary>
-    /// Initialize MasterView control with data
-    /// </summary>
-    private void InitializeMasterView()
-    {
-        // Set MasterView properties
+        ddlDestinationUserE.XDataBind = ddlDestinationUserE.GetBPMBindingString(masterTable, "DESTINATION_USER_E");
+        
+        // Initialize MasterView control
         ucMasterView.CoCode = erpCoCode;
         ucMasterView.FormInstID = erpFormInstID;
         ucMasterView.DocType = "sapPOG";
-        
-        // Bind data to MasterView
+        ucMasterView.TaskID = tid ?? "";
         ucMasterView.DataBind();
+
+        // Assign purchasing personnel logic
+        //divAssignEmpNo.Visible = (GetBPstation() == "P");
     }
+
+
 
 </script>
 <!DOCTYPE html>
@@ -101,11 +74,11 @@
                     <uc3:MasterView ID="ucMasterView" runat="server" />
                     <br />
                     
-                    <!-- 保留審核意見輸入區塊，因為這是審核頁面特有的功能 -->
-                    <div class="row TBborder">
-                        <div class="col-12 Title bg-gray LineR"><%=PageLangs.Get("ApprovalInput", "\u5be9\u6838\u610f\u898b\u8f38\u5165")%></div> <!-- 審核意見輸入 -->
+                    <!-- 審核意見輸入區塊已隱藏 -->
+                    <div class="row TBborder" style="display:none;">
+                        <div class="col-12 Title bg-gray LineR"><%=PageLangs.Get("ApprovalInput", "審核意見輸入")%></div> <!-- 審核意見輸入 -->
                     </div>
-                    <div class="row TBborder">
+                    <div class="row TBborder" style="display:none;">
                         <div class="col-12 ContentB" style="min-height: 120px;">
                             <aspxform:XTextBox ID="txtApprovalInput" runat="server" TextMode="MultiLine" Rows="5" CssClass="form-control" placeholder="請輸入審核意見..."></aspxform:XTextBox>
                         </div>
@@ -113,7 +86,7 @@
                     <br />
                     <div class="row TBborder mt-4" runat="server" id="divAssignEmpNo">
                         <div class="col-2 Title bg-gray">
-                            <span class="TableText font-red">*</span><%=PageLangs.Get("AssignEmpNo", "\u6307\u6d3e\u63a1\u8cfc\u4eba\u54e1")%> <!-- 指派採購人員 -->
+                            <span class="TableText font-red">*</span><%=PageLangs.Get("AssignEmpNo", "指派採購人員")%> <!-- 指派採購人員 -->
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XDropDownList ID="ddlDestinationUserE" runat="server" DataTextField="text" DataValueField="value"></aspxform:XDropDownList>
@@ -137,7 +110,7 @@
         <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
         <script type="text/javascript">      
 
-            var validateMsg01 = '<%= PageLangs.Get("RPG_Validate_Msg01","\u8acb\u9078\u64c7\u6307\u6d3e\u63a1\u8cfc\u4eba\u54e1") %>'; // 請選擇指派採購人員
+            var validateMsg01 = '請選擇指派採購人員'; // 請選擇指派採購人員
 
             TOPCO.FnsReady.push(function () {
                 // Form loaded event

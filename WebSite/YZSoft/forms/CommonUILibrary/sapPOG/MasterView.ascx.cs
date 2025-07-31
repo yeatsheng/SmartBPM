@@ -17,6 +17,7 @@ public partial class YZSoft_forms_CommonUILibrary_sapPOG_MasterView : BaseUserCo
     public string CoCode { get; set; }
     public string FormInstID { get; set; }
     public string DocType { get; set; }
+    public string TaskID { get; set; }
 
     public YZSoft_forms_CommonUILibrary_sapPOG_MasterView()
     {
@@ -32,219 +33,404 @@ public partial class YZSoft_forms_CommonUILibrary_sapPOG_MasterView : BaseUserCo
 
     public override void DataBind()
     {
-        //BindMasterData();
-        //BindDetailData();
+        BindMasterData();
+        BindDetailData();
     }
 
     private void BindMasterData()
     {
-        var masterData = _frmmSrv.GetMasterData(CoCode, DocType, FormInstID);
+        var masterData = _frmmSrv.GetMasterData(CoCode, DocType, FormInstID, TaskID);
 
-        //this.SetCtrlValue(masterData);
+        this.SetCtrlValue(masterData);
 
-        //// 設定採購文件類型顯示
-        //if (!string.IsNullOrEmpty(masterData.BSART))
+        // 設定採購文件類型顯示
+        string bsartValue = GetPropertyValue(masterData.GetType(), masterData, "BSART");
+        string batxtValue = GetPropertyValue(masterData.GetType(), masterData, "BATXT");
+        if (!string.IsNullOrEmpty(bsartValue))
+        {
+            lblBSART.Text = string.Format("{0} / {1}", bsartValue, batxtValue);
+        }
+
+        // 設定供應商顯示
+        lblLIFNR.Text = string.Format("{0} / {1}", GetPropertyValue(masterData.GetType(), masterData, "LIFNR"), GetPropertyValue(masterData.GetType(), masterData, "NAME_ORG1"));
+
+        // 設定採購組織顯示
+        string ekorgValue = GetPropertyValue(masterData.GetType(), masterData, "EKORG");
+        if (!string.IsNullOrEmpty(ekorgValue))
+        {
+            lblEKORG.Text = ekorgValue;
+        }
+
+        // 設定採購群組顯示
+        string ekgrpValue = GetPropertyValue(masterData.GetType(), masterData, "EKGRP");
+        string eknamValue = GetPropertyValue(masterData.GetType(), masterData, "EKNAM");
+        if (!string.IsNullOrEmpty(ekgrpValue))
+        {
+            lblEKGRP.Text = string.Format("{0} / {1}", ekgrpValue, eknamValue);
+        }
+
+        // 取得交易幣別（在方法開始處宣告，供後續金額顯示使用）
+        string waersValue = GetPropertyValue(masterData.GetType(), masterData, "WAERS");
+        
+        // 設定交易幣別顯示
+        if (!string.IsNullOrEmpty(waersValue))
+        {
+            lblWAERS.Text = waersValue;
+            lblWAERS_AMOUNT.Text = waersValue;
+        }
+
+        // 設定付款條件顯示
+        string ztermValue = GetPropertyValue(masterData.GetType(), masterData, "ZTERM");
+        string vtextValue = GetPropertyValue(masterData.GetType(), masterData, "VTEXT");
+        if (!string.IsNullOrEmpty(ztermValue))
+        {
+            lblZTERM.Text = string.Format("{0} / {1}", ztermValue, vtextValue);
+            string ztermMarkValue = GetPropertyValue(masterData.GetType(), masterData, "ZTERM_MARK");
+            if (!string.IsNullOrEmpty(ztermMarkValue))
+            {
+                lblPAYMENT_TERMS_NOTE.Text = ztermMarkValue;
+            }
+        }
+
+        // 設定付款方式顯示
+        string zwelsValue = GetPropertyValue(masterData.GetType(), masterData, "ZWELS");
+        string zwelsDscValue = GetPropertyValue(masterData.GetType(), masterData, "ZWELS_DSC");
+        if (!string.IsNullOrEmpty(zwelsValue))
+        {
+            lblZWELS.Text = string.Format("{0} / {1}", zwelsValue, zwelsDscValue);
+        }
+
+        // 設定貿易條件顯示
+        string inco1Value = GetPropertyValue(masterData.GetType(), masterData, "INCO1");
+        if (!string.IsNullOrEmpty(inco1Value))
+        {
+            lblINCO1.Text = inco1Value;
+        }
+        string inco2LValue = GetPropertyValue(masterData.GetType(), masterData, "INCO2_L");
+        if (!string.IsNullOrEmpty(inco2LValue))
+        {
+            lblINCO2_L.Text = inco2LValue;
+        }
+
+        // 格式化金額顯示 - 不顯示小數點
+        var netwr = GetDecimalPropertyValue(masterData.GetType(), masterData, "NETWR");
+        if (netwr.HasValue)
+        {
+            lblNETWR.Text = string.Format("{0} {1}", waersValue, netwr.Value.ToString("N0"));
+        }
+
+        var ztax = GetDecimalPropertyValue(masterData.GetType(), masterData, "ZTAX");
+        if (ztax.HasValue)
+        {
+            lblZ_TAX.Text = string.Format("{0} {1}", waersValue, ztax.Value.ToString("N0"));
+        }
+
+        var znetwrit = GetDecimalPropertyValue(masterData.GetType(), masterData, "ZNETWRIT");
+        if (znetwrit.HasValue)
+        {
+            lblZ_NETWR.Text = string.Format("{0} {1}", waersValue, znetwrit.Value.ToString("N0"));
+        }
+
+        // 格式化匯率顯示 - 不顯示小數位
+        var wkurs = GetDecimalPropertyValue(masterData.GetType(), masterData, "WKURS");
+        if (wkurs.HasValue)
+        {
+            lblWKURS.Text = wkurs.Value.ToString("N0");
+        }
+
+        //// 格式化日期顯示 - 使用內聯方式避免變數作用域問題
+        //var bedat = GetDateTimePropertyValue(masterData.GetType(), masterData, "BEDAT");
+        //if (bedat.HasValue)
+        //    lblBEDAT.Text = bedat.Value.ToString("yyyy/MM/dd").FormatDateDisplay();
+
+        // 格式化日期顯示 yyyy/MM/dd
+        string zDateValue = GetPropertyValue(masterData.GetType(), masterData, "Z_DATE");
+        if (!string.IsNullOrEmpty(zDateValue))
+        {
+            DateTime zDate;
+            if (zDateValue.Length == 8 && DateTime.TryParseExact(zDateValue, "yyyyMMdd", null, System.Globalization.DateTimeStyles.None, out zDate))
+            {
+                lblZ_DATE.Text = zDate.ToString("yyyy/MM/dd");
+            }
+            else if (DateTime.TryParse(zDateValue, out zDate))
+            {
+                lblZ_DATE.Text = zDate.ToString("yyyy/MM/dd");
+            }
+            else
+            {
+                lblZ_DATE.Text = zDateValue;
+            }
+        }
+
+        string bedatValue = GetPropertyValue(masterData.GetType(), masterData, "BEDAT");
+        if (!string.IsNullOrEmpty(bedatValue))
+        {
+            DateTime bedat;
+            if (bedatValue.Length == 8 && DateTime.TryParseExact(bedatValue, "yyyyMMdd", null, System.Globalization.DateTimeStyles.None, out bedat))
+            {
+                lblBEDAT.Text = bedat.ToString("yyyy/MM/dd");
+            }
+            else if (DateTime.TryParse(bedatValue, out bedat))
+            {
+                lblBEDAT.Text = bedat.ToString("yyyy/MM/dd");
+            }
+            else
+            {
+                lblBEDAT.Text = bedatValue;
+            }
+        }
+
+        // lblCRDAT 控制項不存在，暫時註解
+        // string crdatValue = GetPropertyValue(masterData.GetType(), masterData, "CRDAT");
+        // if (!string.IsNullOrEmpty(crdatValue))
+        // {
+        //     DateTime crdat;
+        //     if (DateTime.TryParse(crdatValue, out crdat))
+        //     {
+        //         lblCRDAT.Text = crdat.ToString("yyyy/MM/dd");
+        //     }
+        //     else
+        //     {
+        //         lblCRDAT.Text = crdatValue;
+        //     }
+        // }
+
+        // 設定專案代碼 - 使用內聯方式避免變數作用域問題
+        if (!string.IsNullOrEmpty(GetPropertyValue(masterData.GetType(), masterData, "PROJECT_CODE")))
+            lblPROJECT_CODE.Text = GetPropertyValue(masterData.GetType(), masterData, "PROJECT_CODE");
+
+        // 設定稅別 - 使用內聯方式避免變數作用域問題
+        if (!string.IsNullOrEmpty(GetPropertyValue(masterData.GetType(), masterData, "TAX_TYPE")))
+            lblTAX_TYPE.Text = GetPropertyValue(masterData.GetType(), masterData, "TAX_TYPE");
+
+        //// 設定其他金額欄位 - 使用反射方式避免屬性不存在的問題
+        //var otherExclTax = GetDecimalPropertyValue(masterData.GetType(), masterData, "OTHER_EXCL_TAX");
+        //if (otherExclTax.HasValue)
         //{
-        //    lblBSART.Text = string.Format("{0} / {1}", masterData.BSART, masterData.BATXT);
+        //    lblOTHER_EXCL_TAX.Text = string.Format("{0} {1}", waersValue, otherExclTax.Value.FormatDecimal(_erpSrv.GetDecimalPoint(waersValue)));
         //}
 
-        //// 設定供應商顯示
-        //if (!string.IsNullOrEmpty(masterData.LIFNR))
-        //{
-        //    lblLIFNR.Text = string.Format("{0} / {1}", masterData.LIFNR, masterData.NAME_ORG1);
-        //}
+        var otherTax = GetDecimalPropertyValue(masterData.GetType(), masterData, "OTHER_TAX");
+        if (otherTax.HasValue)
+        {
+            lblOTHER_TAX.Text = string.Format("{0} {1}", waersValue, otherTax.Value.FormatDecimal(_erpSrv.GetDecimalPoint(waersValue)));
+        }
 
-        //// 設定採購群組顯示
-        //if (!string.IsNullOrEmpty(masterData.EKGRP))
-        //{
-        //    lblEKGRP.Text = string.Format("{0} / {1}", masterData.EKGRP, masterData.EKNAM);
-        //}
+        var totalInclTax = GetDecimalPropertyValue(masterData.GetType(), masterData, "TOTAL_INCL_TAX");
+        if (totalInclTax.HasValue)
+        {
+            lblTOTAL_INCL_TAX.Text = string.Format("{0} {1}", waersValue, totalInclTax.Value.FormatDecimal(_erpSrv.GetDecimalPoint(waersValue)));
+        }
 
-        //// 設定付款條件顯示
-        //if (!string.IsNullOrEmpty(masterData.ZTERM))
-        //{
-        //    lblZTERM.Text = string.Format("{0} / {1}", masterData.ZTERM, masterData.VTEXT);
-        //    if (!string.IsNullOrEmpty(masterData.Z_TERM_NOTE))
-        //    {
-        //        lblZTERM.Text += string.Format(" / {0}", masterData.Z_TERM_NOTE);
-        //    }
-        //}
+        // 設定給收方式 - 使用內聯方式避免變數作用域問題
+        if (!string.IsNullOrEmpty(GetPropertyValue(masterData.GetType(), masterData, "COLLECTION_METHOD")))
+        {
+            lblCOLLECTION_METHOD.Text = GetPropertyValue(masterData.GetType(), masterData, "COLLECTION_METHOD");
+        }
 
-        //// 設定付款方式顯示
-        //if (!string.IsNullOrEmpty(masterData.ZWELS))
-        //{
-        //    lblZWELS.Text = string.Format("{0} / {1}", masterData.ZWELS, masterData.TEXT1);
-        //}
-
-        //// 格式化金額顯示
-        //if (masterData.NETWR.HasValue)
-        //{
-        //    lblNETWR.Text = string.Format("{0} {1}", masterData.WAERS, masterData.NETWR.Value.FormatDecimal(_erpSrv.GetDecimalPoint(masterData.WAERS)));
-        //}
-
-        //if (masterData.Z_TAX.HasValue)
-        //{
-        //    lblZ_TAX.Text = string.Format("{0} {1}", masterData.WAERS, masterData.Z_TAX.Value.FormatDecimal(_erpSrv.GetDecimalPoint(masterData.WAERS)));
-        //}
-
-        //if (masterData.Z_NETWR.HasValue)
-        //{
-        //    lblZ_NETWR.Text = string.Format("{0} {1}", masterData.WAERS, masterData.Z_NETWR.Value.FormatDecimal(_erpSrv.GetDecimalPoint(masterData.WAERS)));
-        //}
-
-        //// 格式化匯率顯示
-        //if (masterData.WKURS.HasValue)
-        //{
-        //    //lblWKURS.Text = masterData.WKURS.Value.FormatDecimal(_erpSrv.GetDecimalPoint(masterData.WAERS));
-        //}
-
-        // 格式化日期顯示
-        //lblBEDAT.Text = masterData.BEDAT.FormatDateDisplay();
-        //lblZ_DATE.Text = masterData.Z_DATE.FormatDateDisplay();
+        // 設定付款備註 - 使用內聯方式避免變數作用域問題
+        if (!string.IsNullOrEmpty(GetPropertyValue(masterData.GetType(), masterData, "PAYMENT_NOTE")))
+        {
+            lblPAYMENT_NOTE.Text = GetPropertyValue(masterData.GetType(), masterData, "PAYMENT_NOTE");
+        }
     }
 
     private void BindDetailData()
     {
-        var sql = @"
-            SELECT EBELN, EBELP, TXZ01, TEXT03, MENGE, MEINS, EEIND, NETPR, 
-                   MATKL, WGBEZ, KOSTL, SAKTO, MWSKZ, TEXT1 as TAX_TEXT1, 
-                   AFNAM, MENGE_GR
-            FROM sapPOG_Detail 
-            WHERE COCODE = :cocode AND FormInstID = :forminstid
-            ORDER BY EBELP ASC
-        ";
-
-        var sqlParams = new
+        try
         {
-            cocode = CoCode,
-            forminstid = FormInstID,
-        };
-
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, CoCode))
+            System.Diagnostics.Debug.WriteLine("BindDetailData Start");
+            System.Diagnostics.Debug.WriteLine("CoCode: " + CoCode);
+            System.Diagnostics.Debug.WriteLine("DocType: " + DocType);
+            System.Diagnostics.Debug.WriteLine("FormInstID: " + FormInstID);
+            System.Diagnostics.Debug.WriteLine("TaskID: " + TaskID);
+            
+            var sapPOGService = new SAPPOGService();
+            var detailList = sapPOGService.GetDetailData(CoCode, DocType, FormInstID, TaskID);
+            
+            System.Diagnostics.Debug.WriteLine("Detail Count: " + (detailList != null ? detailList.Count : 0));
+            
+            if (detailList != null && detailList.Count > 0)
+            {
+                rptDetail.DataSource = detailList;
+                rptDetail.DataBind();
+                System.Diagnostics.Debug.WriteLine("Detail Data Bound Successfully");
+            }
+            else
+            {
+                rptDetail.DataSource = new List<ZMMT0003A>();
+                rptDetail.DataBind();
+                System.Diagnostics.Debug.WriteLine("No Detail Data, Bound Empty List");
+            }
+        }
+        catch (Exception ex)
         {
-            rptDetail.DataSource = ee.Query<SAPPOGDetailModel>(sql, sqlParams);
+            // 記錄錯誤但不中斷頁面載入
+            System.Diagnostics.Debug.WriteLine("BindDetailData Error: " + ex.Message);
+            System.Diagnostics.Debug.WriteLine("StackTrace: " + ex.StackTrace);
+            rptDetail.DataSource = new List<ZMMT0003A>();
             rptDetail.DataBind();
         }
     }
 
     protected void rptDetail_ItemDataBound(object sender, RepeaterItemEventArgs e)
     {
-        var rowData = e.Item.DataItem as SAPPOGDetailModel;
-
+        var rowData = e.Item.DataItem as ZMMT0003A;
         if (rowData == null) return;
 
-        // 格式化物料群組顯示
-        if (!string.IsNullOrEmpty(rowData.MATKL))
+        SetLabelValue(e.Item, "lblEBELP", GetPropertyValue(rowData.GetType(), rowData, "EBELP"));
+        SetLabelValue(e.Item, "lblMATNR", GetPropertyValue(rowData.GetType(), rowData, "MATNR"));
+        SetLabelValue(e.Item, "lblTXZ01", GetPropertyValue(rowData.GetType(), rowData, "TXZ01"));
+        SetLabelValue(e.Item, "lblTEXT03", GetPropertyValue(rowData.GetType(), rowData, "TEXT03"));
+        SetLabelValue(e.Item, "lblMEINS4", GetPropertyValue(rowData.GetType(), rowData, "MEINS"));
+        SetLabelValue(e.Item, "lblREF_PRICE", GetPropertyValue(rowData.GetType(), rowData, "SUPPLIER_REF"));
+        SetLabelValue(e.Item, "lblEBELN", GetPropertyValue(rowData.GetType(), rowData, "AFNAM"));
+
+        SetDecimalValue(e.Item, rowData, "lblMENGE", "MENGE", 2);
+        SetDecimalValue(e.Item, rowData, "lblNETPR", "NETPR", 0);  // 金額不顯示小數點
+        SetDecimalValue(e.Item, rowData, "lblTOTAL_PRICE", "TOTAL_NTD", 0);  // 金額不顯示小數點
+        SetDecimalValue(e.Item, rowData, "lblMENGE_GR", "MENGE_GR", 2);
+        string eeindValue = GetPropertyValue(rowData.GetType(), rowData, "EEIND");
+        if (!string.IsNullOrEmpty(eeindValue))
         {
-            var lblMATKL = e.Item.FindControl("lblMATKL") as Label;
-            if (lblMATKL != null)
+            DateTime eeindDate;
+            if (eeindValue.Length == 8 && DateTime.TryParseExact(eeindValue, "yyyyMMdd", null, System.Globalization.DateTimeStyles.None, out eeindDate))
             {
-                lblMATKL.Text = string.Format("{0} / {1}", rowData.MATKL, rowData.WGBEZ);
+                SetLabelValue(e.Item, "lblEEIND", eeindDate.ToString("yyyy/MM/dd"));
+            }
+            else if (DateTime.TryParse(eeindValue, out eeindDate))
+            {
+                SetLabelValue(e.Item, "lblEEIND", eeindDate.ToString("yyyy/MM/dd"));
+            }
+            else
+            {
+                SetLabelValue(e.Item, "lblEEIND", eeindValue);
             }
         }
-
-        // 格式化稅碼顯示
-        if (!string.IsNullOrEmpty(rowData.MWSKZ))
+        else
         {
-            //var lblMWSKZ = e.Item.FindControl("lblMWSKZ") as Label;
-            //if (lblMWSKZ != null)
-            //{
-            //    lblMWSKZ.Text = string.Format("{0} / {1}", rowData.MWSKZ, rowData.TAX_TEXT1);
-            //}
+            SetLabelValue(e.Item, "lblEEIND", "");
         }
-
-        // 格式化數量顯示
-        //var lblMENGE = e.Item.FindControl("lblMENGE") as Label;
-        //if (lblMENGE != null && rowData.MENGE.HasValue)
-        //{
-        //    lblMENGE.Text = rowData.MENGE.Value.FormatDecimal(2);
-        //}
-
-        // 格式化單價顯示
-        //var lblNETPR = e.Item.FindControl("lblNETPR") as Label;
-        //if (lblNETPR != null && rowData.NETPR.HasValue)
-        //{
-        //    lblNETPR.Text = rowData.NETPR.Value.FormatDecimal(_erpSrv.GetDecimalPoint(lblWAERS.Text));
-        //}
-
-        // 格式化交貨日期顯示
-        //var lblEEIND = e.Item.FindControl("lblEEIND") as Label;
-        //if (lblEEIND != null)
-        //{
-        //    lblEEIND.Text = rowData.EEIND.FormatDateDisplay();
-        //}
-
-        // 格式化已採數量顯示
-        //var lblMENGE_GR = e.Item.FindControl("lblMENGE_GR") as Label;
-        //if (lblMENGE_GR != null && rowData.MENGE_GR.HasValue)
-        //{
-        //    lblMENGE_GR.Text = rowData.MENGE_GR.Value.FormatDecimal(2);
-        //}
-
-       // e.Item.SetCtrlValue(rowData);
     }
-}
 
-// 資料模型類別
-public class SAPPOGMasterModel
-{
-    public string BUKRS { get; set; }
-    public string EBELN { get; set; }
-    public string ZVERSION { get; set; }
-    public string BSART { get; set; }
-    public string BATXT { get; set; }
-    public DateTime? BEDAT { get; set; }
-    public string LIFNR { get; set; }
-    public string NAME_ORG1 { get; set; }
-    public string EKORG { get; set; }
-    public string EKGRP { get; set; }
-    public string EKNAM { get; set; }
-    public string WAERS { get; set; }
-    public string ZTERM { get; set; }
-    public string VTEXT { get; set; }
-    public string Z_TERM_NOTE { get; set; }
-    public decimal? WKURS { get; set; }
-    public decimal? NETWR { get; set; }
-    public decimal? Z_TAX { get; set; }
-    public decimal? Z_NETWR { get; set; }
-    public string INCO1 { get; set; }
-    public string INCO2_L { get; set; }
-    public string ZWELS { get; set; }
-    public string TEXT1 { get; set; }
-    public DateTime? Z_DATE { get; set; }
-    public string CHANGDSC { get; set; }
-    public string TEXT02 { get; set; }
-}
-
-public class SAPPOGDetailModel
-{
-    public string EBELN { get; set; }
-    public string EBELP { get; set; }
-    public string TXZ01 { get; set; }
-    public string TEXT03 { get; set; }
-    public decimal? MENGE { get; set; }
-    public string MEINS { get; set; }
-    public DateTime? EEIND { get; set; }
-    public decimal? NETPR { get; set; }
-    public string MATKL { get; set; }
-    public string WGBEZ { get; set; }
-    public string KOSTL { get; set; }
-    public string SAKTO { get; set; }
-    public string MWSKZ { get; set; }
-    public string TAX_TEXT1 { get; set; }
-    public string AFNAM { get; set; }
-    public decimal? MENGE_GR { get; set; }
-    public string TrClass { get; set; }
-}
-
-// Service 類別 (暫時的佔位符，實際需要根據專案架構調整)
-public class SAPPOGService
-{
-    public SAPPOGMasterModel GetMasterData(string coCode, string docType, string formInstID)
+    /// <summary>
+    /// 設定 Label 控制項的值，避免命名衝突
+    /// </summary>
+    private void SetLabelValue(RepeaterItem item, string controlId, string value)
     {
-        // 實際實作需要從資料庫取得 sapPOG 主檔資料
-        // 這裡先回傳空物件作為佔位符
-        //return new SAPPOGMasterModel();
+        var control = item.FindControl(controlId) as Label;
+        if (control != null)
+        {
+            control.Text = value ?? "";
+        }
+    }
+
+    /// <summary>
+    /// 設定 Label 控制項的數值，避免命名衝突
+    /// </summary>
+    private void SetDecimalValue(RepeaterItem item, object rowData, string controlId, string propertyName, int decimalPlaces)
+    {
+        var control = item.FindControl(controlId) as Label;
+        if (control != null)
+        {
+            var decimalValue = GetDecimalPropertyValue(rowData.GetType(), rowData, propertyName);
+            if (decimalValue.HasValue)
+            {
+                control.Text = decimalValue.Value.FormatDecimal(decimalPlaces);
+            }
+        }
+    }
+
+    /// <summary>
+    /// 設定 Label 控制項的日期值，避免命名衝突
+    /// </summary>
+    private void SetDateValue(RepeaterItem item, object rowData, string controlId, string propertyName)
+    {
+        var control = item.FindControl(controlId) as Label;
+        if (control != null)
+        {
+            var dateValue = GetDateTimePropertyValue(rowData.GetType(), rowData, propertyName);
+            if (dateValue.HasValue)
+            {
+                control.Text = dateValue.Value.ToString("yyyy/MM/dd");
+            }
+        }
+    }
+
+    /// <summary>
+    /// 使用反射方式取得屬性值，避免類別可見性問題
+    /// </summary>
+    private string GetPropertyValue(Type dataType, object dataObject, string propertyName)
+    {
+        try
+        {
+            var propertyInfo = dataType.GetProperty(propertyName);
+            if (propertyInfo != null)
+            {
+                var value = propertyInfo.GetValue(dataObject, null);
+                return value != null ? value.ToString() : "";
+            }
+        }
+        catch
+        {
+            // 如果反射失敗，返回空字串
+        }
+        return "";
+    }
+
+    /// <summary>
+    /// 使用反射方式取得 decimal 類型屬性值
+    /// </summary>
+    private decimal? GetDecimalPropertyValue(Type dataType, object dataObject, string propertyName)
+    {
+        try
+        {
+            var propertyInfo = dataType.GetProperty(propertyName);
+            if (propertyInfo != null)
+            {
+                var value = propertyInfo.GetValue(dataObject, null);
+                if (value is decimal)
+                {
+                    return (decimal)value;
+                }
+                else if (value is decimal?)
+                {
+                    return (decimal?)value;
+                }
+            }
+        }
+        catch
+        {
+            // 如果反射失敗，返回 null
+        }
+        return null;
+    }
+
+    /// <summary>
+    /// 使用反射方式取得 DateTime 類型屬性值
+    /// </summary>
+    private DateTime? GetDateTimePropertyValue(Type dataType, object dataObject, string propertyName)
+    {
+        try
+        {
+            var propertyInfo = dataType.GetProperty(propertyName);
+            if (propertyInfo != null)
+            {
+                var value = propertyInfo.GetValue(dataObject, null);
+                if (value is DateTime)
+                {
+                    return (DateTime)value;
+                }
+                else if (value is DateTime?)
+                {
+                    return (DateTime?)value;
+                }
+            }
+        }
+        catch
+        {
+            // 如果反射失敗，返回 null
+        }
         return null;
     }
 }
