@@ -577,8 +577,8 @@
 
             var cocode = YZSoft.LoginUser.CoCode != undefined ? YZSoft.LoginUser.CoCode : $('#hidCoCode').val();
             var companycode = padCompanyCode(cocode); //公司別要3碼
-            var url = $('#hidpreSiteURL').val() + 'BPM/YZSoft/Forms/XForm/eform004/' + companycode + '_LeaveRule.aspx';
-            var commonurl = $('#hidpreSiteURL').val() + 'BPM/YZSoft/Forms/XForm/eform004/AXX_LeaveRule.aspx';
+            var url = $('#hidpreSiteURL').val() + '/BPM/YZSoft/Forms/XForm/eform004/' + companycode + '_LeaveRule.aspx';
+            var commonurl = $('#hidpreSiteURL').val() + '/BPM/YZSoft/Forms/XForm/eform004/AXX_LeaveRule.aspx';
             $('#ReferenceUrl').on('click', function (e) {
                 e.preventDefault(); // 暫時不要跳轉
                 $.ajax({
