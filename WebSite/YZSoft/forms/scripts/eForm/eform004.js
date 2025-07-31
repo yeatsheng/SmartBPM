@@ -210,6 +210,14 @@ function validation(data) {
                 var isConfirm = confirm(validateMsg["IsWelfare"]  + '\n');
                 if (!isConfirm) return;
             }
+            //避免有人在選項加入非防災假應選的選項，防呆
+            var DisasterPreventions = ['406', '408', companycode + '009'];
+            if (frm004['Remotecreate_Serino'] !== '' && !DisasterPreventions.includes(leavetypecode)) {
+                msg += (validateMsg["NotDisPreValue"] + '\n');
+                result = false;
+                if (msg != '') alert(msg);
+                return false;
+            }
         }
         var attrankdata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getEmployeeAttendanceRank&EmployeeId=' + $('#hidHrm_employee_id input').val() + '&Date=' + $('#hidLeave_begin_date input').val());
         var attrankresult = attrankdata[0]['string'];
