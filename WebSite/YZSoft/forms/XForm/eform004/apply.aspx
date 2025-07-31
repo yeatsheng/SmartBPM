@@ -52,6 +52,15 @@
             var newClasses = string.Join(" ",
             classes.Where(c => !string.IsNullOrEmpty(c) && c != "d-none"));
             divEmp.Attributes["class"] = newClasses;
+
+            var CoWorkdata = srv.getCoWorkList(LoginUser.UserID, LoginUser.UserName);
+            ddlEmpno.DataSource = CoWorkdata;
+            ddlEmpno.DataBind();
+            ddlEmpno.SelectedValue = LoginUser.UserID;
+        }
+        else
+        {
+            ddlEmpno.Items.Add(new ListItem(LoginUser.UserName, LoginUser.UserID));
         }
 
         if (LoginUser.CoCode.StartsWith("T") || LoginUser.CoCode.StartsWith("Z"))
@@ -100,12 +109,6 @@
             ddlEndH.Items.Add(new ListItem(i.ToString("00"), i.ToString("00")));
         for (var i = 0; i < 60; i++)
             ddlEndM.Items.Add(new ListItem(i.ToString("00"), i.ToString("00")));
-
-
-        var CoWorkdata = srv.getCoWorkList(LoginUser.UserID, LoginUser.UserName);
-        ddlEmpno.DataSource = CoWorkdata;
-        ddlEmpno.DataBind();
-        ddlEmpno.SelectedValue = LoginUser.UserID;
 
         ddlEmpno.XDataBind = ddlEmpno.GetBPMBindingString(masterTable);
         hidEmpnamec.XDataBind = hidEmpnamec.GetBPMBindingString(masterTable);
