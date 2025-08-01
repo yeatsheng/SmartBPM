@@ -25,7 +25,7 @@
         hidCocode.XDataBind = hidCocode.GetBPMBindingString(masterTable);
         hidFormInstID.XDataBind = hidFormInstID.GetBPMBindingString(masterTable);
         hidDocType.XDataBind = hidDocType.GetBPMBindingString(masterTable);
-        ddlDestinationUserE.XDataBind = ddlDestinationUserE.GetBPMBindingString(masterTable, "DESTINATION_USER_E");
+        
         
         // Initialize MasterView control
         ucMasterView.CoCode = erpCoCode;
@@ -83,15 +83,7 @@
                             <aspxform:XTextBox ID="txtApprovalInput" runat="server" TextMode="MultiLine" Rows="5" CssClass="form-control" placeholder="請輸入審核意見..."></aspxform:XTextBox>
                         </div>
                     </div>
-                    <br />
-                    <div class="row TBborder mt-4" runat="server" id="divAssignEmpNo">
-                        <div class="col-2 Title bg-gray">
-                            <span class="TableText font-red">*</span><%=PageLangs.Get("AssignEmpNo", "指派採購人員")%> <!-- 指派採購人員 -->
-                        </div>
-                        <div class="col-10 ContentB">
-                            <aspxform:XDropDownList ID="ddlDestinationUserE" runat="server" DataTextField="text" DataValueField="value"></aspxform:XDropDownList>
-                        </div>
-                    </div>
+                  
                     <br />
                     <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
                     <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true"></uc3:uceFormFileUpload>

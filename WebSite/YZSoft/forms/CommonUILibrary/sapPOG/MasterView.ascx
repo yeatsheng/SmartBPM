@@ -18,9 +18,13 @@
     </div>
 </div>
 <div class="row TBborder">
-    <div class="col-2 Title bg-gray"><%= PageLangs.Get("PurchaseOrderNo", "\u63a1\u8cfc\u55ae\u865f") %></div> <!-- 採購單號 -->
+    <%--<div class="col-2 Title bg-gray"><%= PageLangs.Get("PurchaseOrderNo", "\u63a1\u8cfc\u55ae\u865f") %></div> <!-- 採購單號 -->
     <div class="col-2 ContentA AlignL">
         <asp:Label ID="lblBSART" runat="server"></asp:Label>
+    </div>--%>
+      <div class="col-2 Title bg-gray"><%= PageLangs.Get("SAPPurchaseOrderNo", "\u63a1\u8cfc\u55ae\u865f") %></div> <!-- 採購單號 -->
+    <div class="col-2 ContentA AlignL">
+        <asp:Label ID="Label1" runat="server"></asp:Label>
     </div>
     <div class="col-2 Title bg-gray"><%= PageLangs.Get("DocumentDate", "\u63a1\u8cfc\u65e5\u671f") %></div> <!-- 採購日期 -->
     <div class="col-2 ContentA AlignL">
@@ -46,7 +50,7 @@
     <div class="col-2 ContentA AlignL">
         <asp:Label ID="lblEKGRP" runat="server"></asp:Label>
     </div>
-    <div class="col-2 Title bg-gray"><%= PageLangs.Get("Currency", "\u4ea4\u6613\u5e63\u5225") %></div> <!-- 交易幣別 -->
+    <div class="col-2 Title bg-gray"><%= PageLangs.Get("ReceiptNumber", "\u9a57\u6536\u55ae\u865f") %></div> <!-- 驗收單號 -->
     <div class="col-2 ContentA AlignL">
         <asp:Label ID="lblWAERS" runat="server"></asp:Label>
     </div>
@@ -89,10 +93,10 @@
     <div class="col-2 ContentA AlignL">
         <asp:Label ID="lblOTHER_EXCL_TAX" runat="server"></asp:Label>
     </div>
-    <div class="col-2 Title bg-gray"><%= PageLangs.Get("OtherTaxAmount", "\u7a05\u984d\u0028\u539f\u0029") %></div> <!-- 稅額(原) -->
+    <%--<div class="col-2 Title bg-gray"><%= PageLangs.Get("OtherTaxAmount", "\u7a05\u984d\u0028\u539f\u0029") %></div> <!-- 稅額(原) -->
     <div class="col-2 ContentA AlignL">
         <asp:Label ID="lblOTHER_TAX" runat="server"></asp:Label>
-    </div>
+    </div>--%>
     <div class="col-2 Title bg-gray"><%= PageLangs.Get("TotalAmountInclTax", "\u539f\u5e63\u542b\u7a05\u7e3d\u91d1\u984d") %></div> <!-- 原幣含稅總金額 -->
     <div class="col-2 ContentA AlignL">
         <asp:Label ID="lblTOTAL_INCL_TAX" runat="server"></asp:Label>

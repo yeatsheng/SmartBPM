@@ -44,21 +44,35 @@ public partial class YZSoft_forms_CommonUILibrary_sapPOG_MasterView : BaseUserCo
         this.SetCtrlValue(masterData);
 
         // 設定採購文件類型顯示
-        string bsartValue = GetPropertyValue(masterData.GetType(), masterData, "BSART");
-        string batxtValue = GetPropertyValue(masterData.GetType(), masterData, "BATXT");
-        if (!string.IsNullOrEmpty(bsartValue))
+        //string bsartValue = GetPropertyValue(masterData.GetType(), masterData, "BSART");
+        //string batxtValue = GetPropertyValue(masterData.GetType(), masterData, "BATXT");
+        //if (!string.IsNullOrEmpty(bsartValue))
+        //{
+        //    lblBSART.Text = string.Format("{0} / {1}", bsartValue, batxtValue);
+        //}
+
+        // 設定供應商顯示 - 偵錯版本
+        string lifnrValue = GetPropertyValue(masterData.GetType(), masterData, "LIFNR");
+        string nameOrg1Value = GetPropertyValue(masterData.GetType(), masterData, "NAME_ORG1");
+        
+        if (!string.IsNullOrEmpty(nameOrg1Value))
         {
-            lblBSART.Text = string.Format("{0} / {1}", bsartValue, batxtValue);
+            lblLIFNR.Text = nameOrg1Value;
+        }
+        else if (!string.IsNullOrEmpty(lifnrValue))
+        {
+            lblLIFNR.Text = string.Format("供應商編號: {0}", lifnrValue);
+        }
+        else
+        {
+            lblLIFNR.Text = "無供應商資料";
         }
 
-        // 設定供應商顯示
-        lblLIFNR.Text = string.Format("{0} / {1}", GetPropertyValue(masterData.GetType(), masterData, "LIFNR"), GetPropertyValue(masterData.GetType(), masterData, "NAME_ORG1"));
-
-        // 設定採購組織顯示
-        string ekorgValue = GetPropertyValue(masterData.GetType(), masterData, "EKORG");
-        if (!string.IsNullOrEmpty(ekorgValue))
+        // 設定採購經辦顯示
+        string ernamValue = GetPropertyValue(masterData.GetType(), masterData, "ERNAM");
+        if (!string.IsNullOrEmpty(ernamValue))
         {
-            lblEKORG.Text = ekorgValue;
+            lblEKORG.Text = ernamValue;
         }
 
         // 設定採購群組顯示
@@ -72,10 +86,23 @@ public partial class YZSoft_forms_CommonUILibrary_sapPOG_MasterView : BaseUserCo
         // 取得交易幣別（在方法開始處宣告，供後續金額顯示使用）
         string waersValue = GetPropertyValue(masterData.GetType(), masterData, "WAERS");
         
-        // 設定交易幣別顯示
+        // 設定驗收單號顯示（使用採購單號）
+        string receiptNumber = GetPropertyValue(masterData.GetType(), masterData, "EBELN");
+        if (!string.IsNullOrEmpty(receiptNumber))
+        {
+            lblWAERS.Text = receiptNumber;
+        }
+
+        // 設定採購單號顯示
+        string ebelNumber = GetPropertyValue(masterData.GetType(), masterData, "EBELN");
+        if (!string.IsNullOrEmpty(ebelNumber))
+        {
+            Label1.Text = ebelNumber;
+        }
+        
+        // 設定交易幣別顯示（金額區塊）
         if (!string.IsNullOrEmpty(waersValue))
         {
-            lblWAERS.Text = waersValue;
             lblWAERS_AMOUNT.Text = waersValue;
         }
 
@@ -199,9 +226,24 @@ public partial class YZSoft_forms_CommonUILibrary_sapPOG_MasterView : BaseUserCo
         if (!string.IsNullOrEmpty(GetPropertyValue(masterData.GetType(), masterData, "PROJECT_CODE")))
             lblPROJECT_CODE.Text = GetPropertyValue(masterData.GetType(), masterData, "PROJECT_CODE");
 
-        // 設定稅別 - 使用內聯方式避免變數作用域問題
-        if (!string.IsNullOrEmpty(GetPropertyValue(masterData.GetType(), masterData, "TAX_TYPE")))
-            lblTAX_TYPE.Text = GetPropertyValue(masterData.GetType(), masterData, "TAX_TYPE");
+        // 設定稅別 - 從明細資料取得第一筆的 MWSKZ
+        try
+        {
+            var sapPOGService = new SAPPOGService();
+            var detailList = sapPOGService.GetDetailData(CoCode, DocType, FormInstID, TaskID);
+            if (detailList != null && detailList.Count > 0)
+            {
+                string mwskzValue = GetPropertyValue(detailList[0].GetType(), detailList[0], "MWSKZ");
+                if (!string.IsNullOrEmpty(mwskzValue))
+                {
+                    lblTAX_TYPE.Text = mwskzValue;
+                }
+            }
+        }
+        catch
+        {
+            // 如果取得明細資料失敗，不顯示稅別
+        }
 
         //// 設定其他金額欄位 - 使用反射方式避免屬性不存在的問題
         //var otherExclTax = GetDecimalPropertyValue(masterData.GetType(), masterData, "OTHER_EXCL_TAX");
@@ -210,11 +252,11 @@ public partial class YZSoft_forms_CommonUILibrary_sapPOG_MasterView : BaseUserCo
         //    lblOTHER_EXCL_TAX.Text = string.Format("{0} {1}", waersValue, otherExclTax.Value.FormatDecimal(_erpSrv.GetDecimalPoint(waersValue)));
         //}
 
-        var otherTax = GetDecimalPropertyValue(masterData.GetType(), masterData, "OTHER_TAX");
-        if (otherTax.HasValue)
-        {
-            lblOTHER_TAX.Text = string.Format("{0} {1}", waersValue, otherTax.Value.FormatDecimal(_erpSrv.GetDecimalPoint(waersValue)));
-        }
+        //var otherTax = GetDecimalPropertyValue(masterData.GetType(), masterData, "OTHER_TAX");
+        //if (otherTax.HasValue)
+        //{
+        //    lblOTHER_TAX.Text = string.Format("{0} {1}", waersValue, otherTax.Value.FormatDecimal(_erpSrv.GetDecimalPoint(waersValue)));
+        //}
 
         var totalInclTax = GetDecimalPropertyValue(masterData.GetType(), masterData, "TOTAL_INCL_TAX");
         if (totalInclTax.HasValue)
@@ -284,11 +326,11 @@ public partial class YZSoft_forms_CommonUILibrary_sapPOG_MasterView : BaseUserCo
         SetLabelValue(e.Item, "lblTEXT03", GetPropertyValue(rowData.GetType(), rowData, "TEXT03"));
         SetLabelValue(e.Item, "lblMEINS4", GetPropertyValue(rowData.GetType(), rowData, "MEINS"));
         SetLabelValue(e.Item, "lblREF_PRICE", GetPropertyValue(rowData.GetType(), rowData, "SUPPLIER_REF"));
-        SetLabelValue(e.Item, "lblEBELN", GetPropertyValue(rowData.GetType(), rowData, "AFNAM"));
+        SetLabelValue(e.Item, "lblEBELN", GetPropertyValue(rowData.GetType(), rowData, "BANFN"));
 
         SetDecimalValue(e.Item, rowData, "lblMENGE", "MENGE", 2);
         SetDecimalValue(e.Item, rowData, "lblNETPR", "NETPR", 0);  // 金額不顯示小數點
-        SetDecimalValue(e.Item, rowData, "lblTOTAL_PRICE", "TOTAL_NTD", 0);  // 金額不顯示小數點
+        SetDecimalValue(e.Item, rowData, "lblTOTAL_PRICE", "ZAMOUNT", 0);  // 金額不顯示小數點
         SetDecimalValue(e.Item, rowData, "lblMENGE_GR", "MENGE_GR", 2);
         string eeindValue = GetPropertyValue(rowData.GetType(), rowData, "EEIND");
         if (!string.IsNullOrEmpty(eeindValue))
