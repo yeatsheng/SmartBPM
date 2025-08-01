@@ -225,14 +225,15 @@ public class HRMWebService
                 {
                     var outputString = output.String[1].ToString();
 
-                    // 反序列化為 JObject 來處理結果
-                    var data = JsonConvert.DeserializeObject<JObject>(outputString)["Result"];
-                    try
+                    if (outputString != "{}")
                     {
-                        return new List<GetAttendanceReasonsData> { data.ToObject<GetAttendanceReasonsData>() };
-                    }
-                    catch (Exception)
-                    {
+                        if (!outputString.Contains("["))
+                        {
+                            // 反序列化為 JObject 來處理結果
+                            var data = JsonConvert.DeserializeObject<JObject>(outputString)["Result"];
+                            return new List<GetAttendanceReasonsData> { data.ToObject<GetAttendanceReasonsData>() };
+                        }
+
                         return JsonConvert.DeserializeObject<JObject>(outputString)["Result"].ToObject<List<GetAttendanceReasonsData>>();
                     }
                 }
@@ -260,14 +261,15 @@ public class HRMWebService
                 {
                     var outputString = output.String[1].ToString();
 
-                    // 反序列化為 JObject 來處理結果
-                    var data = JsonConvert.DeserializeObject<JObject>(outputString)["Result"];
-                    try
+                    if (outputString != "{}")
                     {
-                        return new List<GetAttendanceReasonDataData> { data.ToObject<GetAttendanceReasonDataData>() };
-                    }
-                    catch (Exception)
-                    {
+                        if (!outputString.Contains("["))
+                        {
+                            // 反序列化為 JObject 來處理結果
+                            var data = JsonConvert.DeserializeObject<JObject>(outputString)["Result"];
+                            return new List<GetAttendanceReasonDataData> { data.ToObject<GetAttendanceReasonDataData>() };
+                        }
+
                         return JsonConvert.DeserializeObject<JObject>(outputString)["Result"].ToObject<List<GetAttendanceReasonDataData>>();
                     }
                 }
@@ -350,14 +352,15 @@ public class HRMWebService
                 {
                     var outputString = output.String[1].ToString();
 
-                    // 反序列化為 JObject 來處理結果
-                    var data = JsonConvert.DeserializeObject<JObject>(outputString)["Result"];
-                    try
+                    if (outputString != "{}")
                     {
-                        return new List<GetAttesterListData> { data.ToObject<GetAttesterListData>() };
-                    }
-                    catch (Exception)
-                    {
+                        if (!outputString.Contains("["))
+                        {
+                            // 反序列化為 JObject 來處理結果
+                            var data = JsonConvert.DeserializeObject<JObject>(outputString)["Result"];
+                            return new List<GetAttesterListData> { data.ToObject<GetAttesterListData>() };
+                        }
+
                         return JsonConvert.DeserializeObject<JObject>(outputString)["Result"].ToObject<List<GetAttesterListData>>();
                     }
                 }
@@ -515,14 +518,15 @@ public class HRMWebService
                 {
                     var outputString = output.String[1].ToString();
 
-                    // 反序列化為 JObject 來處理結果
-                    var data = JsonConvert.DeserializeObject<JObject>(outputString)["Result"];
-                    try
+                    if (outputString != "{}")
                     {
-                        return new List<GetFormId_forBPM220Data> { data.ToObject<GetFormId_forBPM220Data>() };
-                    }
-                    catch (Exception)
-                    {
+                        if (!outputString.Contains("["))
+                        {
+                            // 反序列化為 JObject 來處理結果
+                            var data = JsonConvert.DeserializeObject<JObject>(outputString)["Result"];
+                            return new List<GetFormId_forBPM220Data> { data.ToObject<GetFormId_forBPM220Data>() };
+                        }
+
                         return JsonConvert.DeserializeObject<JObject>(outputString)["Result"].ToObject<List<GetFormId_forBPM220Data>>();
                     }
                 }
@@ -544,14 +548,15 @@ public class HRMWebService
                 {
                     var outputString = output.String[1].ToString();
 
-                    // 反序列化為 JObject 來處理結果
-                    var data = JsonConvert.DeserializeObject<JObject>(outputString)["Result"];
-                    try
+                    if (outputString != "{}")
                     {
-                        return new List<GetDetailId_forBPM220Data> { data.ToObject<GetDetailId_forBPM220Data>() };
-                    }
-                    catch (Exception)
-                    {
+                        if (!outputString.Contains("["))
+                        {
+                            // 反序列化為 JObject 來處理結果
+                            var data = JsonConvert.DeserializeObject<JObject>(outputString)["Result"];
+                            return new List<GetDetailId_forBPM220Data> { data.ToObject<GetDetailId_forBPM220Data>() };
+                        }
+
                         return JsonConvert.DeserializeObject<JObject>(outputString)["Result"].ToObject<List<GetDetailId_forBPM220Data>>();
                     }
                 }
