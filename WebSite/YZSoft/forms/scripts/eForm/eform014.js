@@ -96,9 +96,9 @@ function APIHandle(tempData) {
         return false
     }
     return true;
-
-
 }
+
+
 function toggleJobTypeOptions(condition) {
     // 獲取<select>元素，使用其id或class
     var ddlJobType = document.getElementById('ext-element-16');
@@ -794,48 +794,92 @@ function executePostAPIRetry() {
             throw new Error('TOPCO物件未定義');
         }
         
-        // 檢查是否有暫存的表單資料
-        var tempData = null;
-        if (TOPCO.tempData && TOPCO.tempData.FormData) {
-            // 使用已存在的tempData
-            tempData = TOPCO.tempData;
-            console.log('使用現有的TOPCO.tempData:', tempData);
-        } else {
-            // 嘗試從頁面重新收集表單資料
-            console.log('TOPCO.tempData不存在，嘗試重新收集表單資料...');
-            
-            // 檢查是否有TOPCO.getFormData函數
-            if (typeof TOPCO.getFormData === 'function') {
-                var formData = TOPCO.getFormData();
-                tempData = { 'FormData': formData };
-            } else {
-                // 手動建立基本的表單資料結構
-                var formData = {
-                    'FRM014': {},
-                    'APP_EFORM_COMMON': {}
-                };
-                
-                // 從頁面元素收集基本資料
-                var bpStation = $('#hfBpStation').val() || '';
-                var cocode = $('#hfcocode').val() || '';
-                var folio = $('#hfFolio').val() || '';
-                
-                formData.APP_EFORM_COMMON.Cocode = cocode;
-                formData.APP_EFORM_COMMON.FormInstID = folio;
-                
-                tempData = { 'FormData': formData };
-                console.log('手動建立tempData:', tempData);
+        // 獲取正確的 FormInstID 
+        var detectedFormInstID = null;
+        var selectedSource = null;
+        
+        console.log('=== 開始獲取 FormInstID 詳細調試 ===');
+        
+        // 詳細調試所有可能的數據源
+        console.log('檢查 window.currentData:', window.currentData);
+        console.log('檢查 TOPCO.tempData:', window.TOPCO ? window.TOPCO.tempData : 'TOPCO 不存在');
+        
+        // 第一優先：從 data.APP_EFORM_COMMON.FormInstID 獲取
+        var dataSources = [
+            { name: 'currentData', data: window.currentData },
+            { name: 'TOPCO.tempData', data: window.TOPCO ? window.TOPCO.tempData : null },
+            { name: 'TOPCO.getFormData', data: window.TOPCO && typeof window.TOPCO.getFormData === 'function' ? window.TOPCO.getFormData() : null }
+        ];
+        
+        console.log('所有數據源:', dataSources);
+        
+        for (var i = 0; i < dataSources.length; i++) {
+            var dataSource = dataSources[i];
+            try {
+                if (dataSource.data && dataSource.data.APP_EFORM_COMMON && dataSource.data.APP_EFORM_COMMON.FormInstID) {
+                    detectedFormInstID = dataSource.data.APP_EFORM_COMMON.FormInstID;
+                    selectedSource = dataSource.name + '.APP_EFORM_COMMON.FormInstID';
+                    console.log('✅ 從 data 對象獲取 FormInstID:', detectedFormInstID, '來源:', selectedSource);
+                    break;
+                }
+                // 也嘗試 FormData 結構
+                if (dataSource.data && dataSource.data.FormData && dataSource.data.FormData.APP_EFORM_COMMON && dataSource.data.FormData.APP_EFORM_COMMON.FormInstID) {
+                    detectedFormInstID = dataSource.data.FormData.APP_EFORM_COMMON.FormInstID;
+                    selectedSource = dataSource.name + '.FormData.APP_EFORM_COMMON.FormInstID';
+                    console.log('✅ 從 FormData 對象獲取 FormInstID:', detectedFormInstID, '來源:', selectedSource);
+                    break;
+                }
+            } catch (error) {
+                console.log('檢查', dataSource.name, '時發生錯誤:', error.message);
             }
         }
         
-        if (!tempData || !tempData.FormData) {
-            throw new Error('無法取得表單資料');
+        // 第二優先：如果從 data 對象沒找到，使用其他來源
+        if (!detectedFormInstID) {
+            console.log('從 data 對象未找到 FormInstID，嘗試其他來源...');
+            
+            var fallbackSources = [
+                { name: 'URL tid', value: new URLSearchParams(window.location.search).get('tid') },
+                { name: 'URL did', value: new URLSearchParams(window.location.search).get('did') },
+                { name: 'URL pid', value: new URLSearchParams(window.location.search).get('pid') },
+                { name: 'hfFormInstID', value: $('#hfFormInstID').val() },
+                { name: 'hfFolio', value: $('#hfFolio').val() }
+            ];
+            
+            for (var i = 0; i < fallbackSources.length; i++) {
+                var source = fallbackSources[i];
+                if (source.value) {
+                    detectedFormInstID = source.value;
+                    selectedSource = source.name;
+                    console.log('⚠️ 使用備用來源:', detectedFormInstID, '來源:', selectedSource);
+                    break;
+                }
+            }
         }
         
-        console.log('開始重新呼叫PostAPI...', tempData);
+        // 重要修復：檢查是否為數字ID，如果是則讓後端自動處理
+        var formInstID = detectedFormInstID;
+        
+        // 不需要前端轉換，直接讓後端處理數字ID或申請編號
+        // 後端的 ReloadFormDataFromDatabase 方法已經支援多種查詢方式
+        
+        if (!formInstID) {
+            throw new Error('無法找到表單ID (FormInstID)，請確認表單已保存或檢查 URL 參數');
+        }
+        
+        // 建構數據結構，讓後端從資料庫重新載入完整數據
+        var formData = {
+            'FRM014': {
+                'FormInstID': formInstID
+            },
+            'APP_EFORM_COMMON': {
+                'FormInstID': formInstID,
+                'Cocode': $('#hfcocode').val() || $('#hfLoginUserCocode').val() || 'A01'
+            }
+        };
         
         // 直接呼叫TOPCO.ajax取得詳細回應
-        var resultData = TOPCO.ajax('../../Handlers/eForm014.ashx?method=APIHandle', tempData.FormData);
+        var resultData = TOPCO.ajax('../../Handlers/eForm014.ashx?method=APIHandle', formData);
         
         // 顯示完整的ResponseBody
         showResponseBody(resultData, responseBodyElement);
@@ -896,7 +940,7 @@ function showResponseBody(responseData, element) {
         if (responseData) {
             // 格式化JSON顯示
             var formattedResponse = JSON.stringify(responseData, null, 2);
-            element.textContent = '📝 ResponseBody:\n' + formattedResponse;
+            element.textContent = 'ResponseBody:\n' + formattedResponse;
             element.style.display = 'block';
             
             // 根據內容長度調整高度
@@ -907,16 +951,16 @@ function showResponseBody(responseData, element) {
                 element.style.maxHeight = 'auto';
             }
         } else {
-            element.textContent = '📝 ResponseBody: null (無回應資料)';
+            element.textContent = 'ResponseBody: null (無回應資料)';
             element.style.display = 'block';
         }
     } catch (error) {
-        element.textContent = '📝 ResponseBody: 無法解析回應資料 - ' + error.message;
+        element.textContent = 'ResponseBody: 無法解析回應資料 - ' + error.message;
         element.style.display = 'block';
     }
 }
 
-// 頁面載入完成後初始化PostAPI重試功能
+// 頁面載入完成後初始化PostAPI重新呼叫功能
 $(document).ready(function() {
     // 延遲執行以確保頁面完全載入
     setTimeout(function() {

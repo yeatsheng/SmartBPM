@@ -9,6 +9,7 @@ using Oracle.ManagedDataAccess.Client;
 using Topco.Utility.Services;
 using System.Net;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.IO;
 using Newtonsoft.Json;
 using System.Diagnostics;
@@ -1125,9 +1126,11 @@ order by duty_type,dutyno
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
+            // 安全檢查，避免 null 參數
+            var safeCocode = cocode ?? "";
             var sql = string.Format(@"
                                 select* from FRM014_R6 where cocode = '{0}' and State ='Y'
-        ", cocode);
+        ", safeCocode);
 
             return ee.ExecuteDataTable(sql);
 
@@ -1144,12 +1147,46 @@ order by duty_type,dutyno
     /// <returns></returns>
     public string PostAPI(Form014Data formData)
     {
+        // 詳細的調試日誌
+        _logSrv.Log(LogLevel.Information, "=== PostAPI 開始執行 ===");
+        
+        // 參數檢查，避免 null 參數錯誤
+        if (formData == null)
+        {
+            _logSrv.Log(LogLevel.Warning, "PostAPI: formData 為 null");
+            return "表單數據為空";
+        }
+        
+        if (formData.FRM014 == null)
+        {
+            _logSrv.Log(LogLevel.Warning, "PostAPI: formData.FRM014 為 null");
+            return "FRM014 數據為空";
+        }
+        
+        if (formData.APP_EFORM_COMMON == null)
+        {
+            _logSrv.Log(LogLevel.Warning, "PostAPI: formData.APP_EFORM_COMMON 為 null");
+            return "APP_EFORM_COMMON 數據為空";
+        }
+        
+        // 記錄關鍵欄位的值
+        _logSrv.Log(LogLevel.Information, string.Format("關鍵欄位檢查:"));
+        _logSrv.Log(LogLevel.Information, string.Format("  Cocode: '{0}'", formData.APP_EFORM_COMMON.Cocode ?? "NULL"));
+        _logSrv.Log(LogLevel.Information, string.Format("  FormInstID: '{0}'", formData.APP_EFORM_COMMON.FormInstID ?? "NULL"));
+        _logSrv.Log(LogLevel.Information, string.Format("  ApplyEmpNo: '{0}'", formData.APP_EFORM_COMMON.ApplyEmpNo ?? "NULL"));
+        _logSrv.Log(LogLevel.Information, string.Format("  ApplyDeptNO: '{0}'", formData.APP_EFORM_COMMON.ApplyDeptNO ?? "NULL"));
+        _logSrv.Log(LogLevel.Information, string.Format("  JobScript: '{0}'", formData.FRM014.JobScript ?? "NULL"));
+        _logSrv.Log(LogLevel.Information, string.Format("  ExtDutyScript: '{0}'", formData.FRM014.ExtDutyScript ?? "NULL"));
+        _logSrv.Log(LogLevel.Information, string.Format("  NeedQty: '{0}'", formData.FRM014.NeedQty ?? "NULL"));
+        _logSrv.Log(LogLevel.Information, string.Format("  ODEmpNo: '{0}'", formData.FRM014.ODEmpNo ?? "NULL"));
+        _logSrv.Log(LogLevel.Information, string.Format("  DeptNo: '{0}'", formData.FRM014.DeptNo ?? "NULL"));
+        _logSrv.Log(LogLevel.Information, string.Format("  JobType: '{0}'", formData.FRM014.JobType ?? "NULL"));
        
-        //欄位調整中20250212OK
-        var val2 = formData.FRM014.JobScript;
-        var cocodeVal = formData.APP_EFORM_COMMON.Cocode;
-        var deptno = formData.APP_EFORM_COMMON.ApplyDeptNO;
-        var Creator = formData.APP_EFORM_COMMON.ApplyEmpNo;
+        //欄位調整中20250212OK - 加入 null 檢查
+        var val2 = formData.FRM014.JobScript ?? "";
+        var cocodeVal = formData.APP_EFORM_COMMON.Cocode ?? "";
+        var deptno = formData.APP_EFORM_COMMON.ApplyDeptNO ?? "";
+        var Creator = formData.APP_EFORM_COMMON.ApplyEmpNo ?? "";
         var requiredSpecialities = (formData.FRM014.OtherScript ?? "").Replace("\r\n", "")
     .Replace("\n", "")
     .Replace("\r", "");
@@ -1178,9 +1215,9 @@ order by duty_type,dutyno
         string jobScript = formData.FRM014.JobScript ?? "";
         //string toWorkDay = formData.FRM014.WorkDateName ?? "";
         string toWorkDay = ""; //好聘為日期格式=>經人事確認傳空白 
-        string hiringDepartment = formData.APP_EFORM_COMMON.Cocode;
+        string hiringDepartment = formData.APP_EFORM_COMMON.Cocode ?? "";
         // 將代碼補滿 3 碼（右補 X），然後加上五個 0
-        hiringDepartment = hiringDepartment.PadRight(3, 'X') + formData.FRM014.DeptNo;
+        hiringDepartment = hiringDepartment.PadRight(3, 'X') + (formData.FRM014.DeptNo ?? "");
 
         //string hiringDepartment = formData.FRM014.DeptName ?? "";
 
@@ -1197,11 +1234,11 @@ order by duty_type,dutyno
         //string hiringDepartment = "DEP1"; //人事確認所有部門都要匯入好聘, 由廠商協助匯
 
         //改需求部門 Frm014.DeptNo 的部門主管dcd002.leader
-        string hiringManager = GetLeader(formData.APP_EFORM_COMMON.Cocode, formData.FRM014.DeptNo);
+        string hiringManager = GetLeader(formData.APP_EFORM_COMMON.Cocode ?? "", formData.FRM014.DeptNo ?? "") ?? "";
         //string hiringManager = GetLeader(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyDeptNO);
         //string hiringManager = formData.APP_EFORM_COMMON.ApplyEmpNo ?? "";
         //string hiringManager = "tschto1"; 
-        string Examiners = hiringManager;
+        string Examiners = hiringManager ?? "";
 
 
         string recruiter = formData.FRM014.ODEmpNo ?? "";
@@ -1210,7 +1247,7 @@ order by duty_type,dutyno
         //string territory = formData.APP_EFORM_COMMON.Cocode ?? "";
         //string territory = "TE01"; //招聘區域(部門) ，選單未設定,預設值填公司(例:安永生技/全越...)
         //string territory = GetCocodeTerritory(formData.APP_EFORM_COMMON.Cocode);//不抓cocode中文，直接抓cocode未達三碼加上xx+00000
-        string territory = formData.APP_EFORM_COMMON.Cocode;
+        string territory = formData.APP_EFORM_COMMON.Cocode ?? "";
         // 將代碼補滿 3 碼（右補 X），然後加上五個 0
         territory = territory.PadRight(3, 'X') + "00000";
 
@@ -1221,15 +1258,19 @@ order by duty_type,dutyno
         string workLocation = "台北市內湖區";//"DEP1"; //選單未設定,預設值: 台北
         string externalJobTitle = formData.FRM014.ExtDutyScript ?? "";
 
-        // 將 requiredHeadcount 動態帶入 JSON
-        int requiredHeadcount = int.Parse(formData.FRM014.NeedQty);
+        // 將 requiredHeadcount 動態帶入 JSON，加入安全檢查
+        int requiredHeadcount;
+        if (!int.TryParse(formData.FRM014.NeedQty, out requiredHeadcount))
+        {
+            requiredHeadcount = 1; // 預設值
+        }
 
-        var UID = formData.APP_EFORM_COMMON.FormInstID;
-        var otherInformation = "年齡：" + formData.FRM014.AgeS + "~" + formData.FRM014.AgeE + ", 性別：" + GetSexDescription(formData.FRM014.Sex);
+        var UID = formData.APP_EFORM_COMMON.FormInstID ?? "";
+        var otherInformation = "年齡：" + (formData.FRM014.AgeS ?? "不限") + "~" + (formData.FRM014.AgeE ?? "不限") + ", 性別：" + GetSexDescription(formData.FRM014.Sex ?? "");
         //var otherInformation = "年齡：" + formData.FRM014.AgeS + "~" + formData.FRM014.AgeE + ",性別：" + formData.FRM014.Sex;
         //var externalJobCategories = formData.FRM014.JobType;
-        var externalJobCategories = GetexternalJobCategories(formData.FRM014.JobType);
-        var internalJobCategories = GetinternalJobCategories(formData.FRM014.JobType);
+        var externalJobCategories = GetexternalJobCategories(formData.FRM014.JobType ?? "");
+        var internalJobCategories = GetinternalJobCategories(formData.FRM014.JobType ?? "");
         //var requiredCertificates = formData.FRM014.Certificate ?? "";
         var rawCertificate = formData.FRM014.Certificate ?? "";
         var formattedCertificate = rawCertificate
@@ -1245,15 +1286,15 @@ order by duty_type,dutyno
 
         //var requiredComputerSkills = formData.FRM014.ComputeSkill ?? "";
         //var requiredComputerSkills = GetrequiredComputerSkills(formData.FRM014.ComputeSkill);
-        var requiredDegrees = GetrequiredDegrees(formData.FRM014.Education);
+        var requiredDegrees = GetrequiredDegrees(formData.FRM014.Education ?? "");
 
         var requiredMajors = "null";
         
         // 取得 MajorNo1 的必修專業
-        var majorNo1 = GetrequiredMajors(formData.FRM014.MajorNo1);
+        var majorNo1 = GetrequiredMajors(formData.FRM014.MajorNo1 ?? "");
         // 取得 MajorNo2 的必修專業
-        var majorNo2 = GetrequiredMajors(formData.FRM014.MajorNo2);
-        var majorNo3 = GetrequiredMajors(formData.FRM014.MajorNo3);
+        var majorNo2 = GetrequiredMajors(formData.FRM014.MajorNo2 ?? "");
+        var majorNo3 = GetrequiredMajors(formData.FRM014.MajorNo3 ?? "");
         // 合併 MajorNo1 和 MajorNo2，並過濾掉空值
         var majorList = new List<string>();
         if (!string.IsNullOrEmpty(majorNo1)) majorList.Add(majorNo1);
@@ -1276,15 +1317,16 @@ order by duty_type,dutyno
         //}
 
         var EnglishIDVal = "";
-        if (formData.FRM014.EnglishID == "3")//略懂
+        var englishID = formData.FRM014.EnglishID ?? "";
+        if (englishID == "3")//略懂
         {
             EnglishIDVal = "belowAverage";
         }
-        else if (formData.FRM014.EnglishID == "2")//中等
+        else if (englishID == "2")//中等
         {
             EnglishIDVal = "average";
         }
-        else if (formData.FRM014.EnglishID == "1")//精通
+        else if (englishID == "1")//精通
         {
             EnglishIDVal = "excellent";
         }
@@ -1293,15 +1335,16 @@ order by duty_type,dutyno
         }
 
         var JapaneseIDVal = "";
-        if (formData.FRM014.JapaneseID == "3")//略懂
+        var japaneseID = formData.FRM014.JapaneseID ?? "";
+        if (japaneseID == "3")//略懂
         {
             JapaneseIDVal = "belowAverage";
         }
-        else if (formData.FRM014.JapaneseID == "2")//中等
+        else if (japaneseID == "2")//中等
         {
             JapaneseIDVal = "average";
         }
-        else if (formData.FRM014.JapaneseID == "1")//精通
+        else if (japaneseID == "1")//精通
         {
             JapaneseIDVal = "excellent";
         }
@@ -1593,6 +1636,360 @@ order by duty_type,dutyno
         }
 
         return "true";
+    }
+
+    /// <summary>
+    /// 從資料庫重新載入表單數據
+    /// </summary>
+    /// <param name="formInstID">表單實例ID 或申請編號</param>
+    /// <returns>完整的表單數據</returns>
+    public Form014Data ReloadFormDataFromDatabase(string formInstID)
+    {
+        try
+        {
+            if (string.IsNullOrEmpty(formInstID))
+            {
+                _logSrv.Log(LogLevel.Warning, "ReloadFormDataFromDatabase: formInstID 為空");
+                return null;
+            }
+
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+            {
+                DataTable frm014Data = null;
+                
+                // 智能查詢：根據輸入類型調整查詢順序
+                string[] querySqls;
+                
+                // 如果輸入的是純數字，需要找到對應的申請編號
+                if (Regex.IsMatch(formInstID, @"^\d+$"))
+                {
+                    _logSrv.Log(LogLevel.Information, string.Format("檢測到數字 ID: {0}，嘗試查找對應的申請編號", formInstID));
+                    
+                    // 數字 ID：嘗試多種方式找到對應的申請編號
+                    querySqls = new string[]
+                    {
+                        // 可能數字 ID 就是某些表的 FormInstID (但通常不是 FRM014)
+                        string.Format("SELECT * FROM FRM014 WHERE FormInstID = '{0}'", formInstID),
+                        
+                        // 嘗試通過 APP_EFORM_COMMON 表的數字 ID 找到對應的 FRM014
+                        string.Format(@"
+                            SELECT f.* FROM FRM014 f 
+                            INNER JOIN APP_EFORM_COMMON a ON f.FormInstID = a.ApplyNo 
+                            WHERE a.FormInstID = '{0}'", formInstID),
+                            
+                        // 嘗試直接在 APP_EFORM_COMMON 中查找，然後關聯到 FRM014
+                        string.Format(@"
+                            SELECT f.* FROM FRM014 f 
+                            WHERE f.FormInstID IN (
+                                SELECT a.ApplyNo FROM APP_EFORM_COMMON a WHERE a.FormInstID = '{0}'
+                            )", formInstID),
+                            
+                        // 嘗試通過序號欄位查找
+                        string.Format("SELECT * FROM FRM014 WHERE FRM014_R7 LIKE '%{0}%'", formInstID),
+                        
+                        // 萬用查詢：任何包含該數字的記錄
+                        string.Format(@"
+                            SELECT * FROM FRM014 
+                            WHERE FormInstID LIKE '%{0}%' 
+                            OR FRM014_R7 LIKE '%{0}%'", formInstID)
+                    };
+                }
+                else
+                {
+                    // 申請編號：優先查詢申請編號相關欄位
+                    querySqls = new string[]
+                    {
+                        string.Format("SELECT * FROM FRM014 WHERE FormInstID = '{0}'", formInstID),
+                        string.Format("SELECT * FROM FRM014 WHERE FRM014_R7 = '{0}'", formInstID),
+                        string.Format("SELECT f.* FROM FRM014 f INNER JOIN APP_EFORM_COMMON a ON f.FormInstID = a.FormInstID WHERE a.ApplyNo = '{0}'", formInstID),
+                        string.Format("SELECT * FROM FRM014 WHERE FRM014_R7 LIKE '%{0}%'", formInstID)
+                    };
+                }
+                
+                _logSrv.Log(LogLevel.Information, string.Format("開始智能查詢 FormInstID: {0}", formInstID));
+                
+                foreach (var sql in querySqls)
+                {
+                    try
+                    {
+                        _logSrv.Log(LogLevel.Information, string.Format("執行查詢: {0}", sql));
+                        frm014Data = ee.ExecuteDataTable(sql);
+                        if (frm014Data.Rows.Count > 0)
+                        {
+                            _logSrv.Log(LogLevel.Information, string.Format("成功找到記錄，使用查詢: {0}", sql));
+                            break;
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        _logSrv.Log(LogLevel.Warning, string.Format("查詢失敗: {0}, 錯誤: {1}", sql, ex.Message));
+                    }
+                }
+                
+                // 保留原有的備用查詢邏輯
+                if (frm014Data.Rows.Count == 0)
+                {
+                    _logSrv.Log(LogLevel.Information, "智能查詢未找到記錄，嘗試額外的查詢方式");
+                    
+                    var alternativeSqls = new string[]
+                    {
+                        string.Format("SELECT * FROM APP_EFORM_COMMON WHERE ApplyNo = '{0}'", formInstID)
+                    };
+                    
+                    foreach (var sql in alternativeSqls)
+                    {
+                        try
+                        {
+                            _logSrv.Log(LogLevel.Information, string.Format("執行查詢: {0}", sql));
+                            frm014Data = ee.ExecuteDataTable(sql);
+                            if (frm014Data.Rows.Count > 0)
+                            {
+                                _logSrv.Log(LogLevel.Information, string.Format("成功找到記錄，使用查詢: {0}", sql));
+                                break;
+                            }
+                        }
+                        catch (Exception ex)
+                        {
+                            _logSrv.Log(LogLevel.Warning, string.Format("查詢失敗: {0}, 錯誤: {1}", sql, ex.Message));
+                        }
+                    }
+                }
+                
+                if (frm014Data.Rows.Count == 0)
+                {
+                    _logSrv.Log(LogLevel.Warning, string.Format("所有查詢方式都無法找到記錄: {0}", formInstID));
+                    return null;
+                }
+
+                // 獲取實際的 FormInstID（可能從 frm014Data 中取得）
+                string actualFormInstID = formInstID;
+                if (frm014Data.Rows.Count > 0)
+                {
+                    var actualFormInstIdFromDB = GetStringValue(frm014Data.Rows[0], "FormInstID");
+                    if (!string.IsNullOrEmpty(actualFormInstIdFromDB))
+                    {
+                        actualFormInstID = actualFormInstIdFromDB;
+                        _logSrv.Log(LogLevel.Information, string.Format("從資料庫取得實際 FormInstID: {0}", actualFormInstID));
+                    }
+                }
+                
+                // 從 APP_EFORM_COMMON 表載入數據
+                var commonSql = string.Format(@"
+                    SELECT * FROM APP_EFORM_COMMON WHERE FormInstID = '{0}'", actualFormInstID);
+                var commonData = ee.ExecuteDataTable(commonSql);
+                
+                // 如果用實際 FormInstID 找不到，再嘗試用原始輸入值查詢
+                if (commonData.Rows.Count == 0 && actualFormInstID != formInstID)
+                {
+                    commonSql = string.Format(@"
+                        SELECT * FROM APP_EFORM_COMMON WHERE FormInstID = '{0}' OR ApplyNo = '{0}'", formInstID);
+                    commonData = ee.ExecuteDataTable(commonSql);
+                }
+
+                // 建構 Form014Data 物件
+                var formData = new Form014Data();
+                formData.FRM014 = new FRM014();
+                formData.APP_EFORM_COMMON = new APP_EFORM_COMMON();
+
+                // 填充 FRM014 數據
+                if (frm014Data.Rows.Count > 0)
+                {
+                    var row = frm014Data.Rows[0];
+                    formData.FRM014.FormInstID = GetStringValue(row, "FormInstID");
+                    formData.FRM014.CoCode = GetStringValue(row, "CoCode");
+                    formData.FRM014.JobScript = GetStringValue(row, "JobScript");
+                    formData.FRM014.ExtDutyScript = GetStringValue(row, "ExtDutyScript");
+                    formData.FRM014.NeedQty = GetStringValue(row, "NeedQty");
+                    formData.FRM014.JobType = GetStringValue(row, "JobType");
+                    formData.FRM014.DeptNo = GetStringValue(row, "DeptNo");
+                    formData.FRM014.ODEmpNo = GetStringValue(row, "ODEmpNo");
+                    formData.FRM014.AgeS = GetStringValue(row, "AgeS");
+                    formData.FRM014.AgeE = GetStringValue(row, "AgeE");
+                    formData.FRM014.Sex = GetStringValue(row, "Sex");
+                    formData.FRM014.EmpType = GetStringValue(row, "EmpType");
+                    formData.FRM014.JobAddress = GetStringValue(row, "JobAddress");
+                    formData.FRM014.Education = GetStringValue(row, "Education");
+                    formData.FRM014.MajorNo1 = GetStringValue(row, "MajorNo1");
+                    formData.FRM014.MajorNo2 = GetStringValue(row, "MajorNo2");
+                    formData.FRM014.MajorNo3 = GetStringValue(row, "MajorNo3");
+                    formData.FRM014.EnglishID = GetStringValue(row, "EnglishID");
+                    formData.FRM014.JapaneseID = GetStringValue(row, "JapaneseID");
+                    formData.FRM014.Certificate = GetStringValue(row, "Certificate");
+                    formData.FRM014.ComputeSkill = GetStringValue(row, "ComputeSkill");
+                    formData.FRM014.OtherScript = GetStringValue(row, "OtherScript");
+                    
+                    _logSrv.Log(LogLevel.Information, string.Format("成功載入 FRM014 數據 - JobScript: '{0}', JobType: '{1}'", 
+                        formData.FRM014.JobScript ?? "NULL", 
+                        formData.FRM014.JobType ?? "NULL"));
+                }
+
+                // 填充 APP_EFORM_COMMON 數據
+                if (commonData.Rows.Count > 0)
+                {
+                    var row = commonData.Rows[0];
+                    formData.APP_EFORM_COMMON.FormInstID = GetStringValue(row, "FormInstID");
+                    formData.APP_EFORM_COMMON.Cocode = GetStringValue(row, "Cocode");
+                    formData.APP_EFORM_COMMON.ApplyEmpNo = GetStringValue(row, "ApplyEmpNo");
+                    formData.APP_EFORM_COMMON.ApplyDeptNO = GetStringValue(row, "ApplyDeptNO");
+                    
+                    _logSrv.Log(LogLevel.Information, "成功載入 APP_EFORM_COMMON 數據");
+                }
+                else
+                {
+                    // 如果沒有 APP_EFORM_COMMON 數據，使用 FRM014 中的基本資訊
+                    formData.APP_EFORM_COMMON.FormInstID = actualFormInstID;
+                    formData.APP_EFORM_COMMON.Cocode = formData.FRM014.CoCode;
+                    _logSrv.Log(LogLevel.Information, "APP_EFORM_COMMON 數據不存在，使用 FRM014 中的基本資訊");
+                }
+
+                _logSrv.Log(LogLevel.Information, string.Format("✅ 重新載入表單數據完成 - Cocode: '{0}', FormInstID: '{1}', 輸入值: '{2}'", 
+                    formData.APP_EFORM_COMMON.Cocode ?? "NULL", 
+                    formData.APP_EFORM_COMMON.FormInstID ?? "NULL",
+                    formInstID));
+
+                return formData;
+            }
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(LogLevel.Warning, ex, "ReloadFormDataFromDatabase 發生錯誤");
+            return null;
+        }
+    }
+
+    /// <summary>
+    /// 安全地從 DataRow 獲取字串值
+    /// </summary>
+    /// <param name="row">數據行</param>
+    /// <param name="columnName">欄位名稱</param>
+    /// <returns>字串值</returns>
+    private string GetStringValue(DataRow row, string columnName)
+    {
+        try
+        {
+            if (row.Table.Columns.Contains(columnName) && row[columnName] != DBNull.Value)
+            {
+                return row[columnName].ToString();
+            }
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(LogLevel.Warning, string.Format("GetStringValue 錯誤 - 欄位: {0}, 錯誤: {1}", columnName, ex.Message));
+        }
+        return "";
+    }
+
+    /// <summary>
+    /// 獲取 API 交易記錄狀態
+    /// </summary>
+    /// <param name="formInstID">表單實例ID</param>
+    /// <returns>API 狀態描述</returns>
+    public string GetAPITransactionStatus(string formInstID)
+    {
+        try
+        {
+            // 參數檢查
+            if (string.IsNullOrEmpty(formInstID))
+            {
+                return "表單ID為空，無法查詢 API 狀態";
+            }
+
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+            {
+                // 先檢查表是否存在
+                var checkTableSql = "SELECT COUNT(*) FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME = 'APITransactionLog'";
+                var tableExists = Convert.ToInt32(ee.ExecuteScalar(checkTableSql));
+                
+                if (tableExists == 0)
+                {
+                    return "API 交易記錄表不存在，無法查詢狀態";
+                }
+
+                var sql = string.Format(@"
+                    SELECT TOP 1 
+                        ResponseStatus, 
+                        ErrorMessage, 
+                        RequestTime,
+                        ResponseTime
+                    FROM APITransactionLog 
+                    WHERE UID = '{0}' 
+                    ORDER BY RequestTime DESC", formInstID != null ? formInstID : "");
+
+                var result = ee.ExecuteDataTable(sql);
+
+                if (result.Rows.Count == 0)
+                {
+                    return "無 API 呼叫記錄";
+                }
+
+                var row = result.Rows[0];
+                var status = row["ResponseStatus"] != null ? row["ResponseStatus"].ToString() : "";
+                var errorMsg = row["ErrorMessage"] != null ? row["ErrorMessage"].ToString() : "";
+                var requestTime = row["RequestTime"] != null ? row["RequestTime"].ToString() : "";
+                var responseTime = row["ResponseTime"] != null ? row["ResponseTime"].ToString() : "";
+
+                if (status == "200")
+                {
+                    return string.Format("API 呼叫成功（最後呼叫時間：{0}，回應時間：{1}ms）", 
+                        requestTime != null ? requestTime : "未知", 
+                        responseTime != null ? responseTime : "未知");
+                }
+                else
+                {
+                    return string.Format("API 呼叫失敗（狀態：{0}，錯誤：{1}，時間：{2}）", 
+                        status != null ? status : "未知", 
+                        errorMsg != null ? errorMsg : "無錯誤訊息", 
+                        requestTime != null ? requestTime : "未知");
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(LogLevel.Warning, ex, "GetAPITransactionStatus 發生錯誤");
+            return "查詢 API 狀態時發生錯誤：" + ex.Message;
+        }
+    }
+
+    /// <summary>
+    /// 手動重新呼叫 PostAPI（提供額外的重試邏輯）
+    /// </summary>
+    /// <param name="formData">表單數據</param>
+    /// <param name="retryReason">重試原因</param>
+    /// <returns>呼叫結果</returns>
+    public string RetryPostAPI(Form014Data formData, string retryReason = "手動重試")
+    {
+        try
+        {
+            // 獲取表單ID，確保不為 null
+            var formInstID = (formData != null && formData.FRM014 != null) 
+                ? (formData.FRM014.FormInstID != null ? formData.FRM014.FormInstID : "未知") : "未知";
+            
+            // 記錄重試原因
+            _logSrv.Log(LogLevel.Information, string.Format("重新呼叫 PostAPI，表單ID：{0}，原因：{1}", 
+                formInstID, retryReason != null ? retryReason : "未知"));
+
+            // 呼叫原本的 PostAPI 方法
+            var result = PostAPI(formData);
+
+            // 額外的重試日誌
+            if (result == "true")
+            {
+                _logSrv.Log(LogLevel.Information, string.Format("重新呼叫 PostAPI 成功，表單ID：{0}", formInstID));
+            }
+            else
+            {
+                _logSrv.Log(LogLevel.Warning, string.Format("重新呼叫 PostAPI 失敗，表單ID：{0}，錯誤：{1}", 
+                    formInstID, result != null ? result : "未知錯誤"));
+            }
+
+            return result;
+        }
+        catch (Exception ex)
+        {
+            var errorMsg = "重新呼叫 PostAPI 時發生例外：" + ex.Message;
+            _logSrv.Log(LogLevel.Warning, ex, errorMsg);
+            return errorMsg;
+        }
     }
 
     public class RequisitionPayload

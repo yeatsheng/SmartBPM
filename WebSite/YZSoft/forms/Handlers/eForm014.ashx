@@ -183,16 +183,157 @@ public class eForm014 : YZServiceHandler
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form014Data>();
         var result = new FRM014DestinationUser();
-        //result.PostAPIFinish=_frmSrv.PostAPI_HttpWebRequest(formData);
-
-
-        //return new
-        //{
-        //    PostAPIFinish = string.IsNullOrEmpty(result.PostAPIFinish) ? "" : result.PostAPIFinish
-        //};
-
+        
+        _logSrv.Log(LogLevel.Information, "=== APIHandle 開始 ===");
+        
+        // 詳細記錄接收到的數據
+        if (formData != null)
+        {
+            _logSrv.Log(LogLevel.Information, "接收到的 formData 不為 null");
+            
+            if (formData.APP_EFORM_COMMON != null)
+            {
+                _logSrv.Log(LogLevel.Information, string.Format("APP_EFORM_COMMON.FormInstID: '{0}'", 
+                    formData.APP_EFORM_COMMON.FormInstID ?? "NULL"));
+                _logSrv.Log(LogLevel.Information, string.Format("APP_EFORM_COMMON.Cocode: '{0}'", 
+                    formData.APP_EFORM_COMMON.Cocode ?? "NULL"));
+            }
+            else
+            {
+                _logSrv.Log(LogLevel.Warning, "APP_EFORM_COMMON 為 null");
+            }
+            
+            if (formData.FRM014 != null)
+            {
+                _logSrv.Log(LogLevel.Information, string.Format("FRM014.FormInstID: '{0}'", 
+                    formData.FRM014.FormInstID ?? "NULL"));
+                _logSrv.Log(LogLevel.Information, string.Format("FRM014.JobScript: '{0}'", 
+                    formData.FRM014.JobScript ?? "NULL"));
+            }
+            else
+            {
+                _logSrv.Log(LogLevel.Warning, "FRM014 為 null");
+            }
+        }
+        else
+        {
+            _logSrv.Log(LogLevel.Warning, "接收到的 formData 為 null");
+        }
+        
+        // 檢查是否有 FormInstID，如果有則重新從資料庫載入完整數據
+        string formInstID = null;
+        
+        // 從多個來源嘗試獲取 FormInstID
+        if (formData != null && formData.APP_EFORM_COMMON != null && 
+            !string.IsNullOrEmpty(formData.APP_EFORM_COMMON.FormInstID))
+        {
+            formInstID = formData.APP_EFORM_COMMON.FormInstID;
+        }
+        else if (formData != null && formData.FRM014 != null && 
+                 !string.IsNullOrEmpty(formData.FRM014.FormInstID))
+        {
+            formInstID = formData.FRM014.FormInstID;
+        }
+        
+        if (!string.IsNullOrEmpty(formInstID))
+        {
+            _logSrv.Log(LogLevel.Information, string.Format("🔄 開始從資料庫重新載入表單數據，FormInstID: {0}", formInstID));
+            
+            // 重新從資料庫載入完整的表單數據
+            var reloadedFormData = _frmSrv.ReloadFormDataFromDatabase(formInstID);
+            if (reloadedFormData != null)
+            {
+                _logSrv.Log(LogLevel.Information, "✅ 成功從資料庫重新載入表單數據，替換原始數據");
+                formData = reloadedFormData;
+                
+                // 記錄重新載入後的關鍵數據
+                if (reloadedFormData.FRM014 != null)
+                {
+                    _logSrv.Log(LogLevel.Information, string.Format("重載後 JobScript: '{0}'", 
+                        reloadedFormData.FRM014.JobScript ?? "NULL"));
+                    _logSrv.Log(LogLevel.Information, string.Format("重載後 JobType: '{0}'", 
+                        reloadedFormData.FRM014.JobType ?? "NULL"));
+                }
+            }
+            else
+            {
+                _logSrv.Log(LogLevel.Warning, "❌ 無法從資料庫重新載入表單數據，使用原始數據");
+            }
+        }
+        else
+        {
+            _logSrv.Log(LogLevel.Warning, "⚠️ 未找到 FormInstID，無法從資料庫重新載入數據");
+        }
+        
+        _logSrv.Log(LogLevel.Information, "🚀 開始呼叫 PostAPI");
         result.PostAPIFinish = _frmSrv.PostAPI(formData);
+        _logSrv.Log(LogLevel.Information, string.Format("📥 PostAPI 執行結果: {0}", result.PostAPIFinish ?? "NULL"));
+        
         return result;
+    }
+
+    /// <summary>
+    /// 檢查 PostAPI 呼叫狀態
+    /// </summary>
+    /// <param name="context"></param>
+    /// <returns></returns>
+    public object CheckAPIStatus(HttpContext context)
+    {
+        try
+        {
+            var yzReq = new YZRequest(context);
+            var formData = yzReq.GetFromPostData<Form014Data>();
+            
+            if (formData == null || formData.FRM014 == null || formData.FRM014.FormInstID == null)
+            {
+                return new { Status = "錯誤：無法獲取表單ID" };
+            }
+
+            // 檢查 API 交易記錄
+            var apiStatus = _frmSrv.GetAPITransactionStatus(formData.FRM014.FormInstID);
+            
+            return new { Status = apiStatus };
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(LogLevel.Warning, ex, "CheckAPIStatus 發生錯誤");
+            return new { Status = "檢查狀態時發生錯誤：" + ex.Message };
+        }
+    }
+
+    /// <summary>
+    /// 重新呼叫 PostAPI（適用於失敗重試）
+    /// </summary>
+    /// <param name="context"></param>
+    /// <returns></returns>
+    public object RetryPostAPI(HttpContext context)
+    {
+        try
+        {
+            var yzReq = new YZRequest(context);
+            var formData = yzReq.GetFromPostData<Form014Data>();
+            var result = new FRM014DestinationUser();
+
+            // 獲取表單ID，確保不為 null
+            var formInstID = (formData != null && formData.FRM014 != null) 
+                ? (formData.FRM014.FormInstID != null ? formData.FRM014.FormInstID : "未知") : "未知";
+            
+            // 記錄重試日誌
+            _logSrv.Log(LogLevel.Information, string.Format("開始重新呼叫 PostAPI，表單ID：{0}", formInstID));
+
+            result.PostAPIFinish = _frmSrv.PostAPI(formData);
+            
+            // 記錄重試結果
+            _logSrv.Log(LogLevel.Information, string.Format("重新呼叫 PostAPI 完成，結果：{0}", 
+                result.PostAPIFinish != null ? result.PostAPIFinish : "未知"));
+            
+            return result;
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(LogLevel.Warning, ex, "RetryPostAPI 發生錯誤");
+            return new FRM014DestinationUser { PostAPIFinish = "重試過程中發生錯誤：" + ex.Message };
+        }
     }
 
 
