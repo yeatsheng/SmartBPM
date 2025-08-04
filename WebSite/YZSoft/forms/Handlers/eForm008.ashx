@@ -35,6 +35,7 @@ public class eForm008 : YZServiceHandler
         var forminstid = formData.APP_EFORM_COMMON.FormInstID;
         var isdelayed = formData.FRM008.isdelayed;
         var ishrfinish = formData.FRM008.isHRFinish;
+        var taskid = formData.APP_EFORM_COMMON.TaskID;
 
         switch (bpStation)
         {
@@ -60,7 +61,7 @@ public class eForm008 : YZServiceHandler
             //由階層主管關卡歸檔
             var destinationUsers = formData.FRM008.DestinationUserF.Split(';');
             var lastUser = destinationUsers.Any() ? destinationUsers[destinationUsers.Length - 1] : string.Empty;
-            if (bpStation == "F" && isdelayed == "N" && ishrfinish == "N" && LoginUser.UserID == lastUser)
+            if (bpStation == "F" && isdelayed == "N" && ishrfinish == "N" && _frmSrv.GetOwnerAccount(taskid, bpStation,LoginUser.UserID) == lastUser)
             {
                 _frmSrv.UpdateAttendanceCard("PlanState_003", "OperatorResult_001", forminstid);
             }
@@ -241,7 +242,7 @@ public class eForm008 : YZServiceHandler
                 }
             }
         }
-        
+
         //檢核[員工]所屬公司別
         var formCorp = string.Empty;
         if (_frmSrv.IsMatcheCorp(cocode, empno, out formCorp))
