@@ -804,8 +804,24 @@ function executePostAPIRetry() {
         console.log('檢查 window.currentData:', window.currentData);
         console.log('檢查 TOPCO.tempData:', window.TOPCO ? window.TOPCO.tempData : 'TOPCO 不存在');
         
-        // 第一優先：從 data.APP_EFORM_COMMON.FormInstID 獲取
+        // 按指定方式獲取 FormInstID - 最高優先級
+        var tempData = $("#hfTempData").val();
+        var hfTempDataObj = null;
+        
+        if (tempData) {
+            try {
+                hfTempDataObj = JSON.parse(tempData);
+                console.log('✅ 成功解析 hfTempData:', hfTempDataObj);
+            } catch (e) {
+                console.log('❌ 解析 hfTempData 失敗:', e.message);
+            }
+        } else {
+            console.log('⚠️ hfTempData 為空，跳過解析');
+        }
+        
+        // 第一優先：從 data.APP_EFORM_COMMON.FormInstID 獲取（包含指定的 hfTempData 方式）
         var dataSources = [
+            { name: 'hfTempData', data: hfTempDataObj },
             { name: 'currentData', data: window.currentData },
             { name: 'TOPCO.tempData', data: window.TOPCO ? window.TOPCO.tempData : null },
             { name: 'TOPCO.getFormData', data: window.TOPCO && typeof window.TOPCO.getFormData === 'function' ? window.TOPCO.getFormData() : null }
@@ -816,10 +832,18 @@ function executePostAPIRetry() {
         for (var i = 0; i < dataSources.length; i++) {
             var dataSource = dataSources[i];
             try {
+                // 檢查 APP_EFORM_COMMON.FormInstID（大寫）
                 if (dataSource.data && dataSource.data.APP_EFORM_COMMON && dataSource.data.APP_EFORM_COMMON.FormInstID) {
                     detectedFormInstID = dataSource.data.APP_EFORM_COMMON.FormInstID;
                     selectedSource = dataSource.name + '.APP_EFORM_COMMON.FormInstID';
                     console.log('✅ 從 data 對象獲取 FormInstID:', detectedFormInstID, '來源:', selectedSource);
+                    break;
+                }
+                // 檢查 APP_EFORM_COMMON.formInstID（小寫）- 按指定方式
+                if (dataSource.data && dataSource.data.APP_EFORM_COMMON && dataSource.data.APP_EFORM_COMMON.formInstID) {
+                    detectedFormInstID = dataSource.data.APP_EFORM_COMMON.formInstID;
+                    selectedSource = dataSource.name + '.APP_EFORM_COMMON.formInstID';
+                    console.log('✅ 從 data 對象獲取 formInstID:', detectedFormInstID, '來源:', selectedSource);
                     break;
                 }
                 // 也嘗試 FormData 結構
@@ -860,12 +884,13 @@ function executePostAPIRetry() {
         // 重要修復：檢查是否為數字ID，如果是則讓後端自動處理
         var formInstID = detectedFormInstID;
         
-        // 不需要前端轉換，直接讓後端處理數字ID或申請編號
-        // 後端的 ReloadFormDataFromDatabase 方法已經支援多種查詢方式
-        
+        // 如果沒有找到 FormInstID，顯示錯誤訊息
         if (!formInstID) {
-            throw new Error('無法找到表單ID (FormInstID)，請確認表單已保存或檢查 URL 參數');
+            console.log('❌ 無法從任何數據源獲取 FormInstID');
+            throw new Error('無法找到表單ID (FormInstID)，請確認表單已保存且數據完整');
         }
+        
+        console.log('🎯 最終使用的 FormInstID:', formInstID, '來源:', selectedSource);
         
         // 建構數據結構，讓後端從資料庫重新載入完整數據
         var formData = {
@@ -877,6 +902,8 @@ function executePostAPIRetry() {
                 'Cocode': $('#hfcocode').val() || $('#hfLoginUserCocode').val() || 'A01'
             }
         };
+        
+        console.log('📤 發送數據到後端:', JSON.stringify(formData, null, 2));
         
         // 直接呼叫TOPCO.ajax取得詳細回應
         var resultData = TOPCO.ajax('../../Handlers/eForm014.ashx?method=APIHandle', formData);

@@ -28,7 +28,7 @@
         var formData = GetFormData<Form014Data>();
         var cocode = formData.FRM014.CoCode;
         hfcocode.Value = cocode;
-
+        hfTempData.Value = GetJsonFormData<Form014Data>();
         var ODEmpNo = formData.FRM014.ODEmpNo;
         hfODEmpNo.Value = ODEmpNo;
 
@@ -708,7 +708,6 @@
                 <input type="hidden" id="hfFolio" runat="server">
                 <input type="hidden" id="hfODExtNo" runat="server">
                 <input type="hidden" id="hidIsReportToChairman" runat="server" />
-
                 
             </div>
 
@@ -717,8 +716,7 @@
                 <input type="hidden" id="hfTempData" runat="server">
                 <input type="hidden" id="hfDataPid" runat="server">
                 <input type="hidden" id="hfDataTid" runat="server">
-                <input type="hidden" id="hfIsReject" runat="server">
-                
+                <input type="hidden" id="hfIsReject" runat="server">               
             </div>
 
             <div>
