@@ -18,15 +18,15 @@
     protected void Page_Load(object sender, EventArgs e)
     {
         string masterTable = "SAPPOG";
+        var bpStation = GetBPstation();
         uceFormHeader.FormName = PageLangs.Get("eformsap_sapPOG_FormName", "\u975e\u696d\u52d9\u6027\u63a1\u8cfc\u55ae");
-        //uceFormHeader.FormName = "\u63a1\u8cfc\u55ae\u865f";
         
         // Setup data binding
         hidCocode.XDataBind = hidCocode.GetBPMBindingString(masterTable);
         hidFormInstID.XDataBind = hidFormInstID.GetBPMBindingString(masterTable);
         hidDocType.XDataBind = hidDocType.GetBPMBindingString(masterTable);
-        
-        
+
+
         // Initialize MasterView control
         ucMasterView.CoCode = erpCoCode;
         ucMasterView.FormInstID = erpFormInstID;
@@ -34,6 +34,11 @@
         ucMasterView.TaskID = tid ?? "";
         ucMasterView.DataBind();
 
+        if (bpStation == "S")
+        {
+            ucSelectCoSign.ReadOnly = false;
+            uceFormFileUpload.ReadOnly = false;
+        }
         // Assign purchasing personnel logic
         //divAssignEmpNo.Visible = (GetBPstation() == "P");
     }
@@ -54,7 +59,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/erp/sapPOG.js?20240603"></script>
+    <script src="../../scripts/erp/sapPOG.js?20250805"></script>
 </head>
 <body>
     <form runat="server">
@@ -86,9 +91,7 @@
                   
                     <br />
                     <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
-                    <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true"></uc3:uceFormFileUpload>
-                    <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="true"></uc3:ucUsereFormHistory>
-                    <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
+                    <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true"></uc3:uceFormFileUpload>                  
                     <uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>
                     <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
                     <uc3:uceFormApply ID="uceFormApply" runat="server"></uc3:uceFormApply>
@@ -102,17 +105,17 @@
         <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
         <script type="text/javascript">      
 
-            var validateMsg01 = '請選擇指派採購人員'; // 請選擇指派採購人員
+            //var validateMsg01 = '請選擇指派採購人員'; // 請選擇指派採購人員
 
             TOPCO.FnsReady.push(function () {
-                // Form loaded event
+                //表單載入後事件
             });
 
             TOPCO.FnBeforeSubmit = function (data) {
                 return DoTransaction(data);
             }
 
-            // After submit event              
+             //送件提交後事件
             TOPCO.FnAfterPost = function (data) {
                 if (data['success'] === false) return;
 
@@ -123,13 +126,13 @@
                         break;
                 }
             };
-            // Return to applicant event
+            //退件給申請人事件
             TOPCO.FnAfterRecedeApply = function (data) {
                 if (data['success'] === false) return;
 
                 return RecedeTXN(true);
             };
-            // Return to non-applicant event
+            //退件給非申請人事件
             TOPCO.FnAfterRecedeOther = function (data) {
                 if (data['success'] === false) return;
 

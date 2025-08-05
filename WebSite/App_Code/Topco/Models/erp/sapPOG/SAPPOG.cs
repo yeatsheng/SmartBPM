@@ -8,10 +8,7 @@ public class SAPPOG
     public string FormInstID { get; set; }
     public string TaskID { get; set; }   
     public string DestinationUserA { get; set; }
-    public string DestinationUserS { get; set; }
-    public string DestinationUserR { get; set; }
-    public string DestinationUserM { get; set; }
+    public string DestinationUserB { get; set; }
     public string DestinationUserC { get; set; }
-    public string DestinationUserP { get; set; }
-    public string DestinationUserE { get; set; }
+    public string DestinationUserD { get; set; }
 }
