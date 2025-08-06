@@ -1,4 +1,5 @@
-﻿using HRMWebServiceModel;
+﻿using BPM.Client;
+using HRMWebServiceModel;
 using NPOI.SS.Formula.Functions;
 using System;
 using System.Collections.Generic;
@@ -536,5 +537,30 @@ ORDER BY resaq.resaq003";
 
         // 總天數 = 間隔天數 + 1 (包含起訖日)
         return Math.Abs((int)difference.TotalDays) + 1;
+    }
+    public string GetOwnerAccount(int? taskid, string bpStation, string loginUser)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = @"select OwnerAccount from BPMDB.dbo.BPMInstProcSteps 
+where TaskID = @taskid and NodeName like @bpstation + '-%' and AgentAccount = @loginuser";
+            var sqlParams = new
+            {
+                taskid = taskid,
+                bpstation = bpStation,
+                loginuser = loginUser
+            };
+
+            var owners = ee.Query<string>(sql, sqlParams);
+            if (owners.Any())
+            {
+                foreach (var owner in owners)
+                {
+                    loginUser = owner;
+                }
+            }
+
+            return loginUser;
+        }
     }
 }

@@ -189,7 +189,18 @@ public class HRMWebService
             {
                 if (output.String[0].ToString() == "Y")
                 {
-                    return JsonConvert.DeserializeObject<GetCoWorkListOutput>(output.String[1].ToString()).Result;
+                    var outputString = output.String[1].ToString();
+
+                    // 反序列化為 JObject 來處理結果
+                    var data = JsonConvert.DeserializeObject<JObject>(outputString)["Result"];
+                    try
+                    {
+                        return new List<GetCoWorkListData> { data.ToObject<GetCoWorkListData>() };
+                    }
+                    catch (Exception)
+                    {
+                        return JsonConvert.DeserializeObject<JObject>(outputString)["Result"].ToObject<List<GetCoWorkListData>>();
+                    }
                 }
             }
         }
