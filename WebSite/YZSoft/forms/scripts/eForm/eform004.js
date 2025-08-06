@@ -240,7 +240,7 @@ function validation(data) {
             if (!isConfirm) return;
         }
         //請假期間所選擇的職務代理人是否也休假
-        if ($('#hidRemotecreate_Serino input').val() === '') {
+        if ($('#hidRemotecreate_Serino input').val() === '' && $('#hidJobCode input').val() !== '085') {
             var checkempattleavedata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=checkEmployeeAttendanceLeave&EmployeeId=' + $('#hidHrm_agent_id input').val() + '&BeginDate=' + $('#hidLeave_begin_date input').val() + '&BeginTime=' + $('#hidLeave_begin_time input').val() + '&EndDate=' + $('#hidLeave_end_date input').val() + '&EndTime=' + $('#hidLeave_end_time input').val());
             if (checkempattleavedata[0]['string'][0] !== 'Y') {
                 msg += ($('#atcAgent_txt_Text').val() + validateMsg["AgentIsFail1"] + $('#hidLeave_begin_date input').val() + ' ' + $('#hidLeave_begin_time input').val() + '~' + $('#hidLeave_end_date input').val() + ' ' + $('#hidLeave_end_time input').val() + validateMsg["AgentIsFail2"] + '\n');

@@ -421,6 +421,23 @@
                 GetFirstSignerBer($('#hidCoCode input').val());
                 GetFirstSignerSick($('#hidCoCode input').val());
             }
+            var d1length = agent.FormTablesByName.FRM004_D1.Rows.length;
+            //FINISH-人事關卡時，請假明細中有需要檢附證明且大於超過需檢附證明時數之假別，不論是否有附附件，開啟請假卡時一律提醒假別需要檢附證明
+            if ($('#hidBpStation').val() === 'FINISH') {
+                var hasdata = false;
+                for (var i = 0; i < d1length; i++) {
+                    var row = agent.FormTablesByName.FRM004_D1.Rows[i];
+                    var leavetypecode = row['leave_type_code'];
+                    var hours = row['hours'];
+                    var efleavedata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getEFLeaveIsHaveData&LeaveTypeCode=' + leavetypecode + '&Hours=' + hours);
+                    if (efleavedata.length > 0) {
+                        hasdata = true;
+                        break; // 找到就跳出循環
+                    }
+                }
+                if (hasdata)
+                    alert(efleavedata[0]['LeaveTypeName'] + validateMsg["EFLeaveData"] + '\n');
+            }
 
             if ($('#hidSet_eflow_agent input').val() === 'Y')
                 $('#chkSetagent_0').prop('checked', true);
@@ -437,7 +454,6 @@
                 var str = validateMsg["OverNoteValue"];
                 $('#divspan').removeClass('d-none');
                 $('#spanovernote').text(str);
-                var d1length = agent.FormTablesByName.FRM004_D1.Rows.length;
                 if (cocode === '003') {
                     var has008 = false;
                     for (var i = 0; i < d1length; i++) {
@@ -508,6 +524,7 @@
                 AgentTranValue: '<%= PageLangs.Get("eform004_AgentTran","【移轉代理工作】") %>',
                 OverNoteSupers1Value: '<%= PageLangs.Get("eform004_overnotesupers1","需簽核至執行長層級") %>',
                 OverNoteSupers3Value: '<%= PageLangs.Get("eform004_overnotesupers3","需簽核至總經理層級") %>',
+                EFLeaveData: '<%= PageLangs.Get("eform004_validate_EFLeaveData","需要檢附證明！") %>',
             };
         </script>
     </form>
