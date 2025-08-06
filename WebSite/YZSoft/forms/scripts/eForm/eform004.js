@@ -283,6 +283,10 @@ function validation(data) {
 }
 function ProjectValueChange(val, e, target) {
     TOPCO.showLoading();
+    $(target).parent().find('#lblSmempname span').text('');
+    $(target).parent().find('#hidSmempno input').val('');
+    $(target).parent().parent().find('#lblPmempname span').text('');
+    $(target).parent().parent().find('#hidPmempno input').val('');
     $('#hidProject_idc input').val($('#ddlProject_id').find('select option:selected').text());
     if (val === undefined || val === '') {
         $(target).parent().find('#lblSmempname span').text('');
@@ -293,11 +297,17 @@ function ProjectValueChange(val, e, target) {
         return;
     }
     var smempdata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getSmemp&ProjNo=' + val);
-    if (smempdata.length === 0) return;
+    if (smempdata.length === 0) {
+        TOPCO.showLoading(false);
+        return;
+    }
     $(target).parent().find('#lblSmempname span').text(smempdata[0].EMPNAMEC);
     $(target).parent().find('#hidSmempno input').val(smempdata[0].EMPNO);
     var pmempdata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getPmemp&ProjNo=' + val);
-    if (pmempdata.length === 0) retun;
+    if (pmempdata.length === 0) {
+        TOPCO.showLoading(false);
+        return;
+    }
     $(target).parent().parent().find('#lblPmempname span').text(pmempdata[0].EMPNAMEC);
     $(target).parent().parent().find('#hidPmempno input').val(pmempdata[0].EMPNO);
     TOPCO.showLoading(false);

@@ -191,7 +191,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform004.min.js?20250725001"></script>
+    <script src="../../scripts/eForm/eform004.js?20250725001"></script>
 
     <style>
         /* 預設顯示右箭頭 ⯈ */
@@ -600,7 +600,11 @@
             var Leave_hours = master['Leave_hours'];
             var Set_eflow_agent = master['Set_eflow_agent'];
             var Set_weberp_agent = master['Set_weberp_agent'];
+            $('#ddlProject_id select').val(master['Project_id']);
+            $('#hidProject_idc input').val(master['Project_idc']);
+            ProjectValueChange(master['Project_id'], '', $('#lblSmempname'));
             $('#lblLeave_hours span').text(Leave_hours);
+            $('#hidLeave_hours input').val(Leave_hours);
             if (master['Remotecreate_Serino'] === '') {
                 GetIsLate(YZSoft.LoginUser.CoCode, master['Leave_begin_date']); //逾期申請
                 GetIsOverDeptCount(master['Empno'], master['Leave_begin_date'], master['Leave_begin_time'], master['Leave_end_date'], master['Leave_end_time']); //超過部門人數上限
