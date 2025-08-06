@@ -114,6 +114,15 @@
         {
             uceFormComment.Visible = false;
         }
+
+        foreach (ListItem listItem in rblSetagent.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm004_rblSetagent_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in chkSetagent.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm004_chkSetagent_{0}", listItem.Value), listItem.Text);
+        }
     }
 
 </script>
@@ -165,17 +174,16 @@
                         <table class="table table-bordered">
                             <thead class="table-secondary">
                                 <tr>
-                                    <th colspan="6" class="TBborder bg-gray text-left"><%= PageLangs.Get("EForm004_", "累計請假時數") %></th>
+                                    <th colspan="6" class="TBborder bg-gray text-left"><%= PageLangs.Get("EForm004_EmpLeaveInfo", "累計請假時數") %></th>
                                 </tr>
                                 <tr>
                                     <th class="d-none"></th>
-                                    <th class="TBborder bg-gray align-middle col-2"><%= PageLangs.Get("EForm004_", "假別") %></th>
-                                    <th class="TBborder bg-gray align-middle col-2"><%= PageLangs.Get("EForm004_", "起始日期") %></th>
-                                    <th class="TBborder bg-gray align-middle col-2"><%= PageLangs.Get("EForm004_", "截止日期") %></th>
-                                    <th class="TBborder bg-gray align-middle col-2"><%= PageLangs.Get("EForm004_", "可休時數") %></th>
-                                    <th class="TBborder bg-gray align-middle col-2"><%= PageLangs.Get("EForm004_", "剩餘時數") %></th>
-                                    <th class="TBborder bg-gray align-middle col-2"><%= PageLangs.Get("EForm004_", "已休時數") %><br />
-                                        <%= PageLangs.Get("EForm004_", "(含申請中)") %></th>
+                                    <th class="TBborder bg-gray align-middle col-2"><%= PageLangs.Get("EForm004_LeaveType", "假別") %></th>
+                                    <th class="TBborder bg-gray align-middle col-2"><%= PageLangs.Get("EForm004_BeginDate", "起始日期") %></th>
+                                    <th class="TBborder bg-gray align-middle col-2"><%= PageLangs.Get("EForm004_EndDate", "截止日期") %></th>
+                                    <th class="TBborder bg-gray align-middle col-2"><%= PageLangs.Get("EForm004_TotalAmount", "可休時數") %></th>
+                                    <th class="TBborder bg-gray align-middle col-2"><%= PageLangs.Get("EForm004_RemainAmount", "剩餘時數") %></th>
+                                    <th class="TBborder bg-gray align-middle col-2"><%= PageLangs.Get("EForm004_ActualAmount", "已休時數") %><br /><%= PageLangs.Get("EForm004_InApply", "(含申請中)") %></th>
                                 </tr>
                             </thead>
                             <tbody id="empleaveinfo" style="border-top: none;">
@@ -246,10 +254,10 @@
                         <thead class="table-secondary">
                             <tr>
                                 <th class="d-none"></th>
-                                <th class="TBborder bg-gray align-middle col-3"><%= PageLangs.Get("EForm004_", "假別") %></th>
-                                <th class="TBborder bg-gray align-middle col-3"><%= PageLangs.Get("EForm004_", "開始日期") %></th>
-                                <th class="TBborder bg-gray align-middle col-3"><%= PageLangs.Get("EForm004_", "結束日期") %></th>
-                                <th class="TBborder bg-gray align-middle col-2"><%= PageLangs.Get("EForm004_", "請假時數") %></th>
+                                <th class="TBborder bg-gray align-middle col-3"><%= PageLangs.Get("EForm004_LeaveType", "假別") %></th>
+                                <th class="TBborder bg-gray align-middle col-3"><%= PageLangs.Get("EForm004_BeginDate", "開始日期") %></th>
+                                <th class="TBborder bg-gray align-middle col-3"><%= PageLangs.Get("EForm004_EndDate", "結束日期") %></th>
+                                <th class="TBborder bg-gray align-middle col-2"><%= PageLangs.Get("EForm004_Hours", "請假時數") %></th>
                             </tr>
                         </thead>
                         <tbody>
@@ -342,13 +350,13 @@
                         <table id="tableAgent" class="table table-bordered">
                             <thead class="table-secondary">
                                 <tr>
-                                    <th class="TBborder bg-gray align-middle col-2"><%= PageLangs.Get("EForm004_", "表單單號") %></th>
-                                    <th class="TBborder bg-gray align-middle col-2"><%= PageLangs.Get("EForm004_", "請假人員") %></th>
-                                    <th class="TBborder bg-gray align-middle col-2"><%= PageLangs.Get("EForm004_", "假別") %></th>
-                                    <th class="TBborder bg-gray align-middle col-2"><%= PageLangs.Get("EForm004_", "請假時間(起)") %></th>
-                                    <th class="TBborder bg-gray align-middle col-2"><%= PageLangs.Get("EForm004_", "請假時間(迄)") %></th>
-                                    <th class="TBborder bg-gray align-middle col-1"><%= PageLangs.Get("EForm004_", "代理簽核") %></th>
-                                    <th class="TBborder bg-gray align-middle col-1"><%= PageLangs.Get("EForm004_", "表單狀態") %></th>
+                                    <th class="TBborder bg-gray align-middle col-2"><%= PageLangs.Get("EForm004_FormInstId", "表單單號") %></th>
+                                    <th class="TBborder bg-gray align-middle col-2"><%= PageLangs.Get("EForm004_EmpNo", "請假人員") %></th>
+                                    <th class="TBborder bg-gray align-middle col-2"><%= PageLangs.Get("EForm004_LeaveType", "假別") %></th>
+                                    <th class="TBborder bg-gray align-middle col-2"><%= PageLangs.Get("EForm004_BeginDateTime", "請假時間(起)") %></th>
+                                    <th class="TBborder bg-gray align-middle col-2"><%= PageLangs.Get("EForm004_EndDateTime", "請假時間(迄)") %></th>
+                                    <th class="TBborder bg-gray align-middle col-1"><%= PageLangs.Get("EForm004_AgentSignOff", "代理簽核") %></th>
+                                    <th class="TBborder bg-gray align-middle col-1"><%= PageLangs.Get("EForm004_FormStatus", "表單狀態") %></th>
                                 </tr>
                             </thead>
                             <tbody id="agentinfo" style="border-top: none;">

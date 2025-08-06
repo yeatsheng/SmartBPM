@@ -49,6 +49,7 @@
             }
             else {
                 TOPCO.log(TOPCO.LogLevel.Information, savedatacheck[0]['string'][1]);
+                alert(validateMsg["HaveLeaveDataValue"]); 
                 return false;
             }
         }
