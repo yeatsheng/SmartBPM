@@ -50,25 +50,50 @@ public class FRM204Service
         // --- 1. 決定環境 ---
         string currentUrl = HttpContext.Current.Request.Url.ToString().ToLower();
         bool isProd = currentUrl.Contains("portal.topco-global.com/bpm");
-        bool isUat = currentUrl.Contains("portaluat.topco-global.com/bpm");
 
-        string baseUrl = "http://10.129.1.153/Hrws_test/efIntegration.asmx";   // dev / test 預設
-        if (isProd) baseUrl = "http://10.129.1.153/Hrws/efIntegration.asmx";
-        else if (isUat) baseUrl = "http://10.129.1.153/Hrws_uat/efIntegration.asmx";  // 若有
+        string baseUrl = isProd
+            ? "http://10.129.1.153/Hrws/efIntegration.asmx"
+            : "http://10.129.1.153/Hrws_test/efIntegration.asmx";
 
-        // ---------- 2. 先拿 EmployeeId ----------
+        // --- 2. 先拿 EmployeeId ---
         string empId = GetEmployeeId(baseUrl, applyEmpNo);
         if (string.IsNullOrEmpty(empId)) return null;
 
-        // ---------- 3. 再拿特休資訊 ----------
+        // --- 3. 再拿特休資訊 ---
         string url = baseUrl + "/GetEmployeeLeaveInfo_forBPM004"
-       + "?pEmployeeId=" + HttpUtility.UrlEncode(empId)
-       + "&pDate=" + HttpUtility.UrlEncode(DateTime.Now.ToString("yyyy/MM/dd"));
-
+                   + "?pEmployeeId=" + HttpUtility.UrlEncode(empId)
+                   + "&pDate=" + HttpUtility.UrlEncode(DateTime.Now.ToString("yyyy/MM/dd"));
 
         string leaveXml = HttpGet(url);
         return ParseSpecialLeave(leaveXml);
     }
+
+    //public SpecialLeaveInfo FetchSpecialLeaveInfo(string applyEmpNo)
+    //{
+    //    if (string.IsNullOrWhiteSpace(applyEmpNo)) return null;
+
+    //    // --- 1. 決定環境 ---
+    //    string currentUrl = HttpContext.Current.Request.Url.ToString().ToLower();
+    //    bool isProd = currentUrl.Contains("portal.topco-global.com/bpm");
+    //    bool isUat = currentUrl.Contains("portaluat.topco-global.com/bpm");
+
+    //    string baseUrl = "http://10.129.1.153/Hrws_test/efIntegration.asmx";   // dev / test 預設
+    //    if (isProd) baseUrl = "http://10.129.1.153/Hrws/efIntegration.asmx";
+    //    else if (isUat) baseUrl = "http://10.129.1.153/Hrws_uat/efIntegration.asmx";  // 若有
+
+    //    // ---------- 2. 先拿 EmployeeId ----------
+    //    string empId = GetEmployeeId(baseUrl, applyEmpNo);
+    //    if (string.IsNullOrEmpty(empId)) return null;
+
+    //    // ---------- 3. 再拿特休資訊 ----------
+    //    string url = baseUrl + "/GetEmployeeLeaveInfo_forBPM004"
+    //   + "?pEmployeeId=" + HttpUtility.UrlEncode(empId)
+    //   + "&pDate=" + HttpUtility.UrlEncode(DateTime.Now.ToString("yyyy/MM/dd"));
+
+
+    //    string leaveXml = HttpGet(url);
+    //    return ParseSpecialLeave(leaveXml);
+    //}
 
     // === 共用小工具 ===
     private static string HttpGet(string url)
