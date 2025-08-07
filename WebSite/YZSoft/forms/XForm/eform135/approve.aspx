@@ -169,7 +169,7 @@
     <script src="../../scripts/eForm/Base.min.js?20220624005"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
-    <script src="../../scripts/eForm/eform135.js?20250730001"></script>
+    <script src="../../scripts/eForm/eform135.js?20250807001"></script>
 
     <!-- 保留 exceljs + FileSaver -->
 <%--<script src="https://unpkg.com/exceljs/dist/exceljs.min.js"></script>
@@ -649,14 +649,41 @@
                     const remainingPart = cells.slice(16);            // 後面其他欄
                     const reorderedCells = fixedPart.concat(remainingPart, movedPart); // 新順序
 
+                    //reorderedCells.forEach((cell, colIdx) => {
+                    //    const value = cell.innerText.trim();
+                    //    const excelCell = sheet.getCell(rowIdx + 3, colIdx + 1); // +3 是從第3列開始
+                    //    excelCell.value = value;
+
+                    //    if (rowIdx === 0) {
+                    //        excelCell.font = { bold: true };
+                    //    }
+
+
+                    //});
+
                     reorderedCells.forEach((cell, colIdx) => {
                         const value = cell.innerText.trim();
-                        const excelCell = sheet.getCell(rowIdx + 3, colIdx + 1); // +3 是從第3列開始
-                        excelCell.value = value;
+                        const excelCell = sheet.getCell(rowIdx + 3, colIdx + 1); // 從第3列開始
 
+                        // ➤ 處理表頭列
                         if (rowIdx === 0) {
+                            excelCell.value = value;
                             excelCell.font = { bold: true };
+                            return;
                         }
+
+                        // ➤ 資料列（第4列開始）：
+                        // 判斷哪些欄要轉為數字，可自行設定，例如從 D 欄以後轉數值
+                        const isNumericColumn = colIdx >= 3; // C欄之後是數字欄（依實際欄位調整）
+                        const numVal = parseFloat(value);
+                        if (isNumericColumn && !isNaN(numVal)) {
+                            excelCell.value = numVal;
+                            excelCell.numFmt = '#,##0.00'; // ➤ 小數點兩位 + 千分位
+                        } else {
+                            excelCell.value = value;
+                        }
+
+                        //excelCell.value = isNumericColumn && !isNaN(numVal) ? numVal : value;
                     });
                 });
 

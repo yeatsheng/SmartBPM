@@ -37,7 +37,7 @@ function addTableToSheet(workbook, sheetName, tableElement, coName, calYM) {
     const categories = [
         {
             title: '無薪假',
-            columns: ['D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'AW', 'AX', 'AY', 'AZ'],
+            columns: ['D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'AW', 'AX', 'AY', 'AZ'],
             headers: ['部門', '工號', '姓名', '總時數']
         },
         {
