@@ -47,7 +47,7 @@ function addTableToSheet(workbook, sheetName, tableElement, coName, calYM) {
         },
         {
             title: '出勤加班',
-            columns: ['AC', 'AF', 'AH', 'AD', 'AG', 'AK', 'AE', 'AJ', 'AK'], // 所有可能欄位
+            columns: ['AC', 'AF', 'AH', 'AD', 'AG', 'AI', 'AE', 'AJ', 'AK'], // 所有可能欄位
             headers: [
                 '部門', '工號', '姓名',
                 '加班\n(1.34)', '加班\n(1.67)',
@@ -93,7 +93,7 @@ function addTableToSheet(workbook, sheetName, tableElement, coName, calYM) {
                 // 各類加班加總
                 const otValues = {
                     ot134: sumCols(['AC', 'AF', 'AH'], sourceRow),
-                    ot167: sumCols(['AD', 'AG', 'AK'], sourceRow),
+                    ot167: sumCols(['AD', 'AG', 'AI'], sourceRow),
                     otNatl: sumCols(['AE'], sourceRow),
                     otRest: sumCols(['AJ'], sourceRow),
                     otSpec: sumCols(['AK'], sourceRow)
@@ -365,8 +365,16 @@ function excludeDeptChange() {
 
     var ym = $("#txtCalYM input").val()?.trim();
     var LoginUserCocode = $("#hfLoginUserCocode").val()?.trim();
-    var LoginUserCoAbbv = $("#hfLoginUserCoAbbv").val()?.trim();
-    var cocode = LoginUserCocode;
+    //var LoginUserCoAbbv = $("#hfLoginUserCoAbbv").val()?.trim();
+    //var cocode = LoginUserCocode;
+    var LoginUserCocode = $("#hfLoginUserCocode").val()?.trim();
+
+    // 判斷是否為一碼，若是則補上 XX，例如 A => AXX
+    var cocode = (LoginUserCocode && LoginUserCocode.length === 1)
+        ? LoginUserCocode + 'XX'
+        : LoginUserCocode;
+
+
     var year = ym.substring(0, 4);
     var month = ym.substring(4, 6);
 
