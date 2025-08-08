@@ -132,12 +132,18 @@ public class eForm135 : YZServiceHandler
                 abs048 = ToDecimal(row["ABS048"]).ToString("0.00"),
 
                 // 特殊計算欄位
-                maternityWithoutSalary = (
+                abs042 = (
                     ToDecimal(row["ABS042"]) +
                     ToDecimal(row["ABS043"]) +
                     ToDecimal(row["ABS034"]) +
                     ToDecimal(row["ABS035"])
                 ).ToString("0.00"),
+                //maternityWithoutSalary = (
+                //    ToDecimal(row["ABS042"]) +
+                //    ToDecimal(row["ABS043"]) +
+                //    ToDecimal(row["ABS034"]) +
+                //    ToDecimal(row["ABS035"])
+                //).ToString("0.00"),
 
                 // 其餘 ABS 開頭照改
                 abs07 = ToDecimal(row["ABS07"]).ToString("0.00"),

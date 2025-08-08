@@ -364,8 +364,8 @@ function excludeDeptChange() {
     //var month = "01";
 
     var ym = $("#txtCalYM input").val()?.trim();
-    var LoginUserCocode = $("#hfLoginUserCocode").val()?.trim();
-    //var LoginUserCoAbbv = $("#hfLoginUserCoAbbv").val()?.trim();
+    //var LoginUserCocode = $("#hfLoginUserCocode").val()?.trim();
+    var LoginUserCoAbbv = $("#hfLoginUserCoAbbv").val()?.trim();
     //var cocode = LoginUserCocode;
     var LoginUserCocode = $("#hfLoginUserCocode").val()?.trim();
 
@@ -434,7 +434,8 @@ function excludeDeptChange() {
             grid.Blocks[i].Eles[7].setValue(item.abs040);
             grid.Blocks[i].Eles[8].setValue(item.abs028); // 無薪安胎假
             grid.Blocks[i].Eles[9].setValue(item.abs048); // 無薪颱風假
-            grid.Blocks[i].Eles[10].setValue(item.maternityWithoutSalary); // 無薪產假(流產)
+            grid.Blocks[i].Eles[10].setValue(item.abs042); // 無薪產假(流產)
+            /*grid.Blocks[i].Eles[10].setValue(item.maternityWithoutSalary); // 無薪產假(流產)*/
             grid.Blocks[i].Eles[11].setValue(item.abs07); // 曠職
             grid.Blocks[i].Eles[12].setValue(item.abs057); // 防疫照顧假
             grid.Blocks[i].Eles[13].setValue(item.abs058); // 自主健康管理

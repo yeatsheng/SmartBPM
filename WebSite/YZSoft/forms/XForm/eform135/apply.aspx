@@ -55,7 +55,8 @@
         lblABS040.XDataBind = lblABS040.GetBPMBindingString(d1Table);
         lblABS028.XDataBind = lblABS028.GetBPMBindingString(d1Table);
         lblABS048.XDataBind = lblABS048.GetBPMBindingString(d1Table);
-        lblMaternityWithoutSalary.XDataBind = lblMaternityWithoutSalary.GetBPMBindingString(d1Table);
+        lblABS042.XDataBind = lblABS042.GetBPMBindingString(d1Table);
+        //lblMaternityWithoutSalary.XDataBind = lblMaternityWithoutSalary.GetBPMBindingString(d1Table);
         lblABS07.XDataBind = lblABS07.GetBPMBindingString(d1Table);
         lblABS057.XDataBind = lblABS057.GetBPMBindingString(d1Table);
         lblABS058.XDataBind = lblABS058.GetBPMBindingString(d1Table);
@@ -151,7 +152,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624002"></script>
-    <script src="../../scripts/eForm/eform135.js?202506300004"></script>
+    <script src="../../scripts/eForm/eform135.js?202506300006"></script>
 
 
 
@@ -326,7 +327,7 @@
                                     <aspxform:XLabel ID="lblABS048" runat="server" />
                                 </td>
                                 <td class="TBborder col-1 align-middle col-basic">
-                                    <aspxform:XLabel ID="lblMaternityWithoutSalary" runat="server" />
+                                    <aspxform:XLabel ID="lblABS042" runat="server" />
                                 </td>
                                 <td class="TBborder col-1 align-middle col-basic">
                                     <aspxform:XLabel ID="lblABS07" runat="server" />
