@@ -51,7 +51,7 @@ public partial class YZSoft_forms_CommonUILibrary_sapPOG_MasterView : BaseUserCo
         //    lblBSART.Text = string.Format("{0} / {1}", bsartValue, batxtValue);
         //}
 
-        // 設定供應商顯示 - 偵錯版本
+        // 設定供應商顯示
         string lifnrValue = GetPropertyValue(masterData.GetType(), masterData, "LIFNR");
         string nameOrg1Value = GetPropertyValue(masterData.GetType(), masterData, "NAME_ORG1");
         

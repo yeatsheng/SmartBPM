@@ -305,16 +305,10 @@ public class SAPPOGService
             ee.Commit();
         }
 
-        // 記錄到BPM FlowPool
+       
         using (var ee = _dbSrv.CreateExecutionEngine("SAPConnString"))
         {
             ee.BeginTransaction();
-
-            // 先刪除可能存在的記錄
-            ee.Execute("DELETE FROM TOPCO_SAP..BPM_FlowPool WHERE TaskID = @TaskID", new { TaskID = model.TaskID });
-            
-            // 插入新記錄
-            ee.Execute("INSERT INTO TOPCO_SAP..BPM_FlowPool(TaskID, GUID) VALUES(@TaskID, @GUID)", new { TaskID = model.TaskID, GUID = guid });
 
             //控制檔 Control_File  
             var paramsControl_File = new
