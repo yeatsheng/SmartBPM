@@ -302,7 +302,7 @@
                             <th class="tg-0pky table-warning col-grid4"><%= PageLangs.Get("eform135_ABS047","特殊加班(1+2)") %></th>
                             <th class="tg-0pky table-warning col-grid4"><%= PageLangs.Get("eform135_ABS036","加班(申請補休)") %></th>
 
-<th class="tg-0pky table-warning col-grid5"><%= PageLangs.Get("eform135_NEW_PAY_HRS","特休") %></th>
+<th class="tg-0pky table-warning col-grid5"><%= PageLangs.Get("eform135_NEW_PAY_HRS","新制特休換薪") %></th>
 <th class="tg-0pky table-warning col-grid5"><%= PageLangs.Get("eform135_OTTYPE4_ABS014","補休結薪(1.34)") %></th>
 <th class="tg-0pky table-warning col-grid5"><%= PageLangs.Get("eform135_OTTYPE4_ABS015","補休結薪(1.67)") %></th>
 <th class="tg-0pky table-warning col-grid5"><%= PageLangs.Get("eform135_OTTYPE4_ABS016","補休結薪國定(1+1)") %></th>
@@ -570,7 +570,7 @@
         });
 		TOPCO.FnAfterPost = function (data) {
 			//送件提交後事件  
-            //return FinishHandle(TOPCO.tempData);
+            return FinishHandle(TOPCO.tempData);
 
             if (agent.StepName.split('-')[0] === 'FINISH') { //FINISH
                 //sendHR(data);
