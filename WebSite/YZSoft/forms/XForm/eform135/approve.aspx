@@ -341,13 +341,13 @@
 
 </td>
 
-                                <td class="TBborder col-1 align-middle col-fixed">
+                                <td class="TBborder align-middle col-fixed" style="white-space: nowrap; width: auto;">
                                     <aspxform:XLabel ID="lbldeptabbv" runat="server" />
                                 </td>
-                                <td class="TBborder col-1 align-middle col-fixed">
+                                <td class="TBborder align-middle col-fixed">
                                     <aspxform:XLabel ID="lblempno" runat="server" />
                                 </td>
-                                <td class="TBborder col-1 align-middle col-fixed">
+                                <td class="TBborder align-middle col-fixed" style="white-space: nowrap; width: auto;">
                                     <aspxform:XLabel ID="lblempnamec" runat="server" />
                                 </td>
                                  <td class="TBborder col-1 align-middle col-basic">
