@@ -66,6 +66,10 @@ function addTableToSheet(workbook, sheetName, tableElement, coName, calYM) {
     let writeRow = 3;
 
     categories.forEach(cat => {
+
+        const startRow = writeRow; // 記錄框線開始列
+        //let rowHasData = false;
+
         // 小標題列
         sheet.mergeCells(`A${writeRow}:D${writeRow}`);
         sheet.getCell(`A${writeRow}`).value = cat.title;
@@ -182,6 +186,33 @@ function addTableToSheet(workbook, sheetName, tableElement, coName, calYM) {
             sourceRow++;
             writeRow++;
         }
+        const endRow = writeRow - 1;// 資料結束列
+
+        // 套用外框線
+        // 套用粗外框
+        for (let r = startRow; r <= endRow; r++) {
+            for (let c = 1; c <= cat.headers.length; c++) {
+                const cell = sheet.getRow(r).getCell(c);
+                cell.border = {
+                    top: { style: r === startRow ? 'thick' : undefined, color: { argb: '000000' } },
+                    bottom: { style: r === endRow ? 'thick' : undefined, color: { argb: '000000' } },
+                    left: { style: c === 1 ? 'thick' : undefined, color: { argb: '000000' } },
+                    right: { style: c === cat.headers.length ? 'thick' : undefined, color: { argb: '000000' } }
+                };
+            }
+        }
+        //if (rowHasData) {
+        //    for (let r = startRow; r <= endRow; r++) {
+        //        for (let c = 1; c <= sheet.columnCount; c++) {
+        //            sheet.getCell(r, c).border = {
+        //                top: { style: 'thin' },
+        //                left: { style: 'thin' },
+        //                bottom: { style: 'thin' },
+        //                right: { style: 'thin' }
+        //            };
+        //        }
+        //    }
+        //}
 
         writeRow++; // 區隔空一行
     });
@@ -212,6 +243,7 @@ function applyDoTransaction(data) {
 
     //var totalValue = $('#lblTotal').text();
     TOPCO.setFormValue('FRM135', 'DestinationUserA', resultData.DestinationUserA);
+    TOPCO.setFormValue('FRM135', 'DestinationUserB', resultData.DestinationUserB);
     var SUser = APP_EFORM_COMMON.SUser;
     var ApplyDeptNO = APP_EFORM_COMMON.ApplyDeptNO;
     var ApplyDate = APP_EFORM_COMMON.ApplyDate; // "2025-08-13 17:20:58"

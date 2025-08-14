@@ -52,12 +52,14 @@ public class eForm135 : YZServiceHandler
         {
             success = true,
             DestinationUserA = _frmSrv.GetAllUsersInStationA(formData),
+            DestinationUserB = _frmSrv.GetAllUsersInStationB(formData),
         };
     }
     class RespData
     {
         public bool success { get; set; }
         public string DestinationUserA { get; set; }
+        public string DestinationUserB { get; set; }
     }
 
     public object GetEmpName(HttpContext context)

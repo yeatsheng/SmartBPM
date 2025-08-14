@@ -178,7 +178,7 @@
     <script src="../../scripts/eForm/Base.min.js?20220624002"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
-    <script src="../../scripts/eForm/eform135.js?20250807003"></script>
+    <script src="../../scripts/eForm/eform135.js?20250807006"></script>
 
     <!-- 保留 exceljs + FileSaver -->
 <%--<script src="https://unpkg.com/exceljs/dist/exceljs.min.js"></script>
@@ -543,6 +543,7 @@
                     
                     <div class="mt-4">
                         <!-- 各表單內容 -->
+                        <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
                         <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" IsShowUploader="true" ReadOnly="true" />
                         <uc3:uceSignHistory ID="uceSignHistory" runat="server" />
                         <uc3:uceFormComment ID="uceFormComment" runat="server" />
@@ -589,7 +590,7 @@
         });
 		TOPCO.FnAfterPost = function (data) {
 			//送件提交後事件  
-            //return FinishHandle(TOPCO.tempData);
+            return FinishHandle(TOPCO.tempData);
 
             if (agent.StepName.split('-')[0] === 'D') {
                 //sendHR(data);
@@ -609,28 +610,11 @@
         <script>
             document.getElementById('btnExport').addEventListener('click', async function () {
                 debugger;
-                //// 如果 ExcelJS 尚未載入，先載入必要 script
-                //if (typeof ExcelJS === 'undefined') {
-                //    await loadScript('https://unpkg.com/exceljs/dist/exceljs.min.js');
-                //}
-
-                //if (typeof saveAs === 'undefined') {
-                //    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js');
-                //}
-
-
-
                 const tbl = document.getElementById('tableD1');
 
                 //var coName = document.getElementById('hidCoCodeName').value;
                 //var calYM = document.getElementById('hidCalYM').value;
-
                 const workbook = new ExcelJS.Workbook();
-
-
-                
-
-
                 const coName = document.getElementById('hidCoCodeName').value;
                 const calYM = document.getElementById('hidCalYM').value;
                 let sheetName = (coName + '-' + calYM)
@@ -667,19 +651,6 @@
                     const movedPart = cells.slice(11, 16);            // L~P欄
                     const remainingPart = cells.slice(16);            // 後面其他欄
                     const reorderedCells = fixedPart.concat(remainingPart, movedPart); // 新順序
-
-                    //reorderedCells.forEach((cell, colIdx) => {
-                    //    const value = cell.innerText.trim();
-                    //    const excelCell = sheet.getCell(rowIdx + 3, colIdx + 1); // +3 是從第3列開始
-                    //    excelCell.value = value;
-
-                    //    if (rowIdx === 0) {
-                    //        excelCell.font = { bold: true };
-                    //    }
-
-
-                    //});
-
                     reorderedCells.forEach((cell, colIdx) => {
                         const value = cell.innerText.trim();
                         const excelCell = sheet.getCell(rowIdx + 3, colIdx + 1); // 從第3列開始
@@ -705,24 +676,6 @@
                         //excelCell.value = isNumericColumn && !isNaN(numVal) ? numVal : value;
                     });
                 });
-
-
-                //// 將 table 的內容加進 Excel
-                //const trs = tbl.querySelectorAll('tr');
-                //trs.forEach((tr, rowIdx) => {
-                //    const cells = tr.querySelectorAll('th, td');
-                //    cells.forEach((cell, colIdx) => {
-                //        const value = cell.innerText.trim();
-                //        const excelCell = sheet.getCell(rowIdx + 3, colIdx + 1); // +3 是從第3列開始
-                //        excelCell.value = value;
-
-                //        if (rowIdx === 0) {
-                //            excelCell.font = { bold: true };
-                //        }
-                //    });
-                //});
-
-
 
                 // 設定欄寬（全部 12，B欄加寬 15）
                 //for (let i = 1; i <= 48; i++) {
