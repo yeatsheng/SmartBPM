@@ -142,7 +142,16 @@
         txtLOCATION.XDataBind = txtLOCATION.GetBPMBindingString(d1Table);
         txtIO.XDataBind = txtIO.GetBPMBindingString(d1Table);
 
-
+        txtXDATE.XDataBind = txtXDATE.GetBPMBindingString(d1Table);
+        txtXTIME.XDataBind = txtXTIME.GetBPMBindingString(d1Table);
+        txtXUSER.XDataBind = txtXUSER.GetBPMBindingString(d1Table);
+        txtg_deptno.XDataBind = txtg_deptno.GetBPMBindingString(d1Table);
+        txtABS043.XDataBind = txtABS043.GetBPMBindingString(d1Table);
+        txtABS034.XDataBind = txtABS034.GetBPMBindingString(d1Table);
+        txtABS035.XDataBind = txtABS035.GetBPMBindingString(d1Table);
+        txtABS037.XDataBind = txtABS037.GetBPMBindingString(d1Table);
+        txtABS038.XDataBind = txtABS038.GetBPMBindingString(d1Table);
+        txtABS039.XDataBind = txtABS039.GetBPMBindingString(d1Table);
         #endregion
 
 
@@ -169,7 +178,7 @@
     <script src="../../scripts/eForm/Base.min.js?20220624002"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
-    <script src="../../scripts/eForm/eform135.js?20250807002"></script>
+    <script src="../../scripts/eForm/eform135.js?20250807003"></script>
 
     <!-- 保留 exceljs + FileSaver -->
 <%--<script src="https://unpkg.com/exceljs/dist/exceljs.min.js"></script>
@@ -339,6 +348,16 @@
     <aspxform:XTextBox ID="txtLOCATION" runat="server" style="display: none"></aspxform:XTextBox>
     <aspxform:XTextBox ID="txtIO" runat="server" style="display: none"></aspxform:XTextBox>
 
+    <aspxform:XTextBox ID="txtXDATE" runat="server" style="display: none"></aspxform:XTextBox>
+    <aspxform:XTextBox ID="txtXTIME" runat="server" style="display: none"></aspxform:XTextBox>
+    <aspxform:XTextBox ID="txtXUSER" runat="server" style="display: none"></aspxform:XTextBox>
+    <aspxform:XTextBox ID="txtg_deptno" runat="server" style="display: none"></aspxform:XTextBox>
+    <aspxform:XTextBox ID="txtABS043" runat="server" style="display: none"></aspxform:XTextBox>
+    <aspxform:XTextBox ID="txtABS034" runat="server" style="display: none"></aspxform:XTextBox>
+    <aspxform:XTextBox ID="txtABS035" runat="server" style="display: none"></aspxform:XTextBox>
+    <aspxform:XTextBox ID="txtABS037" runat="server" style="display: none"></aspxform:XTextBox>
+    <aspxform:XTextBox ID="txtABS038" runat="server" style="display: none"></aspxform:XTextBox>
+    <aspxform:XTextBox ID="txtABS039" runat="server" style="display: none"></aspxform:XTextBox>
 </td>
 
                                 <td class="TBborder align-middle col-fixed" style="white-space: nowrap; width: auto;">
@@ -570,7 +589,7 @@
         });
 		TOPCO.FnAfterPost = function (data) {
 			//送件提交後事件  
-            //return FinishHandle(TOPCO.tempData);
+            return FinishHandle(TOPCO.tempData);
 
             if (agent.StepName.split('-')[0] === 'D') {
                 //sendHR(data);

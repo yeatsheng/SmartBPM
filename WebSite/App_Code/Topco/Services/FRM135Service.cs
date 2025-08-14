@@ -558,6 +558,8 @@ ORDER BY SORTNO
     /// <returns></returns>
     public DataTable FinishDHR211(Form135Data formData)
     {
+        //formDatam取得d1欄位ABS034、ABS035、ABS037、ABS038、ABS039'、ABS043、XDATE、XTIME、XUSER
+
 
         var FormInstID = formData.APP_EFORM_COMMON.FormInstID;
         var YM = formData.FRM135.CalYM;
@@ -612,6 +614,11 @@ ORDER BY SORTNO
             row["WORKYEARS"] = item.WORKYEARS;
             row["LOCATION"] = item.LOCATION;
             row["IO"] = item.IO;
+
+            //row["XDATE"] = item.XDATE;
+            //row["XTIME"] = item.XTIME;
+            //row["XUSER"] = item.XUSER;
+            row["G_DEPTNO"] = item.G_DEPTNO;
 
             // ABS 系列
             foreach (var num in new[] {

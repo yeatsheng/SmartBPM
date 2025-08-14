@@ -208,11 +208,24 @@ function applyDoTransaction(data) {
     var resultData = TOPCO.ajax('../../Handlers/eForm135.ashx?method=DoTransaction', data['FormData']);
     var FRM135 = data['FormData']['FRM135'];
     var FRM135_D1 = data['FormData']['FRM135_D1'];
-
+    var APP_EFORM_COMMON = data['FormData']['APP_EFORM_COMMON'];
 
     //var totalValue = $('#lblTotal').text();
     TOPCO.setFormValue('FRM135', 'DestinationUserA', resultData.DestinationUserA);
+    var SUser = APP_EFORM_COMMON.SUser;
+    var ApplyDeptNO = APP_EFORM_COMMON.ApplyDeptNO;
+    var ApplyDate = APP_EFORM_COMMON.ApplyDate; // "2025-08-13 17:20:58"
+    if (ApplyDate && ApplyDate.includes(" ")) {
+        var [datePart, timePart] = ApplyDate.split(" ");
 
+        FRM135_D1.forEach(row => {
+            // 設定到每一筆的 XDATE 與 XTIME
+            TOPCO.setFormValue('FRM135_D1', 'XDATE', datePart, row.__index);
+            TOPCO.setFormValue('FRM135_D1', 'XTIME', timePart, row.__index);
+            TOPCO.setFormValue('FRM135_D1', 'SUser', SUser, row.__index);
+            TOPCO.setFormValue('FRM135_D1', 'ApplyDeptNO', ApplyDeptNO, row.__index);
+        });
+    }
 
     //EX. 日週報缺繳月統計表-202502 崇越科技
     var title = "月請假時數彙總表";
@@ -362,6 +375,21 @@ function excludeDeptChange() {
     //var cocode = "J07";
     //var year = "2024";
     //var month = "01";
+    
+    var loginuser = $("#hfloginUserID").val()?.trim();
+    var today = new Date();
+    //var xDateStr = today.getFullYear() + "-"
+    //    + String(today.getMonth() + 1).padStart(2, '0') + "-"
+    //    + String(today.getDate()).padStart(2, '0');  // "2025-08-14"
+
+    var xDateStr =
+        String(today.getFullYear()) +
+        String(today.getMonth() + 1).padStart(2, '0') +
+        String(today.getDate()).padStart(2, '0');
+
+    var xTimeStr = String(today.getHours()).padStart(2, '0') + ":"
+        + String(today.getMinutes()).padStart(2, '0') + ":"
+        + String(today.getSeconds()).padStart(2, '0'); // "17:25:30"
 
     var ym = $("#txtCalYM input").val()?.trim();
     //var LoginUserCocode = $("#hfLoginUserCocode").val()?.trim();
@@ -499,6 +527,21 @@ function excludeDeptChange() {
             grid.Blocks[i].Eles[63].setValue(item.location);
             grid.Blocks[i].Eles[64].setValue(item.io);
             //grid.Blocks[i].Eles[65].setValue(item.ym);
+
+            // 設定到 D1 欄位
+            grid.Blocks[i].Eles[67].setValue(xDateStr);           // XDATE 67 65x
+            grid.Blocks[i].Eles[68].setValue(xTimeStr);           // XTIME
+            grid.Blocks[i].Eles[69].setValue(loginuser);       // XUSER
+            grid.Blocks[i].Eles[70].setValue(item.deptno.slice(-5));     // G_DEPTNO（WebService 取到的）
+
+            grid.Blocks[i].Eles[71].setValue(item.ABS043);
+            grid.Blocks[i].Eles[72].setValue(item.ABS034);
+            grid.Blocks[i].Eles[73].setValue(item.ABS035);
+            grid.Blocks[i].Eles[74].setValue(item.ABS037);
+            grid.Blocks[i].Eles[75].setValue(item.ABS038);
+            grid.Blocks[i].Eles[76].setValue(item.ABS039);
+           
+
         }
 
 

@@ -103,6 +103,7 @@ public class eForm135 : YZServiceHandler
             // 取LastWorkDate
             string lastWorkDate = row["LastWorkDate"].ToString().Trim(); // WebService 回傳值
 
+            string G_DEPTNO = row["G_DEPTNO"].ToString().Trim();
             // 判斷是否為預設在職日「9999-12-31…」
             if (!string.IsNullOrEmpty(lastWorkDate) &&
                 !lastWorkDate.StartsWith("12/31/9999"))
@@ -225,7 +226,15 @@ public class eForm135 : YZServiceHandler
                 io = row["IO"].ToString().Trim(),
                 //ym = row["YM"].ToString().Trim(),
                 lastWorkDate = row["LastWorkDate"].ToString().Trim(),
+                g_deptno = row["G_DEPTNO"].ToString().Trim(),
 
+
+                ABS043 = ToDecimal(row["ABS043"]).ToString("0.00"),
+                ABS034 = ToDecimal(row["ABS034"]).ToString("0.00"),
+                ABS035 = ToDecimal(row["ABS035"]).ToString("0.00"),
+                ABS037 = ToDecimal(row["ABS037"]).ToString("0.00"),
+                ABS038 = ToDecimal(row["ABS038"]).ToString("0.00"),
+                ABS039 = ToDecimal(row["ABS039"]).ToString("0.00"),
             });
         }
 

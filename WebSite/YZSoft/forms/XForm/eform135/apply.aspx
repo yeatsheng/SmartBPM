@@ -29,6 +29,9 @@
         hfLoginUserCoAbbv.Value = CoAbbv;
         hidCoCodeName.Text=CoAbbv;
 
+        var loginUserID = LoginUser.UserID;
+        hfloginUserID.Value = loginUserID;
+
         #region BPM綁定主表資料欄位
         txtCalYM.XDataBind = txtCalYM.GetBPMBindingString(masterTable);
         txtATYM.XDataBind = txtATYM.GetBPMBindingString(masterTable);
@@ -56,6 +59,7 @@
         lblABS028.XDataBind = lblABS028.GetBPMBindingString(d1Table);
         lblABS048.XDataBind = lblABS048.GetBPMBindingString(d1Table);
         lblABS042.XDataBind = lblABS042.GetBPMBindingString(d1Table);
+
         //lblMaternityWithoutSalary.XDataBind = lblMaternityWithoutSalary.GetBPMBindingString(d1Table);
         lblABS07.XDataBind = lblABS07.GetBPMBindingString(d1Table);
         lblABS057.XDataBind = lblABS057.GetBPMBindingString(d1Table);
@@ -120,6 +124,18 @@
         lblIO.XDataBind = lblIO.GetBPMBindingString(d1Table);
         lblYM.XDataBind = lblYM.GetBPMBindingString(d1Table);
         lbllastWorkDate.XDataBind = lbllastWorkDate.GetBPMBindingString(d1Table);
+
+        lblXDATE.XDataBind = lblXDATE.GetBPMBindingString(d1Table);
+        lblXTIME.XDataBind = lblXTIME.GetBPMBindingString(d1Table);
+        lblXUSER.XDataBind = lblXUSER.GetBPMBindingString(d1Table);
+        lblg_deptno.XDataBind = lblg_deptno.GetBPMBindingString(d1Table);
+
+        lblABS043.XDataBind = lblABS043.GetBPMBindingString(d1Table);
+        lblABS034.XDataBind = lblABS034.GetBPMBindingString(d1Table);
+        lblABS035.XDataBind = lblABS035.GetBPMBindingString(d1Table);
+        lblABS037.XDataBind = lblABS037.GetBPMBindingString(d1Table);
+        lblABS038.XDataBind = lblABS038.GetBPMBindingString(d1Table);
+        lblABS039.XDataBind = lblABS039.GetBPMBindingString(d1Table);
         #endregion
 
         //hidSalaryKind.HiddenExpress = string.Format("javascript('rblSalaryKindIdValueChange',{0})", rblSalaryKindId.XDataBind);
@@ -152,7 +168,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624002"></script>
-    <script src="../../scripts/eForm/eform135.js?202506300006"></script>
+    <script src="../../scripts/eForm/eform135.js?20250630030"></script>
 
 
 
@@ -328,6 +344,7 @@
                                 </td>
                                 <td class="TBborder col-1 align-middle col-basic">
                                     <aspxform:XLabel ID="lblABS042" runat="server" />
+
                                 </td>
                                 <td class="TBborder col-1 align-middle col-basic">
                                     <aspxform:XLabel ID="lblABS07" runat="server" />
@@ -478,6 +495,16 @@
         <aspxform:XLabel ID="lblIO" runat="server" />
     <aspxform:XLabel ID="lblYM" runat="server" />
     <aspxform:XLabel ID="lbllastWorkDate" runat="server" />
+    <aspxform:XLabel ID="lblXDATE" runat="server" />
+    <aspxform:XLabel ID="lblXTIME" runat="server" />
+    <aspxform:XLabel ID="lblXUSER" runat="server" />
+    <aspxform:XLabel ID="lblg_deptno" runat="server" />
+    <aspxform:XLabel ID="lblABS043" runat="server" />
+    <aspxform:XLabel ID="lblABS034" runat="server" />
+    <aspxform:XLabel ID="lblABS035" runat="server" />
+    <aspxform:XLabel ID="lblABS037" runat="server" />
+    <aspxform:XLabel ID="lblABS038" runat="server" />
+    <aspxform:XLabel ID="lblABS039" runat="server" />
     </td>
 
 
@@ -511,7 +538,7 @@
                  <input type="hidden" id="hfBpStation" runat="server">
                 <input type="hidden" id="hfFolio" runat="server">
                 <input type="hidden" id="hfATCDutyScript" runat="server">
-                
+                <input type="hidden" id="hfloginUserID" runat="server">
             </div>
 
             <div>
