@@ -186,33 +186,37 @@ function addTableToSheet(workbook, sheetName, tableElement, coName, calYM) {
             sourceRow++;
             writeRow++;
         }
-        const endRow = writeRow - 1;// 資料結束列
+        const endRow = writeRow - 1; // 類別結束列
+        const totalCols = cat.headers.length; // 區塊總欄數
 
-        // 套用外框線
-        // 套用粗外框
+        // 套用外框 + 內框
         for (let r = startRow; r <= endRow; r++) {
-            for (let c = 1; c <= cat.headers.length; c++) {
+            for (let c = 1; c <= totalCols; c++) {
                 const cell = sheet.getRow(r).getCell(c);
+
                 cell.border = {
-                    top: { style: r === startRow ? 'thick' : undefined, color: { argb: '000000' } },
-                    bottom: { style: r === endRow ? 'thick' : undefined, color: { argb: '000000' } },
-                    left: { style: c === 1 ? 'thick' : undefined, color: { argb: '000000' } },
-                    right: { style: c === cat.headers.length ? 'thick' : undefined, color: { argb: '000000' } }
+                    top: { style: r === startRow ? 'thick' : 'thin', color: { argb: '000000' } },
+                    bottom: { style: r === endRow ? 'thick' : 'thin', color: { argb: '000000' } },
+                    left: { style: c === 1 ? 'thick' : 'thin', color: { argb: '000000' } },
+                    right: { style: c === totalCols ? 'thick' : 'thin', color: { argb: '000000' } }
                 };
             }
         }
-        //if (rowHasData) {
-        //    for (let r = startRow; r <= endRow; r++) {
-        //        for (let c = 1; c <= sheet.columnCount; c++) {
-        //            sheet.getCell(r, c).border = {
-        //                top: { style: 'thin' },
-        //                left: { style: 'thin' },
-        //                bottom: { style: 'thin' },
-        //                right: { style: 'thin' }
-        //            };
-        //        }
+
+        //const endRow = writeRow - 1;// 資料結束列
+        //// 套用粗外框
+        //for (let r = startRow; r <= endRow; r++) {
+        //    for (let c = 1; c <= cat.headers.length; c++) {
+        //        const cell = sheet.getRow(r).getCell(c);
+        //        cell.border = {
+        //            top: { style: r === startRow ? 'thick' : undefined, color: { argb: '000000' } },
+        //            bottom: { style: r === endRow ? 'thick' : undefined, color: { argb: '000000' } },
+        //            left: { style: c === 1 ? 'thick' : undefined, color: { argb: '000000' } },
+        //            right: { style: c === cat.headers.length ? 'thick' : undefined, color: { argb: '000000' } }
+        //        };
         //    }
         //}
+
 
         writeRow++; // 區隔空一行
     });
