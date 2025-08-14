@@ -590,7 +590,7 @@
         });
 		TOPCO.FnAfterPost = function (data) {
 			//送件提交後事件  
-            return FinishHandle(TOPCO.tempData);
+            //return FinishHandle(TOPCO.tempData);
 
             if (agent.StepName.split('-')[0] === 'D') {
                 //sendHR(data);
