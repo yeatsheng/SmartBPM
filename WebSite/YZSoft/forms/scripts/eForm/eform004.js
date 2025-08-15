@@ -175,17 +175,6 @@ function validation(data) {
         }
         for (var i = 0; i < $('#tableD1 tr #lblleave_type_name').length; i++) {
             var leavetypecode = $("div[id=hidleave_type_code]").eq(i).find('input').val();
-            //最晚只能到班次結束，最早只能到班次開始
-            var attrankdata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getEmployeeAttendanceRank&EmployeeId=' + $('#hidHrm_employee_id input').val() + '&Date=' + $("div[id=lblbegin_date]").eq(i).find('span').text());
-            var attrankresult = attrankdata[0]['string'];
-            var begintime = attrankresult[1];
-            var endtime = attrankresult[2];
-            if ($("div[id=lblbegin_time]").eq(i).find('span').text() < begintime || $("div[id=lblend_time]").eq(i).find('span').text() > endtime) {
-                msg += (validateMsg["AttrankTimeValue1"] + begintime + '~' + endtime + validateMsg["AttrankTimeValue2"] + '\n');
-                result = false;
-                if (msg != '') alert(msg);
-                return false;
-            }
             //假別選擇公假(健檢半日)
             if (leavetypecode === companycode + '314' && $('#ucUsereFormHistory_atcAttachForm_txt_Value').val().indexOf('076.') === -1) {
                 msg += (validateMsg["WelfareValue"] + '\n');
@@ -225,15 +214,25 @@ function validation(data) {
         var begintime = attrankresult[1];
         var endtime = attrankresult[2];
         var issalesrank = attrankresult[5];
-        //若請假開始時間-班次開始時間大於0且小於60分鐘
-        if (isLeaveWithin1Hour(begintime, $('#hidLeave_begin_time input').val()) === false) {
-            var isConfirm = confirm(validateMsg["AttrankTimeValue3"] + begintime + validateMsg["AttrankTimeValue4"] + '\n');
-            if (!isConfirm) return;
-        }
-        //若班次結束時間-請假結束時間大於0且小於60分鐘
-        if (isLeaveEndWithin1HourBeforeShiftEnd(endtime, $('#hidLeave_end_time input').val()) === false) {
-            var isConfirm = confirm(validateMsg["AttrankTimeValue5"] + endtime + validateMsg["AttrankTimeValue4"] + '\n');
-            if (!isConfirm) return;
+        //班次08:00~17:30，請假08:00~17:30，開始或結束時間相減不等於0，才需出現提示
+        if (isLeaveHour(begintime, $('#hidLeave_begin_time input').val()) === false || isLeaveHour(endtime, $('#hidLeave_end_time input').val()) === false) {
+            //最晚只能到班次結束，最早只能到班次開始
+            if ($('#hidLeave_begin_time input').val() < begintime || $('#hidLeave_end_time input').val() > endtime) {
+                msg += (validateMsg["AttrankTimeValue1"] + begintime + '~' + endtime + validateMsg["AttrankTimeValue2"] + '\n');
+                result = false;
+                if (msg != '') alert(msg);
+                return false;
+            }
+            //若請假開始時間-班次開始時間大於0且小於60分鐘
+            if (isLeaveWithin1Hour(begintime, $('#hidLeave_begin_time input').val()) === true) {
+                var isConfirm = confirm(validateMsg["AttrankTimeValue3"] + begintime + validateMsg["AttrankTimeValue4"] + '\n');
+                if (!isConfirm) return;
+            }
+            //若班次結束時間-請假結束時間大於0且小於60分鐘
+            if (isLeaveEndWithin1HourBeforeShiftEnd(endtime, $('#hidLeave_end_time input').val()) === true) {
+                var isConfirm = confirm(validateMsg["AttrankTimeValue5"] + endtime + validateMsg["AttrankTimeValue4"] + '\n');
+                if (!isConfirm) return;
+            }
         }
         //若賣場班且請4小時
         if ($('#lblLeave_hours span').text() === '4' && issalesrank === 'Y') {
@@ -947,7 +946,12 @@ function timeToMinutes(timeStr) {
     var [h, m] = timeStr.split(":").map(Number);
     return h * 60 + m;
 }
-
+function isLeaveHour(time1, time2) {
+    var time1Minutes = timeToMinutes(time1);
+    var time2Minutes = timeToMinutes(time2);
+    var diff = time1Minutes - time2Minutes;
+    return diff === 0;
+}
 function isLeaveWithin1Hour(shiftStart, leaveStart) {
     var shiftMinutes = timeToMinutes(shiftStart);
     var leaveMinutes = timeToMinutes(leaveStart);

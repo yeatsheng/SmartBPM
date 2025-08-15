@@ -1255,7 +1255,7 @@ public class FRM004Service
                 }
             }
             if (efagent.Equals("Y"))
-                UpdateAgentDataNewAgentEF(agentempno,begindate,begintime,enddate,endtime);
+                UpdateAgentDataNewAgentEF(applyempno,agentempno,begindate,begintime,enddate,endtime);
         }
 
         return "Y";
@@ -1290,8 +1290,8 @@ public class FRM004Service
                         resck001 = applyempno,
                         resck002 = row["resca001"].ToString(),
                         resck003 = GetresckNo(applyempno, row["resca001"].ToString()),
-                        resck004 = begindate.Replace("/", "") + begintime.Replace(":", ""),
-                        resck005 = enddate.Replace("/", "") + endtime.Replace(":", ""),
+                        resck004 = begindate.Replace("/", "") + begintime.Replace(":", "")+"00",
+                        resck005 = enddate.Replace("/", "") + endtime.Replace(":", "")+"00",
                         resck006 = agentempno,
                         resck008 = "請假(" + forminstid + ")",
                         resck009 = forminstid,
@@ -1316,9 +1316,9 @@ public class FRM004Service
     /// <param name="enddate"></param>
     /// <param name="endtime"></param>
     /// <returns></returns> 
-    private bool UpdateAgentDataNewAgentEF(string agentempno, string begindate, string begintime, string enddate, string endtime)
+    private bool UpdateAgentDataNewAgentEF(string applyempno,string agentempno, string begindate, string begintime, string enddate, string endtime)
     {
-        var sql = string.Format(@"update resck set resck006='' where resck006=@resck006 and resck004<=@resck004 and resck005>=@resck005");
+        var sql = string.Format(@"update resck set resck006=@newagentempno where resck006=@oldagentempno and resck004<=@resck004 and resck005>=@resck005");
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
         {
             try
@@ -1326,9 +1326,10 @@ public class FRM004Service
                 ee.BeginTransaction();
                 ee.Execute(sql, new
                 {
-                    resck006 = agentempno,
-                    resck005 = begindate.Replace("/", "") + begintime.Replace(":", ""),
-                    resck004 = enddate.Replace("/", "") + endtime.Replace(":", "")
+                    oldagentempno = applyempno,
+                    newagentempno = agentempno,
+                    resck005 = begindate.Replace("/", "") + begintime.Replace(":", "") + "00",
+                    resck004 = enddate.Replace("/", "") + endtime.Replace(":", "") + "00"
                 });
                 ee.Commit();
             }

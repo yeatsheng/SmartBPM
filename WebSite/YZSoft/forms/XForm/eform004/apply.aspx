@@ -485,13 +485,13 @@
                         </div>
                         <div class="col-10">
                             <div class="row">
-                                <div class="col-2 pl-3 ContentB">
+                                <div class="col-12 col-md-4 col-lg-3 col-xxl-2 ContentB">
                                     <aspxform:XRadioButtonList ID="rblSetagent" runat="server" RepeatDirection="Horizontal">
                                         <asp:ListItem Value="N" Text="不需要"></asp:ListItem>
                                         <asp:ListItem Value="Y" Text="需要"></asp:ListItem>
                                     </aspxform:XRadioButtonList>
                                 </div>
-                                <div class="col-2 pl-4 ContentB">
+                                <div class="col-12 col-md-4 col-lg-3 col-xxl-2 ContentB">
                                     <aspxform:XCheckBoxList ID="chkSetagent" runat="server" RepeatDirection="Horizontal">
                                         <asp:ListItem Value="1" Text="電子表單"></asp:ListItem>
                                         <asp:ListItem Value="2" Text="WebERP"></asp:ListItem>
