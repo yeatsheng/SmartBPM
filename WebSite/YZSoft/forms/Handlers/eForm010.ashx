@@ -352,6 +352,26 @@ public class eForm010 : YZServiceHandler
 
         return HRID;
     }
+    /// <summary>
+    /// 取得上海(T)關務部門負責人
+    /// </summary>
+    /// <param name="context"></param>
+    /// <returns></returns>
+    public string GetBPRoleCDL(HttpContext context)
+    {
+        //「文件性質」選擇報關文件(代碼為v2.5)，新增上海(T)關務部門負責人(簽核角色：CustomsDeptLeader)為第一位會簽人員
+        var coCode = context.Request.QueryString["cocode"];
+        string CDL = "";
+
+        DataTable GetBPRoleCDL = _frmSrv.GetBPRoleCDL(coCode);
+
+        if (GetBPRoleCDL.Rows.Count > 0)
+        {
+            CDL = GetBPRoleCDL.Rows[0]["MemberEmpNo"].ToString().Trim();
+        }
+
+        return CDL;
+    }
 
 
     public string Checklegal(HttpContext context)

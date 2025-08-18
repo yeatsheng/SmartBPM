@@ -719,8 +719,87 @@ function SealTypeChange(val, e, target) {
     return true;
 }
 
+//function DocumentTypeChange(val, e, target) {
+
+//    var bpStation = $("#hidBpStation").val();
+//    $(target).find('input').val($(target).parent().find('select option:selected').text());
+//    var tempData = $("#hfTempData").val();
+//    var data;
+//    var coCode;
+//    if ($("#hfTempDataDid").val() != "" && $("#hfTempDataDid").val() != undefined) {
+//        data = JSON.parse(tempData);
+//        coCode = data.APP_EFORM_COMMON.Cocode;
+//    }
+//    else if ($("#hfDataTid").val() != "" && $("#hfDataTid").val() != undefined) {
+//        //退件的處理方式
+//        data = Ext.decode(tempData);
+//        coCode = data.APP_EFORM_COMMON.Cocode;
+//    }
+//    else {
+
+//        coCode = YZSoft.LoginUser.CoCode;
+//    }
+//    if (val == '14') {
+
+//        $('#divOtherDesc').show();
+//    }
+//    else {
+
+//        $('#divOtherDesc').hide();
+//    }
+
+//    if (val == '7') {
+
+//        $('#divCustomerName').show();
+//        $('#divInvoiceDate').show();
+//        $('#divInvoiceNo').show();
+//    }
+//    else {
+
+//        $('#divCustomerName').hide();
+//        $('#divInvoiceDate').hide();
+//        $('#divInvoiceNo').hide();
+//    }
+
+//    var str = $('#ucSelectCoSign_macCoSign').val();
+//    var HRID = '';
+//    debugger
+//    $.ajax({
+//        type: 'Get',
+//        url: '../../Handlers/eForm010.ashx?method=GetBPRoleHR&cocode=' + coCode,
+//        async: false,
+//        success: function (result) {
+//            var data = JSON.parse(result);
+//            HRID = data;
+//            return data.success;
+//        },
+//        error: function (jqXHR, textStatus, errorThrown) {
+//        }
+//    });
+//    if (val == 'v2.9') {
+
+//        if (!str.includes(HRID)) {
+
+//            TOPCO.clearCosignUsers("")
+//            TOPCO.appendCosignUsers("" + HRID + ';' + extractNumbers(str) + "");
+//        }
+//    } else {
+
+//        if (str.includes(HRID)) {
+//            var modifiedStr = '';
+//            modifiedStr = extractNumbers(str);
+//            modifiedStr = modifiedStr.replace(new RegExp(HRID + ';?', 'g'), ''); // 移除HRID及其後的分號（如果有）
+//            TOPCO.clearCosignUsers("");
+//            TOPCO.appendCosignUsers("" + extractNumbers(modifiedStr) + "");
+//        }
+//    }
+
+//    return true;
+//}
+
+
 function DocumentTypeChange(val, e, target) {
-    
+
     var bpStation = $("#hidBpStation").val();
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     var tempData = $("#hfTempData").val();
@@ -763,40 +842,88 @@ function DocumentTypeChange(val, e, target) {
 
     var str = $('#ucSelectCoSign_macCoSign').val();
     var HRID = '';
-    debugger
-    $.ajax({
-        type: 'Get',
-        url: '../../Handlers/eForm010.ashx?method=GetBPRoleHR&cocode=' + coCode,
-        async: false,
-        success: function (result) {
-            var data = JSON.parse(result);
-            HRID = data;
-            return data.success;
-        },
-        error: function (jqXHR, textStatus, errorThrown) {
-        }
-    });
-    if (val == 'v2.9') {
-                    
-        if (!str.includes(HRID)) {
 
-            TOPCO.clearCosignUsers("")
+    //$.ajax({
+    //    type: 'Get',
+    //    url: '../../Handlers/eForm010.ashx?method=GetBPRoleCDL&cocode=' + coCode,
+    //    async: false,
+    //    success: function (result) {
+    //        var data = JSON.parse(result);
+    //        HRID = data;
+    //        return data.success;
+    //    },
+    //    error: function (jqXHR, textStatus, errorThrown) {
+    //    }
+    //});
+
+    if (val == 'v2.9' || val == 'v2.5') {
+        var url;
+        if (val == 'v2.5') {
+            url = '../../Handlers/eForm010.ashx?method=GetBPRoleCDL&cocode=' + coCode;
+        } else { // v2.9
+            url = '../../Handlers/eForm010.ashx?method=GetBPRoleHR&cocode=' + coCode;
+        }
+
+        $.ajax({
+            type: 'GET',
+            url: url,
+            async: false,
+            success: function (result) {
+                var data = JSON.parse(result);
+                HRID = data;
+            }
+        });
+
+    //    if (!str.includes(HRID)) {
+    //        TOPCO.clearCosignUsers("");
+    //        TOPCO.appendCosignUsers("" + HRID + ';' + extractNumbers(str) + "");
+    //    }
+    //} else {
+    //    if (str.includes(HRID)) {
+    //        var modifiedStr = extractNumbers(str);
+    //        modifiedStr = modifiedStr.replace(new RegExp(HRID + ';?', 'g'), '');
+    //        TOPCO.clearCosignUsers("");
+    //        TOPCO.appendCosignUsers("" + extractNumbers(modifiedStr) + "");
+    //    }
+
+    }
+
+    //if (val == 'v2.5') {
+
+    //    if (!str.includes(HRID)) {
+
+    //        TOPCO.clearCosignUsers("")
+    //        TOPCO.appendCosignUsers("" + HRID + ';' + extractNumbers(str) + "");
+    //    }
+    //} else {
+
+    //    if (str.includes(HRID)) {
+    //        var modifiedStr = '';
+    //        modifiedStr = extractNumbers(str);
+    //        modifiedStr = modifiedStr.replace(new RegExp(HRID + ';?', 'g'), ''); // 移除HRID及其後的分號（如果有）
+    //        TOPCO.clearCosignUsers("");
+    //        TOPCO.appendCosignUsers("" + extractNumbers(modifiedStr) + "");
+    //    }
+    //}
+
+
+    if (val == 'v2.9' || val == 'v2.5') {
+        if (!str.includes(HRID)) {
+            TOPCO.clearCosignUsers("");
             TOPCO.appendCosignUsers("" + HRID + ';' + extractNumbers(str) + "");
         }
     } else {
-      
-        if (str.includes(HRID)) {     
+        if (str.includes(HRID)) {
             var modifiedStr = '';
             modifiedStr = extractNumbers(str);
             modifiedStr = modifiedStr.replace(new RegExp(HRID + ';?', 'g'), ''); // 移除HRID及其後的分號（如果有）           
             TOPCO.clearCosignUsers("");
-            TOPCO.appendCosignUsers("" + extractNumbers(modifiedStr) + "");         
+            TOPCO.appendCosignUsers("" + extractNumbers(modifiedStr) + "");
         }
     }
 
     return true;
 }
-
 function lblIsGroupProjecttran(val, e, target) {
 
     if (validateMsg === undefined) return true;
