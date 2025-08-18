@@ -30,7 +30,6 @@
         hidCoCodeName.Value = formData.FRM135.CoCodeName;
         hidCalYM.Value = formData.FRM135.CalYM;
 
-
         //顯示[匯出excel]
         //btnExport.Visible = true;
 
@@ -178,7 +177,7 @@
     <script src="../../scripts/eForm/Base.min.js?20220624002"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
-    <script src="../../scripts/eForm/eform135.js?20250807007"></script>
+    <script src="../../scripts/eForm/eform135.js?20250818001"></script>
 
     <!-- 保留 exceljs + FileSaver -->
 <%--<script src="https://unpkg.com/exceljs/dist/exceljs.min.js"></script>

@@ -626,37 +626,75 @@ function formatLeaveDate(raw) {
     return null; // 無法解析
 }
 
+//function applyRed() {
+//    var ge16 = ['ABS01', 'ABS18', 'ABS048', 'ABS03'];
+//    var gt0 = ['ABS01', 'ABS19', 'ABS10', 'ABS033', 'ABS09', 'ABS11'];
+
+//    // 1. 先抓所有 id^="lblABS" 底下的 span
+//    $("div[id^='lblABS'] span.yz-xform-field-label").each(function () {
+//        var $span = $(this);
+//        var txt = $span.text().trim();
+//        //var val = parseFloat(txt) || 0;
+//        // 嘗試轉為數字
+//        var val = parseFloat(txt);
+
+//        // 格式化為小數點兩位（只有當是數字時）
+//        if (!isNaN(val)) {
+//            $span.text(val.toFixed(2));
+//        } else {
+//            val = 0; // 若不是有效數字則視為 0
+//        }
+
+//        // 2. 往上找到那個真正有 id 的 div[id^='lblABS']
+//        var $container = $span.closest("div[id^='lblABS']");    // :contentReference[oaicite:0]{index=0}
+//        var id = $container.attr("id");                // e.g. "lblABS19"
+//        var code = id.replace(/^lbl/, "");               // 變成 "ABS19"
+
+//        // 3. 套規則：ge16 群大於等於16、gt0 群大於0
+//        if ((ge16.indexOf(code) >= 0 && val >= 16) ||
+//            (gt0.indexOf(code) >= 0 && val > 0)) {
+//            $span.css("color", "red");
+//        }
+//    });
+//}
 function applyRed() {
     var ge16 = ['ABS01', 'ABS18', 'ABS048', 'ABS03'];
     var gt0 = ['ABS01', 'ABS19', 'ABS10', 'ABS033', 'ABS09', 'ABS11'];
 
-    // 1. 先抓所有 id^="lblABS" 底下的 span
-    $("div[id^='lblABS'] span.yz-xform-field-label").each(function () {
+    // 要排除不做數值處理的欄位 id
+    var excludeIds = ['lbldeptabbv', 'lblempno', 'lblempnamec'];
+
+    $("div[id^='lbl'] span.yz-xform-field-label").each(function () {
         var $span = $(this);
+        var $container = $span.closest("div[id^='lbl']");
+        var id = $container.attr("id");
+
+        // 1. 排除不需要處理的 id
+        if (excludeIds.indexOf(id) >= 0) {
+            return; // continue
+        }
+
         var txt = $span.text().trim();
-        //var val = parseFloat(txt) || 0;
-        // 嘗試轉為數字
         var val = parseFloat(txt);
 
-        // 格式化為小數點兩位（只有當是數字時）
+        // 2. 格式化為小數點兩位（只有當是數字時）
         if (!isNaN(val)) {
             $span.text(val.toFixed(2));
         } else {
             val = 0; // 若不是有效數字則視為 0
         }
 
-        // 2. 往上找到那個真正有 id 的 div[id^='lblABS']
-        var $container = $span.closest("div[id^='lblABS']");    // :contentReference[oaicite:0]{index=0}
-        var id = $container.attr("id");                // e.g. "lblABS19"
-        var code = id.replace(/^lbl/, "");               // 變成 "ABS19"
+        // 3. 抓真正代碼 (id 去掉 lbl 前綴)
+        var code = id.replace(/^lbl/, "");
 
-        // 3. 套規則：ge16 群大於等於16、gt0 群大於0
+        // 4. 套規則：ge16 群大於等於16、gt0 群大於0
         if ((ge16.indexOf(code) >= 0 && val >= 16) ||
             (gt0.indexOf(code) >= 0 && val > 0)) {
             $span.css("color", "red");
         }
     });
 }
+
 function showColumnGroup(group) {
     debugger;
     const allGroups = ['col-basic', 'col-leave', 'col-grid3',
