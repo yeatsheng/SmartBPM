@@ -169,8 +169,29 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624002"></script>
     <script src="../../scripts/eForm/eform135.js?20250814001"></script>
+    <style>
+        /* 部門名稱欄：吃掉剩下的空間 */
+        .col-dept {
+                width: 10em;             /* 每行大約能放 5 個中文字 */
+            white-space: normal;    /* 允許換行 */
+            word-break: break-all;  /* 長字強制換行 */
+            text-align: center;     /* 可選：置中或靠左 */
+        }
+        .col-empname {
+                width: 7em;             
+            white-space: normal;    
+            word-break: break-all;  
+            text-align: center;     
+        }
+        /* 其他欄位：固定 2 字元寬 */
+        .col-char2 {
+            width: 2ch;        /* 大約兩個中文字/數字寬度 */
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+        }
 
-
+    </style>
 
 
 </head>
@@ -315,169 +336,169 @@
                                         <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo>
                                     </div>
                                 </td>
-                                <td class="TBborder align-middle col-fixed" style="white-space: nowrap; width: auto;">
+                                <td class="TBborder col-dept align-middle col-fixed" >
                                     <aspxform:XLabel ID="lbldeptabbv" runat="server" />
                                 </td>
-                                <td class="TBborder col-1 align-middle col-fixed">
+                                <td class="TBborder col-char2 align-middle col-fixed">
                                     <aspxform:XLabel ID="lblempno" runat="server" />
                                 </td>
-                                <td class="TBborder align-middle col-fixed" style="white-space: nowrap; width: auto;">
+                                <td class="TBborder col-empname align-middle col-fixed" >
                                     <aspxform:XLabel ID="lblempnamec" runat="server" />
                                 </td>
-                                 <td class="TBborder col-1 align-middle col-basic">
+                                 <td class="TBborder col-char2 align-middle col-basic">
                                     <aspxform:XLabel ID="lblABS01" name="ProductPrice" runat="server"></aspxform:XLabel>
                                  </td>
-                                <td class="TBborder col-1 align-middle col-basic">
+                                <td class="TBborder col-char2 align-middle col-basic">
                                     <aspxform:XLabel ID="lblABS02" name="ProductPrice" runat="server"></aspxform:XLabel>
                                  </td>
-                                <td class="TBborder col-1 align-middle col-basic">
+                                <td class="TBborder col-char2 align-middle col-basic">
                                      <aspxform:XLabel ID="lblABS18" name="ProductPrice" runat="server"></aspxform:XLabel>
                                  </td>
-                                <td class="TBborder col-1 align-middle col-basic">
+                                <td class="TBborder col-char2 align-middle col-basic">
                                     <aspxform:XLabel ID="lblABS040" runat="server" />
                                 </td>
-                                <td class="TBborder col-1 align-middle col-basic">
+                                <td class="TBborder col-char2 align-middle col-basic">
                                     <aspxform:XLabel ID="lblABS028" runat="server" />
                                 </td>
-                                <td class="TBborder col-1 align-middle col-basic">
+                                <td class="TBborder col-char2 align-middle col-basic">
                                     <aspxform:XLabel ID="lblABS048" runat="server" />
                                 </td>
-                                <td class="TBborder col-1 align-middle col-basic">
+                                <td class="TBborder col-char2 align-middle col-basic">
                                     <aspxform:XLabel ID="lblABS042" runat="server" />
 
                                 </td>
-                                <td class="TBborder col-1 align-middle col-basic">
+                                <td class="TBborder col-char2 align-middle col-basic">
                                     <aspxform:XLabel ID="lblABS07" runat="server" />
                                 </td>
-                                <td class="TBborder col-1 align-middle col-basic">
+                                <td class="TBborder col-char2 align-middle col-basic">
                                     <aspxform:XLabel ID="lblABS057" runat="server" />
                                 </td>
-                                <td class="TBborder col-1 align-middle col-basic">
+                                <td class="TBborder col-char2 align-middle col-basic">
                                     <aspxform:XLabel ID="lblABS058" runat="server" />
                                 </td>
-                                <td class="TBborder col-1 align-middle col-basic">
+                                <td class="TBborder col-char2 align-middle col-basic">
                                     <aspxform:XLabel ID="lblABS059" runat="server" />
                                 </td>
-                                <td class="TBborder col-1 align-middle col-basic">
+                                <td class="TBborder col-char2 align-middle col-basic">
                                     <aspxform:XLabel ID="lblABS061" runat="server" />
                                 </td>
-                                <td class="TBborder col-1 align-middle col-basic">
+                                <td class="TBborder col-char2 align-middle col-basic">
                                     <aspxform:XLabel ID="lblABS098" runat="server" />
                                 </td>
 
 
-<td class="TBborder col-1 align-middle col-leave">
+<td class="TBborder col-char2 align-middle col-leave">
     <aspxform:XLabel ID="lblABS03" runat="server" />
 </td>
-<td class="TBborder col-1 align-middle col-leave">
+<td class="TBborder col-char2 align-middle col-leave">
     <aspxform:XLabel ID="lblABS04" runat="server" />
 </td>
-<td class="TBborder col-1 align-middle col-leave">
+<td class="TBborder col-char2 align-middle col-leave">
     <aspxform:XLabel ID="lblABS19" runat="server" />
 </td>
-<td class="TBborder col-1 align-middle col-leave">
+<td class="TBborder col-char2 align-middle col-leave">
     <aspxform:XLabel ID="lblABS041" runat="server" />
 </td>
 
-                    <td class="TBborder col-1 align-middle col-grid3">
+                    <td class="TBborder col-char2 align-middle col-grid3">
                         <aspxform:XLabel ID="lblABS08" runat="server" />
                     </td>
-                    <td class="TBborder col-1 align-middle col-grid3">
+                    <td class="TBborder col-char2 align-middle col-grid3">
                         <aspxform:XLabel ID="lblABS024" runat="server" />
                     </td>
-                    <td class="TBborder col-1 align-middle col-grid3">
+                    <td class="TBborder col-char2 align-middle col-grid3">
                         <aspxform:XLabel ID="lblABS11" runat="server" />
                     </td>
-                    <td class="TBborder col-1 align-middle col-grid3">
+                    <td class="TBborder col-char2 align-middle col-grid3">
                         <aspxform:XLabel ID="lblABS09" runat="server" />
                     </td>
-                    <td class="TBborder col-1 align-middle col-grid3">
+                    <td class="TBborder col-char2 align-middle col-grid3">
                         <aspxform:XLabel ID="lblABS10" runat="server" />
                     </td>
-                    <td class="TBborder col-1 align-middle col-grid3">
+                    <td class="TBborder col-char2 align-middle col-grid3">
                         <aspxform:XLabel ID="lblABS033" runat="server" />
                     </td>
-                    <td class="TBborder col-1 align-middle col-grid3">
+                    <td class="TBborder col-char2 align-middle col-grid3">
                         <aspxform:XLabel ID="lblABS029" runat="server" />
                     </td>
-                    <td class="TBborder col-1 align-middle col-grid3">
+                    <td class="TBborder col-char2 align-middle col-grid3">
                         <aspxform:XLabel ID="lblABS12" runat="server" />
                     </td>
-                    <td class="TBborder col-1 align-middle col-grid3">
+                    <td class="TBborder col-char2 align-middle col-grid3">
                         <aspxform:XLabel ID="lblABS032" runat="server" />
                     </td>
-                    <td class="TBborder col-1 align-middle col-grid3">
+                    <td class="TBborder col-char2 align-middle col-grid3">
                         <aspxform:XLabel ID="lblABS026" runat="server" />
                     </td>
-                    <td class="TBborder col-1 align-middle col-grid3">
+                    <td class="TBborder col-char2 align-middle col-grid3">
                         <aspxform:XLabel ID="lblABS049" runat="server" />
                     </td>
 
-                                <td class="TBborder col-1 align-middle col-grid4">
+                                <td class="TBborder col-char2 align-middle col-grid4">
                                     <aspxform:XLabel ID="lblABS05" runat="server" />
                                 </td>
-                                <td class="TBborder col-1 align-middle col-grid4">
+                                <td class="TBborder col-char2 align-middle col-grid4">
                                     <aspxform:XLabel ID="lblABS06" runat="server" />
                                 </td>
-                                <td class="TBborder col-1 align-middle col-grid4">
+                                <td class="TBborder col-char2 align-middle col-grid4">
                                     <aspxform:XLabel ID="lblABS14" runat="server" />
                                 </td>
-                                <td class="TBborder col-1 align-middle col-grid4">
+                                <td class="TBborder col-char2 align-middle col-grid4">
                                     <aspxform:XLabel ID="lblABS15" runat="server" />
                                 </td>
-                                <td class="TBborder col-1 align-middle col-grid4">
+                                <td class="TBborder col-char2 align-middle col-grid4">
                                     <aspxform:XLabel ID="lblABS16" runat="server" />
                                 </td>
-                                <td class="TBborder col-1 align-middle col-grid4">
+                                <td class="TBborder col-char2 align-middle col-grid4">
                                     <aspxform:XLabel ID="lblABS050" runat="server" />
                                 </td>
-                                <td class="TBborder col-1 align-middle col-grid4">
+                                <td class="TBborder col-char2 align-middle col-grid4">
                                     <aspxform:XLabel ID="lblABS051" runat="server" />
                                 </td>
-                                <td class="TBborder col-1 align-middle col-grid4">
+                                <td class="TBborder col-char2 align-middle col-grid4">
                                     <aspxform:XLabel ID="lblABS044" runat="server" />
                                 </td>
-                                <td class="TBborder col-1 align-middle col-grid4">
+                                <td class="TBborder col-char2 align-middle col-grid4">
                                     <aspxform:XLabel ID="lblABS045" runat="server" />
                                 </td>
-                                <td class="TBborder col-1 align-middle col-grid4">
+                                <td class="TBborder col-char2 align-middle col-grid4">
                                     <aspxform:XLabel ID="lblABS046" runat="server" />
                                 </td>
-                                <td class="TBborder col-1 align-middle col-grid4">
+                                <td class="TBborder col-char2 align-middle col-grid4">
                                     <aspxform:XLabel ID="lblABS047" runat="server" />
                                 </td>
-                                <td class="TBborder col-1 align-middle col-grid4">
+                                <td class="TBborder col-char2 align-middle col-grid4">
                                     <aspxform:XLabel ID="lblABS036" runat="server" />
                                 </td>
 
-<td class="TBborder col-1 align-middle col-grid5">
+<td class="TBborder col-char2 align-middle col-grid5">
     <aspxform:XLabel ID="lblNEW_PAY_HRS" runat="server" />
 </td>
-<td class="TBborder col-1 align-middle col-grid5">
+<td class="TBborder col-char2 align-middle col-grid5">
     <aspxform:XLabel ID="lblOTTYPE4_ABS014" runat="server" />
 </td>
-<td class="TBborder col-1 align-middle col-grid5">
+<td class="TBborder col-char2 align-middle col-grid5">
     <aspxform:XLabel ID="lblOTTYPE4_ABS015" runat="server" />
 </td>
-<td class="TBborder col-1 align-middle col-grid5">
+<td class="TBborder col-char2 align-middle col-grid5">
     <aspxform:XLabel ID="lblOTTYPE4_ABS016" runat="server" />
 </td>
-<td class="TBborder col-1 align-middle col-grid5">
+<td class="TBborder col-char2 align-middle col-grid5">
     <aspxform:XLabel ID="lblOTTYPE4_ABS052" runat="server" />
 </td>
-<td class="TBborder col-1 align-middle col-grid5">
+<td class="TBborder col-char2 align-middle col-grid5">
     <aspxform:XLabel ID="lblOTTYPE4_ABS053" runat="server" />
 </td>
-<td class="TBborder col-1 align-middle col-grid5">
+<td class="TBborder col-char2 align-middle col-grid5">
     <aspxform:XLabel ID="lblOTTYPE4_ABS044" runat="server" />
 </td>
-<td class="TBborder col-1 align-middle col-grid5">
+<td class="TBborder col-char2 align-middle col-grid5">
     <aspxform:XLabel ID="lblOTTYPE4_ABS045" runat="server" />
 </td>
-<td class="TBborder col-1 align-middle col-grid5">
+<td class="TBborder col-char2 align-middle col-grid5">
     <aspxform:XLabel ID="lblOTTYPE4_ABS046" runat="server" />
 </td>
-<td class="TBborder col-1 align-middle col-grid5">
+<td class="TBborder col-char2 align-middle col-grid5">
     <aspxform:XLabel ID="lblOTTYPE4_ABS047" runat="server" />
 </td>
 
