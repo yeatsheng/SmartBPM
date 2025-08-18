@@ -15,6 +15,8 @@ using Topco.DAL;
 using HRMWebServiceModel;
 using System.Reflection;
 using System.Reflection.Emit;
+using System.IO;
+using System.Text.RegularExpressions;
 
 /// <summary>
 /// HRMWebService 的摘要描述
@@ -912,21 +914,120 @@ public class HRMWebService
     /// <returns></returns>
     public bool GetDepartment(List<GetDepartment> inputData, out string jsonResult)
     {
+        //有特殊案例，請GPT幫弄一版，沒轉成功的XML再轉一次
         jsonResult = string.Empty;
-        List<Dictionary<string, object>> input = new List<Dictionary<string, object>>();
-        var Url = string.Format("{0}/{1}", _configSrv.GetSetting("HRWebServiceUrl"), "TSCIntegrationService.asmx");
-        input = inputData.Select(x =>
-        new Dictionary<string, object>
+        try
         {
-            { "pDepartmentCode",x.pDepartmentCode },
-            { "pStrWhere",x.pStrWhere }
-        }).ToList();
+            List<Dictionary<string, object>> input = inputData
+                .Select(x => new Dictionary<string, object>
+                {
+                { "pDepartmentCode", x.pDepartmentCode },
+                { "pStrWhere", x.pStrWhere }
+                })
+                .ToList();
 
-        //呼叫WebService取得資料
-        bool jsonType = _commonSrv.CallWebService(Url, "GetDepartment", input, SoapVersion.Ver12, out jsonResult);
-        if (!jsonType) { _logSrv.Log(LogLevel.Warning, string.Format("{0}：{1}：{2}：", "HRMWebService", "GetDepartment", "取得JSON失敗!!")); jsonResult = string.Empty; return false; }
+            var url = string.Format("{0}/{1}", _configSrv.GetSetting("HRWebServiceUrl"), "TSCIntegrationService.asmx");
 
-        return jsonType;
+            // 呼叫 WebService
+            bool jsonType = _commonSrv.CallWebService(url, "GetDepartment", input, SoapVersion.Ver12, out jsonResult);
+            if (!jsonType)
+            {
+                _logSrv.Log(LogLevel.Warning, "HRMWebService：GetDepartment：取得JSON失敗!!");
+                jsonResult = string.Empty;
+                return false;
+            }
+
+            // ====== Step1: 嘗試解析最外層 JSON ======
+            var jArray = JArray.Parse(jsonResult);
+
+            // ====== Step2: 抓出 string[1] 的內容 ======
+            var rawContent = jArray[0]["string"][1].ToString();
+
+            if (string.IsNullOrWhiteSpace(rawContent))
+            {
+                _logSrv.Log(LogLevel.Warning, "HRMWebService：GetDepartment：回傳資料無內容!!");
+                jsonResult = string.Empty;
+                return false;
+            }
+
+            // ====== Step3: 判斷是 XML 還是 JSON ======
+            var trimmed = rawContent.Trim();
+            JObject xmlObj = null;
+
+            if (trimmed.StartsWith("<") && trimmed.EndsWith(">"))
+            {
+                // === XML 流程 ===
+                rawContent = Regex.Replace(rawContent, @"&(?!amp;|lt;|gt;|quot;|apos;)", "&amp;");
+
+                var ds = new DataSet();
+                using (var reader = new StringReader(rawContent))
+                {
+                    ds.ReadXml(reader);
+                }
+
+                // DataSet → JObject
+                var xmlJson = JsonConvert.SerializeObject(ds);
+                xmlObj = JObject.Parse(xmlJson);
+            }
+            else if (trimmed.StartsWith("{") || trimmed.StartsWith("["))
+            {
+                // 已經是 JSON → JObject
+                xmlObj = JObject.Parse(trimmed);
+            }
+            else
+            {
+                _logSrv.Log(LogLevel.Warning, "HRMWebService：GetDepartment：回傳內容格式不明!!");
+                jsonResult = string.Empty;
+                return false;
+            }
+
+            // ====== Step4: 統一補齊 diffgr:diffgram → NewDataSet → EmployeeData ======
+            JToken employeeData = null;
+
+            if (xmlObj["diffgr:diffgram"] != null && xmlObj["diffgr:diffgram"]["NewDataSet"] != null)
+            {
+                employeeData = xmlObj["diffgr:diffgram"]["NewDataSet"]["EmployeeData"];
+            }
+
+            // 情境2: 只有 EmployeeData → 補外層
+            if (employeeData == null && xmlObj["EmployeeData"] != null)
+            {
+                JObject wrapper = new JObject(
+                    new JProperty("diffgr:diffgram",
+                        new JObject(
+                            new JProperty("NewDataSet",
+                                new JObject(
+                                    new JProperty("EmployeeData", xmlObj["EmployeeData"].First())
+                                )
+                            )
+                        )
+                    )
+                );
+
+                xmlObj = wrapper;
+                employeeData = xmlObj["diffgr:diffgram"]["NewDataSet"]["EmployeeData"];
+            }
+
+            if (employeeData == null)
+            {
+                _logSrv.Log(LogLevel.Warning, "HRMWebService：GetDepartment：回傳的 JSON 轉換後找不到 EmployeeData!!");
+                jsonResult = string.Empty;
+                return false;
+            }
+
+            // ====== Step5: 替換掉 string[1] → 統一結構 ======
+            jArray[0]["string"][1] = xmlObj;
+
+            // 統一輸出格式化後的 JSON
+            jsonResult = jArray.ToString();
+            return true;
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(LogLevel.Warning, "HRMWebService：GetDepartment：轉換JSON失敗!! " + ex.ToString());
+            jsonResult = string.Empty;
+            return false;
+        }
     }
     /// <summary>
     /// SaveLeaveData_forBPM004
