@@ -46,26 +46,47 @@ public class eForm131 : YZServiceHandler
 
         return result;
     }
-     public object GetClassData(HttpContext context)
-     {
-         var yzReq = new YZRequest(context);
-         ClassData classdata = yzReq.GetFromPostData<ClassData>();
-         DataTable dt1 = new DataTable();
-         DataTable dt2 = new DataTable();
-         dt1 = _frmSrv.GetClassData(classdata);
-         dt2 = _frmSrv.GetClassEmpno(classdata);
-         DataSet dataSet = new DataSet();
-         dataSet.Tables.Add(dt1);
-         dataSet.Tables.Add(dt2);
-         return dataSet;
-     }
+    public object GetClassData(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        ClassData classdata = yzReq.GetFromPostData<ClassData>();
+        DataTable dt1 = new DataTable();
+        DataTable dt2 = new DataTable();
+        dt1 = _frmSrv.GetClassData(classdata);
+        dt2 = _frmSrv.GetClassEmpno(classdata);
+        DataSet dataSet = new DataSet();
+        dataSet.Tables.Add(dt1);
+        dataSet.Tables.Add(dt2);
+        return dataSet;
+    }
     public object FinishHandle(HttpContext context)
     {
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form131Data>();
         var result = new FRM131DestinationUser();
-        result.DestinationFinish=_frmSrv.SetDataStationFinish(formData);
+
+        string formInstID = formData != null && formData.APP_EFORM_COMMON != null ? formData.APP_EFORM_COMMON.FormInstID : "";
+        string formID = formData != null && formData.FRM131 != null ? formData.FRM131.FormID : "";
+
+        _logSrv.Log(LogLevel.Information, null, string.Format("FRM131_FinishHandle Start, FormInstID={0}, FormID={1}", formInstID, formID));
+
+        result.DestinationFinish = _frmSrv.SetDataStationFinish(formData);
+
+        _logSrv.Log(LogLevel.Information, null, string.Format("FRM131_DestinationFinish Result, FormInstID={0}, Value={1}", formInstID, result.DestinationFinish));
 
         return result;
     }
+
+
+
+
+    //public object FinishHandle(HttpContext context)
+    //{
+    //    var yzReq = new YZRequest(context);
+    //    var formData = yzReq.GetFromPostData<Form131Data>();
+    //    var result = new FRM131DestinationUser();
+    //    result.DestinationFinish=_frmSrv.SetDataStationFinish(formData);
+
+    //    return result;
+    //}
 }
