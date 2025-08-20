@@ -502,7 +502,7 @@
             }         
         };
 		TOPCO.FnAfterRecedeApply = function (data) {
-			//退件給申請人事件  
+            SetLeaveApproveResult(0);  
 		};	
 		TOPCO.FnAfterRecedeOther = function (data) {
 			//退件給非申請人事件

@@ -1049,17 +1049,17 @@ function InsertAgentDataNewAgent() {
 }
 function FinishHandle() {
     TOPCO.showLoading();
-    if (SetLeaveApproveResult() && DoRollCall())
+    if (SetLeaveApproveResult(1) && DoRollCall())
         return true;
     else
         TOPCO.log(TOPCO.LogLevel.Information, '歸檔寫入資料失敗'); //Log紀錄免多語化
     TOPCO.showLoading(false);
 }
-function SetLeaveApproveResult() {
+function SetLeaveApproveResult(status) {
     var type = false;
     var Proj_Name = 'FRM004';
     try {
-        var data = TOPCO.ajax('../../Handlers/eForm004.ashx?method=SetLeaveApproveResult');
+        var data = TOPCO.ajax('../../Handlers/eForm004.ashx?method=SetLeaveApproveResult&Status=' + status);
         if (data === null) return false;//其他錯誤回傳null
         var result = JSON.parse(data['result'])[0]['string'][0];
         if (result === "Y") type = true;

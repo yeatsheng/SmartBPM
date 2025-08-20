@@ -586,9 +586,7 @@
         }
 		
         TOPCO.FnsReady.push(function () {
-            if ($('#hidIsBatchHandler input').val() != 'true')
-                TOPCO.lockRejectForm();
-            else if ($('#hidIsBatchHandler input').val() == 'true') {
+            if ($('#hidIsBatchHandler input').val() == 'true') {
                 $('#Custom_Approve_XButton').removeClass('d-none');
             }
 
@@ -610,8 +608,8 @@
                 });
             });
 
-            if (agent.urlParams.tid !== undefined && agent.urlParams.pid !== undefined && $('#hidIsBatchHandler input').val() != 'true')
-                $('a').css('pointer-events', 'none');
+            //if (agent.urlParams.tid !== undefined && agent.urlParams.pid !== undefined && $('#hidIsBatchHandler input').val() != 'true')
+            //    $('a').css('pointer-events', 'none');
 
             var master = agent.FormTablesByName.FRM004.Rows[0];
             var Leave_hours = master['Leave_hours'];
@@ -620,6 +618,8 @@
             $('#ddlProject_id select').val(master['Project_id']);
             $('#hidProject_idc input').val(master['Project_idc']);
             ProjectValueChange(master['Project_id'], '', $('#lblSmempname'));
+            BeginDateValueChange(master['Leave_begin_date'], '', $('#lblBeginWeek'));
+            EndDateValueChange(master['Leave_end_date'], '', $('#lblEndWeek'));
             $('#lblLeave_hours span').text(Leave_hours);
             $('#hidLeave_hours input').val(Leave_hours);
             if (master['Remotecreate_Serino'] === '') {

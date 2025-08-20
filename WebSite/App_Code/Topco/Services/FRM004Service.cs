@@ -887,11 +887,11 @@ public class FRM004Service
     /// </summary>
     /// <param name="formData"></param>
     /// <returns></returns> 
-    public string SetLeaveApproveResult(Form004Data formData)
+    public string SetLeaveApproveResult(Form004Data formData,int status)
     {
         var respContent = string.Empty;
         var listInputData = new List<SetLeaveApproveResult>();
-        var saveleaveapprovedata = new SetLeaveApproveResult { pXml = GetXmlApproveLeaveData(formData), pApproveEmployeeCode = formData.FRM004.Empno, pApproveStatus = 1 };
+        var saveleaveapprovedata = new SetLeaveApproveResult { pXml = GetXmlApproveLeaveData(formData), pApproveEmployeeCode = formData.FRM004.Empno, pApproveStatus = status };
         listInputData.Add(saveleaveapprovedata);
         var hRMWebService = new HRMWebService();
         var result = hRMWebService.SetLeaveApproveResult(listInputData, out respContent);
@@ -984,7 +984,7 @@ public class FRM004Service
 
             index++,
             "BPM004",
-            item.FormInstID,
+            formData.APP_EFORM_COMMON.FormInstID,
             item.DocSeq.ToString("D4"),
             item.leave_type_Id,
             item.leave_type_code,
@@ -1052,7 +1052,7 @@ public class FRM004Service
 
             index++,
             "BPM004",
-            item.FormInstID,
+            formData.APP_EFORM_COMMON.FormInstID,
             item.DocSeq.ToString("D4"),
             item.leave_type_Id,
             GetLeaveId(item.leave_type_Id,formData.FRM004.Hrm_employee_id,item.begin_date,item.begin_time,item.end_date,item.end_time)
@@ -1358,11 +1358,11 @@ public class FRM004Service
         var sql = "";
         var sqlParams = new { EmployeeId = empguid, BeginDate = begindate, BeginTime = begintime, EndDate = enddate, EndTime = endtime };
         if (type.Equals("406"))
-            sql = string.Format(@"select AttendanceOverTimeRestId as LeaveId from AttendanceOTRest where EmployeeId=@EmployeeId and BeginDate=@BeginDate and BeginTime=@BeginTime and EndDate=@EndDate and EndTime=@EndTime");
+            sql = string.Format(@"select top 1 AttendanceOverTimeRestId as LeaveId from AttendanceOTRest where EmployeeId=@EmployeeId and BeginDate=@BeginDate and BeginTime=@BeginTime and EndDate=@EndDate and EndTime=@EndTime order by CreateDate desc");
         else if (type.Equals("408"))
-            sql = string.Format(@"select TWALRegId as LeaveId from TWALReg where EmployeeId=@EmployeeId and BeginDate=@BeginDate and BeginTime=@BeginTime and EndDate=@EndDate and EndTime=@EndTime");
+            sql = string.Format(@"select top 1 TWALRegId as LeaveId from TWALReg where EmployeeId=@EmployeeId and BeginDate=@BeginDate and BeginTime=@BeginTime and EndDate=@EndDate and EndTime=@EndTime order by CreateDate desc");
         else
-            sql = string.Format(@"select AttendanceLeaveId as LeaveId from AttendanceLeave where EmployeeId=@EmployeeId and BeginDate=@BeginDate and BeginTime=@BeginTime and EndDate=@EndDate and EndTime=@EndTime");
+            sql = string.Format(@"select top 1 AttendanceLeaveId as LeaveId from AttendanceLeave where EmployeeId=@EmployeeId and BeginDate=@BeginDate and BeginTime=@BeginTime and EndDate=@EndDate and EndTime=@EndTime order by CreateDate desc");
         using (var ee = _dbSrv.CreateExecutionEngine("HRMDBConnString"))
         {
             var result = ee.ExecuteScalar(sql, sqlParams);
