@@ -56,11 +56,13 @@ public class sapPOG : YZServiceHandler
         var formData = yzReq.GetFromPostData<SAPPOGData>();
         var bpStation = GetBPstation();
         var result = formData.SAPPOG;
-
+        bpStation = "B";
+        //result.BpStation = bpStation;
         switch (bpStation)
         {
             case "B": //會簽人員
                 result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
+                result.DestinationUserB = "03052";
                 break;
             case "A": //階層主管
                 result.DestinationUserB = _frmSrv.GetAllUsersInStationA(formData);

@@ -111,8 +111,8 @@
                 //表單載入後事件
             });
 
-            TOPCO.FnBeforeSubmit = function (data) {
-                return DoTransaction(data);
+            TOPCO.FnBeforeSubmit = function (data, action) {
+                return DoTransaction(data, action);
             }
 
              //送件提交後事件

@@ -1,18 +1,42 @@
-function DoTransaction(data) {
+function DoTransaction(data, action) {
 
-    //if ($('#ddlDestinationUserE').length === 1) {
-    //    var frm = data['FormData']['SAPPOG'];
+    
+    debugger
+    TOPCO.tempData = data;
+    TOPCO.showLoading();
+    var coCode = YZSoft.LoginUser.CoCode;
+    alert(action);
+    $.ajax({
+        type: 'Post',
+        url: '../../Handlers/sapPOG.ashx?DateFormat=text&method=DoTransaction&cocode=' + coCode + '',
+        async: false,
+        data: JSON.stringify(data['FormData']),
+        success: function (result) {
 
-    //    if (frm.DestinationUserE == '') {
-    //        alert(validateMsg01);
-    //        return false;
-    //    }
-    //}
+            try {
 
-    return TOPCO.doTransaction("sapPOG", "DoTransaction", data, function (result) {
-        debugger
-        for (const [key, value] of Object.entries(result)) {
-            if (!TOPCO.IsNullOrEmpty(value)) TOPCO.setFormValue('SAPPOG', key, value);
+                var data = JSON.parse(result);
+
+                if (data.success !== undefined && !data.success) {
+                    alert(data.errorMessage);
+                    doTransactionresult = false;
+                    return;
+                }
+
+                TOPCO.setFormValue('SAPPOG', 'DestinationUserB', data.DestinationUserB);
+                //TOPCO.setFormValue('FRM010', 'DestinationUserB', data.DestinationUserB);
+                //TOPCO.setFormValue('FRM010', 'DestinationUserP', data.DestinationUserP);
+                //TOPCO.setFormValue('FRM010', 'SignFinManager', data.SignFinManager);
+
+            } catch (e) {
+                return false;
+            }
+            debugger
+            TOPCO.showLoading(false);
+        },
+        error: function (jqXHR, textStatus, errorThrown) {
+            TOPCO.showLoading(false);
+            return false;
         }
     });
 }
