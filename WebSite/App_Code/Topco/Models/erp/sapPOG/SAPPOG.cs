@@ -9,6 +9,6 @@ public class SAPPOG
     public string TaskID { get; set; }   
     public string DestinationUserA { get; set; }
     public string DestinationUserB { get; set; }
-    public string DestinationUserC { get; set; }
-    public string DestinationUserD { get; set; }
+    public string XUserA { get; set; }
+    public string XUserB { get; set; }
 }

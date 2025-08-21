@@ -285,6 +285,7 @@ public class SAPPOGService
             {
                 GUID = guid,
                 EBELN = model.FormInstID,
+                ZVERSION = masterData.ZVERSION,
                 STATUS = "A", // 狀態
                 approval_date = DateTime.Now.ToString("yyyyMMdd"), // 核准日期
                 purch_agent = masterData.ERNAM ?? "", // 採購人員
@@ -299,8 +300,8 @@ public class SAPPOGService
             ee.Execute("DELETE FROM TOPCO_SAP..ZMMT0020 WHERE EBELN = @EBELN", new { EBELN = model.FormInstID });
             
             // 插入ZMMT0020資料
-            ee.Execute(@"INSERT INTO TOPCO_SAP..ZMMT0020(GUID,EBELN,STATUS,approval_date,purch_agent,purch_manager,ceo,chairman,po_url,O_GUID)
-                        VALUES(@GUID,@EBELN,@STATUS,@approval_date,@purch_agent,@purch_manager,@ceo,@chairman,@po_url,@O_GUID)", paramZMMT0020);
+            ee.Execute(@"INSERT INTO TOPCO_SAP..ZMMT0020(GUID,EBELN,ZVERSION,STATUS,ZAPPROVAL_DATE,ZPURCH_AGENT,ZPURCH_MANAGER,ZCEO,ZCHAIRMAN,ZPO_URL,O_GUID)
+                        VALUES(@GUID,@EBELN,@ZVERSION,@STATUS,@approval_date,@purch_agent,@purch_manager,@ceo,@chairman,@po_url,@O_GUID)", paramZMMT0020);
 
             ee.Commit();
         }
@@ -321,8 +322,8 @@ public class SAPPOGService
                 Data_Count = 1M,
                 Table_Count = 1M
             };
-            ee.Execute(@"INSERT INTO TOPCO_SAP..Control_File(SPEC_ID,GUID,Sender,Receiver,Table_Name,Data_Count,Table_Count,Sender_DateTime)
-                        VALUES(@SPEC_ID,@GUID,@Sender,@Receiver,@Table_Name,@Data_Count,@Table_Count,GETDATE())", paramsControl_File);
+            ee.Execute(@"INSERT INTO TOPCO_SAP..Control_File(SPEC_ID,GUID,Sender,Receiver,Table_Name,Data_Count,Table_Count,Sender_DateTime,Receiver_DateTime)
+                        VALUES(@SPEC_ID,@GUID,@Sender,@Receiver,@Table_Name,@Data_Count,@Table_Count,GETDATE(),GETDATE())", paramsControl_File);
             
             ee.Commit();
         }
@@ -333,7 +334,6 @@ public class SAPPOGService
     /// </summary>
     /// <param name="formData"></param>
     /// <param name="LoginUser"></param>
-    /// <param name="bpStation"></param>
     /// <returns></returns>
     public string GetAllUsersInStationB(SAPPOGData formData)
     {

@@ -1,4 +1,4 @@
-<%@ Page Language="C#" Inherits="BaseForm" %>
+﻿<%@ Page Language="C#" Inherits="BaseForm" %>
 
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormApply.ascx" TagName="uceFormApply" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcUsereFormHistory.ascx" TagName="ucUsereFormHistory" TagPrefix="uc3" %>
@@ -59,13 +59,15 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/erp/sapPOG.js?20250805"></script>
+    <script src="../../scripts/erp/sapPOG.js?20250821"></script>
 </head>
 <body>
     <form runat="server">
         <aspxform:XTextBox ID="hidCocode" runat="server" HiddenInput="true"></aspxform:XTextBox>
         <aspxform:XTextBox ID="hidFormInstID" runat="server" HiddenInput="true"></aspxform:XTextBox>
         <aspxform:XTextBox ID="hidDocType" runat="server" HiddenInput="true"></aspxform:XTextBox>
+        <!-- 添加隐藏字段存储 bpStation -->
+        <input type="hidden" id="hidBpStation" value="<%= GetBPstation() %>" data-bpstation="<%= GetBPstation() %>" />
         <div class="bpm-form" runat="server">
             <header class="header">
                 <uc3:uceFormHeader ID="uceFormHeader" runat="server"></uc3:uceFormHeader>
@@ -91,7 +93,8 @@
                   
                     <br />
                     <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
-                    <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true"></uc3:uceFormFileUpload>                  
+                    <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true"></uc3:uceFormFileUpload>
+                    <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
                     <uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>
                     <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
                     <uc3:uceFormApply ID="uceFormApply" runat="server"></uc3:uceFormApply>
@@ -120,7 +123,7 @@
                 if (data['success'] === false) return;
 
                 switch (TOPCO.getBPStation()) {
-                    case 'E':
+                    case 'FINISH':
                         return FinishHandle(data.TaskID);
                     default:
                         break;
