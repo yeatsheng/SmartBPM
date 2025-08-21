@@ -339,27 +339,30 @@ public class FRM135Service
     /// <returns></returns> 
     public string GetAllUsersInStationA(Form135Data formData)
     {
-        var bpChainId = "supers-3";//預設總經理
+        var bpChainId = "supers-4";//預設副總層級
         var Cocode = formData.APP_EFORM_COMMON.Cocode;
         var applyDeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO;
         var applyEmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo;
-        var CFO = _procSrv.GetBPRoleUser("A", "CFO"); //呂執
+        var CEO = _procSrv.GetBPRoleUser(Cocode, "CEO");
+        var GM1 = _procSrv.GetBPRoleUser(Cocode, "GM_1");//02970
 
-        if (!String.IsNullOrEmpty(Cocode) && (Cocode.StartsWith("A") || Cocode.StartsWith("J23")))
-        {
-            bpChainId = "supers-1";//執行長
-        }
+
         var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, Cocode, bpChainId, applyDeptNo, applyEmpNo);
-        if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
-
-        // 排除 CFO
-        if (!string.IsNullOrEmpty(CFO))
+        if (string.IsNullOrEmpty(nextUsers))
+            return string.Empty;
+        // 條件成立 → 加 CEO
+        if (!string.IsNullOrEmpty(Cocode) && (Cocode.StartsWith("A") || Cocode.StartsWith("J23")))
         {
-            var userList = nextUsers.Split(';')
-                                    .Where(u => u != CFO)
-                                    .ToList();
-            nextUsers = string.Join(";", userList);
+            if (!string.IsNullOrEmpty(CEO))
+                nextUsers += ";" + CEO;
         }
+        else // 否則加 GM1
+        {
+            if (!string.IsNullOrEmpty(GM1))
+                nextUsers += ";" + GM1;
+        }
+
+        if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
     /// <summary>
