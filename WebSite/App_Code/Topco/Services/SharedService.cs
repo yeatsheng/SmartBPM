@@ -38,12 +38,15 @@ public class SharedService
         if (string.IsNullOrEmpty(userId)) return string.Empty;
 
         var result = userId;
-        if (result.Contains("_")) result = result.Replace('_', 'Y');
+        if (result.Contains("_")) result = result.Replace('_', '0');
         if (result.Contains("^")) result = result.Replace('^', '0');
         if (result.Contains("$")) result = result.Replace('$', '0');
         if (result.Contains("?")) result = result.Replace('?', '0');
         if (result.Contains("#")) result = result.Replace('#', 'J');
         if (result.Contains("!")) result = result.Replace('!', '2');
+        if (result.Contains("<")) result = result.Replace('<', '0');
+        if (result.Contains(">")) result = result.Replace('>', '0');
+        if (result.Contains("+")) result = result.Replace('+', '0');
         return result;
     }
     /// <summary>
