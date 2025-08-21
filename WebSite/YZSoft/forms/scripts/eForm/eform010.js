@@ -400,6 +400,29 @@ function validation(data) {
                 result = false;
             }
         }
+
+        debugger;
+        if ($('#ddlDocumentTypeId select').val() == 'v2.9') {
+            var HRID = '';
+            HRID = $('#hidHRID input').val();
+            var macCoSign = $('#ucSelectCoSign_macCoSign').val();
+            if (!macCoSign.includes(HRID)) {
+
+                msg += (validateMsg['HRIDValue'] + '\n');
+                result = false;
+            }
+        }
+        if ($('#ddlDocumentTypeId select').val() == 'v2.5') {
+            var CDLID = '';
+            CDLID = $('#hidCDLID input').val();
+            var macCoSign = $('#ucSelectCoSign_macCoSign').val();
+            if (!macCoSign.includes(CDLID)) {
+
+                msg += (validateMsg['CDLIDValue'] + '\n');
+                result = false;
+            }
+        }
+
        
     }
 
@@ -811,16 +834,20 @@ function DocumentTypeChange(val, e, target) {
     // 3. 處理 HR 控卡
     var HRID = getRoleIdSync('GetBPRoleHR', coCode);
     if (val === 'v2.9') {
+        $('#hidHRID input').val(HRID);
         updateCosignUsers(HRID, cosignStr, true);
     } else {
+        $('#hidHRID input').val("");
         updateCosignUsers(HRID, cosignStr, false); // 移除 HR
     }
 
     // 4. 處理 CustomsDeptLeader 控卡
     var CDLID = getRoleIdSync('GetBPRoleCDL', coCode);
     if (val === 'v2.5') {
+        $('#hidCDLID input').val(CDLID);
         updateCosignUsers(CDLID, cosignStr, true);
     } else {
+        $('#hidCDLID input').val("");
         updateCosignUsers(CDLID, cosignStr, false); // 移除 CustomsDeptLeader
     }
 
