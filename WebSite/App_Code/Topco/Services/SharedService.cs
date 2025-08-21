@@ -38,7 +38,6 @@ public class SharedService
         if (string.IsNullOrEmpty(userId)) return string.Empty;
 
         var result = userId;
-        if (result.Contains("_")) result = result.Replace('_', '0');
         if (result.Contains("^")) result = result.Replace('^', '0');
         if (result.Contains("$")) result = result.Replace('$', '0');
         if (result.Contains("?")) result = result.Replace('?', '0');

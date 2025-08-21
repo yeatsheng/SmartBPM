@@ -1276,11 +1276,11 @@ public class ProcessService
     /// <summary>
     /// 將員工編號有特殊符號的做處理
     /// </summary>
-    /// <param name="symbols">原本員工編號</param>
+    /// <param name="userId">原本員工編號</param>
     /// <returns></returns>
-    public string ReplaceEmpNoSymbols(string symbols)
+    public string ReplaceEmpNoSymbols(string userId)
     {
-        var result = symbols.Replace('<', '0').Replace('>', '0').Replace('+', '0').Replace('^', '0').Replace('$', '0').Replace('?', '0').Replace('#', 'J').Replace('!', '2').Replace('_', '0');
+        var result = _sharedSrv.ToCorrectUserId(userId);
         return result;
     }
 }
