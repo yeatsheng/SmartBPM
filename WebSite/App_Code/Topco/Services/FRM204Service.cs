@@ -558,16 +558,17 @@ public class FRM204Service
         var bpchainnextuser = "";
 
         var ccodeValue = formData.APP_EFORM_COMMON.Cocode;
-        var bpChainId = "";
+        var bpChainId = "supers-3";//總經理級
 
-        if (formData.APP_EFORM_COMMON.Cocode.StartsWith("H"))
-        {
-            bpChainId = "supers-5";//處
-        }
-        else
-        {
-            bpChainId = "supers-3";//總經理級
-        }
+        //20250821移除：公司別為H(建越)或H01(建越台中)：簽核至「supers-5(處級)」。
+        //if (formData.APP_EFORM_COMMON.Cocode.StartsWith("H"))
+        //{
+        //    bpChainId = "supers-5";//處
+        //}
+        //else
+        //{
+        //    bpChainId = "supers-3";//總經理級
+        //}
 
         //撈取原本要簽核的人
         var foodchainuser = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo, appendUserId);
