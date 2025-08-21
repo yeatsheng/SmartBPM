@@ -351,7 +351,7 @@ public class FRM135Service
         if (string.IsNullOrEmpty(nextUsers))
             return string.Empty;
         // 條件成立 → 加 CEO
-        if (!string.IsNullOrEmpty(Cocode) && (Cocode.StartsWith("A") || Cocode.StartsWith("J23")))
+        if (!string.IsNullOrEmpty(Cocode) && (Cocode =="A" || Cocode=="J23"))
         {
             if (!string.IsNullOrEmpty(CEO))
                 nextUsers += ";" + CEO;
