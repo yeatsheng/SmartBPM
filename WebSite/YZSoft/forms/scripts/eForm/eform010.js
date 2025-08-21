@@ -412,16 +412,19 @@ function validation(data) {
                 result = false;
             }
         }
-        if ($('#ddlDocumentTypeId select').val() == 'v2.5') {
-            var CDLID = '';
-            CDLID = $('#hidCDLID input').val();
-            var macCoSign = $('#ucSelectCoSign_macCoSign').val();
-            if (!macCoSign.includes(CDLID)) {
+        if (coCode == 'T' || coCode == 'B' || coCode == 'T05' || coCode == 'T03') {
+            if ($('#ddlDocumentTypeId select').val() == 'v2.5') {
+                var CDLID = '';
+                CDLID = $('#hidCDLID input').val();
+                var macCoSign = $('#ucSelectCoSign_macCoSign').val();
+                if (!macCoSign.includes(CDLID)) {
 
-                msg += (validateMsg['CDLIDValue'] + '\n');
-                result = false;
+                    msg += (validateMsg['CDLIDValue'] + '\n');
+                    result = false;
+                }
             }
         }
+        
 
        
     }
@@ -842,14 +845,17 @@ function DocumentTypeChange(val, e, target) {
     }
 
     // 4. 處理 CustomsDeptLeader 控卡
-    var CDLID = getRoleIdSync('GetBPRoleCDL', coCode);
-    if (val === 'v2.5') {
-        $('#hidCDLID input').val(CDLID);
-        updateCosignUsers(CDLID, cosignStr, true);
-    } else {
-        $('#hidCDLID input').val("");
-        updateCosignUsers(CDLID, cosignStr, false); // 移除 CustomsDeptLeader
+    if (coCode == "T" || coCode == "B" || coCode == "T05" || coCode == "T03") {
+        var CDLID = getRoleIdSync('GetBPRoleCDL', coCode);
+        if (val === 'v2.5') {
+            $('#hidCDLID input').val(CDLID);
+            updateCosignUsers(CDLID, cosignStr, true);
+        } else {
+            $('#hidCDLID input').val("");
+            updateCosignUsers(CDLID, cosignStr, false); // 移除 CustomsDeptLeader
+        }
     }
+    
 
     return true;
 }
