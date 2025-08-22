@@ -63,7 +63,9 @@ function DoTransaction(data) {
     if (bpStation == "FINISH") {//FINISH
         if (!APIHandle(data)) return false;
     }
-
+    if (bpStation !== "") {
+        if (!APIHandle(data)) return false;
+    }
     
     
     if (!validation(data)) return false;//避免內部職稱尚未塞入就控卡
@@ -79,14 +81,14 @@ function FinishHandle(tempData) {
 function APIHandle(tempData) {
     debugger;
     var resultData = TOPCO.ajax('../../Handlers/eForm014.ashx?method=APIHandle', tempData['FormData']);
-    if (resultData.PostAPIFinish != "true") {
-        // 先跳出自己的錯誤提示
-        alert("錯誤訊息：" + resultData.PostAPIFinish);
-        // 直接丟例外，後面不會再執行，也不會被 BPM 底層接住
-        //throw new Error("APIHandle 停止流程：" + resultData.PostAPIFinish);
+    //if (resultData.PostAPIFinish != "true") {
+    //    // 先跳出自己的錯誤提示
+    //    alert("錯誤訊息：" + resultData.PostAPIFinish);
+    //    // 直接丟例外，後面不會再執行，也不會被 BPM 底層接住
+    //    //throw new Error("APIHandle 停止流程：" + resultData.PostAPIFinish);
 
-        return false
-    }
+    //    return false
+    //}
     return true;
 
 
