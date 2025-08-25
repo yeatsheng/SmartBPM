@@ -508,6 +508,26 @@ function validation(data) { //必填欄位控卡
         msg += (validateMsg['txtNeedQtyValue'] + '\n');
         result = false;
     }
+    else if (/[！-～]/.test(frm014['NeedQty'])) {
+        //msg += '欄位請勿輸入全形字元\n';
+        msg += (validateMsg['txtNeedQtyTESTValue'] + '\n');
+        result = false;
+    }
+    //年齡全形字檢核
+    // 新增 flag
+    var hasFullWidth = false;
+    if (frm014['AgeS'] !== '' && /[！-～]/.test(frm014['AgeS'])) {
+        hasFullWidth = true;
+    }
+    if (frm014['AgeE'] !== '' && /[！-～]/.test(frm014['AgeE'])) {
+        hasFullWidth = true;
+    }
+    if (hasFullWidth) {
+        msg += (validateMsg['txtAgeSTESTValue'] + '\n');
+        result = false;
+    }
+
+
     if (frm014['Item1'] == '') {
         msg += (validateMsg['rblItem1IdValue'] + '\n');
         result = false;
