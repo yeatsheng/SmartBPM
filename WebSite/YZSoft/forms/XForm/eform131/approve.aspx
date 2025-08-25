@@ -122,7 +122,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform131.min.js?20250618001"></script>
+    <script src="../../scripts/eForm/eform131.min.js?20250618004"></script>
 
 </head>
 <body>
@@ -440,6 +440,9 @@
 		TOPCO.FnAfterPost = function (data) {
 			//送件提交後事件  
             if (data.success === false) return false;
+
+            //return FinishHandle(TOPCO.tempData);
+
             if (agent.StepName.split('-')[0] === 'Finish') {
                 return FinishHandle(TOPCO.tempData);
             }

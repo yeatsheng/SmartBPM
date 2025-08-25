@@ -177,12 +177,28 @@ function validationApprove(data, bpStation) {
     return true;
 }
 function FinishHandle(tempData) {
+    debugger;
     var resultData = TOPCO.ajax('../../Handlers/eForm131.ashx?method=FinishHandle', tempData['FormData']);
-    if (resultData.DestinationFinish == "") {
+
+    if (!resultData || !resultData.DestinationFinish) {
+        console.error("FinishHandle result is invalid:", resultData);
+        return false;
+    }
+
+    if (resultData.DestinationFinish === "") {
         return false;
     }
     return true;
 }
+
+//function FinishHandle(tempData) {
+//    debugger;
+//    var resultData = TOPCO.ajax('../../Handlers/eForm131.ashx?method=FinishHandle', tempData['FormData']);
+//    if (resultData.DestinationFinish == "") {
+//        return false;
+//    }
+//    return true;
+//}
 function ApplyShowUI() {
     debugger;
     var now = new Date();
