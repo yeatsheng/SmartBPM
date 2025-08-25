@@ -53,13 +53,13 @@ public class sapPOG : YZServiceHandler
     public object DoTransaction(HttpContext context)
     {
         var yzReq = new YZRequest(context);
-        var formData = yzReq.GetFromPostData<SAPPOGData>();            
-        var bpStation = context.Request.QueryString["bpStation"];              
+        var formData = yzReq.GetFromPostData<SAPPOGData>();
+        var bpStation = context.Request.QueryString["bpStation"];
         var result = formData.SAPPOG;
-              
+
         switch (bpStation)
         {
-            case "S": 
+            case "S":
                 result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
                 //result.DestinationUserB = "03052";
                 break;
@@ -67,12 +67,15 @@ public class sapPOG : YZServiceHandler
                 result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
                 //result.DestinationUserB = "03052";
                 break;
+            case "D": //資產中心
+                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
+                break;
             case "A": //階層主管
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
                 break;
             default:
-                 //   result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
-                 //   result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
+                //   result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
+                //   result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
                 break;
         }
 
