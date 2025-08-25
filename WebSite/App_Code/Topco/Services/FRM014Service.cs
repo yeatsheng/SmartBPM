@@ -1150,9 +1150,10 @@ order by duty_type,dutyno
         var cocodeVal = formData.APP_EFORM_COMMON.Cocode;
         var deptno = formData.APP_EFORM_COMMON.ApplyDeptNO;
         var Creator = formData.APP_EFORM_COMMON.ApplyEmpNo;
-        var requiredSpecialities = (formData.FRM014.OtherScript ?? "").Replace("\r\n", "")
-    .Replace("\n", "")
-    .Replace("\r", "");
+        //    var requiredSpecialities = (formData.FRM014.OtherScript ?? "").Replace("\r\n", "")
+        //.Replace("\n", "")
+        //.Replace("\r", "");
+string requiredSpecialities = (formData.FRM014.OtherScript ?? "").Replace("\\", "\\\\").Replace("\"", "\\\"").Replace("\r\n", "\\n").Replace("\n", "\\n").Replace("\r", "\\n");
         var testengkish = formData.FRM014.EnglishID;
 
         //FRM014_R6中有出現的公司代號才允許拋好聘
@@ -1169,9 +1170,12 @@ order by duty_type,dutyno
         var employmentType = (empType == 2) ? "temporary" : "permanent";//聘僱形式
         //string jobDescription = formData.FRM014.JobScript ?? "";
         string jobDescription = (formData.FRM014.JobScript ?? "")
-    .Replace("\r\n", "")
-    .Replace("\n", "")
-    .Replace("\r", "");
+    .Replace("\\", "\\\\")   // 先處理反斜線
+    .Replace("\"", "\\\"")   // 處理雙引號，避免 JSON 崩壞
+    .Replace("\r\n", "\\n")  // Windows 換行 → \n
+    .Replace("\n", "\\n")    // Unix 換行 → \n
+    .Replace("\r", "\\n");   // 舊 Mac 換行 → \n
+
 
 
         string jobTitle = formData.FRM014.ExtDutyScript ?? "";
@@ -1233,15 +1237,18 @@ order by duty_type,dutyno
         //var requiredCertificates = formData.FRM014.Certificate ?? "";
         var rawCertificate = formData.FRM014.Certificate ?? "";
         var formattedCertificate = rawCertificate
-            .Replace(" ", "\\n")
-            .Replace("\r\n", "\\n")
-            .Replace("\n", "\\n");
+    .Replace("\\", "\\\\")   // 先處理反斜線
+    .Replace("\"", "\\\"")   // 處理雙引號，避免 JSON 崩壞
+    .Replace("\r\n", "\\n")  // Windows 換行 → \n
+    .Replace("\n", "\\n")    // Unix 換行 → \n
+    .Replace("\r", "\\n");   // 舊 Mac 換行 → \n
 
         var requiredCertificates = formattedCertificate;
 
-        var requiredComputerSkills = (formData.FRM014.ComputeSkill ?? "").Replace("\r\n", "")
-    .Replace("\n", "")
-    .Replace("\r", "");
+    //    var requiredComputerSkills = (formData.FRM014.ComputeSkill ?? "").Replace("\r\n", "")
+    //.Replace("\n", "")
+    //.Replace("\r", "");
+        var requiredComputerSkills = (formData.FRM014.ComputeSkill ?? "").Replace("\\", "\\\\").Replace("\"", "\\\"").Replace("\r\n", "\\n").Replace("\n", "\\n").Replace("\r", "\\n");
 
         //var requiredComputerSkills = formData.FRM014.ComputeSkill ?? "";
         //var requiredComputerSkills = GetrequiredComputerSkills(formData.FRM014.ComputeSkill);
