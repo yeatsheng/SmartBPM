@@ -1438,7 +1438,7 @@ order by A.cocode,A.deptno,A.empno
     /// </summary>
     /// <param name="formData"></param>
     /// <returns></returns>
-    public string GetAllUsersInStationA(Form023Data formData)
+    public string GetAllUsersInStationB(Form023Data formData)
     {
         var nextUser = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN);
         if (string.IsNullOrEmpty(nextUser)) return string.Empty;
