@@ -27,22 +27,22 @@ public class FRM207Service
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
-            var sql = string.Format(@"with mainitem_first_month as (
+            var sql = @"with mainitem_first_month as (
 	SELECT CoCode, CoName, GroupNo, GroupName, DivNo, DivAbbv, DeptNo, DeptAbbv, ProdGroup, ProdGroupName, Sum(RevBG) as RevBG, Sum(GrossBG) as GrossBG, YM
 	FROM TOPCO_WARROOM.dbo.mea_mainitem
-	WHERE ym = ('{0}')
+	WHERE ym = @firstYM
 	GROUP BY CoCode, CoName, GroupNo, GroupName, DivNo, DivAbbv, DeptNo, DeptAbbv, ProdGroup, ProdGroupName, YM
 ),
 mainitem_second_month as (
 	SELECT CoCode, CoName, GroupNo, GroupName, DivNo, DivAbbv, DeptNo, DeptAbbv, ProdGroup, ProdGroupName, Sum(RevBG) as RevBG, Sum(GrossBG) as GrossBG, YM
 	FROM TOPCO_WARROOM.dbo.mea_mainitem
-	WHERE ym = ('{1}')
+	WHERE ym = @secondYM
 	GROUP BY CoCode, CoName, GroupNo, GroupName, DivNo, DivAbbv, DeptNo, DeptAbbv, ProdGroup, ProdGroupName, YM
 ),
 mainitem_third_month as (
 	SELECT CoCode, CoName, GroupNo, GroupName, DivNo, DivAbbv, DeptNo, DeptAbbv, ProdGroup, ProdGroupName, Sum(RevBG) as RevBG, Sum(GrossBG) as GrossBG, YM
 	FROM TOPCO_WARROOM.dbo.mea_mainitem
-	WHERE ym = ('{2}')
+	WHERE ym = @thirdYM
 	GROUP BY CoCode, CoName, GroupNo, GroupName, DivNo, DivAbbv, DeptNo, DeptAbbv, ProdGroup, ProdGroupName, YM
 )
 select a.DeptNo, a.DeptAbbv, a.ProdGroup, a.ProdGroupName, 
@@ -55,8 +55,18 @@ case when c.GrossBG is not null then c.GrossBG else 0 end as RightGrossBG
 from mainitem_first_month a
 left join mainitem_second_month b on a.CoCode=b.CoCode and a.GroupNo=b.GroupNo and a.DivNo=b.DivNo and a.DeptNo=b.DeptNo and a.ProdGroup=b.ProdGroup
 left join mainitem_third_month c on a.CoCode=c.CoCode and a.GroupNo=c.GroupNo and a.DivNo=c.DivNo and a.DeptNo=c.DeptNo and a.ProdGroup=c.ProdGroup
-where a.DeptNo in ('{3}') order by case when a.ProdGroup = 'OTHER' then 999 end, ProdGroup", ym[0], ym[1], ym[2], deptno);
-            DataTable dtMainitemBudget = ee.ExecuteDataTable(sql);
+where a.CoCode = @cocode and a.DeptNo = @deptno order by case when a.ProdGroup = 'OTHER' then 999 end, ProdGroup";
+
+            var sqlParams = new
+            {
+                firstYM = ym[0],
+                secondYM = ym[1],
+                thirdYM = ym[2],
+                cocode = cocode,
+                deptno = deptno
+            };
+
+            DataTable dtMainitemBudget = ee.ExecuteDataTable(sql, sqlParams);
 
             var dt = dtMainitemBudget;
             //若沒有其他 需手動加上
