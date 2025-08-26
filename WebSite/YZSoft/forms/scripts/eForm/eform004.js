@@ -359,26 +359,40 @@ function EndDateValueChange(val, e, target) {
 }
 function GetDayOfWeek(inputDate) {
     var date = null;
+
     // 如果是 Date 物件
     if (inputDate instanceof Date) {
         date = inputDate;
     }
     // 如果是字串
     else if (typeof inputDate === 'string') {
-        // 將 '/' 替換成 '-' 以符合 ISO 標準
-        var normalized = inputDate.replace(/\//g, '-');
-        date = new Date(normalized);
+        // 移除前後空白
+        var trimmed = inputDate.trim();
+
+        // 嘗試用 - 或 / 分割
+        var parts = trimmed.split(/[-\/]/);
+
+        if (parts.length === 3) {
+            var y = parseInt(parts[0], 10);
+            var m = parseInt(parts[1], 10) - 1; // 月份從 0 開始
+            var d = parseInt(parts[2], 10);
+
+            date = new Date(y, m, d);
+        } else {
+            return null; // 格式不符
+        }
     }
     // 其他情況無效
     else {
         return null;
     }
-    // 如果無效日期，回傳 null
+
+    // 驗證日期
     if (!(date instanceof Date) || isNaN(date.getTime())) {
         return null;
     }
-    // 回傳星期幾
-    return date.getDay();
+
+    return date.getDay(); // 0~6 (週日=0)
 }
 function BeginTimeValueChange(val, e, target) {
     if (val === 4)
