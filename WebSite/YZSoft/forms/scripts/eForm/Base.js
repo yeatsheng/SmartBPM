@@ -854,6 +854,11 @@ agent.on({
             if (typeof (isAttachOptionFiles) !== 'undefined' && isAttachOptionFiles === true && result === true) {
                 TOPCO.appendFilesFromHisForm(data);
             }
+            //埋LOG紀錄看附加檔案遺漏問題
+            var filedataresult = [];
+            for (var i = 0; i < filesInfo.length; i++)
+                filedataresult.push(filesInfo[i].fileid + '(' + filesInfo[i].filename + ')');
+            TOPCO.log(TOPCO.LogLevel.Information, data.FormData['APP_EFORM_COMMON'].FormInstID + '_' + TOPCO.getBPStation() + '關卡表單送出:' + filedataresult + '[FileID:' + data.FormData['APP_EFORM_COMMON'].AttachFiles + ']');
         } catch (e) {
             TOPCO.log(TOPCO.LogLevel.Warning, e.stack);
             return false;

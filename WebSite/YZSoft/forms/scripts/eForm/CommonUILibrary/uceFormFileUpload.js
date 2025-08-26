@@ -35,7 +35,7 @@
                         alert(data.errorMessage);
                         return;
                     }
-
+                    
                     for (var i = 0; i < data.length; i++) {
                         var info = data[i];
                         var $target = $('div[fileid="' + info.FileID + '"] a span.size');
@@ -43,6 +43,11 @@
                         if (isShowUploadTime === true) $target.after(' <small class="lastUpdate">' + info.LastUpdate + '</small>');
                         if (isShowUploader === true) $target.after(' <span class="uploader"><i class="fa fa-user"></i> ' + info.OwnerName + '</span>');
                     }
+                    //埋LOG紀錄看附加檔案遺漏問題
+                    var filedataresult = [];
+                    for (var i = 0; i < files.length; i++)
+                        filedataresult.push(files[i].fileid + '(' + files[i].name + ')');
+                    TOPCO.log(TOPCO.LogLevel.Information, $('[id*="lblFormInstID"] span').text() + '_' + TOPCO.getBPStation() + '關卡表單載入:' + filedataresult + '[FileID:' + data[0].AttachFiles + ']');
                 } catch (e) {
                     return;
                 }

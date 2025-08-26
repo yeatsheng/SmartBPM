@@ -55,94 +55,177 @@ public class FRM131Service
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
+    //public string SetDataStationFinish(Form131Data formData)
+    //{
+    //    //TASK10671移除內訓外訓判斷
+    //    //if (formData.FRM131.ClassAttribute.Equals("0"))
+    //    //{
+    //    //    return "true";
+    //    //}
+    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+    //    {
+    //        try
+    //        {
+    //            var nowStr = System.DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+    //            //檢查是否已有新增資料
+    //            var checksqlParams = new
+    //            {
+    //                //FormInstID = formData.APP_EFORM_COMMON.FormInstID,
+    //                //改教育訓練申請表130單號
+    //                FormInstID = formData.FRM131.FormID,//存130單號
+    //                Cocode = formData.APP_EFORM_COMMON.Cocode,
+    //                doc_no3 = formData.APP_EFORM_COMMON.FormInstID,
+    //                doc_time3 = nowStr
+    //            };
+    //            //var checksql = string.Format(@"select 1 from TOPCO_EFORM.dbo.Edureport where cocode=@Cocode and doc_no=@FormInstID");
+    //            var checksql = @"select count(*) from TOPCO_EFORM.dbo.Edureport where cocode=@Cocode and doc_no=@FormInstID";
+    //            //int CheckCnt = ee.ExecuteScalar<int>(checksql, checksqlParams);
+    //            var resultObj = ee.ExecuteScalar(checksql, checksqlParams);
+    //            int CheckCnt = Convert.ToInt32(resultObj);
+    //            //var CheckCnt = ee.Execute(checksql, checksqlParams);
+    //            if (CheckCnt > 0)
+    //            {
+    //                checksql = string.Format(@"delete from TOPCO_EFORM.dbo.Edureport where cocode=@Cocode and doc_no=@FormInstID");
+    //                ee.Execute(checksql, checksqlParams);
+    //            }
+    //            //擷取學員資料
+    //            ee.BeginTransaction();
+    //            var SQLTEMP = "";
+    //            var usersql = string.Format(@"select TrainEmpno,TrainEmpname,TrainDeptno,TrainDeptname from FRM131_D1 where FORMINSTID = '{0}'", formData.APP_EFORM_COMMON.FormInstID);
+    //            var result = ee.Query<FRM131_TrainUser>(usersql);
+    //            if (result.Count() > 0)
+    //            {
+    //                foreach (var a in result)
+    //                {
+    //                    if (SQLTEMP != "")
+    //                    {
+    //                        SQLTEMP += ",";
+    //                    }
+    //                    SQLTEMP += string.Format(@"(@CoCode,@FormInstID,@Time,@doc_no3,@doc_time3,'{0}','{1}','{2}','{3}','','0',@ClassName,@Unit,@ClassTime,@SClassDate,@EClassDate,@ClassAmt,@Subsidy,@priority,@area,@credit)"
+    //                                , a.TrainEmpno, a.TrainEmpname, a.TrainDeptno, a.TrainDeptname);
+    //                }
+    //            }
+    //            //新增資料
+    //            var sql = string.Format(@"insert into TOPCO_EFORM.dbo.Edureport (cocode,doc_no,doc_time,doc_no3,doc_time3,empno, empnamec ,deptno,deptno_des,cmark,doc_no2,coursename,institute ,studyhour,date1,date2,fee1,fee4,priority,area,credit) 
+    //                                values {0}", SQLTEMP);
+    //                var sqlParams = new
+    //                {
+    //                    CoCode = formData.APP_EFORM_COMMON.Cocode,
+    //                    //FormInstID = formData.APP_EFORM_COMMON.FormInstID,
+    //                    //改教育訓練申請表130單號
+    //                    FormInstID = formData.FRM131.FormID,
+    //                    //Time = Convert.ToDateTime(formData.APP_EFORM_COMMON.ApplyDate).ToString("yyyy-MM-dd HH:mm:ss"),
+    //                    Time = formData.FRM131.FRM130ApplyDate,
+    //                    doc_no3 = formData.APP_EFORM_COMMON.FormInstID,
+    //                    doc_time3 = nowStr,
+    //                    ClassName = formData.FRM131.ClassName,
+    //                    Unit = formData.FRM131.Unit,
+    //                    ClassTime = formData.FRM131.ClassTime,
+    //                    SClassDate = Convert.ToDateTime(formData.FRM131.SClassDate).ToString("yyyy-MM-dd HH:mm:ss"),
+    //                    EClassDate = Convert.ToDateTime(formData.FRM131.EClassDate).ToString("yyyy-MM-dd HH:mm:ss"),
+    //                    ClassAmt= formData.FRM131.ClassAmt,
+    //                    Subsidy= formData.FRM131.Subsidy,
+    //                    priority = Convert.ToString(formData.APP_EFORM_COMMON.Priority),
+    //                    area = Convert.ToString(formData.FRM131.Area),
+    //                    credit = formData.FRM131.Score
+    //                };
+    //                ee.Execute(sql, sqlParams);
+    //                ee.Commit();
+
+    //            return "true";
+    //        }
+    //        catch (Exception ex)
+    //        {
+    //            ee.Rollback();
+    //            _logSrv.Log(LogLevel.Warning, ex, string.Format("歸檔資料異動處置失敗,{0},{1}", formData.APP_EFORM_COMMON.FormInstID, ex.ToString()));
+    //            return string.Empty;
+    //        }
+    //    }
+    //}
+
     public string SetDataStationFinish(Form131Data formData)
     {
-        //TASK10671移除內訓外訓判斷
-        //if (formData.FRM131.ClassAttribute.Equals("0"))
-        //{
-        //    return "true";
-        //}
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             try
             {
                 var nowStr = System.DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
-                //檢查是否已有新增資料
                 var checksqlParams = new
                 {
-                    //FormInstID = formData.APP_EFORM_COMMON.FormInstID,
-                    //改教育訓練申請表130單號
-                    FormInstID = formData.FRM131.FormID,//存130單號
+                    FormInstID = formData.FRM131.FormID,
                     Cocode = formData.APP_EFORM_COMMON.Cocode,
                     doc_no3 = formData.APP_EFORM_COMMON.FormInstID,
                     doc_time3 = nowStr
                 };
-                //var checksql = string.Format(@"select 1 from TOPCO_EFORM.dbo.Edureport where cocode=@Cocode and doc_no=@FormInstID");
+
                 var checksql = @"select count(*) from TOPCO_EFORM.dbo.Edureport where cocode=@Cocode and doc_no=@FormInstID";
-                //int CheckCnt = ee.ExecuteScalar<int>(checksql, checksqlParams);
                 var resultObj = ee.ExecuteScalar(checksql, checksqlParams);
                 int CheckCnt = Convert.ToInt32(resultObj);
-                //var CheckCnt = ee.Execute(checksql, checksqlParams);
+
                 if (CheckCnt > 0)
                 {
-                    checksql = string.Format(@"delete from TOPCO_EFORM.dbo.Edureport where cocode=@Cocode and doc_no=@FormInstID");
+                    _logSrv.Log(LogLevel.Information, null, string.Format("FRM131_Edureport Delete, FormInstID={0}, CoCode={1}, Count={2}",
+                        formData.APP_EFORM_COMMON.FormInstID, formData.APP_EFORM_COMMON.Cocode, CheckCnt));
+                    checksql = @"delete from TOPCO_EFORM.dbo.Edureport where cocode=@Cocode and doc_no=@FormInstID";
                     ee.Execute(checksql, checksqlParams);
                 }
-                //擷取學員資料
+
                 ee.BeginTransaction();
                 var SQLTEMP = "";
                 var usersql = string.Format(@"select TrainEmpno,TrainEmpname,TrainDeptno,TrainDeptname from FRM131_D1 where FORMINSTID = '{0}'", formData.APP_EFORM_COMMON.FormInstID);
                 var result = ee.Query<FRM131_TrainUser>(usersql);
+
                 if (result.Count() > 0)
                 {
                     foreach (var a in result)
                     {
                         if (SQLTEMP != "")
-                        {
                             SQLTEMP += ",";
-                        }
-                        SQLTEMP += string.Format(@"(@CoCode,@FormInstID,@Time,@doc_no3,@doc_time3,'{0}','{1}','{2}','{3}','','0',@ClassName,@Unit,@ClassTime,@SClassDate,@EClassDate,@ClassAmt,@Subsidy,@priority,@area,@credit)"
-                                    , a.TrainEmpno, a.TrainEmpname, a.TrainDeptno, a.TrainDeptname);
+
+                        SQLTEMP += string.Format(@"(@CoCode,@FormInstID,@Time,@doc_no3,@doc_time3,'{0}','{1}','{2}','{3}','','0',@ClassName,@Unit,@ClassTime,@SClassDate,@EClassDate,@ClassAmt,@Subsidy,@priority,@area,@credit)",
+                            a.TrainEmpno, a.TrainEmpname, a.TrainDeptno, a.TrainDeptname);
                     }
                 }
-                //新增資料
-                var sql = string.Format(@"insert into TOPCO_EFORM.dbo.Edureport (cocode,doc_no,doc_time,doc_no3,doc_time3,empno, empnamec ,deptno,deptno_des,cmark,doc_no2,coursename,institute ,studyhour,date1,date2,fee1,fee4,priority,area,credit) 
-                                    values {0}", SQLTEMP);
-                    var sqlParams = new
-                    {
-                        CoCode = formData.APP_EFORM_COMMON.Cocode,
-                        //FormInstID = formData.APP_EFORM_COMMON.FormInstID,
-                        //改教育訓練申請表130單號
-                        FormInstID = formData.FRM131.FormID,
-                        //Time = Convert.ToDateTime(formData.APP_EFORM_COMMON.ApplyDate).ToString("yyyy-MM-dd HH:mm:ss"),
-                        Time = formData.FRM131.FRM130ApplyDate,
-                        doc_no3 = formData.APP_EFORM_COMMON.FormInstID,
-                        doc_time3 = nowStr,
-                        ClassName = formData.FRM131.ClassName,
-                        Unit = formData.FRM131.Unit,
-                        ClassTime = formData.FRM131.ClassTime,
-                        SClassDate = Convert.ToDateTime(formData.FRM131.SClassDate).ToString("yyyy-MM-dd HH:mm:ss"),
-                        EClassDate = Convert.ToDateTime(formData.FRM131.EClassDate).ToString("yyyy-MM-dd HH:mm:ss"),
-                        ClassAmt= formData.FRM131.ClassAmt,
-                        Subsidy= formData.FRM131.Subsidy,
-                        priority = Convert.ToString(formData.APP_EFORM_COMMON.Priority),
-                        area = Convert.ToString(formData.FRM131.Area),
-                        credit = formData.FRM131.Score
-                    };
-                    ee.Execute(sql, sqlParams);
-                    ee.Commit();
+
+                var sql = string.Format(@"insert into TOPCO_EFORM.dbo.Edureport 
+                (cocode,doc_no,doc_time,doc_no3,doc_time3,empno,empnamec,deptno,deptno_des,cmark,doc_no2,coursename,institute,studyhour,date1,date2,fee1,fee4,priority,area,credit) 
+                values {0}", SQLTEMP);
+
+                var sqlParams = new
+                {
+                    CoCode = formData.APP_EFORM_COMMON.Cocode,
+                    FormInstID = formData.FRM131.FormID,
+                    Time = formData.FRM131.FRM130ApplyDate,
+                    doc_no3 = formData.APP_EFORM_COMMON.FormInstID,
+                    doc_time3 = nowStr,
+                    ClassName = formData.FRM131.ClassName,
+                    Unit = formData.FRM131.Unit,
+                    ClassTime = formData.FRM131.ClassTime,
+                    SClassDate = Convert.ToDateTime(formData.FRM131.SClassDate).ToString("yyyy-MM-dd HH:mm:ss"),
+                    EClassDate = Convert.ToDateTime(formData.FRM131.EClassDate).ToString("yyyy-MM-dd HH:mm:ss"),
+                    ClassAmt = formData.FRM131.ClassAmt,
+                    Subsidy = formData.FRM131.Subsidy,
+                    priority = Convert.ToString(formData.APP_EFORM_COMMON.Priority),
+                    area = Convert.ToString(formData.FRM131.Area),
+                    credit = formData.FRM131.Score
+                };
+
+                ee.Execute(sql, sqlParams);
+                ee.Commit();
+
+                _logSrv.Log(LogLevel.Information, null, string.Format("FRM131_Edureport Insert Success, FormInstID={0}, Records={1}", formData.APP_EFORM_COMMON.FormInstID, result.Count()));
 
                 return "true";
             }
             catch (Exception ex)
             {
                 ee.Rollback();
-                _logSrv.Log(LogLevel.Warning, ex, string.Format("歸檔資料異動處置失敗,{0},{1}", formData.APP_EFORM_COMMON.FormInstID, ex.ToString()));
+                _logSrv.Log(LogLevel.Error, ex, string.Format("FRM131_Edureport Error, FormInstID={0}, Exception={1}", formData.APP_EFORM_COMMON.FormInstID, ex.ToString()));
                 return string.Empty;
             }
         }
     }
-   
+
 
     /// <summary>
     /// 取得同仁資料

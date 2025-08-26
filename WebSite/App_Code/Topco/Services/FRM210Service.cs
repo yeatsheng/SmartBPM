@@ -30,15 +30,22 @@ public class FRM210Service
             var sql = string.Format(@"with mainitem_first_month as (
 	SELECT CoCode, CoName, GroupNo, GroupName, DivNo, DivAbbv, DeptNo, DeptAbbv, ProdGroup, ProdGroupName, Sum(RevBG) as RevBG, Sum(GrossBG) as GrossBG, YM
 	FROM TOPCO_WARROOM.dbo.mea_mainitem
-	WHERE ym = ('{0}')
+	WHERE ym = @ym
 	GROUP BY CoCode, CoName, GroupNo, GroupName, DivNo, DivAbbv, DeptNo, DeptAbbv, ProdGroup, ProdGroupName, YM
 )
 select DeptNo, DeptAbbv, ProdGroup, ProdGroupName, 
 case when RevBG is not null then RevBG else 0 end as LeftRevBG, 
 case when GrossBG is not null then GrossBG else 0 end as LeftGrossBG
 from mainitem_first_month 
-where DeptNo in ('{1}') order by case when ProdGroup = 'OTHER' then 999 end, ProdGroup", ym, deptno);
-            DataTable dtMainitemBudget = ee.ExecuteDataTable(sql);
+where CoCode = @cocode and DeptNo = @deptno order by case when ProdGroup = 'OTHER' then 999 end, ProdGroup", ym, deptno);
+            var sqlParams = new
+            {
+                ym = ym,
+                cocode = cocode,
+                deptno = deptno
+            };
+
+            DataTable dtMainitemBudget = ee.ExecuteDataTable(sql, sqlParams);
 
             var dt = dtMainitemBudget;
             //若沒有其他 需手動加上
