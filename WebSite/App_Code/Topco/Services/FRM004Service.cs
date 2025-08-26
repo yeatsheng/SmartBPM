@@ -908,7 +908,7 @@ public class FRM004Service
     {
         var respContent = string.Empty;
         var listInputData = new List<DoRollCall>();
-        var dorollcalldata = new DoRollCall { pEmployeeId = empguid, pBeginDate = begndate, pEndDate = enddate };
+        var dorollcalldata = new DoRollCall { pEmployeeId = empguid, pBeginDate = Convert.ToDateTime(begndate), pEndDate = Convert.ToDateTime(enddate) };
         listInputData.Add(dorollcalldata);
         var hRMWebService = new HRMWebService();
         var result = hRMWebService.DoRollCall(listInputData, out respContent);

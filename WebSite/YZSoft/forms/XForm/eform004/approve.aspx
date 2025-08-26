@@ -497,7 +497,7 @@
 		TOPCO.FnAfterPost = function (data) {
             if (data.success === false) return;
             if (agent.StepName.split('-')[0] === 'FINISH') {
-                var dResult = FinishHandle();
+                var dResult = FinishHandle(data);
                 return dResult;
             }         
         };

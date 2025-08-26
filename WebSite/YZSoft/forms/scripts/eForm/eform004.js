@@ -348,16 +348,37 @@ function IsAutoValueChange(val, e, target) {
     }
 }
 function BeginDateValueChange(val, e, target) {
-    var date = new Date(val);
-    var dayOfWeek = date.getDay();
+    var dayOfWeek = GetDayOfWeek(val);
     $(target).find('span').text(GetWeek(dayOfWeek));
     $('#hidBeginWeek input').val(dayOfWeek);
 }
 function EndDateValueChange(val, e, target) {
-    var date = new Date(val);
-    var dayOfWeek = date.getDay();
+    var dayOfWeek = GetDayOfWeek(val);
     $(target).find('span').text(GetWeek(dayOfWeek));
     $('#hidEndWeek input').val(dayOfWeek);
+}
+function GetDayOfWeek(inputDate) {
+    var date = null;
+    // 如果是 Date 物件
+    if (inputDate instanceof Date) {
+        date = inputDate;
+    }
+    // 如果是字串
+    else if (typeof inputDate === 'string') {
+        // 將 '/' 替換成 '-' 以符合 ISO 標準
+        var normalized = inputDate.replace(/\//g, '-');
+        date = new Date(normalized);
+    }
+    // 其他情況無效
+    else {
+        return null;
+    }
+    // 如果無效日期，回傳 null
+    if (!(date instanceof Date) || isNaN(date.getTime())) {
+        return null;
+    }
+    // 回傳星期幾
+    return date.getDay();
 }
 function BeginTimeValueChange(val, e, target) {
     if (val === 4)
@@ -1047,12 +1068,14 @@ function InsertAgentDataNewAgent() {
     }
     return type;
 }
-function FinishHandle() {
+function FinishHandle(data) {
     TOPCO.showLoading();
     if (SetLeaveApproveResult(1) && DoRollCall())
         return true;
-    else
-        TOPCO.log(TOPCO.LogLevel.Information, '歸檔寫入資料失敗'); //Log紀錄免多語化
+    else {
+        TOPCO.log(TOPCO.LogLevel.Information, data.SN + ' 歸檔寫入資料失敗'); //Log紀錄免多語化
+        return false;
+    }
     TOPCO.showLoading(false);
 }
 function SetLeaveApproveResult(status) {
