@@ -847,20 +847,20 @@ function getTotalAddDel() {
     var cocode = YZSoft.LoginUser.CoCode;
     var companycode = padCompanyCode(cocode); //公司別要3碼
     GetIsLate(cocode, earliestdate); //逾期申請
+    $('#hidIsNotifyHR input').val('N');
+    $('#hidIsMailtoWelfareMember input').val('N');
+    $('#hidIsOfficialLeave input').val('N');
     $("div[id=hidleave_type_code]").each(function () {
         var leavetypecode = $(this).find('input').val();
         //是否請公傷或謀職
         if (leavetypecode === companycode + '006' || leavetypecode === companycode + '106')
             $('#hidIsNotifyHR input').val('Y');
-        else $('#hidIsNotifyHR input').val('N');
         //是否通知健檢承辦(表單公司別為崇越(A))
         if (cocode === 'A' && (leavetypecode === companycode + '018' || leavetypecode === companycode + '011' || leavetypecode === companycode + '010'))
             $('#hidIsMailtoWelfareMember input').val('Y');
-        else $('#hidIsMailtoWelfareMember input').val('N');
         //是否請公假方便階層主管流程判斷，統一在前端做掉不要一下前端一下後端做的，該開的資料表欄位還是要開
         if (leavetypecode === companycode + '008')
             $('#hidIsOfficialLeave input').val('Y');
-        else $('#hidIsOfficialLeave input').val('N');
     });
     //明細是否僅為防災假
     if ($("div[id=hidleave_type_code]").length === 1 && $("div[id=hidleave_type_code]").find('input').val() === companycode + '009') {
