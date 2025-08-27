@@ -40,16 +40,9 @@
 
         if (action == '送件') {
             var savedatacheck = TOPCO.ajax('../../Handlers/eForm004.ashx?method=saveLeaveData&Action=Check', data['FormData']);
-            if (savedatacheck[0]['string'][0] === 'Y') {
-                var savedata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=saveLeaveData&Action=Save', data['FormData']);
-                if (savedata[0]['string'][0] !== 'Y') {
-                    TOPCO.log(TOPCO.LogLevel.Information, savedata[0]['string'][1]);
-                    return false;
-                }
-            }
-            else {
+            if (savedatacheck[0]['string'][0] !== 'Y') {
                 TOPCO.log(TOPCO.LogLevel.Information, savedatacheck[0]['string'][1]);
-                alert(validateMsg["HaveLeaveDataValue"]); 
+                alert(validateMsg["HaveLeaveDataValue"]);
                 return false;
             }
         }

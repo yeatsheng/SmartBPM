@@ -634,6 +634,15 @@
             if (Set_weberp_agent === 'Y')
                 $('#chkSetagent_1').prop('checked', true);
         });
+            TOPCO.FnAfterPost = function (data) {
+                if (data.success === false) return;
+                var savedata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=saveLeaveData&Action=Save', TOPCO.tempData['FormData']);
+                if (savedata[0]['string'][0] !== 'Y') {
+                    TOPCO.log(TOPCO.LogLevel.Information, savedata[0]['string'][1]);
+                    return false;
+                }
+                return true;
+            };
             validateMsg = {
                 AdjustBeginDateTitle: '<%= PageLangs.Get("eform004_title_adjustbegindate","起始日期") %>',
                 AdjustDateTitle: '<%= PageLangs.Get("eform004_title_adjustdate","截止日期") %>',
