@@ -39,7 +39,7 @@
         TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', latestr + $('#uceFormHeader_lblFolio').text() + '-' + $('#hidCorporationName input').val() + ' ' + data['FormData']['FRM004']['Empnamec'] + ' ' + leavedate + ' ' + leaveresult);
 
         if (action == '送件') {
-            var savedatacheck = TOPCO.ajax('../../Handlers/eForm004.ashx?method=saveLeaveData&Action=Check', data['FormData']);
+            var savedatacheck = TOPCO.ajax('../../Handlers/eForm004.ashx?method=saveLeaveData&Action=Check&FormInstId=0', data['FormData']);
             if (savedatacheck[0]['string'][0] !== 'Y') {
                 TOPCO.log(TOPCO.LogLevel.Information, savedatacheck[0]['string'][1]);
                 alert(validateMsg["HaveLeaveDataValue"]);

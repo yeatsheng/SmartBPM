@@ -872,11 +872,11 @@ public class FRM004Service
     /// </summary>
     /// <param name="formData"></param>
     /// <returns></returns> 
-    public string SaveLeaveData_forBPM004(string action,Form004Data formData)
+    public string SaveLeaveData_forBPM004(string action,string forminstid,Form004Data formData)
     {
         var respContent = string.Empty;
         var listInputData = new List<SaveLeaveData>();
-        var saveleavedata = new SaveLeaveData { pAction = action, pXmlLeaveData = GetXmlLeaveData(formData)};
+        var saveleavedata = new SaveLeaveData { pAction = action, pXmlLeaveData = GetXmlLeaveData(formData,forminstid)};
         listInputData.Add(saveleavedata);
         var hRMWebService = new HRMWebService();
         var result = hRMWebService.SaveLeaveData_forBPM004(listInputData, out respContent);
@@ -914,7 +914,7 @@ public class FRM004Service
         var result = hRMWebService.DoRollCall(listInputData, out respContent);
         return respContent;
     }
-    public string GetXmlLeaveData(Form004Data formData)
+    public string GetXmlLeaveData(Form004Data formData,string forminstid)
     {
         var result = new StringBuilder();
         result.Append(@"<?xml version=""1.0"" encoding=""utf-8""?>
@@ -984,8 +984,8 @@ public class FRM004Service
 
             index++,
             "BPM004",
-            formData.APP_EFORM_COMMON.FormInstID,
-            item.DocSeq.ToString("D4"),
+            forminstid,
+            index++.ToString("D4"),
             item.leave_type_Id,
             item.leave_type_code,
             item.leave_type_name,
@@ -999,8 +999,8 @@ public class FRM004Service
             formData.FRM004.Hrm_employee_id,
             formData.FRM004.Hrm_agent_id,
             formData.FRM004.Remarks,
-            item.FormInstID,
-            item.DocSeq
+            forminstid,
+            index++
             );
         }
         result.Append(@"</NewDataSet>

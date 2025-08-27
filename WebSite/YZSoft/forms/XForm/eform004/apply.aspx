@@ -636,7 +636,7 @@
         });
             TOPCO.FnAfterPost = function (data) {
                 if (data.success === false) return;
-                var savedata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=saveLeaveData&Action=Save', TOPCO.tempData['FormData']);
+                var savedata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=saveLeaveData&Action=Save&FormInstId=' + data.SN, TOPCO.tempData['FormData']);
                 if (savedata[0]['string'][0] !== 'Y') {
                     TOPCO.log(TOPCO.LogLevel.Information, savedata[0]['string'][1]);
                     return false;

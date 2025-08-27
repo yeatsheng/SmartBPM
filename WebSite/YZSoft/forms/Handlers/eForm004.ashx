@@ -250,8 +250,9 @@ public class eForm004 : YZServiceHandler
     {
         var yzReq = new YZRequest(context);
         var action = yzReq.GetString("Action");
+        var forminstid = yzReq.GetString("FormInstId");
         var formData = yzReq.GetFromPostData<Form004Data>();
-        var result = _frmSrv.SaveLeaveData_forBPM004(action, formData);
+        var result = _frmSrv.SaveLeaveData_forBPM004(action, forminstid, formData);
         return result;
     }
     public object getCreateAlert(HttpContext context)
