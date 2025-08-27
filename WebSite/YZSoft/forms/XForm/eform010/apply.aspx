@@ -23,7 +23,7 @@
         var formName = PageLangs.Get("EFormName_010", "用印申請單");
         Title = formName;
         uceFormHeader.FormName = formName;
-        
+
         if (!uctApproveType.IsActive)
         {
             divApproveType.Visible = false;
@@ -58,6 +58,8 @@
         hidLegalEmpNo.XDataBind = hidLegalEmpNo.GetBPMBindingString(masterTable);
         hidSalesmanEmpNo.XDataBind = hidSalesmanEmpNo.GetBPMBindingString(masterTable);
         hidSealID.XDataBind = hidSealID.GetBPMBindingString(masterTable);
+        hidHRID.XDataBind = hidHRID.GetBPMBindingString(masterTable);
+        hidCDLID.XDataBind = hidCDLID.GetBPMBindingString(masterTable);
 
         #endregion
 
@@ -166,7 +168,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform010.js?20241107"></script>
+    <script src="../../scripts/eForm/eform010.js?20250821002"></script>
 </head>
 <body>
     <form runat="server">
@@ -469,6 +471,8 @@
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="hidSealID" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="hidHRID" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="hidCDLID" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
                     <br />
@@ -590,6 +594,8 @@
                 SalesmanEmpNoValue: "<%= PageLangs.Get("EForm010_SalesmanEmpNo","會簽人員必須包含負責業務!") %>",
                 LegalEmpNoValue: "<%= PageLangs.Get("EForm010_LegalEmpNo","會簽人員必須包含負責法務!") %>",
                 SealIDValue: "<%= PageLangs.Get("EForm010_SealID","會簽人員必須包含執行秘書!") %>",
+                HRIDValue: "<%= PageLangs.Get("EForm010_CDLID","會簽人員必須包含人事承辦!") %>",
+                CDLIDValue: "<%= PageLangs.Get("EForm010_CDLID","會簽人員必須包含關務部門負責人!") %>",
                
             };
                    

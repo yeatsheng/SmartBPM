@@ -40,6 +40,7 @@ public class FRM010Service
         var nextUser = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN);
         string HRID = "";       
         string SealID = "";
+        string CDL = "";
         if (formData.APP_EFORM_COMMON.Cocode == "T")
         {
             DataTable BPRoleHR = GetBPRoleHR(formData.APP_EFORM_COMMON.Cocode);
@@ -49,8 +50,16 @@ public class FRM010Service
             }
         }
 
-        
-            DataTable BPRoleSeal = GetBPRoleSeal(formData.APP_EFORM_COMMON.Cocode);
+        if (formData.APP_EFORM_COMMON.Cocode == "T")
+        {
+            DataTable BPRoleCDL = GetBPRoleCDL(formData.APP_EFORM_COMMON.Cocode);
+            if (BPRoleCDL.Rows.Count > 0)
+            {
+                CDL = BPRoleCDL.Rows[0]["MemberEmpNo"].ToString().Trim();
+            }
+        }
+
+        DataTable BPRoleSeal = GetBPRoleSeal(formData.APP_EFORM_COMMON.Cocode);
         if (BPRoleSeal.Rows.Count > 0)
         {
             SealID = BPRoleSeal.Rows[0]["MemberEmpNo"].ToString().Trim();
@@ -68,6 +77,13 @@ public class FRM010Service
 
         // 將 LSID、SealID 和 HRID 插入到指定位置
         //先檢查並插入 HRID，接著是SalesmanEmpNo、 LSID，最後是 SealID，SealID 會被最後插入到最前面，最終排列順序會是 SealID、LSID、SalesmanEmpNo、HRID
+        // 先插入 CDL
+        if (userList.Contains(CDL))
+        {
+            userList.Remove(CDL);
+            userList.Insert(0, CDL);
+        }
+
         if (userList.Contains(HRID))
         {
             userList.Remove(HRID);
@@ -860,7 +876,7 @@ public class FRM010Service
             return ee.ExecuteDataTable(sql);
         }
     }
-
+    
     public DataTable GetBPRoleHR(string cocode)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.SYSDBConnString))
@@ -871,6 +887,31 @@ public class FRM010Service
                                      ", cocode);
             return ee.ExecuteDataTable(sql);
         }
+    }
+    public DataTable GetBPRoleCDL(string cocode)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.SYSDBConnString))
+        {
+            var sql = string.Format(@"
+                        SELECT         MemberEmpNo  FROM   APP_BPROLE
+                        WHERE          (BPRoleID = 'CustomsDeptLeader') AND (CoCode = 'T') 
+                                     ", cocode);
+            return ee.ExecuteDataTable(sql);
+        }
+
+        //Chairman
+        //CustomsDeptLeader
+        //string CustomsDeptLeader = _procSrv.GetBPRoleUser(cocode, "CustomsDeptLeader");
+
+        //DataTable dt = new DataTable();
+        //dt.Columns.Add("MemberEmpNo", typeof(string));
+
+        //if (!string.IsNullOrEmpty(CustomsDeptLeader))
+        //{
+        //    dt.Rows.Add(CustomsDeptLeader);
+        //}
+
+        //return dt;
     }
 
     public DataTable GetCOSIGN(string FormInstID)
