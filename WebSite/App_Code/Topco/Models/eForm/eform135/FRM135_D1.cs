@@ -1,0 +1,111 @@
+	public class FRM135_D1
+	{
+		public int TaskID { get; set; }
+		public string CoCode { get; set; }
+		public string FormInstID { get; set; }
+		public int DocSeq { get; set; }
+	public string YM { get; set; }
+	public string EMPNO { get; set; }
+	public string DEPTNO { get; set; }
+	public string DUTYNO { get; set; }
+	public string DCLASS { get; set; }
+	public string DLEVEL { get; set; }
+	public string SIGNCODE { get; set; }
+	public string FULLABS { get; set; }
+	public string GENDER { get; set; }
+	public string EDUCODE { get; set; }
+	public string WORKYEARS { get; set; }
+	public string LOCATION { get; set; }
+	public string IO { get; set; }
+	//public decimal ABS01 { get; set; }
+	public decimal? ABS01 { get; set; }
+	public decimal? ABS02 { get; set; }
+	//public decimal ABS02 { get; set; }
+	public string ABS03 { get; set; }
+	public string ABS04 { get; set; }
+	public string ABS05 { get; set; }
+	public string ABS06 { get; set; }
+	public string ABS07 { get; set; }
+	public string ABS08 { get; set; }
+	public string ABS09 { get; set; }
+	public string ABS10 { get; set; }
+	public string ABS11{ get; set; }
+	public string ABS12 { get; set; }
+	public string ABS13 { get; set; }
+	public string ABS14 { get; set; }
+	public string ABS15 { get; set; }
+	public string ABS16 { get; set; }
+	public string ABS18 { get; set; }
+	public string ABS19 { get; set; }
+	public string XDATE { get; set; }
+	public string XTIME { get; set; }
+	public string XUSER { get; set; }
+	public string G_DEPTNO { get; set; }
+	public string ABS020 { get; set; }
+	public string ABS021 { get; set; }
+	public string ABS022 { get; set; }
+	public string ABS023 { get; set; }
+	public string ABS024 { get; set; }
+	public string ABS025 { get; set; }
+	public string ABS026 { get; set; }
+	public string EFORM156_NO { get; set; }
+	public string EFORM156_ACTION { get; set; }
+	public string SENDFORM { get; set; }
+	public string ABS033 { get; set; }
+	public string ABS034 { get; set; }
+	public string ABS035 { get; set; }
+	public string ABS036 { get; set; }
+	public string ABS028 { get; set; }
+	public string ABS029 { get; set; }
+	public string ABS037 { get; set; }
+	public string ABS038 { get; set; }
+	public string ABS039 { get; set; }
+	public string ABS040 { get; set; }
+	public string ABS041 { get; set; }
+	public string ABS042 { get; set; }
+	public string ABS043 { get; set; }
+	public string ABS032 { get; set; }
+	public string LESSMIN { get; set; }
+	public string LESSPAY { get; set; }
+	public string GETFULLABS { get; set; }
+	public string PTWORKHR { get; set; }
+	public string PTDPAYHR { get; set; }
+	public string NEW_PAY_HRS { get; set; }
+	public string ABS044 { get; set; }
+	public string ABS045 { get; set; }
+	public string ABS046 { get; set; }
+	public string ABS047 { get; set; }
+	public string OTTYPE4_ABS014 { get; set; }
+	public string OTTYPE4_ABS015 { get; set; }
+	public string OTTYPE4_ABS016 { get; set; }
+	public string OTTYPE4_ABS044 { get; set; }
+	public string OTTYPE4_ABS045 { get; set; }
+	public string OTTYPE4_ABS046 { get; set; }
+	public string OTTYPE4_ABS047 { get; set; }
+	public string ABS048 { get; set; }
+	public string ABS049 { get; set; }
+	public string ABS050 { get; set; }
+	public string ABS051 { get; set; }
+	public string OTTYPE4_ABS052 { get; set; }
+	public string OTTYPE4_ABS053 { get; set; }
+	public string ABS057 { get; set; }
+	public string ABS058 { get; set; }
+	public string ABS059 { get; set; }
+	public string ABS061 { get; set; }
+	public string ABS098 { get; set; }
+
+
+	public string EmployeeStateId { get; set; }
+	public string LastWorkDate { get; set; }
+	public string COMPANY { get; set; }
+	public string CREATOR { get; set; }
+	public string USR_GROUP { get; set; }
+	public string CREATE_DATE { get; set; }
+	public string MODIFIER { get; set; }
+	public string MODI_DATE { get; set; }
+	public string FLAG { get; set; }
+
+
+
+}
+
