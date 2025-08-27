@@ -183,7 +183,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform010.js?20241107"></script>
+    <script src="../../scripts/eForm/eform010.js?20250821001"></script>
 </head>
 <body>
     <form runat="server">
@@ -540,6 +540,7 @@
             });
 
             validateMsg = {
+                uctApproveTypeValue: "<%= PageLangs.Get("eform010_validate_uctApproveType","請選擇簽核類別！") %>",
                 IsGroupProjectValueY: "<%= PageLangs.Get("EForm010_Msg_IsGroupProjectY","是") %>",
                 IsGroupProjectValueN: "<%= PageLangs.Get("EForm010_Msg_IsGroupProjectN","否") %>",
                 OriginalContractValue1: "<%= PageLangs.Get("eform010_validate_OriginalContract_1","掃描檔上傳本表單;") %>",
