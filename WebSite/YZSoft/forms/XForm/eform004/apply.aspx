@@ -618,8 +618,10 @@
             $('#ddlProject_id select').val(master['Project_id']);
             $('#hidProject_idc input').val(master['Project_idc']);
             ProjectValueChange(master['Project_id'], '', $('#lblSmempname'));
-            BeginDateValueChange(master['Leave_begin_date'], '', $('#lblBeginWeek'));
-            EndDateValueChange(master['Leave_end_date'], '', $('#lblEndWeek'));
+            if (master['Leave_begin_date'] !== undefined)
+                BeginDateValueChange(master['Leave_begin_date'], '', $('#lblBeginWeek'));
+            if (master['Leave_end_date'] !== undefined)
+                EndDateValueChange(master['Leave_end_date'], '', $('#lblEndWeek'));
             $('#lblLeave_hours span').text(Leave_hours);
             $('#hidLeave_hours input').val(Leave_hours);
             if (master['Remotecreate_Serino'] === '') {

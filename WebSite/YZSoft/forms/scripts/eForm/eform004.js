@@ -721,7 +721,7 @@ function addD1Row() {
         if (endtimetype === '4') realendtime = $('#ddlEndH select').val() + ':' + $('#ddlEndM select').val();
 
         //取得請假時數
-        var hoursdata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getCalculateLeaveHours&EmployeeId=' + $('#hidHrm_employee_id input').val() + '&LeaveTypeId=' + $('#ddlLeaveType select').val() + '&BeginDate=' + $('#dtpBeginDate input').val() + '&BeginTime=' + realbegintime + '&EndDate=' + $('#dtpEndDate input').val() + '&Endtime=' + realendtime + '&Comp=' + companycode);
+        var hoursdata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getCalculateLeaveHours&EmployeeId=' + $('#hidHrm_employee_id input').val() + '&LeaveTypeId=' + $('#ddlLeaveType').find('select option:selected').attr('atid') + '&BeginDate=' + $('#dtpBeginDate input').val() + '&BeginTime=' + realbegintime + '&EndDate=' + $('#dtpEndDate input').val() + '&Endtime=' + realendtime + '&Comp=' + companycode);
         var issuccess = hoursdata[0]['string'][0];
         var hoursresult = hoursdata[0]['string'][1];
         if (issuccess === 'Y') {
