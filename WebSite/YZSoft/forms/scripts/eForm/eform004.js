@@ -764,6 +764,7 @@ function addD1Row() {
         } 
         else {
             //沒請假時數的假別
+            alert(hoursresult);
             TOPCO.log(TOPCO.LogLevel.Information, hoursresult);
             TOPCO.showLoading(false);
             return;
