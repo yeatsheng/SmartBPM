@@ -633,6 +633,10 @@
                 $('#chkSetagent_0').prop('checked', true);
             if (Set_weberp_agent === 'Y')
                 $('#chkSetagent_1').prop('checked', true);
+
+            var d1length = agent.FormTablesByName.FRM004_D1.Rows.length;
+            if (d1length === 1 && agent.FormTablesByName.FRM004_D1.Rows[0]['leave_type_code'] === companycode + '009')
+                DisasterDataDisabled();
         });
             TOPCO.FnAfterPost = function (data) {
                 if (data.success === false) return;

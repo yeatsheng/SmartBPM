@@ -110,43 +110,45 @@ function validation(data) {
             return false; // 提早跳出 each 迴圈
         }
     });
-    //不是防災假且專案資訊為空且有顯示專案資訊欄位且請假明細不只防災假才檢核專案資訊
-    if (frm004['Remotecreate_Serino'] == '' && frm004['Project_id'] == '' && $('#divproj').is(':visible') && !isdisaster) {
-        msg += (validateMsg['ProjectValue'] + '\n');
-        result = false;
-        $("div[id=lblProjectTitle]").find('span').addClass('font-red');
-        if (msg != '') alert(msg);
-        return false;
-    }
-    if (frm004['Remarks'] == '' || frm004['Remarks'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
-        msg += (validateMsg['RemarksValue'] + '\n');
-        result = false;
-        $("div[id=lblRemarksTitle]").find('span').addClass('font-red');
-        if (msg != '') alert(msg);
-        return false;
-    }
-    //不是防災假且職務代理人為空且職位不是司機且請假明細不只防災假才檢核職務代理人
-    if (frm004['Remotecreate_Serino'] == '' && frm004['Agentid'] == '' && $('#hidJobCode input').val() !== '085' && !isdisaster) {
-        msg += (validateMsg['AgentValue'] + '\n');
-        result = false;
-        $("div[id=lblAgentTitle]").find('span').addClass('font-red');
-        if (msg != '') alert(msg);
-        return false;
-    }
-    //不是防災假且電子代理流程為空才檢核
-    if (frm004['Remotecreate_Serino'] == '' && frm004['Setagent'] == '') {
-        msg += (validateMsg['rblSetagentValue'] + '\n');
-        result = false;
-        $("div[id=lblefAgentTitle]").find('span').addClass('font-red');
-        if (msg != '') alert(msg);
-        return false;
-    }
-    if (frm004['Remotecreate_Serino'] == '' && frm004['Setagent'] == 'Y' && ($('#chkSetagent_0').is(':checked') === false && $('#chkSetagent_1').is(':checked') === false)) {
-        msg += (validateMsg['efAgentValue'] + '\n');
-        result = false;
-        $("div[id=lblefAgentTitle]").find('span').addClass('font-red');
-        if (msg != '') alert(msg);
-        return false;
+    if (!isdisaster) {
+        //不是防災假且專案資訊為空且有顯示專案資訊欄位且請假明細不只防災假才檢核專案資訊
+        if (frm004['Remotecreate_Serino'] == '' && frm004['Project_id'] == '' && $('#divproj').is(':visible')) {
+            msg += (validateMsg['ProjectValue'] + '\n');
+            result = false;
+            $("div[id=lblProjectTitle]").find('span').addClass('font-red');
+            if (msg != '') alert(msg);
+            return false;
+        }
+        if (frm004['Remarks'] == '' || frm004['Remarks'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
+            msg += (validateMsg['RemarksValue'] + '\n');
+            result = false;
+            $("div[id=lblRemarksTitle]").find('span').addClass('font-red');
+            if (msg != '') alert(msg);
+            return false;
+        }
+        //不是防災假且職務代理人為空且職位不是司機且請假明細不只防災假才檢核職務代理人
+        if (frm004['Remotecreate_Serino'] == '' && frm004['Agentid'] == '' && $('#hidJobCode input').val() !== '085') {
+            msg += (validateMsg['AgentValue'] + '\n');
+            result = false;
+            $("div[id=lblAgentTitle]").find('span').addClass('font-red');
+            if (msg != '') alert(msg);
+            return false;
+        }
+        //不是防災假且電子代理流程為空才檢核
+        if (frm004['Remotecreate_Serino'] == '' && frm004['Setagent'] == '') {
+            msg += (validateMsg['rblSetagentValue'] + '\n');
+            result = false;
+            $("div[id=lblefAgentTitle]").find('span').addClass('font-red');
+            if (msg != '') alert(msg);
+            return false;
+        }
+        if (frm004['Remotecreate_Serino'] == '' && frm004['Setagent'] == 'Y' && ($('#chkSetagent_0').is(':checked') === false && $('#chkSetagent_1').is(':checked') === false)) {
+            msg += (validateMsg['efAgentValue'] + '\n');
+            result = false;
+            $("div[id=lblefAgentTitle]").find('span').addClass('font-red');
+            if (msg != '') alert(msg);
+            return false;
+        }
     }
     if ($('#tableD1 tr #lblleave_type_name').length === 0) {
         msg += (validateMsg['NoLeaveDataValue'] + '\n');
@@ -233,7 +235,7 @@ function validation(data) {
             if (!isConfirm) return;
         }
         //請假期間所選擇的職務代理人是否也休假
-        if ($('#hidRemotecreate_Serino input').val() === '' && $('#hidJobCode input').val() !== '085') {
+        if ($('#hidRemotecreate_Serino input').val() === '' && $('#hidJobCode input').val() !== '085' && !isdisaster) {
             var checkempattleavedata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=checkEmployeeAttendanceLeave&EmployeeId=' + $('#hidHrm_agent_id input').val() + '&BeginDate=' + $('#hidLeave_begin_date input').val() + '&BeginTime=' + $('#hidLeave_begin_time input').val() + '&EndDate=' + $('#hidLeave_end_date input').val() + '&EndTime=' + $('#hidLeave_end_time input').val());
             if (checkempattleavedata[0]['string'][0] !== 'Y') {
                 msg += ($('#atcAgent_txt_Text').val() + validateMsg["AgentIsFail1"] + $('#hidLeave_begin_date input').val() + ' ' + $('#hidLeave_begin_time input').val() + '~' + $('#hidLeave_end_date input').val() + ' ' + $('#hidLeave_end_time input').val() + validateMsg["AgentIsFail2"] + '\n');
@@ -327,16 +329,12 @@ function IsAutoValueChange(val, e, target) {
     }
     else {
         GetCreateAlert(companycode, val);
-        $('#txtRemarks textarea').val(validateMsg['DisPre']);
-        $('#ddlEmpno select').prop('disabled', true);
-        $('#atcAgent input').prop('disabled', true);
-        $('#ucSelectCoSign_macCoSign').prop('disabled', true);
-        $('#atcAgent_txt_Text').prop('disabled', true);
         $('#dtpBeginDate input').prop('disabled', true);
         $('#dtpEndDate input').prop('disabled', true);
         $('div.yz-xform-field-trigger-date').remove();
         $('#dtpBeginDate input').val($('#hidLeave_begin_date input').val());
         $('#dtpEndDate input').val($('#hidLeave_end_date input').val());
+        DisasterDataDisabled();
         return true;
     }
 }
@@ -863,11 +861,20 @@ function getTotalAddDel() {
         if (leavetypecode === companycode + '008')
             $('#hidIsOfficialLeave input').val('Y');
     });
-    //明細是否僅為防災假
-    if ($("div[id=hidleave_type_code]").length === 1 && $("div[id=hidleave_type_code]").find('input').val() === companycode + '009') {
-        $('#hidIsDisasterPrevention input').val('Y');
+    if ($('#hidRemotecreate_Serino input').val() === '') {
+        //明細是否僅為防災假
+        if ($("div[id=hidleave_type_code]").length === 1 && $("div[id=hidleave_type_code]").find('input').val() === companycode + '009') {
+            $('#hidIsDisasterPrevention input').val('Y');
+            DisasterDataDisabled();
+        }
+        else {
+            $('#hidIsDisasterPrevention input').val('N');
+            DisasterDataOpen();
+        }
     }
-    else $('#hidIsDisasterPrevention input').val('N');
+    else
+        DisasterDataDisabled();
+
 
     //請假明細只有防災假=Y或自動起單(Remotecreate_Serino有值)
     if ($('#hidIsDisasterPrevention input').val() !== 'Y' && $('#hidRemotecreate_Serino input').val() === '')
@@ -1115,4 +1122,34 @@ function DoRollCall() {
         TOPCO.log(TOPCO.LogLevel.Information, msg);
     }
     return type;
+}
+function DisasterDataDisabled() {
+    $('#txtRemarks textarea').val(validateMsg['DisPre']);
+    $('#ddlEmpno select').prop('disabled', true);
+    $('#atcAgent input').prop('disabled', true);
+    $('#divSelectCoSign textarea').prop('disabled', true);
+    $('#atcAgent_txt_Text').prop('disabled', true);
+    $('#ddlProject_id select').prop('disabled', true);
+    $('#txtRemarks textarea').prop('disabled', true);
+    $('#rblSetagent_0').prop('disabled', true);
+    $('#rblSetagent_1').prop('disabled', true);
+    $('#atcAgent input').val('');
+    $('#divSelectCoSign textarea').val('');
+    $('#ddlProject_id select').val('');
+    $('#rblSetagent_0').prop('checked', false);
+    $('#rblSetagent_1').prop('checked', false);
+    $('#chkSetagent_0').prop('disabled', true);
+    $('#chkSetagent_1').prop('disabled', true);
+    $('#chkSetagent_0').prop('checked', false);
+    $('#chkSetagent_1').prop('checked', false);
+}
+function DisasterDataOpen() {
+    $('#ddlEmpno select').prop('disabled', false);
+    $('#atcAgent input').prop('disabled', false);
+    $('#divSelectCoSign textarea').prop('disabled', false);
+    $('#atcAgent_txt_Text').prop('disabled', false);
+    $('#ddlProject_id select').prop('disabled', false);
+    $('#txtRemarks textarea').prop('disabled', false);
+    $('#rblSetagent_0').prop('disabled', false);
+    $('#rblSetagent_1').prop('disabled', false);
 }
