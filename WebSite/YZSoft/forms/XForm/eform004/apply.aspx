@@ -638,6 +638,7 @@
                 if (data.success === false) return;
                 var savedata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=saveLeaveData&Action=Save&FormInstId=' + data.SN, TOPCO.tempData['FormData']);
                 if (savedata[0]['string'][0] !== 'Y') {
+                    alert(savedata[0]['string'][1]);
                     TOPCO.log(TOPCO.LogLevel.Information, savedata[0]['string'][1]);
                     return false;
                 }

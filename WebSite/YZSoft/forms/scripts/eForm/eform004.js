@@ -41,8 +41,8 @@
         if (action == '送件') {
             var savedatacheck = TOPCO.ajax('../../Handlers/eForm004.ashx?method=saveLeaveData&Action=Check&FormInstId=0', data['FormData']);
             if (savedatacheck[0]['string'][0] !== 'Y') {
+                alert(savedatacheck[0]['string'][1]);
                 TOPCO.log(TOPCO.LogLevel.Information, savedatacheck[0]['string'][1]);
-                alert(validateMsg["HaveLeaveDataValue"]);
                 return false;
             }
         }
