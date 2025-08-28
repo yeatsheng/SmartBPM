@@ -400,6 +400,32 @@ function validation(data) {
                 result = false;
             }
         }
+
+        debugger;
+        if ($('#ddlDocumentTypeId select').val() == 'v2.9') {
+            var HRID = '';
+            HRID = $('#hidHRID input').val();
+            var macCoSign = $('#ucSelectCoSign_macCoSign').val();
+            if (!macCoSign.includes(HRID)) {
+
+                msg += (validateMsg['HRIDValue'] + '\n');
+                result = false;
+            }
+        }
+        if (coCode == 'T' || coCode == 'B' || coCode == 'T05' || coCode == 'T03') {
+            if ($('#ddlDocumentTypeId select').val() == 'v2.5') {
+                var CDLID = '';
+                CDLID = $('#hidCDLID input').val();
+                var macCoSign = $('#ucSelectCoSign_macCoSign').val();
+                if (!macCoSign.includes(CDLID)) {
+
+                    msg += (validateMsg['CDLIDValue'] + '\n');
+                    result = false;
+                }
+            }
+        }
+        
+
        
     }
 
@@ -719,84 +745,291 @@ function SealTypeChange(val, e, target) {
     return true;
 }
 
+//function DocumentTypeChange(val, e, target) {
+
+//    var bpStation = $("#hidBpStation").val();
+//    $(target).find('input').val($(target).parent().find('select option:selected').text());
+//    var tempData = $("#hfTempData").val();
+//    var data;
+//    var coCode;
+//    if ($("#hfTempDataDid").val() != "" && $("#hfTempDataDid").val() != undefined) {
+//        data = JSON.parse(tempData);
+//        coCode = data.APP_EFORM_COMMON.Cocode;
+//    }
+//    else if ($("#hfDataTid").val() != "" && $("#hfDataTid").val() != undefined) {
+//        //退件的處理方式
+//        data = Ext.decode(tempData);
+//        coCode = data.APP_EFORM_COMMON.Cocode;
+//    }
+//    else {
+
+//        coCode = YZSoft.LoginUser.CoCode;
+//    }
+//    if (val == '14') {
+
+//        $('#divOtherDesc').show();
+//    }
+//    else {
+
+//        $('#divOtherDesc').hide();
+//    }
+
+//    if (val == '7') {
+
+//        $('#divCustomerName').show();
+//        $('#divInvoiceDate').show();
+//        $('#divInvoiceNo').show();
+//    }
+//    else {
+
+//        $('#divCustomerName').hide();
+//        $('#divInvoiceDate').hide();
+//        $('#divInvoiceNo').hide();
+//    }
+
+//    var str = $('#ucSelectCoSign_macCoSign').val();
+//    var HRID = '';
+//    debugger
+//    $.ajax({
+//        type: 'Get',
+//        url: '../../Handlers/eForm010.ashx?method=GetBPRoleHR&cocode=' + coCode,
+//        async: false,
+//        success: function (result) {
+//            var data = JSON.parse(result);
+//            HRID = data;
+//            return data.success;
+//        },
+//        error: function (jqXHR, textStatus, errorThrown) {
+//        }
+//    });
+//    if (val == 'v2.9') {
+
+//        if (!str.includes(HRID)) {
+
+//            TOPCO.clearCosignUsers("")
+//            TOPCO.appendCosignUsers("" + HRID + ';' + extractNumbers(str) + "");
+//        }
+//    } else {
+
+//        if (str.includes(HRID)) {
+//            var modifiedStr = '';
+//            modifiedStr = extractNumbers(str);
+//            modifiedStr = modifiedStr.replace(new RegExp(HRID + ';?', 'g'), ''); // 移除HRID及其後的分號（如果有）
+//            TOPCO.clearCosignUsers("");
+//            TOPCO.appendCosignUsers("" + extractNumbers(modifiedStr) + "");
+//        }
+//    }
+
+//    return true;
+//}
+
 function DocumentTypeChange(val, e, target) {
-    
-    var bpStation = $("#hidBpStation").val();
+    debugger;
+    // 1. 基本設定
     $(target).find('input').val($(target).parent().find('select option:selected').text());
-    var tempData = $("#hfTempData").val();
-    var data;
-    var coCode;
-    if ($("#hfTempDataDid").val() != "" && $("#hfTempDataDid").val() != undefined) {
-        data = JSON.parse(tempData);
-        coCode = data.APP_EFORM_COMMON.Cocode;
-    }
-    else if ($("#hfDataTid").val() != "" && $("#hfDataTid").val() != undefined) {
-        //退件的處理方式
-        data = Ext.decode(tempData);
-        coCode = data.APP_EFORM_COMMON.Cocode;
-    }
-    else {
+    var coCode = getCoCode($("#hfTempData").val());
+    var cosignStr = $('#ucSelectCoSign_macCoSign').val();
 
-        coCode = YZSoft.LoginUser.CoCode;
-    }
-    if (val == '14') {
+    // 2. 控制欄位顯示
+    $('#divOtherDesc').toggle(val === '14');
+    $('#divCustomerName, #divInvoiceDate, #divInvoiceNo').toggle(val === '7');
 
-        $('#divOtherDesc').show();
-    }
-    else {
-
-        $('#divOtherDesc').hide();
-    }
-
-    if (val == '7') {
-
-        $('#divCustomerName').show();
-        $('#divInvoiceDate').show();
-        $('#divInvoiceNo').show();
-    }
-    else {
-
-        $('#divCustomerName').hide();
-        $('#divInvoiceDate').hide();
-        $('#divInvoiceNo').hide();
-    }
-
-    var str = $('#ucSelectCoSign_macCoSign').val();
-    var HRID = '';
-    debugger
-    $.ajax({
-        type: 'Get',
-        url: '../../Handlers/eForm010.ashx?method=GetBPRoleHR&cocode=' + coCode,
-        async: false,
-        success: function (result) {
-            var data = JSON.parse(result);
-            HRID = data;
-            return data.success;
-        },
-        error: function (jqXHR, textStatus, errorThrown) {
-        }
-    });
-    if (val == 'v2.9') {
-                    
-        if (!str.includes(HRID)) {
-
-            TOPCO.clearCosignUsers("")
-            TOPCO.appendCosignUsers("" + HRID + ';' + extractNumbers(str) + "");
-        }
+    // 3. 處理 HR 控卡
+    var HRID = getRoleIdSync('GetBPRoleHR', coCode);
+    if (val === 'v2.9') {
+        $('#hidHRID input').val(HRID);
+        updateCosignUsers(HRID, cosignStr, true);
     } else {
-      
-        if (str.includes(HRID)) {     
-            var modifiedStr = '';
-            modifiedStr = extractNumbers(str);
-            modifiedStr = modifiedStr.replace(new RegExp(HRID + ';?', 'g'), ''); // 移除HRID及其後的分號（如果有）           
-            TOPCO.clearCosignUsers("");
-            TOPCO.appendCosignUsers("" + extractNumbers(modifiedStr) + "");         
+        $('#hidHRID input').val("");
+        updateCosignUsers(HRID, cosignStr, false); // 移除 HR
+    }
+
+    // 4. 處理 CustomsDeptLeader 控卡
+    if (coCode == "T" || coCode == "B" || coCode == "T05" || coCode == "T03") {
+        var CDLID = getRoleIdSync('GetBPRoleCDL', coCode);
+        if (val === 'v2.5') {
+            $('#hidCDLID input').val(CDLID);
+            updateCosignUsers(CDLID, cosignStr, true);
+        } else {
+            $('#hidCDLID input').val("");
+            updateCosignUsers(CDLID, cosignStr, false); // 移除 CustomsDeptLeader
         }
     }
+    
 
     return true;
 }
 
+// 抓 coCode
+function getCoCode(tempData) {
+    if ($("#hfTempDataDid").val()) {
+        return JSON.parse(tempData).APP_EFORM_COMMON.Cocode;
+    } else if ($("#hfDataTid").val()) {
+        return Ext.decode(tempData).APP_EFORM_COMMON.Cocode;
+    }
+    return YZSoft.LoginUser.CoCode;
+}
+
+// 同步抓角色工號，並去除前後引號
+function getRoleIdSync(method, coCode) {
+    debugger;
+    var roleID = '';
+    $.ajax({
+        type: 'GET',
+        url: `../../Handlers/eForm010.ashx?method=${method}&cocode=${coCode}`,
+        async: false, // 同步
+        success: function (result) {
+            roleID = result.trim();
+            roleID = roleID.replace(/^"+|"+$/g, ''); // 去掉前後所有雙引號
+        },
+        error: function (jqXHR, textStatus, errorThrown) {
+            console.error(`取得 ${method} 失敗`, errorThrown);
+        }
+    });
+    return roleID;
+}
+
+// 更新 CosignUsers
+function updateCosignUsers(roleID, currentVal, add) {
+    let numbers = extractNumbers(currentVal);
+    if (add && !currentVal.includes(roleID)) {
+        TOPCO.clearCosignUsers("");
+        TOPCO.appendCosignUsers(`${roleID};${numbers}`);
+    }
+    if (!add && currentVal.includes(roleID)) {
+        numbers = numbers.replace(new RegExp(roleID + ';?', 'g'), '');
+        TOPCO.clearCosignUsers("");
+        TOPCO.appendCosignUsers(numbers);
+    }
+}
+
+
+//function DocumentTypeChange(val, e, target) {
+
+//    var bpStation = $("#hidBpStation").val();
+//    $(target).find('input').val($(target).parent().find('select option:selected').text());
+//    var tempData = $("#hfTempData").val();
+//    var data;
+//    var coCode;
+//    if ($("#hfTempDataDid").val() != "" && $("#hfTempDataDid").val() != undefined) {
+//        data = JSON.parse(tempData);
+//        coCode = data.APP_EFORM_COMMON.Cocode;
+//    }
+//    else if ($("#hfDataTid").val() != "" && $("#hfDataTid").val() != undefined) {
+//        //退件的處理方式
+//        data = Ext.decode(tempData);
+//        coCode = data.APP_EFORM_COMMON.Cocode;
+//    }
+//    else {
+
+//        coCode = YZSoft.LoginUser.CoCode;
+//    }
+//    if (val == '14') {
+
+//        $('#divOtherDesc').show();
+//    }
+//    else {
+
+//        $('#divOtherDesc').hide();
+//    }
+
+//    if (val == '7') {
+
+//        $('#divCustomerName').show();
+//        $('#divInvoiceDate').show();
+//        $('#divInvoiceNo').show();
+//    }
+//    else {
+
+//        $('#divCustomerName').hide();
+//        $('#divInvoiceDate').hide();
+//        $('#divInvoiceNo').hide();
+//    }
+
+//    var str = $('#ucSelectCoSign_macCoSign').val();
+//    var HRID = '';
+
+//    //$.ajax({
+//    //    type: 'Get',
+//    //    url: '../../Handlers/eForm010.ashx?method=GetBPRoleCDL&cocode=' + coCode,
+//    //    async: false,
+//    //    success: function (result) {
+//    //        var data = JSON.parse(result);
+//    //        HRID = data;
+//    //        return data.success;
+//    //    },
+//    //    error: function (jqXHR, textStatus, errorThrown) {
+//    //    }
+//    //});
+
+//    if (val == 'v2.9' || val == 'v2.5') {
+//        var url;
+//        if (val == 'v2.5') {
+//            url = '../../Handlers/eForm010.ashx?method=GetBPRoleCDL&cocode=' + coCode;
+//        } else { // v2.9
+//            url = '../../Handlers/eForm010.ashx?method=GetBPRoleHR&cocode=' + coCode;
+//        }
+
+//        $.ajax({
+//            type: 'GET',
+//            url: url,
+//            async: false,
+//            success: function (result) {
+//                var data = JSON.parse(result);
+//                HRID = data;
+//            }
+//        });
+
+//    //    if (!str.includes(HRID)) {
+//    //        TOPCO.clearCosignUsers("");
+//    //        TOPCO.appendCosignUsers("" + HRID + ';' + extractNumbers(str) + "");
+//    //    }
+//    //} else {
+//    //    if (str.includes(HRID)) {
+//    //        var modifiedStr = extractNumbers(str);
+//    //        modifiedStr = modifiedStr.replace(new RegExp(HRID + ';?', 'g'), '');
+//    //        TOPCO.clearCosignUsers("");
+//    //        TOPCO.appendCosignUsers("" + extractNumbers(modifiedStr) + "");
+//    //    }
+
+//    }
+
+//    //if (val == 'v2.5') {
+
+//    //    if (!str.includes(HRID)) {
+
+//    //        TOPCO.clearCosignUsers("")
+//    //        TOPCO.appendCosignUsers("" + HRID + ';' + extractNumbers(str) + "");
+//    //    }
+//    //} else {
+
+//    //    if (str.includes(HRID)) {
+//    //        var modifiedStr = '';
+//    //        modifiedStr = extractNumbers(str);
+//    //        modifiedStr = modifiedStr.replace(new RegExp(HRID + ';?', 'g'), ''); // 移除HRID及其後的分號（如果有）
+//    //        TOPCO.clearCosignUsers("");
+//    //        TOPCO.appendCosignUsers("" + extractNumbers(modifiedStr) + "");
+//    //    }
+//    //}
+
+
+//    if (val == 'v2.9' || val == 'v2.5') {
+//        if (!str.includes(HRID)) {
+//            TOPCO.clearCosignUsers("");
+//            TOPCO.appendCosignUsers("" + HRID + ';' + extractNumbers(str) + "");
+//        }
+//    } else {
+//        if (str.includes(HRID)) {
+//            var modifiedStr = '';
+//            modifiedStr = extractNumbers(str);
+//            modifiedStr = modifiedStr.replace(new RegExp(HRID + ';?', 'g'), ''); // 移除HRID及其後的分號（如果有）           
+//            TOPCO.clearCosignUsers("");
+//            TOPCO.appendCosignUsers("" + extractNumbers(modifiedStr) + "");
+//        }
+//    }
+
+//    return true;
+//}
 function lblIsGroupProjecttran(val, e, target) {
 
     if (validateMsg === undefined) return true;
