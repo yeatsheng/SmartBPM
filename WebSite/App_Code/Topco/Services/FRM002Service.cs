@@ -88,17 +88,32 @@ public class FRM002Service
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
-            // 先嘗試使用原始 cocode 查詢
             var sql = string.Format(@"
-            SELECT TOP 1 BPChainID FROM FRM002_R1
-            WHERE DClassMin  <= '{0}'
-            AND '{0}' <= DclassMax
-            AND SubsidyMin <= {1}
-            AND {1} <= SubsidyMax
-            AND XStatus = 'Y'
-            AND cocode= '{2}'
-
+SELECT TOP 1 BPChainID 
+FROM FRM002_R1
+WHERE DClassMin <= '{0}'
+  AND '{0}' <= DclassMax
+  AND SubsidyMin <= {1}
+  AND ({1} <= SubsidyMax OR SubsidyMax IS NULL)
+  AND XStatus = 'Y'
+  AND (
+        cocode = '{2}'           -- 精準比對
+        OR (cocode = 'H*' AND '{2}' LIKE 'H%') -- H* 通配邏輯
+      )
 ", dclassVal, ApplySubsidyVal, cocodeVal);
+
+
+            //            // 先嘗試使用原始 cocode 查詢
+            //            var sql = string.Format(@"
+            //            SELECT TOP 1 BPChainID FROM FRM002_R1
+            //            WHERE DClassMin  <= '{0}'
+            //            AND '{0}' <= DclassMax
+            //            AND SubsidyMin <= {1}
+            //            AND {1} <= SubsidyMax
+            //            AND XStatus = 'Y'
+            //            AND cocode= '{2}'
+
+            //", dclassVal, ApplySubsidyVal, cocodeVal);
 
             var result = ee.ExecuteScalar(sql);
 
