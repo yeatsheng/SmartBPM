@@ -376,8 +376,8 @@ WHERE DClassMin <= '{0}'
             receiverList.Add(_procSrv.GetBPRoleUser(cocodeVal, "Train")); // 教育訓練主管 (Train)
             receiverList.Add(_procSrv.GetBPRoleUser(cocodeVal, "HR_Admin")); // 人事處主管 (HR_Admin)
         }
-        // G*、T* (但排除 T01、T02、T04)、J21、US1、20250709新增J23
-        else if (cocodeVal.StartsWith("J23") || cocodeVal.StartsWith("G") || (cocodeVal.StartsWith("T") && cocodeVal != "T01" && cocodeVal != "T02" && cocodeVal != "T04") || cocodeVal == "J21" || cocodeVal == "US1")
+        // G*、T* (但排除 T01、T02、T04)、J21、US1、20250709新增J23、20250901新增H*
+        else if (cocodeVal.StartsWith("H") || cocodeVal.StartsWith("J23") || cocodeVal.StartsWith("G") || (cocodeVal.StartsWith("T") && cocodeVal != "T01" && cocodeVal != "T02" && cocodeVal != "T04") || cocodeVal == "J21" || cocodeVal == "US1")
         {
             receiverList.Add(_procSrv.GetBPRoleUser(cocodeVal, "HR_Admin")); // 人事處主管 (HR_Admin)
         }
@@ -414,10 +414,13 @@ WHERE DClassMin <= '{0}'
         // 取得 HR_Admin 在 A(崇越) 公司的直屬主管
         var leader = GetLeaderEmpno(HR_Admin);
 
-        if (cocodeVal.StartsWith("J23"))
+        if (cocodeVal.StartsWith("J23") || cocodeVal.StartsWith("H"))
         {
-            // 若為 J18 公司，只要 HR_Admin + 其在 A(崇越) 公司的直屬主管
-            receiver = string.Join(";", new[] { HR_Admin, leader }.Where(s => !string.IsNullOrEmpty(s)));
+            // 若為 J23 公司，只要 HR_Admin + 其在 A(崇越) 公司的直屬主管
+            //receiver = string.Join(";", new[] { HR_Admin, leader }.Where(s => !string.IsNullOrEmpty(s)));
+            //20250901改J23、H*只需要HR_Admin，移除leader
+            receiver = HR_Admin;
+
         }
         else
         {
