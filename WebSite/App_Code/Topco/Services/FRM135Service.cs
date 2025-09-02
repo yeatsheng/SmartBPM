@@ -113,7 +113,7 @@ public class FRM135Service
             string currentUrl = HttpContext.Current.Request.Url.ToString().ToLower();
             if (currentUrl.Contains("portal.topco-global.com/bpm"))
             {
-                url = string.Format("http://10.129.1.153/Hrws/TSCIntegrationService.asmx/GetMonthlyLeaveDataSummary?pCoCode={0}&pYear={1}&pMonth={2}", cocode, year, month);
+                url = string.Format("http://10.129.1.153/Hrws/efIntegration.asmx/GetMonthlyLeaveDataSummary?pCoCode={0}&pYear={1}&pMonth={2}", cocode, year, month);
             }
             else
             {
