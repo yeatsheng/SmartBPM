@@ -363,44 +363,44 @@
                             </tbody>
                         </table>
                     </div>
+                    <div class="col-12 mt-4">
+                        <h2 class="SubTitle"><%=PageLangs.Get("eform004_Desc", "備註")%>：
+                        </h2>
+                        <p class="ListText font-red" id="T1" runat="server">
+                            <span>1.</span>
+                            <%=PageLangs.Get("eform004_ExpT1", "所有休假需事先申請，除『病假』或遇緊急狀況時，得於當日口頭告知主管，並在三個工作日內補請。")%>
+                        </p>
+                        <p class="ListText font-red" id="T2" runat="server">
+                            <span>2.</span>
+                            <%=PageLangs.Get("eform004_ExpT2", "未依規定請假者為[曠職]。")%>
+                        </p>
+                        <p class="ListText font-red" id="T3" runat="server">
+                            <span>3.</span>
+                            <%=PageLangs.Get("eform004_ExpT3", "年假以半日為最小計算單位，年假剩餘時數不足4小時者，得以剩餘時數一次請完。")%>
+                        </p>
+                        <p class="ListText font-red" id="Z3" runat="server">
+                            <span>3.</span>
+                            <%=PageLangs.Get("eform004_ExpZ3", "年假以半日為一申請單位。")%>
+                        </p>
+                        <p class="ListText font-red" id="T4" runat="server">
+                            <span>4.</span>
+                            <%=PageLangs.Get("eform004_ExpT4", "職務代理人得為同部門同工作性質同仁或主管。")%>
+                        </p>
+                        <p class="ListText font-red">
+                            <span id="N1" runat="server">1.</span><span id="TZ1" runat="server">5.</span>
+                            <%=PageLangs.Get("eform004_Exp1", "歸檔作業由人事經辦人收件匣收到後立即執行(若遇例假日則順延至上班第一日執行)。若請假表單在人事經辦人尚未歸檔前時需變更或取消，發起人務必通知人事單位「退件」後，再重起簽核流程。")%>
+                        </p>
+                        <p class="ListText font-red">
+                            <span id="N2" runat="server">2.</span><span id="TZ2" runat="server">6.</span>
+                            <%=PageLangs.Get("eform004_Exp2", "請注意！「歸檔」後將自動連接人事系統統計請假時數。若請假需變更或取消，發起人需填寫「銷假單」變更。")%>
+                        </p>
+                        <p class="ListText font-red" runat="server" id="HRDescData"></p>
+                    </div>
                     <div class="mt-4">
                         <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true"></uc3:uceFormFileUpload>
                         <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="true"></uc3:ucUsereFormHistory>
                         <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
                         <uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>
-                        <div class="col-12">
-                            <h2 class="SubTitle"><%=PageLangs.Get("eform004_Desc", "備註")%>：
-                            </h2>
-                            <p class="ListText font-red" id="T1" runat="server">
-                                <span>1.</span>
-                                <%=PageLangs.Get("eform004_ExpT1", "所有休假需事先申請，除『病假』或遇緊急狀況時，得於當日口頭告知主管，並在三個工作日內補請。")%>
-                            </p>
-                            <p class="ListText font-red" id="T2" runat="server">
-                                <span>2.</span>
-                                <%=PageLangs.Get("eform004_ExpT2", "未依規定請假者為[曠職]。")%>
-                            </p>
-                            <p class="ListText font-red" id="T3" runat="server">
-                                <span>3.</span>
-                                <%=PageLangs.Get("eform004_ExpT3", "年假以半日為最小計算單位，年假剩餘時數不足4小時者，得以剩餘時數一次請完。")%>
-                            </p>
-                            <p class="ListText font-red" id="Z3" runat="server">
-                                <span>3.</span>
-                                <%=PageLangs.Get("eform004_ExpZ3", "年假以半日為一申請單位。")%>
-                            </p>
-                            <p class="ListText font-red" id="T4" runat="server">
-                                <span>4.</span>
-                                <%=PageLangs.Get("eform004_ExpT4", "職務代理人得為同部門同工作性質同仁或主管。")%>
-                            </p>
-                            <p class="ListText font-red">
-                                <span id="N1" runat="server">1.</span><span id="TZ1" runat="server">5.</span>
-                                <%=PageLangs.Get("eform004_Exp1", "歸檔作業由人事經辦人收件匣收到後立即執行(若遇例假日則順延至上班第一日執行)。若請假表單在人事經辦人尚未歸檔前時需變更或取消，發起人務必通知人事單位「退件」後，再重起簽核流程。")%>
-                            </p>
-                            <p class="ListText font-red">
-                                <span id="N2" runat="server">2.</span><span id="TZ2" runat="server">6.</span>
-                                <%=PageLangs.Get("eform004_Exp2", "請注意！「歸檔」後將自動連接人事系統統計請假時數。若請假需變更或取消，發起人需填寫「銷假單」變更。")%>
-                            </p>
-                            <p class="ListText font-red" runat="server" id="HRDescData"></p>
-                        </div>
                         <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
                         <uc3:uceFormApply ID="uceFormApply" runat="server"></uc3:uceFormApply>
                     </div>
