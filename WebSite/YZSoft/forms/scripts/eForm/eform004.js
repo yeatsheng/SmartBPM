@@ -725,6 +725,11 @@ function addD1Row() {
                 if ($('#ddlLeaveType select').val() === '406') {
                     if (item406) {
                         var usable406 = parseFloat(item406.RemainAmount); //剩餘時數
+                        //剩餘時數大於等於最小時數且請假時數小於最小時數
+                        if (usable406 >= minleavehours && hoursresult < minleavehours) {
+                            alert(validateMsg["MinLeave4"] + minleavehours + validateMsg["MinLeave5"]);
+                            minleave = true;
+                        }
                         //若剩餘時數小於最小時數且請假時數小於剩餘時數
                         if (usable406 < minleavehours && hoursresult < usable406) {
                             alert(validateMsg["MinLeave1"] + usable406 + validateMsg["MinLeave2"] + minleavehours + validateMsg["MinLeave3"]);
@@ -736,6 +741,10 @@ function addD1Row() {
                 if ($('#ddlLeaveType select').val() === '101') {
                     if (item101) {
                         var usable101 = parseFloat(item101.RemainAmount); //剩餘時數
+                        if (usable101 >= minleavehours && hoursresult < minleavehours) {
+                            alert(validateMsg["MinLeave4"] + minleavehours + validateMsg["MinLeave5"]);
+                            minleave = true;
+                        }
                         if (usable101 < minleavehours && hoursresult < usable101) {
                             alert(validateMsg["MinLeave1"] + usable101 + validateMsg["MinLeave2"] + minleavehours + validateMsg["MinLeave3"]);
                             minleave = true;

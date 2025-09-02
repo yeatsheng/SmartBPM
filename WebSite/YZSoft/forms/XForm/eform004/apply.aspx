@@ -712,6 +712,8 @@
                 MinLeave1: '<%= PageLangs.Get("eform004_MinLeave1","您的請假剩餘時數") %>',
                 MinLeave2: '<%= PageLangs.Get("eform004_MinLeave2","低於請假基本時數") %>',
                 MinLeave3: '<%= PageLangs.Get("eform004_MinLeave3","小時，請一次將剩餘時數請完！") %>',
+                MinLeave4: '<%= PageLangs.Get("eform004_MinLeave4","請假時數必須>=最小時數") %>',
+                MinLeave5: '<%= PageLangs.Get("eform004_MinLeave5","小時") %>',
                 rblSetagentValue: '<%= PageLangs.Get("eform004_validate_Setagent","請選擇電子代理流程！") %>',
                 ProjectValue: '<%= PageLangs.Get("eform004_validate_Project","請選擇專案資訊！") %>',
                 NotDisPreValue: '<%= PageLangs.Get("eform004_validate_NotDisPre","所選假別非自動發起可選之假別！") %>',
