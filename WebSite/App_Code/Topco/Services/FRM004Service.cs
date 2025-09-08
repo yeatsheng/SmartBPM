@@ -956,7 +956,7 @@ public class FRM004Service
 <NewDataSet>"
         );
 
-        var index = 0;
+        var index = 1;
         foreach (var item in formData.FRM004_D1)
         {
             result.AppendFormat(@"
@@ -982,10 +982,10 @@ public class FRM004Service
 <docseq>{18}</docseq>
 </Table1>",
 
-            index++,
+            index,
             "BPM004",
             forminstid,
-            index++.ToString("D4"),
+            index.ToString("D4"),
             item.leave_type_Id,
             item.leave_type_code,
             item.leave_type_name,
@@ -1000,8 +1000,9 @@ public class FRM004Service
             formData.FRM004.Hrm_agent_id,
             formData.FRM004.Remarks,
             forminstid,
-            index++
+            index
             );
+            index++;
         }
         result.Append(@"</NewDataSet>
 </diffgr:diffgram>
@@ -1038,7 +1039,7 @@ public class FRM004Service
                    xmlns:diffgr=""urn:schemas-microsoft-com:xml-diffgram-v1"">
     <NewDataSet>");
 
-        var index = 0;
+        var index = 1;
         foreach (var item in formData.FRM004_D1)
         {
             result.AppendFormat(@"
@@ -1050,13 +1051,14 @@ public class FRM004Service
         <TargetFormId>{5}</TargetFormId>
 </Table1>",
 
-            index++,
+            index,
             "BPM004",
             formData.APP_EFORM_COMMON.FormInstID,
-            item.DocSeq.ToString("D4"),
+            index.ToString("D4"),
             item.leave_type_Id,
             GetLeaveId(item.leave_type_Id,formData.FRM004.Hrm_employee_id,item.begin_date,item.begin_time,item.end_date,item.end_time)
             );
+            index++;
         }
         result.Append(@"</NewDataSet>
 </diffgr:diffgram>
