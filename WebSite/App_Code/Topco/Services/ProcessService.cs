@@ -485,7 +485,7 @@ public class ProcessService
                 //當發起人即等於或高於所定義的BPChain部門層級時,直接取得FoodChn中高他一階的人員.
                 if (initialUserId == currentUserId)
                 {
-                    returnValue = foodchn.SUPERVISOR.Replace('?', '0').Replace('$', '0');
+                    returnValue = ReplaceEmpNoSymbols(foodchn.SUPERVISOR);
                     //isKeepedInChain = true;     //設定isKeepedInChain屬性值
                     break;
                 }
@@ -689,11 +689,11 @@ public class ProcessService
                 var foodchnArr = foodchnList.ToArray();
                 for (int uppercount_i = 0; uppercount_i < foodchnArr.Length; uppercount_i++)
                 {
-                    if (foodchnArr[uppercount_i].SUPERVISOR.Replace('?', '0').Replace('$', '0') == currentUserId
+                    if (ReplaceEmpNoSymbols(foodchnArr[uppercount_i].SUPERVISOR) == currentUserId
                         && foodchnArr[uppercount_i].XLEVEL < bpchain.UpperPeopleCount
                         && uppercount_i < foodchnArr.Length - 1)
                     {
-                        returnValue = foodchnArr[uppercount_i + 1].SUPERVISOR.Replace('?', '0').Replace('$', '0');
+                        returnValue = ReplaceEmpNoSymbols(foodchnArr[uppercount_i + 1].SUPERVISOR);
                         break;
                     }
                     else
@@ -701,7 +701,7 @@ public class ProcessService
                         //當發起人即等於或高於所定義的BPChain部門層級時,直接取得FoodChn中高他一階的人員.
                         if (initialUserId == currentUserId)
                         {
-                            returnValue = foodchn.SUPERVISOR.Replace('?', '0').Replace('$', '0');
+                            returnValue = ReplaceEmpNoSymbols(foodchn.SUPERVISOR);
                         }
                         else
                         {
@@ -992,7 +992,7 @@ public class ProcessService
                 }));
             }
 
-            result = result.OrderBy(x => x.XLEVEL);
+            result = result.GroupBy(x => x.SUPERVISOR).Select(g => g.OrderBy(x => x.SURANK).First()).OrderBy(x => x.XLEVEL);
 
             FoodChainDic.Add(dicKey, result);
             return result;
@@ -1272,5 +1272,15 @@ public class ProcessService
 
             return Convert.ToString(result);
         }
+    }
+    /// <summary>
+    /// 將員工編號有特殊符號的做處理
+    /// </summary>
+    /// <param name="userId">原本員工編號</param>
+    /// <returns></returns>
+    public string ReplaceEmpNoSymbols(string userId)
+    {
+        var result = _sharedSrv.ToCorrectUserId(userId);
+        return result;
     }
 }

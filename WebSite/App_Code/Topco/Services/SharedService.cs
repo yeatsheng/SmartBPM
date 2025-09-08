@@ -38,12 +38,14 @@ public class SharedService
         if (string.IsNullOrEmpty(userId)) return string.Empty;
 
         var result = userId;
-        if (result.Contains("_")) result = result.Replace('_', 'Y');
         if (result.Contains("^")) result = result.Replace('^', '0');
         if (result.Contains("$")) result = result.Replace('$', '0');
         if (result.Contains("?")) result = result.Replace('?', '0');
         if (result.Contains("#")) result = result.Replace('#', 'J');
         if (result.Contains("!")) result = result.Replace('!', '2');
+        if (result.Contains("<")) result = result.Replace('<', '0');
+        if (result.Contains(">")) result = result.Replace('>', '0');
+        if (result.Contains("+")) result = result.Replace('+', '0');
         return result;
     }
     /// <summary>
@@ -349,7 +351,7 @@ public class SharedService
     public IEnumerable<AttachFileModel> GetAttachFileInfo(int taskId, string bindTable, string bindCol)
     {
         var sql = string.Format(@"
-            select a.FileID, u.DisplayName + '('+u.Account+')' as OwnerName,convert(varchar, a.LastUpdate, 111) + ' ' + convert(varchar(5), a.LastUpdate, 114) as LastUpdate
+            select a.FileID, u.DisplayName + '('+u.Account+')' as OwnerName,convert(varchar, a.LastUpdate, 111) + ' ' + convert(varchar(5), a.LastUpdate, 114) as LastUpdate,c.AttachFiles
             from TOPCO_BPM.dbo.{0} c
             inner join BPMDB.dbo.YZAppAttachment a on CHARINDEX(a.FileID,c.{1}) > 0
             inner join BPMDB.dbo.BPMSysUsers u on u.Account = a.OwnerAccount

@@ -63,7 +63,9 @@ function DoTransaction(data) {
     if (bpStation == "FINISH") {//FINISH
         if (!APIHandle(data)) return false;
     }
-
+    //if (bpStation !== "") {
+    //    if (!APIHandle(data)) return false;
+    //}
     
     
     if (!validation(data)) return false;//避免內部職稱尚未塞入就控卡

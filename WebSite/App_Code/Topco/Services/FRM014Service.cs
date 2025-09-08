@@ -1142,7 +1142,7 @@ order by duty_type,dutyno
     /// <param name="LoginUser"></param>
     /// <param name="bpStation"></param>
     /// <returns></returns>
-    public string PostAPI(Form014Data formData)
+    public string PostAPI(Form014Data formData, string clientIP)
     {
        
         //欄位調整中20250212OK
@@ -1150,9 +1150,10 @@ order by duty_type,dutyno
         var cocodeVal = formData.APP_EFORM_COMMON.Cocode;
         var deptno = formData.APP_EFORM_COMMON.ApplyDeptNO;
         var Creator = formData.APP_EFORM_COMMON.ApplyEmpNo;
-        var requiredSpecialities = (formData.FRM014.OtherScript ?? "").Replace("\r\n", "")
-    .Replace("\n", "")
-    .Replace("\r", "");
+        //    var requiredSpecialities = (formData.FRM014.OtherScript ?? "").Replace("\r\n", "")
+        //.Replace("\n", "")
+        //.Replace("\r", "");
+string requiredSpecialities = (formData.FRM014.OtherScript ?? "").Replace("\\", "\\\\").Replace("\"", "\\\"").Replace("\r\n", "\\n").Replace("\n", "\\n").Replace("\r", "\\n");
         var testengkish = formData.FRM014.EnglishID;
 
         //FRM014_R6中有出現的公司代號才允許拋好聘
@@ -1169,9 +1170,12 @@ order by duty_type,dutyno
         var employmentType = (empType == 2) ? "temporary" : "permanent";//聘僱形式
         //string jobDescription = formData.FRM014.JobScript ?? "";
         string jobDescription = (formData.FRM014.JobScript ?? "")
-    .Replace("\r\n", "")
-    .Replace("\n", "")
-    .Replace("\r", "");
+    .Replace("\\", "\\\\")   // 先處理反斜線
+    .Replace("\"", "\\\"")   // 處理雙引號，避免 JSON 崩壞
+    .Replace("\r\n", "\\n")  // Windows 換行 → \n
+    .Replace("\n", "\\n")    // Unix 換行 → \n
+    .Replace("\r", "\\n");   // 舊 Mac 換行 → \n
+
 
 
         string jobTitle = formData.FRM014.ExtDutyScript ?? "";
@@ -1233,15 +1237,18 @@ order by duty_type,dutyno
         //var requiredCertificates = formData.FRM014.Certificate ?? "";
         var rawCertificate = formData.FRM014.Certificate ?? "";
         var formattedCertificate = rawCertificate
-            .Replace(" ", "\\n")
-            .Replace("\r\n", "\\n")
-            .Replace("\n", "\\n");
+    .Replace("\\", "\\\\")   // 先處理反斜線
+    .Replace("\"", "\\\"")   // 處理雙引號，避免 JSON 崩壞
+    .Replace("\r\n", "\\n")  // Windows 換行 → \n
+    .Replace("\n", "\\n")    // Unix 換行 → \n
+    .Replace("\r", "\\n");   // 舊 Mac 換行 → \n
 
         var requiredCertificates = formattedCertificate;
 
-        var requiredComputerSkills = (formData.FRM014.ComputeSkill ?? "").Replace("\r\n", "")
-    .Replace("\n", "")
-    .Replace("\r", "");
+    //    var requiredComputerSkills = (formData.FRM014.ComputeSkill ?? "").Replace("\r\n", "")
+    //.Replace("\n", "")
+    //.Replace("\r", "");
+        var requiredComputerSkills = (formData.FRM014.ComputeSkill ?? "").Replace("\\", "\\\\").Replace("\"", "\\\"").Replace("\r\n", "\\n").Replace("\n", "\\n").Replace("\r", "\\n");
 
         //var requiredComputerSkills = formData.FRM014.ComputeSkill ?? "";
         //var requiredComputerSkills = GetrequiredComputerSkills(formData.FRM014.ComputeSkill);
@@ -1509,6 +1516,8 @@ order by duty_type,dutyno
                 dataStream.Write(byteArray, 0, byteArray.Length);
             }
 
+            // 先寫入 Request 紀錄
+            SaveApiTransaction(UID, url, json, null, null, 0, null, clientIP, "Request");
             // 取得回應
             using (HttpWebResponse response = (HttpWebResponse)request.GetResponse())
             {
@@ -1557,13 +1566,14 @@ order by duty_type,dutyno
                     if (isError)
                     {
                         // 儲存 API 交易記錄
-                        SaveApiTransaction(UID, url, json, responseStatus, responseFromServer, responseTimeMs, erroralertMessage);
+                        SaveApiTransaction(UID, url, json, responseStatus, responseFromServer, responseTimeMs, erroralertMessage, clientIP, "Response");
+
                         return erroralertMessage;
                     }
                     else {
 
                         // 儲存 API 交易記錄
-                        SaveApiTransaction(UID, url, json, responseStatus, responseFromServer, responseTimeMs, null);
+                        SaveApiTransaction(UID, url, json, responseStatus, responseFromServer, responseTimeMs, null, clientIP, "Response");
                     }
                 }
             }
@@ -1587,7 +1597,7 @@ order by duty_type,dutyno
             Console.WriteLine("發生錯誤: " + ex.Message);
 
             // 儲存 API 交易記錄（錯誤情況）
-            SaveApiTransaction(UID, url, json, "500", errorText, responseTimeMs, ex.Message);
+            SaveApiTransaction(UID, url, json, "500", errorText, responseTimeMs, ex.Message, clientIP, "Response");
 
             return ex.Message;
         }
@@ -1652,7 +1662,7 @@ order by duty_type,dutyno
 
     public void SaveApiTransaction(string formInstID, string requestUrl, string requestBody,
                                string responseStatus, string responseBody, int responseTimeMs,
-                               string errorMessage)
+                               string errorMessage, string clientIP, string messageType)
     {
         // 只在 responseBody 不為空且包含 "error" 字串時，才進行後續操作
         if (!string.IsNullOrEmpty(responseBody) && responseBody.Contains("error"))
@@ -1685,12 +1695,12 @@ order by duty_type,dutyno
 
         string sql = @"
     INSERT INTO FRM014_R7 
-    (FormInstID, RequestURL, RequestBody, ResponseStatus, ResponseBody, ResponseTimeMs, CallTimestamp, ErrorMessage) 
+    (FormInstID, RequestURL, RequestBody, ResponseStatus, ResponseBody, ResponseTimeMs, CallTimestamp, ErrorMessage, RequestIP, MessageType) 
     VALUES 
-    (@FormInstID, @RequestURL, @RequestBody, @ResponseStatus, @ResponseBody, @ResponseTimeMs, GETDATE(), CONVERT(nvarchar(max), @ErrorMessage))
+    (@FormInstID, @RequestURL, @RequestBody, @ResponseStatus, @ResponseBody, @ResponseTimeMs, GETDATE(), CONVERT(nvarchar(max), @ErrorMessage), @RequestIP, @MessageType)
     ";
 
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString)) //clientIP
         {
             var sqlParams = new
             {
@@ -1700,7 +1710,9 @@ order by duty_type,dutyno
                 ResponseStatus = responseStatus,
                 ResponseBody = responseBody,
                 ResponseTimeMs = responseTimeMs,
-                ErrorMessage = errorMessage ?? (object)DBNull.Value
+                ErrorMessage = errorMessage ?? (object)DBNull.Value,
+                RequestIP = clientIP,
+                MessageType = messageType
             };
 
             ee.Execute(sql, sqlParams);
