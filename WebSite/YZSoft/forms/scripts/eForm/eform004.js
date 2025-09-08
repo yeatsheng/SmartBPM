@@ -1151,6 +1151,8 @@ function DisasterDataDisabled() {
     $('#chkSetagent_1').prop('disabled', true);
     $('#chkSetagent_0').prop('checked', false);
     $('#chkSetagent_1').prop('checked', false);
+    $('#atcAgent input').addClass('bg-gray');
+    $('#ucSelectCoSign_macCoSign').addClass('bg-gray');
 }
 function DisasterDataOpen() {
     $('#ddlEmpno select').prop('disabled', false);
@@ -1161,4 +1163,6 @@ function DisasterDataOpen() {
     $('#txtRemarks textarea').prop('disabled', false);
     $('#rblSetagent_0').prop('disabled', false);
     $('#rblSetagent_1').prop('disabled', false);
+    $('#atcAgent input').removeClass('bg-gray');
+    $('#ucSelectCoSign_macCoSign').removeClass('bg-gray');
 }
