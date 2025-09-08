@@ -280,7 +280,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform014.js?202504250002"></script>
+    <script src="../../scripts/eForm/eform014.js?20250822002"></script>
 </head>
 <body>
     <form runat="server">
@@ -805,20 +805,22 @@
             atcDeptValue: '<%= PageLangs.Get("eform014_DeptValue","需求部門必填") %>',
             txtExtDutyScriptValue: '<%= PageLangs.Get("eform014_ExtDutyScriptValue","對外職務名稱必填") %>',
             ddlDutyNoValue: '<%= PageLangs.Get("eform014_DutyNoValue","內部職稱必填") %>',
-            txtNeedQtyValue: '<%= PageLangs.Get("eform014_NeedQtyValue","需求人數必填") %>',
+                txtNeedQtyValue: '<%= PageLangs.Get("eform014_NeedQtyValue","需求人數必填") %>',
+                txtNeedQtyTESTValue: '<%= PageLangs.Get("eform014_txtNeedQtyTESTValue","需求人數欄位有全形字元請轉換！") %>',
+                txtAgeSTESTValue: '<%= PageLangs.Get("eform014_txtAgeSTESTValue","年齡欄位有全形字元請轉換！") %>',
             rblItem1IdValue: '<%= PageLangs.Get("eform014_Item1IdValue","請選擇新增職缺或遞補離職同仁") %>',
             txtJobAddressValue: '<%= PageLangs.Get("eform014_JobAddressValue","工作地點必填") %>',
             txtJobScriptValue: '<%= PageLangs.Get("eform014_JobScriptValue","工作內容必填") %>',
                 rblItem3Value: '<%= PageLangs.Get("eform014_Item3Value","是否接受身心障礙者 必填") %>',
                 chkDefectiveItemValue: '<%= PageLangs.Get("eform014_chkDefectiveItemValue","勾選接受身心障礙者請勾選項目") %>',
                 EmpTypeDATEValue: '<%= PageLangs.Get("eform014_EmpTypeDATEValue","選擇約聘日期必填") %>',
-
-
                 txtExperienceValue: '<%= PageLangs.Get("eform014_ExperienceValue","選擇需相關經驗年資必填") %>',
                 txtExperienceNotesValue: '<%= PageLangs.Get("eform014_ExperienceNotesValue","選擇需相關經驗，工作經驗說明必填") %>',
             chkAttributeItemValue: '<%= PageLangs.Get("eform014_AttributeItemValue","期望特質描述必填") %>',
                 txtAbilityValue: '<%= PageLangs.Get("eform014_AbilityValue","相關能力要求必填") %>',
                 txtLeaveEmpNameValue: '<%= PageLangs.Get("eform014_LeaveEmpNameValue","選擇遞補離職同仁必填") %>',
+
+
         };
         </script>
     </form>
