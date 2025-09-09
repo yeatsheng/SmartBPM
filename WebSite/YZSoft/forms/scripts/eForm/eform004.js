@@ -324,8 +324,8 @@ function IsAutoValueChange(val, e, target) {
     if (val === '' || val === undefined) {
         //請假人職稱為司機職務代理人設為唯讀，不開放填寫
         if ($('#hidJobCode input').val() === '085') {
-            $('#atcAgent_txt_Text').prop('disabled', true);
-            $('#atcAgent input').addClass('bg-gray');
+            $('#atcAgent input').prop('disabled', true);
+            $('#atcAgent').addClass('bg-gray');
             $('#rblSetagent_0').prop('disabled', true);
             $('#rblSetagent_1').prop('disabled', true);
             $('#ucSelectCoSign_macCoSign').prop('disabled', true);
@@ -1158,7 +1158,7 @@ function DisasterDataDisabled() {
     $('#chkSetagent_1').prop('disabled', true);
     $('#chkSetagent_0').prop('checked', false);
     $('#chkSetagent_1').prop('checked', false);
-    $('#atcAgent input').addClass('bg-gray');
+    $('#atcAgent').addClass('bg-gray');
     $('#ucSelectCoSign_macCoSign').prop('disabled', true);
     $('#ucSelectCoSign_macCoSign').addClass('bg-gray');
 }
@@ -1171,7 +1171,7 @@ function DisasterDataOpen() {
     $('#txtRemarks textarea').prop('disabled', false);
     $('#rblSetagent_0').prop('disabled', false);
     $('#rblSetagent_1').prop('disabled', false);
-    $('#atcAgent input').removeClass('bg-gray');
+    $('#atcAgent').removeClass('bg-gray');
     $('#ucSelectCoSign_macCoSign').prop('disabled', false);
     $('#ucSelectCoSign_macCoSign').removeClass('bg-gray');
 }
