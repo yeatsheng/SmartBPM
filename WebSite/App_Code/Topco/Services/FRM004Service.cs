@@ -956,7 +956,7 @@ public class FRM004Service
 <NewDataSet>"
         );
 
-        var index = 1;
+        var index = GetCodeIndex(forminstid);
         foreach (var item in formData.FRM004_D1)
         {
             result.AppendFormat(@"
@@ -1039,7 +1039,7 @@ public class FRM004Service
                    xmlns:diffgr=""urn:schemas-microsoft-com:xml-diffgram-v1"">
     <NewDataSet>");
 
-        var index = 1;
+        var index = GetCodeIndex(formData.FRM004.FormInstID);
         foreach (var item in formData.FRM004_D1)
         {
             result.AppendFormat(@"
@@ -1369,6 +1369,21 @@ public class FRM004Service
         {
             var result = ee.ExecuteScalar(sql, sqlParams);
             return result != null ? result.ToString() : string.Empty;
+        }
+    }
+    public int GetCodeIndex(string forminstid)
+    {
+        var sql = string.Format(@"SELECT ISNULL((
+        SELECT TOP 1 CAST(RIGHT(Code, 4) AS INT) + 1
+        FROM AttendanceOTRest
+        WHERE Code LIKE @code
+        ORDER BY CAST(RIGHT(Code, 4) AS INT) DESC
+        ), 1) AS CodeIndex;");
+        var sqlParams = new { code = forminstid + "-%" };
+        using (var ee = _dbSrv.CreateExecutionEngine("HRMDBConnString"))
+        {
+            var result = ee.ExecuteScalar(sql, sqlParams);
+            return Convert.ToInt32(result);
         }
     }
 }
