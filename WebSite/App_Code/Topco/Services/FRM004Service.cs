@@ -215,8 +215,8 @@ public class FRM004Service
         //逾期申請簽核層級
         if (lateform.Equals("Y"))
         {
-            //表單公司別為台北分公司(A01)或表單公司別為全越運動(J18)或表單公司別為生技(J07)或表單公司別為生活(J10)
-            if (new List<string> { "A01", "J18", "J07", "J10" }.Any(x => cocode == x))
+            //表單公司別為建越H或建越台中H01或台北分公司(A01)或表單公司別為全越運動(J18)或表單公司別為生技(J07)或表單公司別為生活(J10)
+            if (new List<string> { "H", "H01", "A01", "J18", "J07", "J10" }.Any(x => cocode == x))
                 bpChainId = "supers-3";
             //表單公司別為運表協會(003)且申請假別無公假)(公假:公司別3碼+008)
             else if (cocode.Equals("003"))
