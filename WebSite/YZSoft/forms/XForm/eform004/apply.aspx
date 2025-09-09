@@ -166,7 +166,6 @@
         ddlProject_id.DisableExpress = string.Format("javascript('IsAutoValueChange',{0})", hidRemotecreate_Serino.XDataBind);
         txtRemarks.DisableExpress = string.Format("javascript('IsAutoValueChange',{0})", hidRemotecreate_Serino.XDataBind);
         rblSetagent.DisableExpress = string.Format("javascript('IsAutoValueChange',{0})", hidRemotecreate_Serino.XDataBind);
-        if (!string.IsNullOrEmpty(hidRemotecreate_Serino.Text)) ucSelectCoSign.ReadOnly = true;
 
         dtpBeginDate.DisableCssClass = string.Format("javascript('IsAutoValueChange',{0})", hidRemotecreate_Serino.XDataBind);
         dtpEndDate.DisableCssClass = string.Format("javascript('IsAutoValueChange',{0})", hidRemotecreate_Serino.XDataBind);

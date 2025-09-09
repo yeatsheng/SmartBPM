@@ -134,8 +134,8 @@ function validation(data) {
             if (msg != '') alert(msg);
             return false;
         }
-        //不是防災假且電子代理流程為空才檢核
-        if (frm004['Remotecreate_Serino'] == '' && frm004['Setagent'] == '') {
+        //不是防災假且職位不是司機且電子代理流程為空才檢核
+        if (frm004['Remotecreate_Serino'] == '' && frm004['Setagent'] == '' && $('#hidJobCode input').val() !== '085') {
             msg += (validateMsg['rblSetagentValue'] + '\n');
             result = false;
             $("div[id=lblefAgentTitle]").find('span').addClass('font-red');
@@ -323,8 +323,14 @@ function IsAutoValueChange(val, e, target) {
     var companycode = padCompanyCode(cocode); //公司別要3碼
     if (val === '' || val === undefined) {
         //請假人職稱為司機職務代理人設為唯讀，不開放填寫
-        if ($('#hidJobCode input').val() === '085')
+        if ($('#hidJobCode input').val() === '085') {
             $('#atcAgent_txt_Text').prop('disabled', true);
+            $('#atcAgent input').addClass('bg-gray');
+            $('#rblSetagent_0').prop('disabled', true);
+            $('#rblSetagent_1').prop('disabled', true);
+            $('#ucSelectCoSign_macCoSign').prop('disabled', true);
+            $('#ucSelectCoSign_macCoSign').addClass('bg-gray');
+        }
         return false;
     }
     else {
@@ -878,7 +884,8 @@ function getTotalAddDel() {
         }
         else {
             $('#hidIsDisasterPrevention input').val('N');
-            DisasterDataOpen();
+            if ($('#hidJobCode input').val() !== '085')
+                DisasterDataOpen();
         }
     }
     else
@@ -1152,6 +1159,7 @@ function DisasterDataDisabled() {
     $('#chkSetagent_0').prop('checked', false);
     $('#chkSetagent_1').prop('checked', false);
     $('#atcAgent input').addClass('bg-gray');
+    $('#ucSelectCoSign_macCoSign').prop('disabled', true);
     $('#ucSelectCoSign_macCoSign').addClass('bg-gray');
 }
 function DisasterDataOpen() {
@@ -1164,5 +1172,6 @@ function DisasterDataOpen() {
     $('#rblSetagent_0').prop('disabled', false);
     $('#rblSetagent_1').prop('disabled', false);
     $('#atcAgent input').removeClass('bg-gray');
+    $('#ucSelectCoSign_macCoSign').prop('disabled', false);
     $('#ucSelectCoSign_macCoSign').removeClass('bg-gray');
 }
