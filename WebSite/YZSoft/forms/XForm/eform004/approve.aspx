@@ -473,7 +473,7 @@
                         }
                     }
                 }
-                if (cocode === 'A01' || cocode === 'J18' || cocode === 'J07' || cocode === 'J10' || (cocode === '003' && has008)) {
+                if (cocode === 'H' || cocode === 'H01' || cocode === 'A01' || cocode === 'J18' || cocode === 'J07' || cocode === 'J10' || (cocode === '003' && has008)) {
                     $('#spanovernote').text(str + validateMsg["OverNoteSupers3Value"]);
                     alert(str + validateMsg["OverNoteSupers3Value"]); //總經理層級
                 }
