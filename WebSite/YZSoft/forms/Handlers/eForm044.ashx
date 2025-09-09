@@ -295,47 +295,120 @@ public class eForm044 : YZServiceHandler
 
 
 
+    //private object SendRemindEmail(HttpContext context)
+    //{
+    //    var formData = GetFormData<Form044Data>();
+    //    //var mailContent = GetEmailContent_044(formData);
+    //    var mailContent = GetReminderBody(formData);
+    //    var receiver = _frmSrv.GetReminderReceiver(formData);
+    //    //var receiver1 = _frmSrv.GetReceiver(formData);
+    //    //var receiver = "03273";
+
+
+
+    //    try
+    //    {
+    //        return new ResultData
+    //        {
+    //            success = _msgSrv.Send(new MessageModel
+    //            {
+    //                CoCode = formData.APP_EFORM_COMMON.Cocode,
+    //                ExtKey = formData.APP_EFORM_COMMON.FormInstID,
+    //                MsgFormat = BodyFormat.Html,
+    //                XUser = YZAuthHelper.LoginUserAccount,
+    //                XDateTime = DateTime.Now,
+    //                SUser = YZAuthHelper.LoginUserAccount,
+    //                MsgStatus = RemindMessageStatus.Active,
+    //                MsgType = RemindType.EMail,
+    //                Category = "eForm044Reminder",
+    //                ExecDate = DateTime.Now,
+    //                Receiver = string.Join(";", receiver),
+    //                Subject = string.Format("【通知】({0}){1}留職停薪人員即將復職 復職部門：{2} 復職日期：{3}", formData.FRM044.BackEmpno,formData.FRM044.BackEmpName, formData.FRM044.BackDeptName, formData.FRM044.BackDate),
+    //                Body = mailContent.ToString()
+    //            })
+    //        };
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        _logSrv.Log(LogLevel.Information, ex, string.Format("發起留職停薪復職通知失敗：{0} {1}",
+    //           formData.APP_EFORM_COMMON.FormInstID, formData.APP_EFORM_COMMON.ApplyEmpNo));
+
+    //        return new Result { success = false };
+    //    }
+    //}
+
     private object SendRemindEmail(HttpContext context)
     {
         var formData = GetFormData<Form044Data>();
-        //var mailContent = GetEmailContent_044(formData);
         var mailContent = GetReminderBody(formData);
-        var receiver = _frmSrv.GetReminderReceiver(formData);
-        //var receiver1 = _frmSrv.GetReceiver(formData);
-        //var receiver = "03273";
-
-        
+            var receiver = _frmSrv.GetReminderReceiver(formData);
+        //var receiver = "04000;04042;02892;01359;03372;00904;05214;01114;02202;05031;01380;01446;03911;03906;02308;02975";
+        var now = DateTime.Now;
 
         try
         {
-            return new ResultData
+            var loginUser = YZAuthHelper.LoginUserAccount;
+            _logSrv.Log(LogLevel.Information, null,
+                string.Format("[SendRemindEmail] LoginUserAccount={0}", loginUser));
+
+            var receivers = receiver.Split(';');
+            var failedList = new List<string>();
+            var successList = new List<string>();
+
+            foreach (var r in receivers)
             {
-                success = _msgSrv.Send(new MessageModel
+                var result = _msgSrv.Send(new MessageModel
                 {
                     CoCode = formData.APP_EFORM_COMMON.Cocode,
                     ExtKey = formData.APP_EFORM_COMMON.FormInstID,
                     MsgFormat = BodyFormat.Html,
-                    XUser = YZAuthHelper.LoginUserAccount,
-                    XDateTime = DateTime.Now,
-                    SUser = YZAuthHelper.LoginUserAccount,
+                    XUser = loginUser,
+                    XDateTime = now,
+                    SUser = loginUser,
                     MsgStatus = RemindMessageStatus.Active,
                     MsgType = RemindType.EMail,
                     Category = "eForm044Reminder",
-                    ExecDate = DateTime.Now,
-                    Receiver = string.Join(";", receiver),
-                    Subject = string.Format("【通知】({0}){1}留職停薪人員即將復職 復職部門：{2} 復職日期：{3}", formData.FRM044.BackEmpno,formData.FRM044.BackEmpName, formData.FRM044.BackDeptName, formData.FRM044.BackDate),
+                    ExecDate = now,
+                    Receiver = r,   // 單一工號測試
+                    Subject = string.Format("【通知】({0}){1}留職停薪人員即將復職 復職部門：{2} 復職日期：{3}",
+                        formData.FRM044.BackEmpno,
+                        formData.FRM044.BackEmpName,
+                        formData.FRM044.BackDeptName,
+                        formData.FRM044.BackDate),
                     Body = mailContent.ToString()
-                })
-            };
+                    //Body = mailContent ?? string.Empty
+                });
+
+                if (result)
+                    successList.Add(r);
+                else
+                    failedList.Add(r);
+
+                _logSrv.Log(LogLevel.Information, null,
+                    string.Format("[SendRemindEmail] Receiver={0}, Result={1}", r, result));
+            }
+
+            // 總結
+            _logSrv.Log(LogLevel.Information, null,
+                string.Format("[SendRemindEmail] Done. Success={0}, Failed={1}",
+                    string.Join(";", successList),
+                    string.Join(";", failedList)));
+
+            return new ResultData { success = failedList.Count == 0 };
         }
         catch (Exception ex)
         {
-            _logSrv.Log(LogLevel.Information, ex, string.Format("發起留職停薪復職通知失敗：{0} {1}",
-               formData.APP_EFORM_COMMON.FormInstID, formData.APP_EFORM_COMMON.ApplyEmpNo));
+            _logSrv.Log(LogLevel.Error, ex,
+                string.Format("[SendRemindEmail] 發起留職停薪復職通知失敗：FormInstID={0}, ApplyEmpNo={1}, ExceptionMessage={2}, StackTrace={3}",
+                    formData.APP_EFORM_COMMON.FormInstID,
+                    formData.APP_EFORM_COMMON.ApplyEmpNo,
+                    ex.Message,
+                    ex.StackTrace));
 
             return new Result { success = false };
         }
     }
+
     /// <summary>
     /// 取得通知郵件內文
     /// </summary>
