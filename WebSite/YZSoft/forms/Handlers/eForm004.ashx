@@ -296,7 +296,7 @@ public class eForm004 : YZServiceHandler
         var yz = new YZRequest(context);
         var Status = yz.GetInt32("Status");
         var formData = GetFormData<Form004Data>();
-        var result = _frmSrv.SetLeaveApproveResult(formData, Status);
+        var result = _frmSrv.SetLeaveApproveResult(formData, Status, LoginUser.UserID);
         return new { result };
     }
     public object DoRollCall(HttpContext context)

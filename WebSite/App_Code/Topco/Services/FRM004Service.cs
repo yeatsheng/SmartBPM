@@ -887,11 +887,11 @@ public class FRM004Service
     /// </summary>
     /// <param name="formData"></param>
     /// <returns></returns> 
-    public string SetLeaveApproveResult(Form004Data formData,int status)
+    public string SetLeaveApproveResult(Form004Data formData,int status,string loginuserid)
     {
         var respContent = string.Empty;
         var listInputData = new List<SetLeaveApproveResult>();
-        var saveleaveapprovedata = new SetLeaveApproveResult { pXml = GetXmlApproveLeaveData(formData), pApproveEmployeeCode = formData.FRM004.Empno, pApproveStatus = status };
+        var saveleaveapprovedata = new SetLeaveApproveResult { pXml = GetXmlApproveLeaveData(formData), pApproveEmployeeCode = loginuserid, pApproveStatus = status };
         listInputData.Add(saveleaveapprovedata);
         var hRMWebService = new HRMWebService();
         var result = hRMWebService.SetLeaveApproveResult(listInputData, out respContent);
