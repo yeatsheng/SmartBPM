@@ -17,6 +17,8 @@ using System.Web.Services;
 using System.Web.Script.Services;
 using Topco.Utility.Extends;
 using System.Text.RegularExpressions;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 
 /// <summary>
 /// FRM135Service 的摘要描述
@@ -100,39 +102,139 @@ public class FRM135Service
 
         return dt;
     }
+    //public DataTable GetMonthlyLeaveDataSUM(string cocode, string year, string month)
+    //{
+    //    DataTable dt = new DataTable();
+    //    string jsonResult = string.Empty;
+
+    //    try
+    //    {
+    //        // 1. 準備查詢條件 (用 Models 中的 GetMonthlyLeaveDataSummary)
+    //        var inputList = new List<GetMonthlyLeaveDataSummary>
+    //    {
+    //        new GetMonthlyLeaveDataSummary
+    //        {
+    //            pCoCode = cocode,
+    //            pYear = year,
+    //            pMonth = month
+    //        }
+    //    };
+
+    //        // 2. 呼叫共用方法
+    //        HRMWebService hrmSrv = new HRMWebService();
+    //        bool isSuccess = hrmSrv.GetMonthlyLeaveDataSummary(inputList, out jsonResult);
+
+    //        // 3. 判斷是否成功
+    //        if (isSuccess && !string.IsNullOrEmpty(jsonResult))
+    //        {
+    //            try
+    //            {
+    //                DataSet ds = new DataSet();
+    //                using (StringReader sr = new StringReader(jsonResult))
+    //                {
+    //                    ds.ReadXml(sr);
+    //                }
+
+    //                if (ds.Tables.Count > 0)
+    //                    dt = ds.Tables[0];
+    //            }
+    //            catch (Exception ex)
+    //            {
+    //                System.Diagnostics.Debug.WriteLine("XML 轉 DataTable 失敗: " + ex.Message);
+    //            }
+    //        }
+
+
+    //        //if (isSuccess && !string.IsNullOrEmpty(jsonResult))
+    //        //{
+    //        //    // 假設有共用的 JSON → DataTable 方法
+    //        //    dt = JsonConvert.DeserializeObject<DataTable>(jsonResult);
+    //        //}
+    //        //else
+    //        //{
+    //        //    System.Diagnostics.Debug.WriteLine("呼叫 GetMonthlyLeaveDataSummary 失敗或無資料");
+    //        //}
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        System.Diagnostics.Debug.WriteLine("Error in GetMonthlyLeaveDataSUM: " + ex.Message);
+    //    }
+
+    //    return dt;
+    //}
 
 
     public DataTable GetMonthlyLeaveDataSUM(string cocode, string year, string month)
     {
-        string resultStatus = "", errorMessage = "", url = "";
+        string jsonResult = "";
         DataTable dt = new DataTable();
 
         try
         {
-            // 判斷當前網址，選擇對應的 WebService URL
-            string currentUrl = HttpContext.Current.Request.Url.ToString().ToLower();
-            if (currentUrl.Contains("portal.topco-global.com/bpm"))
-            {
-                url = string.Format("http://10.129.1.153/Hrws/efIntegration.asmx/GetMonthlyLeaveDataSummary?pCoCode={0}&pYear={1}&pMonth={2}", cocode, year, month);
-            }
-            else
-            {
-                //url = string.Format("http://10.129.1.153/hrws_test/efIntegration.asmx?op=GetMonthlyLeaveDataSummary?pCoCode={0}&pYear={1}&pMonth={2}", cocode, year, month);
-                url = string.Format("http://10.129.1.153/hrws_test/efIntegration.asmx/GetMonthlyLeaveDataSummary?pCoCode={0}&pYear={1}&pMonth={2}", cocode, year, month);
+            // 組呼叫參數
+            var inputList = new List<GetMonthlyLeaveDataSummary>
+        {
+            new GetMonthlyLeaveDataSummary { pCoCode = cocode, pYear = year, pMonth = month }
+        };
 
-                //http://10.129.1.153/hrws_test/efIntegration.asmx?op=GetMonthlyLeaveDataSummary
-            }
+            // 呼叫共用 WebService
+            HRMWebService hrmSrv = new HRMWebService();
+            bool isSuccess = hrmSrv.GetMonthlyLeaveDataSummary(inputList, out jsonResult);
 
-            // 調用 WebService 並取得結果
-            dt = GetServiceResult(url, out resultStatus, out errorMessage);
+            if (isSuccess && !string.IsNullOrEmpty(jsonResult))
+            {
+                // 先 Parse 成 JObject
+                JArray root = JArray.Parse(jsonResult);
+
+                // 取出 Result 陣列
+                var results = root[0]["string"][1]["diffgr:diffgram"]["NewDataSet"]["Result"];
+
+                if (results != null)
+                {
+                    dt = JsonConvert.DeserializeObject<DataTable>(results.ToString());
+                }
+            }
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine("Error in GetEmployType: " + ex.Message);
+            System.Diagnostics.Debug.WriteLine("GetMonthlyLeaveDataSUM Error: " + ex.Message);
         }
 
         return dt;
     }
+
+
+    //public DataTable GetMonthlyLeaveDataSUM(string cocode, string year, string month)
+    //{
+    //    string resultStatus = "", errorMessage = "", url = "";
+    //    DataTable dt = new DataTable();
+
+    //    try
+    //    {
+    //        // 判斷當前網址，選擇對應的 WebService URL
+    //        string currentUrl = HttpContext.Current.Request.Url.ToString().ToLower();
+    //        if (currentUrl.Contains("portal.topco-global.com/bpm"))
+    //        {
+    //            url = string.Format("http://10.129.1.153/Hrws/efIntegration.asmx/GetMonthlyLeaveDataSummary?pCoCode={0}&pYear={1}&pMonth={2}", cocode, year, month);
+    //        }
+    //        else
+    //        {
+    //            //url = string.Format("http://10.129.1.153/hrws_test/efIntegration.asmx?op=GetMonthlyLeaveDataSummary?pCoCode={0}&pYear={1}&pMonth={2}", cocode, year, month);
+    //            url = string.Format("http://10.129.1.153/hrws_test/efIntegration.asmx/GetMonthlyLeaveDataSummary?pCoCode={0}&pYear={1}&pMonth={2}", cocode, year, month);
+
+    //            //http://10.129.1.153/hrws_test/efIntegration.asmx?op=GetMonthlyLeaveDataSummary
+    //        }
+
+    //        // 調用 WebService 並取得結果
+    //        dt = GetServiceResult(url, out resultStatus, out errorMessage);
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        System.Diagnostics.Debug.WriteLine("Error in GetEmployType: " + ex.Message);
+    //    }
+
+    //    return dt;
+    //}
 
 
 
