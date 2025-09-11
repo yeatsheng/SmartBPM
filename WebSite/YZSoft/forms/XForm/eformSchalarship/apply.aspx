@@ -18,7 +18,7 @@
     {
         var masterTable = "FRMSchalarship";
         var srv = new FRMSchalarshipService(_dbSrv);
-        var formName = PageLangs.Get("EFormName_Schalarship", "崇越集團職工福利委員會 員工子女教育獎助學金申請表");
+        var formName = PageLangs.Get("EFormName_Schalarship", "教育獎助學金申請表");
         Title = formName;
         uceFormHeader.FormName = formName;
         
@@ -41,7 +41,7 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:xform="xmlns:xform">
 <head runat="server">
-    <title><%=PageLangs.Get("EFormName_Schalarship", "崇越集團職工福利委員會 員工子女教育獎助學金申請表")%></title>
+    <title><%=PageLangs.Get("EFormName_Schalarship", "教育獎助學金申請表")%></title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1, maximum-scale=0.5" />
     <link rel="stylesheet" href="../../style/eForm/style.css?20220713001">
@@ -90,25 +90,25 @@
                             <span class="font-red ">*</span>
                             <%=PageLangs.Get("EFormSchalarship_Department", "部門")%>
                         </div>
-                        <div class="col-2 ContentA AlignL">
+                        <div class="col-4 ContentA AlignL">
                             <aspxform:XTextBox ID="txtDepartment" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-gray">
                             <span class="font-red ">*</span>
                             <%=PageLangs.Get("EFormSchalarship_EmployeeID", "員工編號")%>
                         </div>
-                        <div class="col-2 ContentA AlignL">
+                        <div class="col-4 ContentA AlignL">
                             <aspxform:XTextBox ID="txtEmployeeID" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>
                         </div>
+                    </div>
+                    <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red ">*</span>
                             <%=PageLangs.Get("EFormSchalarship_EmployeeName", "姓名")%>
                         </div>
-                        <div class="col-2 ContentA AlignL">
+                        <div class="col-4 ContentA AlignL">
                             <aspxform:XTextBox ID="txtEmployeeName" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>
                         </div>
-                    </div>
-                    <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red ">*</span>
                             <%=PageLangs.Get("EFormSchalarship_FirstDayOfWork", "到職日")%>
@@ -116,12 +116,14 @@
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XDateTimePicker ID="dtpFirstDayOfWork" BorderWidth=1 CssClass="w-100" BorderColor=#DCDCDC runat=server ></aspxform:XDateTimePicker>
                         </div>
+                    </div>
+                    <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red ">*</span>
                             <%=PageLangs.Get("EFormSchalarship_SalaryAccount", "薪資帳號")%>
                         </div>
-                        <div class="col-4 ContentA AlignL">
-                            <aspxform:XTextBox ID="txtSalaryBank" runat="server" CssClass="w-1" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>-
+                        <div class="col-12 ContentA AlignL">
+                            <aspxform:XTextBox ID="txtSalaryBank" runat="server" CssClass="w-2" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>-
                             <aspxform:XTextBox ID="txtSalaryAccount" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>
                         </div>
                     </div>
@@ -153,21 +155,21 @@
                             <span class="font-red ">*</span>
                             <%=PageLangs.Get("EFormSchalarship_School", "學校")%>
                         </div>
-                        <div class="col-3 ContentA AlignL">
+                        <div class="col-2 ContentA AlignL">
                             <aspxform:XTextBox ID="txtSchool" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-gray">
                             <span class="font-red ">*</span>
                             <%=PageLangs.Get("EFormSchalarship_SchoolDepartment", "科系")%>
                         </div>
-                        <div class="col-3 ContentA AlignL">
+                        <div class="col-2 ContentA AlignL">
                             <aspxform:XTextBox ID="txtSchoolDepartment" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>
                         </div>
-                        <div class="col-1 Title bg-gray">
+                        <div class="col-2 Title bg-gray">
                             <span class="font-red ">*</span>
                             <%=PageLangs.Get("EFormSchalarship_SchoolGrade", "年級")%>
                         </div>
-                        <div class="col-1 ContentA AlignL">
+                        <div class="col-2 ContentA AlignL">
                             <aspxform:XTextBox ID="txtSchoolGrade" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>
                         </div>
                     </div>
@@ -231,7 +233,7 @@
 
         });
         valueText = {
-            titleFolioText: '<%= PageLangs.Get("eformSchalarship_titleFolioText", "崇越集團職工福利委員會 員工子女教育獎助學金申請表")%>',
+            titleFolioText: '<%= PageLangs.Get("eformSchalarship_titleFolioText", "教育獎助學金申請表")%>',
         };
         //必填欄位
         validateMsg = {

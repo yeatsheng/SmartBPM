@@ -45,7 +45,7 @@ public class eFormSchalarship : YZServiceHandler
         var bpStation = GetBPstation();
         switch (bpStation)
         {
-            case "A":
+            case "":
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
                 break;
             case "B":
