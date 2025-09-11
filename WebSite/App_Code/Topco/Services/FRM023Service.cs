@@ -184,7 +184,8 @@ public class FRM023Service
             var rawCUsers = _procSrv.GetFoodChainAllUsers(
                 FORM_ID,
                 cocode,
-                "supers-1",  // 這邊請保持與 GetAllUsersInStationC 裡強制轉換的一致
+                //"supers-1",  // 這邊請保持與 GetAllUsersInStationC 裡強制轉換的一致=>發單人A0885這邊應該使用CheckLeader是supers-4
+                CheckLeader,
                 formData.APP_EFORM_COMMON.ApplyDeptNO,
                 formData.APP_EFORM_COMMON.ApplyEmpNo,
                 appendUserId
