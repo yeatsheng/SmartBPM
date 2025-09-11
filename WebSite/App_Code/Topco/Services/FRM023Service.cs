@@ -231,33 +231,71 @@ public class FRM023Service
         var chairman = _procSrv.GetBPRoleUser(cocode, "Chairman");
         var groupChairman = _procSrv.GetBPRoleUser(cocode, "GroupChairman");
 
-        // ✅ 合併所有來源並去除重複
-        var allUsers = new List<string>();
-        if (!string.IsNullOrEmpty(StationCUsers))
-            allUsers.AddRange(StationCUsers.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries));
-        if (!string.IsNullOrEmpty(nextUsers))
-            allUsers.AddRange(nextUsers.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries));
-        allUsers.AddRange(removedByC); // ✅ 加上 C 被排除掉的原始名單
-
-        allUsers = allUsers.Distinct().ToList();
-
-        // ✅ 排序邏輯
-        allUsers = allUsers.OrderBy(x =>
+        // ✅ 如果是 BPROLE，直接用 nextUsers，不需要跟StationCUsers名單合併
+        if (!string.IsNullOrEmpty(ApproveTypeBPROLE) && ApproveTypeBPROLE.Contains("BPROLE"))
         {
-            if (x == groupChairman) return 5;
-            if (x == ceo) return 1;
-            if (x == supers0NO6) return 3;
-            if (x == chairman) return 4;
-            return 2;
-        }).ToList();
-
-        if (COCODE == "J10" && allUsers.Contains(groupChairman))
+            nextUser = nextUsers;  // 不再合併 StationCUsers / removedByC
+        }
+        else
         {
-            allUsers.Remove(groupChairman);
+            // ✅ 合併所有來源並去除重複
+            var allUsers = new List<string>();
+            if (!string.IsNullOrEmpty(StationCUsers))
+                allUsers.AddRange(StationCUsers.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries));
+            if (!string.IsNullOrEmpty(nextUsers))
+                allUsers.AddRange(nextUsers.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries));
+            allUsers.AddRange(removedByC);
+
+            allUsers = allUsers.Distinct().ToList();
+
+            // ✅ 排序邏輯
+            allUsers = allUsers.OrderBy(x =>
+            {
+                if (x == groupChairman) return 5;
+                if (x == ceo) return 1;
+                if (x == supers0NO6) return 3;
+                if (x == chairman) return 4;
+                return 2;
+            }).ToList();
+
+            if (COCODE == "J10" && allUsers.Contains(groupChairman))
+            {
+                allUsers.Remove(groupChairman);
+            }
+
+            nextUser = string.Join(";", allUsers);
         }
 
-        nextUser = string.Join(";", allUsers);
+
+
+        //// ✅ 合併所有來源並去除重複
+        //var allUsers = new List<string>();
+        //if (!string.IsNullOrEmpty(StationCUsers))
+        //    allUsers.AddRange(StationCUsers.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries));
+        //if (!string.IsNullOrEmpty(nextUsers))
+        //    allUsers.AddRange(nextUsers.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries));
+        //allUsers.AddRange(removedByC); // ✅ 加上 C 被排除掉的原始名單
+
+        //allUsers = allUsers.Distinct().ToList();
+
+        //// ✅ 排序邏輯
+        //allUsers = allUsers.OrderBy(x =>
+        //{
+        //    if (x == groupChairman) return 5;
+        //    if (x == ceo) return 1;
+        //    if (x == supers0NO6) return 3;
+        //    if (x == chairman) return 4;
+        //    return 2;
+        //}).ToList();
+
+        //if (COCODE == "J10" && allUsers.Contains(groupChairman))
+        //{
+        //    allUsers.Remove(groupChairman);
+        //}
+
+        //nextUser = string.Join(";", allUsers);
         return nextUser;
+
     }
 
     /// <summary>
