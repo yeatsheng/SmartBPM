@@ -38,8 +38,9 @@ public class erpPRG : YZServiceHandler
     {
         var yzReq = new YZRequest(context);
         var postData = yzReq.GetFromPostData<ERPPRG>();
+
         _frmSrv.UpdateDPUStatus(postData, ERPStatus.Finish);
-        _frmSrv.InsertSAPInbound(yzReq.GetString("tid"), postData);
+
         return null;
     }
     /// <summary>
