@@ -1,10 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Data.SqlTypes;
 using System.Linq;
 using System.Web;
 using Topco.DAL.Services.DB;
-using Topco.Utility.Service.Authentication;
+using System.ServiceModel.Configuration;
+using System.Text.RegularExpressions;
+using Topco.Utility.Service;
+using BPM.Client;
 
 /// <summary>
 /// FRMSchalarshipService 的摘要描述
@@ -34,6 +38,35 @@ public class FRMSchalarshipService
 
         return nextUser;
     }
- 
+
+    #region UI Data 
+
+    /// <summary>
+    /// 取得實際的到職日期SQL語法
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <param name="applyEmpNo"></param>
+    /// <returns></returns>
+    public DataTable GetActuallyHireDate(string cocode, string applyEmpNo)
+    {
+        DataTable dtResult = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
+        {
+            var sqlParams = new
+            {
+                CoCode = cocode,
+                ApplyEmpNo = applyEmpNo
+            };
+            var sql = string.Format(@"
+                SELECT to_char(to_date(hiredate,'yyyyMMdd') - startyear,'yyyy/MM/dd') AS ActuallyHireDate, 
+                           grp_hiredate, hiredate, startyear, dclass 
+                FROM dcd003
+                WHERE cocode =:CoCode AND empno =:ApplyEmpNo and estatus<>'3'
+            ");
+            dtResult = ee.ExecuteDataTable(sql, sqlParams);
+        }
+        return dtResult;
+    }
+    #endregion
 
 }

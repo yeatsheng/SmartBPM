@@ -38,7 +38,6 @@
         txtSchool.XDataBind = txtSchool.GetBPMBindingString(masterTable);
         txtSchoolDepartment.XDataBind = txtSchoolDepartment.GetBPMBindingString(masterTable);
         txtSchoolGrade.XDataBind = txtSchoolGrade.GetBPMBindingString(masterTable);
-        
     }
 
 </script>
@@ -55,7 +54,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eformSchalarship.js?202509080002"></script>
+    <script src="../../scripts/eForm/eformSchalarship.js?202509150001"></script>
 </head>
 <body>
     <form runat="server">
@@ -175,7 +174,6 @@
                         <p class="ListText font-red"><%= PageLangs.Get("eformSchalarship_label_PaymentProof","2. 幼稚園組提供學雜費繳費證明。") %></p>
                         <p class="ListText font-red"><%= PageLangs.Get("eformSchalarship_label_Household","3. 戶口名簿影本乙份。") %></p>
 
-                        <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="false" />
                         <uc3:uceSignHistory ID="uceSignHistory" runat="server" />
                         <uc3:uceFormComment ID="uceFormComment" runat="server" />
                         <h2 class="SubTitle"><%= PageLangs.Get("eformSchalarship_label_SubTitle","注意事項：") %></h2>
@@ -202,6 +200,8 @@
                 <input type="hidden" id="hfDataTid" runat="server">
                 <input type="hidden" id="hfIsReject" runat="server">
                 <input type="hidden" id="hfBpStation" runat="server">
+                <input type="hidden" id="hidBpStation" runat="server">
+                <input type="hidden" id="hfActuallyHireDate" runat="server">
             </div>
             <div>
             </div>

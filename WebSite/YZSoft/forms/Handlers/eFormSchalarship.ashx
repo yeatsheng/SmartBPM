@@ -16,6 +16,7 @@ using System.Web.SessionState;
 using System.Collections.Generic;
 using System.Linq;
 using Topco.DAL.Services.DB;
+using System.Data;
 using Topco.Utility.Services;
 
 public class eFormSchalarship : YZServiceHandler
@@ -62,4 +63,22 @@ public class eFormSchalarship : YZServiceHandler
         }
         return result;
     }
+
+
+    #region UI Data
+
+    /// <summary>
+    /// 取得實際的到職日期SQL語法
+    /// </summary>
+    /// <param name="context"></param>
+    /// <returns></returns>
+    public DataTable GetActuallyHireDate(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var formData = yzReq.GetFromPostData<ActuallyHireDateData>();
+        DataTable dt = new DataTable();
+        dt = _frmSrv.GetActuallyHireDate(formData.CoCode, formData.ApplyEmpNo);
+        return dt;
+    }
+    #endregion
 }

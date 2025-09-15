@@ -21,7 +21,7 @@
         var formName = PageLangs.Get("EFormName_Schalarship", "教育獎助學金申請表");
         Title = formName;
         uceFormHeader.FormName = formName;
-        
+
         var formData = GetFormData<FormSchalarshipData>();
         rblApplyGroup.XDataBind = rblApplyGroup.GetBPMBindingString(masterTable);
         txtDepartment.XDataBind = txtDepartment.GetBPMBindingString(masterTable);
@@ -35,6 +35,11 @@
         txtSchool.XDataBind = txtSchool.GetBPMBindingString(masterTable);
         txtSchoolDepartment.XDataBind = txtSchoolDepartment.GetBPMBindingString(masterTable);
         txtSchoolGrade.XDataBind = txtSchoolGrade.GetBPMBindingString(masterTable);
+
+        if (Request["tid"] != null)
+        {
+            hfBpStation.Value = GetBPstation();
+        }
     }
 
 </script>
@@ -51,7 +56,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eformSchalarship.js?202509080002"></script>
+    <script src="../../scripts/eForm/eformSchalarship.js?202509150001"></script>
 </head>
 <body>
     <form runat="server">
@@ -122,7 +127,7 @@
                             <span class="font-red ">*</span>
                             <%=PageLangs.Get("EFormSchalarship_SalaryAccount", "薪資帳號")%>
                         </div>
-                        <div class="col-12 ContentA AlignL">
+                        <div class="col-10 ContentA AlignL">
                             <aspxform:XTextBox ID="txtSalaryBank" runat="server" CssClass="w-2" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>-
                             <aspxform:XTextBox ID="txtSalaryAccount" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>
                         </div>
@@ -182,7 +187,6 @@
                         <p class="ListText font-red"><%= PageLangs.Get("eformSchalarship_label_PaymentProof","2. 幼稚園組提供學雜費繳費證明。") %></p>
                         <p class="ListText font-red"><%= PageLangs.Get("eformSchalarship_label_Household","3. 戶口名簿影本乙份。") %></p>
 
-                        <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="false" />
                         <uc3:uceSignHistory ID="uceSignHistory" runat="server" />
                         <uc3:uceFormComment ID="uceFormComment" runat="server" />
                         <h2 class="SubTitle"><%= PageLangs.Get("eformSchalarship_label_SubTitle","注意事項：") %></h2>
@@ -210,6 +214,7 @@
                 <input type="hidden" id="hfDataTid" runat="server">
                 <input type="hidden" id="hfIsReject" runat="server">
                 <input type="hidden" id="hfBpStation" runat="server">
+                <input type="hidden" id="hidActuallyHireDate" runat="server">
             </div>
             <div>
             </div>
@@ -229,6 +234,7 @@
 
         TOPCO.FnsReady.push(function () {
             //表單載入後事件
+            checkPermission();
             TOPCO.lockRejectForm();//退件後會將所有欄位(BPM控件)設定為唯讀
 
         });
@@ -247,9 +253,12 @@
             txtEligibleApplicantNameValue: '<%= PageLangs.Get("eformSchalarship_txtEligibleApplicantNameValue","獎勵對象姓名必填")%>',
             txtSchoolValue: '<%= PageLangs.Get("eformSchalarship_txtSchoolValue","學校必填")%>',
             txtSchoolDepartmentValue: '<%= PageLangs.Get("eformSchalarship_txtSchoolDepartmentValue","科系必填")%>',
-            txtSchoolGradeValue: '<%= PageLangs.Get("eformSchalarship_txtSchoolGradeValue","年級必填")%>'
+            txtSchoolGradeValue: '<%= PageLangs.Get("eformSchalarship_txtSchoolGradeValue","年級必填")%>',
+            uceFormFileUploadValue: '<%= PageLangs.Get("eformSchalarship_uceFormFileUploadValue", "附件未上傳或缺漏！")%>',
+            PermissionsErrorDateValue: '<%= PageLangs.Get("eformSchalarship_PermissionsErrorDateValue","非表單開啟時間(9月1日至9月30日)。")%>',
+            PermissionsError1Value: '<%= PageLangs.Get("eformSchalarship_PermissionsError1Value","非崇越、建越、建越台中、群越、敏盛、嘉益能源員工無法使用表單。")%>',
+            PermissionsError2Value: '<%= PageLangs.Get("eformSchalarship_PermissionsError2Value","您申請資格未符合年資滿三年之正職員工。")%>'
         };
-
     </script>
 
 </body>
