@@ -88,17 +88,32 @@ public class FRM002Service
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
-            // 先嘗試使用原始 cocode 查詢
             var sql = string.Format(@"
-            SELECT TOP 1 BPChainID FROM FRM002_R1
-            WHERE DClassMin  <= '{0}'
-            AND '{0}' <= DclassMax
-            AND SubsidyMin <= {1}
-            AND {1} <= SubsidyMax
-            AND XStatus = 'Y'
-            AND cocode= '{2}'
-
+SELECT TOP 1 BPChainID 
+FROM FRM002_R1
+WHERE DClassMin <= '{0}'
+  AND '{0}' <= DclassMax
+  AND SubsidyMin <= {1}
+  AND ({1} <= SubsidyMax OR SubsidyMax IS NULL)
+  AND XStatus = 'Y'
+  AND (
+        cocode = '{2}'           -- 精準比對
+        OR (cocode = 'H*' AND '{2}' LIKE 'H%') -- H* 通配邏輯
+      )
 ", dclassVal, ApplySubsidyVal, cocodeVal);
+
+
+            //            // 先嘗試使用原始 cocode 查詢
+            //            var sql = string.Format(@"
+            //            SELECT TOP 1 BPChainID FROM FRM002_R1
+            //            WHERE DClassMin  <= '{0}'
+            //            AND '{0}' <= DclassMax
+            //            AND SubsidyMin <= {1}
+            //            AND {1} <= SubsidyMax
+            //            AND XStatus = 'Y'
+            //            AND cocode= '{2}'
+
+            //", dclassVal, ApplySubsidyVal, cocodeVal);
 
             var result = ee.ExecuteScalar(sql);
 
@@ -361,8 +376,8 @@ public class FRM002Service
             receiverList.Add(_procSrv.GetBPRoleUser(cocodeVal, "Train")); // 教育訓練主管 (Train)
             receiverList.Add(_procSrv.GetBPRoleUser(cocodeVal, "HR_Admin")); // 人事處主管 (HR_Admin)
         }
-        // G*、T* (但排除 T01、T02、T04)、J21、US1
-        else if (cocodeVal.StartsWith("G") || (cocodeVal.StartsWith("T") && cocodeVal != "T01" && cocodeVal != "T02" && cocodeVal != "T04") || cocodeVal == "J21" || cocodeVal == "US1")
+        // G*、T* (但排除 T01、T02、T04)、J21、US1、20250709新增J23、20250901新增H*
+        else if (cocodeVal.StartsWith("H") || cocodeVal.StartsWith("J23") || cocodeVal.StartsWith("G") || (cocodeVal.StartsWith("T") && cocodeVal != "T01" && cocodeVal != "T02" && cocodeVal != "T04") || cocodeVal == "J21" || cocodeVal == "US1")
         {
             receiverList.Add(_procSrv.GetBPRoleUser(cocodeVal, "HR_Admin")); // 人事處主管 (HR_Admin)
         }
@@ -391,30 +406,34 @@ public class FRM002Service
     /// <returns></returns>
     public string GetAllUsersInStationH(Form002Data formData)
     {
-
         var receiver = "";
         var cocodeVal = formData.APP_EFORM_COMMON.Cocode;
-        //if (string.IsNullOrEmpty(cocodeVal))
-        //{
-        //    return "未提供 CoCode";
-        //}
 
+        // 取得人事處主管 (HR_Admin)
+        var HR_Admin = _procSrv.GetBPRoleUser(cocodeVal, "HR_Admin");
+        // 取得 HR_Admin 在 A(崇越) 公司的直屬主管
+        var leader = GetLeaderEmpno(HR_Admin);
 
-        //預設，A(崇越)公司的人力資源一部(00235)的部主管 + 人事處主管(簽核角色：HR_Admin) 03911 +人事處主管(簽核角色：HR_Admin)在A(崇越)公司的直屬主管
-        var deptnoVal = "00235";
-        var dept235Leader = GetLeader("A", deptnoVal);
-        
-        //var dept235all = Get235Empno();
-        var HR_Admin = _procSrv.GetBPRoleUser(cocodeVal, "HR_Admin");//人事處主管
-        var leader = GetLeaderEmpno(HR_Admin);//人事處主管(簽核角色：HR_Admin)在A(崇越)公司的直屬主管
+        if (cocodeVal.StartsWith("J23") || cocodeVal.StartsWith("H"))
+        {
+            // 若為 J23 公司，只要 HR_Admin + 其在 A(崇越) 公司的直屬主管
+            //receiver = string.Join(";", new[] { HR_Admin, leader }.Where(s => !string.IsNullOrEmpty(s)));
+            //20250901改J23、H*只需要HR_Admin，移除leader
+            receiver = HR_Admin;
 
-        //檢查上面回傳甚麼
-        // 合併所有工號，過濾空值，並用 ; 分隔
-        receiver = string.Join(";", new[] { dept235Leader, HR_Admin, leader }.Where(s => !string.IsNullOrEmpty(s)));
+        }
+        else
+        {
+            // 預設邏輯：A 公司的人資部主管 + HR_Admin + 其直屬主管
+            var deptnoVal = "00235";
+            var dept235Leader = GetLeader("A", deptnoVal);
 
+            receiver = string.Join(";", new[] { dept235Leader, HR_Admin, leader }.Where(s => !string.IsNullOrEmpty(s)));
+        }
 
         return receiver;
     }
+
     /// <summary>
     /// 取得階層主管的簽核資訊C
     /// </summary>

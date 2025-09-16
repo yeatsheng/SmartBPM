@@ -37,6 +37,7 @@
         lblApplyScriptName.XDataBind = lblApplyScriptName.GetBPMBindingString(masterTable);
         hidApplyScript.XDataBind = hidApplyScript.GetBPMBindingString(masterTable);
         lblKeeperName.XDataBind = lblKeeperName.GetBPMBindingString(masterTable);
+        lblKeeper.XDataBind = lblKeeper.GetBPMBindingString(masterTable);
         lblSealDepartmentName.XDataBind = lblSealDepartmentName.GetBPMBindingString(masterTable);
 
         //lblOldKeeper.XDataBind = lblOldKeeper.GetBPMBindingString(masterTable);
@@ -218,6 +219,8 @@
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XLabel ID="lblKeeperName" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblKeeper" runat="server" style="display: none;"></aspxform:XLabel>
+                                
                             </div>
                             
                         </div>
