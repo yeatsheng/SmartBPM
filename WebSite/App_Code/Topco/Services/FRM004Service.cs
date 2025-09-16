@@ -460,12 +460,12 @@ public class FRM004Service
     /// </summary>
     /// <param name="empno"></param>
     /// <returns></returns> 
-    public IEnumerable<LeaveTypeList> getLeaveType(string empno)
+    public IEnumerable<LeaveTypeList> getLeaveType(string empno,string cocode)
     {
         var leavetypelist = new List<LeaveTypeList>();
         var respContent = string.Empty;
-        var listInputData = new List<GetEmployeeData>();
-        var getLeaveType = new GetEmployeeData { pEmployeeCode = empno };
+        var listInputData = new List<GetLeaveType>();
+        var getLeaveType = new GetLeaveType { pEmployeeCode = empno, pCoCode = cocode };
         listInputData.Add(getLeaveType);
         var hRMWebService = new HRMWebService();
         var result = hRMWebService.GetLeaveType(listInputData, out respContent);

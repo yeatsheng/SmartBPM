@@ -75,7 +75,8 @@ public class eForm004 : YZServiceHandler
     {
         var yz = new YZRequest(context);
         var Empno = yz.GetString("EmpNo");
-        var result = _frmSrv.getLeaveType(Empno);
+        var Cocode = yz.GetString("CoCode");
+        var result = _frmSrv.getLeaveType(Empno, Cocode);
         return result;
     }
     public object getCalculateLeaveHours(HttpContext context)

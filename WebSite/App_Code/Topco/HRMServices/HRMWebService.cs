@@ -606,7 +606,7 @@ public class HRMWebService
     /// <param name="inputData"></param>
     /// <param name="jsonResult"></param>
     /// <returns></returns>
-    public bool GetLeaveType(List<GetEmployeeData> inputData, out string jsonResult)
+    public bool GetLeaveType(List<GetLeaveType> inputData, out string jsonResult)
     {
         jsonResult = string.Empty;
         List<Dictionary<string, object>> input = new List<Dictionary<string, object>>();
@@ -614,7 +614,8 @@ public class HRMWebService
         input = inputData.Select(x =>
         new Dictionary<string, object>
         {
-            { "pEmployeeCode",x.pEmployeeCode }
+            { "pEmployeeCode",x.pEmployeeCode },
+            {"pCoCode",x.pCoCode }
         }).ToList();
 
         //呼叫WebService取得資料

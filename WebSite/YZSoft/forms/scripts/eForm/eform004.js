@@ -441,14 +441,14 @@ function GetProjects(val) {
         }
     }
 }
-function LeaveType(val,serino) {
-    var data = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getLeaveType&EmpNo=' + val);
+function LeaveType(val, serino) {
+    var cocode = $('#hidCoCode').val();
+    var companycode = padCompanyCode(cocode); //公司別要3碼
+    var data = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getLeaveType&EmpNo=' + val + '&CoCode=' + companycode);
     $('#ddlLeaveType select').empty();
     $('#ddlLeaveType select').append($('<option>').val('').text(''));
     if (data === null || data.length === 0) return;
     var finalData = data;
-    var cocode = $('#hidCoCode').val();
-    var companycode = padCompanyCode(cocode); //公司別要3碼
     if (serino !== '') {
         var allowedCodes = ['408', '406', companycode + '009'];
         finalData = data.filter(item => allowedCodes.includes(item.Code));
