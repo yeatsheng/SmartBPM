@@ -264,8 +264,8 @@ function validation(data) {
         if (msg != '') alert(msg);
         return false;
     }
-    //避免因切換公司別誤發
-    if ($('#hidCorporationCode input').val() !== companycode) {
+    //避免因切換公司別誤發(若請假人非國際管理部同仁，則檢核員工公司與表單公司必需一致)
+    if ($('#hidCorporationCode input').val() !== companycode && $('#hidDepartmentCode input').val() !== $('#hidCorporationCode input').val() + '00093') {
         msg += (validateMsg["CoCodeInValidValue1"] + $('#hidCorporationCode input').val() + validateMsg["CoCodeInValidValue2"] + companycode + validateMsg["CoCodeInValidValue3"] + '\n');
         result = false;
         if (msg != '') alert(msg);
@@ -296,15 +296,21 @@ function ProjectValueChange(val, e, target) {
         TOPCO.showLoading(false);
         return;
     }
-    $(target).parent().find('#lblSmempname span').text(smempdata[0].EMPNAMEC);
-    $(target).parent().find('#hidSmempno input').val(smempdata[0].EMPNO);
+    //申請人若是工地主任, 則不將工號寫入Smempno和Smempname
+    if (YZSoft.LoginUser.Account !== smempdata[0].EMPNO) {
+        $(target).parent().find('#lblSmempname span').text(smempdata[0].EMPNAMEC);
+        $(target).parent().find('#hidSmempno input').val(smempdata[0].EMPNO);
+    }
     var pmempdata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getPmemp&ProjNo=' + val);
     if (pmempdata.length === 0) {
         TOPCO.showLoading(false);
         return;
     }
-    $(target).parent().parent().find('#lblPmempname span').text(pmempdata[0].EMPNAMEC);
-    $(target).parent().parent().find('#hidPmempno input').val(pmempdata[0].EMPNO);
+    //申請人若是專案經理, 則不將工號寫入Pmempno和Pmempname,
+    if (YZSoft.LoginUser.Account !== pmempdata[0].EMPNO) {
+        $(target).parent().parent().find('#lblPmempname span').text(pmempdata[0].EMPNAMEC);
+        $(target).parent().parent().find('#hidPmempno input').val(pmempdata[0].EMPNO);
+    }
     TOPCO.showLoading(false);
     return false;
 }
