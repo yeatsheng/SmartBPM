@@ -170,10 +170,10 @@
                     <div class="mt-4">
                         <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="false" />
                         <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="false" />
+                        </br>
                         <p class="ListText font-red"><%= PageLangs.Get("eformSchalarship_label_Transcript","1. 上、下學期成績單各一份或是全學年之學業、品德（操行）成績單影本。") %></p>
                         <p class="ListText font-red"><%= PageLangs.Get("eformSchalarship_label_PaymentProof","2. 幼稚園組提供學雜費繳費證明。") %></p>
                         <p class="ListText font-red"><%= PageLangs.Get("eformSchalarship_label_Household","3. 戶口名簿影本乙份。") %></p>
-
                         <uc3:uceSignHistory ID="uceSignHistory" runat="server" />
                         <uc3:uceFormComment ID="uceFormComment" runat="server" />
                         <h2 class="SubTitle"><%= PageLangs.Get("eformSchalarship_label_SubTitle","注意事項：") %></h2>
