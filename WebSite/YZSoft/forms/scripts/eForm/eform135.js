@@ -1,5 +1,18 @@
 ﻿var formId = "FRM135";
-debugger;
+//debugger;
+//document.addEventListener('DOMContentLoaded', function () {
+//    const btn = document.getElementById('btnExport');
+//    if (btn) {
+//        btn.addEventListener('click', function () {
+//            console.log('btnExport clicked'); // 先測試
+//            // 匯出程式...
+//        });
+//    } else {
+//        console.warn('找不到 btnExport');
+//    }
+//});
+
+
 function addTableToSheet(workbook, sheetName, tableElement, coName, calYM) {
     const sourceSheet = workbook.getWorksheet('人員名單') || workbook.worksheets[0]; // 更保險的方式
     const safeSheetName = sheetName.substring(0, 31).replace(/[\]\\\/\?\*\[\]]/g, '');
@@ -687,11 +700,22 @@ function applyRed() {
         // 3. 抓真正代碼 (id 去掉 lbl 前綴)
         var code = id.replace(/^lbl/, "");
 
-        // 4. 套規則：ge16 群大於等於16、gt0 群大於0
-        if ((ge16.indexOf(code) >= 0 && val >= 16) ||
-            (gt0.indexOf(code) >= 0 && val > 0)) {
+        //// 4. 套規則：ge16 群大於等於16、gt0 群大於0
+        //if ((ge16.indexOf(code) >= 0 && val >= 16) ||
+        //    (gt0.indexOf(code) >= 0 && val > 0)) {
+        //    $span.css("color", "red");
+        //}
+
+        // 4. 套規則
+        if (
+            (ge16.indexOf(code) >= 0 && val >= 16) ||        // ge16 群 >=16
+            (gt0.indexOf(code) >= 0 && val > 0) ||         // gt0 群 >0
+            (code === 'ABS08' && val >= 24) ||             // ABS08 >=24
+            ((code === 'ABS05' || code === 'ABS06') && val >= 3) // ABS05、ABS06 >=3
+        ) {
             $span.css("color", "red");
         }
+
     });
 }
 

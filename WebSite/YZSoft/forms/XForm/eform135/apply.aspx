@@ -17,6 +17,7 @@
 
     protected void Page_Load(object sender, EventArgs e)
     {
+
         var masterTable = "FRM135";
         var d1Table = "FRM135_D1";
         var srv = new FRM135Service(_dbSrv);
@@ -168,7 +169,13 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624002"></script>
-    <script src="../../scripts/eForm/eform135.js?20250814001"></script>
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../../scripts/eForm/eform135.js?20250814005"></script>
+
+
+
+        <script src="../../scripts/eForm/eform135/exceljs.min.js"></script>
+    <script src="../../scripts/eForm/eform135/FileSaver.min.js"></script>
     <style>
         /* 部門名稱欄：吃掉剩下的空間 */
         .col-dept {
@@ -224,6 +231,8 @@
                             </div>
                             <div class="col-4 ContentA AlignL">
                                 <aspxform:XTextBox ID="txtATYM" runat="server" BorderColor="#DCDCDC" ></aspxform:XTextBox>
+                            <!-- 換成一般的 button，就不會有奇怪的內建匯出了 -->
+<button id="btnExport" type="button" class="btn btn-primary">匯出Excel</button>
                                 </div>
                         </div>
                     <div class="row TBborder">
@@ -551,6 +560,14 @@
             </SECTION>
             <FOOTER>
             </FOOTER>
+            <div>
+                <input type="hidden" id="hidFolio" runat="server" />
+                <input type="hidden" id="Hidden1" runat="server">
+                 <input type="hidden" id="Hidden2" runat="server">
+                <input type="hidden" id="Hidden3" runat="server">
+                <input type="hidden" id="Hidden4" runat="server" />
+  <input type="hidden" id="hidCalYM" runat="server" />
+            </div>
 
             <div>
                 <input type="hidden" id="hfLoginUserCocode" runat="server">
@@ -596,6 +613,176 @@
 
 
         });
+        </script>
+
+        <script>
+
+            document.getElementById('btnExport').addEventListener('click', async function () {
+                debugger;
+                const tbl = document.getElementById('tableD1');
+
+                //var coName = document.getElementById('hidCoCodeName').value;
+                //var calYM = document.getElementById('hidCalYM').value;
+                var calYM = $("#txtCalYM input").val()?.trim();
+                var coName = $("#hfLoginUserCocode").val()?.trim();
+
+                const workbook = new ExcelJS.Workbook();
+                //const coName = document.getElementById('hidCoCodeName').value;
+                //const calYM = document.getElementById('hidCalYM').value;
+                let sheetName = (coName + '-' + calYM)
+                    .substring(0, 31)                     // 限制長度
+                    .replace(/[\]\\\/\?\*\[\]]/g, '');    // 過濾非法字元
+                const sheet = workbook.addWorksheet(sheetName);
+
+
+
+
+                // ⛔ 先刪除 HTML 表格的 A 欄（每列的第 0 欄）：
+                for (let row of tbl.rows) {
+                    row.deleteCell(0);
+                }
+
+                // 合併 A1 到 H1，寫上 coName（公司名稱）
+                sheet.mergeCells('A1:H1');
+                sheet.getCell('A1').value = coName;
+                sheet.getCell('A1').font = { bold: true, size: 12 };
+                sheet.getCell('A1').alignment = { horizontal: 'left' };
+
+                // 合併 A2 到 H2，寫上 計算年月
+                sheet.mergeCells('A2:H2');
+                sheet.getCell('A2').value = '計算年月：' + calYM;
+                sheet.getCell('A2').font = { italic: true, size: 11 };
+                sheet.getCell('A2').alignment = { horizontal: 'left' };
+
+                const trs = tbl.querySelectorAll('tr');
+                trs.forEach((tr, rowIdx) => {
+                    const cells = Array.from(tr.querySelectorAll('th, td'));
+
+                    // 將第12到16欄（L~P）取出移到最後
+                    const fixedPart = cells.slice(0, 11);             // 前11欄
+                    const movedPart = cells.slice(11, 16);            // L~P欄
+                    const remainingPart = cells.slice(16);            // 後面其他欄
+                    const reorderedCells = fixedPart.concat(remainingPart, movedPart); // 新順序
+
+
+                    // ★ 移除 AW 欄 (只針對資料列, 不動第3列表頭)只有APPLY會多這列
+                    if (rowIdx > 0 && reorderedCells.length >= 49) {
+                        // AW = 第 49 欄 => index 48 (0-based)
+                        reorderedCells.splice(48, 1);
+                    }
+
+                    reorderedCells.forEach((cell, colIdx) => {
+                        const value = cell.innerText.trim();
+                        const excelCell = sheet.getCell(rowIdx + 3, colIdx + 1); // 從第3列開始
+
+                        // ➤ 處理表頭列
+                        if (rowIdx === 0) {
+                            excelCell.value = value;
+                            excelCell.font = { bold: true };
+                            return;
+                        }
+
+                        // ➤ 資料列（第4列開始）：
+                        // 判斷哪些欄要轉為數字，可自行設定，例如從 D 欄以後轉數值
+                        const isNumericColumn = colIdx >= 3; // C欄之後是數字欄（依實際欄位調整）
+                        const numVal = parseFloat(value);
+                        if (isNumericColumn && !isNaN(numVal)) {
+                            excelCell.value = numVal;
+                            excelCell.numFmt = '#,##0.00'; // ➤ 小數點兩位 + 千分位
+                        } else {
+                            excelCell.value = value;
+                        }
+
+                        //excelCell.value = isNumericColumn && !isNaN(numVal) ? numVal : value;
+                    });
+                });
+
+                // 設定欄寬（全部 12，B欄加寬 15）
+                //for (let i = 1; i <= 48; i++) {
+                //    sheet.getColumn(i).width = (i === 2) ? 15 : 12;
+                //}
+
+                for (let i = 1; i <= 48; i++) {
+                    if (i === 1) {
+                        sheet.getColumn(i).width = 12; // A欄
+                    } else if (i === 2) {
+                        sheet.getColumn(i).width = 12; // B欄
+                    } else {
+                        sheet.getColumn(i).width = 12; // 其他欄
+                    }
+                }
+
+                //大於等於16小時：事假(ABS01)D、無薪病假(ABS18)F、無薪颱風假(ABS048)I、一般病假(ABS03)Q
+                //大於0小時：事假(ABS01)D、半薪產假(ABS19)N、產假(ABS10)T、產假(ABS033)U、婚假(ABS09)S、喪假(ABS11)R
+                //ABS08 (特休)P >= 24小時時，標示為紅色(特休欄位有兩個注意代號)
+                //>= 3小時時，標示為紅色ABS05 (忘刷卡)AA、ABS06 (遲到早退)AB
+
+                //// 把 A1 設成紅色粗體
+                //sheet.getCell('A1').font = {
+                //    color: { argb: 'FFFF0000' },
+                //    bold: true
+                //};
+
+                // 1. 定義一組條件規則：欄位索引（1-based）、門檻值、比較方式
+                const rules = [
+                    { cols: [6, 9, 17], test: v => v > 16 },   // F,I,Q > 16
+                    { cols: [4, 14, 18, 19, 20, 21], test: v => v > 0 }, // D,N,T,U,S,R >0
+                    { cols: [16], test: v => v >= 24 },  // P >= 24
+                    { cols: [27, 28], test: v => v >= 3 }   // AA, AB >= 3
+                ];
+
+                // 2. 一次跑完整個表格
+                for (let row = 2; row <= sheet.rowCount; row++) {
+                    rules.forEach(rule => {
+                        rule.cols.forEach(col => {
+                            const cell = sheet.getCell(row, col);
+                            const v = parseFloat(cell.value);
+                            if (!isNaN(v) && rule.test(v)) {
+                                cell.font = { color: { argb: 'FFFF0000' } };
+                            }
+                        });
+                    });
+                }
+
+
+                //// 調整 D 欄（第4欄）從第2列開始，如果數值 > 1，就讓文字變紅
+                //for (let row = 2; row <= sheet.rowCount; row++) {
+                //    const cell = sheet.getCell(row, 4); // 第4欄是D欄
+
+                //    const val = parseFloat(cell.value);
+                //    if (!isNaN(val) && val > 1) {
+                //        cell.font = {
+                //            color: { argb: 'FFFF0000' } // 紅色字
+                //        };
+                //    }
+                //}
+                //// 調整 F、I、Q 欄，從第2列開始，如果數值 > 16，就讓文字變紅
+                //const highlightCols = [6, 9, 17]; // F, I, Q 欄的索引（1-based）
+                //for (let row = 2; row <= sheet.rowCount; row++) {
+                //    highlightCols.forEach(col => {
+                //        const cell = sheet.getCell(row, col);
+                //        const val = parseFloat(cell.value);
+                //        if (!isNaN(val) && val > 16) {
+                //            cell.font = {
+                //                color: { argb: 'FFFF0000' } // 紅色字
+                //            };
+                //        }
+                //    });
+                //}
+
+                // ➤ 頁簽2：彙總（來源一樣是 tableD1，可依需求換來源）
+                addTableToSheet(workbook, "彙總", tbl, coName, calYM);
+
+                // 匯出下載
+                const buffer = await workbook.xlsx.writeBuffer();
+                const fileName = "月請假時數彙總表-" + calYM + ".xlsx";
+                saveAs(new Blob([buffer]), fileName);
+
+
+                /*saveAs(new Blob([buffer]), '月請假時數.xlsx');*/
+            });
+
+
         </script>
     </form>
 
