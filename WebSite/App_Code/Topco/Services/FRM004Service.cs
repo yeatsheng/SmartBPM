@@ -1235,7 +1235,7 @@ public class FRM004Service
         var sql = string.Format(@"insert into APP_DELEGATION(CoCode, EmpNo, SysID, SetFrom, DelegateEmpNo, DelegateStartDate, DelegateEndDate, Status, XDatetime)
         select CoCode, EmpNo, SysID, SetFrom, @NewAgent as DelegateEmpNo, DelegateStartDate, DelegateEndDate, Status, getdate() XDatetime from APP_DELEGATION 
         where DelegateEmpNo=@DelegateEmpNo and DelegateStartDate<=@DelegateEndDate and DelegateEndDate>=@DelegateStartDate and status=0");
-        if (loginuser.Equals(endsigner))
+        if (loginuser.Equals(endsigner) && agenttransfer.Equals("Y"))
         {
             using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
             {
@@ -1256,8 +1256,7 @@ public class FRM004Service
                     _logSrv.Log(LogLevel.Information, ex);
                 }
             }
-            if (agenttransfer.Equals("Y"))
-                UpdateAgentDataNewAgentEF(applyempno, agentempno, begindate, begintime, enddate, endtime);
+            UpdateAgentDataNewAgentEF(applyempno, agentempno, begindate, begintime, enddate, endtime);
         }
 
         return "Y";
