@@ -219,8 +219,8 @@ public class eForm004 : YZServiceHandler
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form004Data>();
         if (formData != null)
-            result = _frmSrv.getIsHaveStopDate(formData.FRM004.CoCode, formData.FRM004.Empno, formData.FRM004.Leave_begin_date, formData.FRM004.Leave_hours);
-        return result;
+            result = _frmSrv.getIsHaveStopDate(formData.APP_EFORM_COMMON.Cocode, formData.FRM004.Empno, formData.FRM004.Leave_begin_date, formData.FRM004.Leave_hours);
+        return new { result };
     }
     public object getDepartmentLeaveData(HttpContext context)
     {

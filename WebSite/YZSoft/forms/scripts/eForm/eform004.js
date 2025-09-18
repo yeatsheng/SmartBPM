@@ -257,8 +257,8 @@ function validation(data) {
     }
     else TOPCO.setFormValue('FRM004', 'Agent_transfer', 'N'); //沒有資料就是確定沒有
     //已申請離職不可申請超過(含)2個工作天
-    var getIsHaveStopDatedata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getIsHaveStopDate');
-    if (getIsHaveStopDatedata) {
+    var getIsHaveStopDatedata = TOPCO.ajax('../../Handlers/eForm004.ashx?method=getIsHaveStopDate', data['FormData']);
+    if (getIsHaveStopDatedata.result) {
         msg += (validateMsg["HaveStopDateValue"] + '\n');
         result = false;
         if (msg != '') alert(msg);
