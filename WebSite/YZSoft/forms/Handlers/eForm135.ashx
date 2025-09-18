@@ -14,10 +14,6 @@ using System.Net;
 using Topco.WebUserControls.AutoComplete;
 using System.Data;
 
-
-
-
-
 public class eForm135 : YZServiceHandler
 {
     private readonly IDbService _dbSrv;
@@ -79,6 +75,45 @@ public class eForm135 : YZServiceHandler
         public bool success { get; set; }
         public string EmpName { get; set; }
     }
+
+
+    public object GetAtMonth(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var cocode = yz.GetString("cocode", "");
+        var year = yz.GetString("year", "");
+        var month = yz.GetString("month", "");
+
+        var dt = _frmSrv.GetAtMonth(cocode, year, month);
+
+        if (dt == null || dt.Rows.Count == 0)
+        {
+            return new { success = false, message = "無資料" };
+        }
+
+        // 只需要回傳 IsClose true/false (若要同時回 BeginDate / EndDate 也可保留)
+        var list = new List<object>();
+        foreach (DataRow row in dt.Rows)
+        {
+            // IsClose 是 "true" 或 "false"
+            bool isCloseBool = string.Equals(row["IsClose"].ToString().Trim(), "true", StringComparison.OrdinalIgnoreCase);
+
+            list.Add(new
+            {
+                BeginDate = row["BeginDate"],
+                EndDate   = row["EndDate"],
+                IsClose   = isCloseBool
+            });
+        }
+
+        return new
+        {
+            success = true,
+            data = list
+        };
+    }
+
+
     public object GetWSMonthlyLeaveDataSummary(HttpContext context)
     {
         var yz = new YZRequest(context);

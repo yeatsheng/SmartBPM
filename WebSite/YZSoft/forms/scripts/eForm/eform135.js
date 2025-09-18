@@ -1,17 +1,4 @@
 ﻿var formId = "FRM135";
-//debugger;
-//document.addEventListener('DOMContentLoaded', function () {
-//    const btn = document.getElementById('btnExport');
-//    if (btn) {
-//        btn.addEventListener('click', function () {
-//            console.log('btnExport clicked'); // 先測試
-//            // 匯出程式...
-//        });
-//    } else {
-//        console.warn('找不到 btnExport');
-//    }
-//});
-
 
 function addTableToSheet(workbook, sheetName, tableElement, coName, calYM) {
     const sourceSheet = workbook.getWorksheet('人員名單') || workbook.worksheets[0]; // 更保險的方式
@@ -333,7 +320,7 @@ function delD1Row(obj) {
     var grid = agent.findGridFromTableName('', 'FRM135_D1');//取得BPM明細物件
     var $btn = $(obj);//取得所按下的刪除按鈕物件
     var no = parseInt($btn.parent().parent().find('td').first().find('span').html());//取得XGridLineNo編號
-    grid.deleteBlocks(no - 1, 1);//刪除該行資料列
+    grid.deleteBlocks(no - 1, 1);//刪除該行資料列f
 }
 
 function validation(data) {
@@ -346,7 +333,6 @@ function validation(data) {
     var attachmentItems = attachmentsContainer.getElementsByClassName("yz-xform-field-attachments-item");
     // 計算數量
     var attachmentCount = attachmentItems.length;
-
 
     //計薪年月CalYM、考勤區間SDATE、附加檔案、附加表單、會簽人員
     if (frm135['CalYM'] == '') {
@@ -369,6 +355,40 @@ function validation(data) {
         msg += (validateMsg['txtSDATEValue'] + '\n');
         result = false;
     }
+
+    var cocode = data['FormData']['APP_EFORM_COMMON']['Cocode'];
+    var ym = frm135['CalYM'];
+    var year = ym.substring(0, 4);
+    var month = ym.substring(4, 6);
+
+    // 拆出數字年、月
+    let year1 = parseInt(ym.slice(0, 4), 10);        // 2024
+    let month1 = parseInt(ym.slice(4, 6), 10);        // 12
+
+    //取得下一個月度
+    // 加 1 個月；若超過 12 就進位到下一年
+    month1 += 1;
+    if (month1 === 13) {
+        month1 = 1;
+        year1 += 1;
+    }
+
+    // 組成字串結果
+    const nextyear = String(year1);                  // "2025"
+    const nextmonth = String(month1).padStart(2, '0'); // "01"
+    //檢查是否關帳
+    var resultValue = TOPCO.ajax('../../Handlers/eForm135.ashx?method=GetAtMonth&cocode=' + cocode + '&year=' + year + '&month=' + nextmonth);
+    if (resultValue && resultValue.success && resultValue.data && resultValue.data.length > 0) {
+        var isClose = resultValue.data[0].IsClose;
+        // 如果為 false，提示未關帳
+        if (isClose === false) {
+            msg += (validateMsg['isClosefalse'] + '\n');
+            result = false;
+        }
+    }
+
+
+
 
     if (msg != '') {
         displayErrorMessages(msg);

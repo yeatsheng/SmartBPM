@@ -198,6 +198,31 @@ public class HRMWebService
         return jsonType;
     }
     /// <summary>
+    /// GetAtMonth
+    /// </summary>
+    /// <param name="inputData"></param>
+    /// <param name="jsonResult"></param>
+    /// <returns></returns>
+    public bool GetAtMonth(List<GetAtMonth> inputData, out string jsonResult)
+    {
+        jsonResult = string.Empty;
+        List<Dictionary<string, object>> input = new List<Dictionary<string, object>>();
+        var Url = string.Format("{0}/{1}", _configSrv.GetSetting("HRWebServiceUrl"), "Efintegration.asmx");
+        input = inputData.Select(x =>
+        new Dictionary<string, object>
+        {
+            { "pCoCode",x.pCoCode },
+            { "pYear",x.pYear },
+            { "pMonth",x.pMonth },
+        }).ToList();
+
+        //呼叫WebService取得資料
+        bool jsonType = _commonSrv.CallWebService(Url, "GetAtMonth", input, SoapVersion.Ver12, out jsonResult);
+        if (!jsonType) { _logSrv.Log(LogLevel.Warning, string.Format("{0}：{1}：{2}：", "HRMWebService", "GetAtMonth", "取得JSON失敗!!")); jsonResult = string.Empty; return false; }
+
+        return jsonType;
+    }
+    /// <summary>
     /// GetCoWorkList
     /// </summary>
     /// <param name="inputData"></param>

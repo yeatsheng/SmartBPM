@@ -170,7 +170,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624002"></script>
         <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="../../scripts/eForm/eform135.js?20250814005"></script>
+    <script src="../../scripts/eForm/eform135.js?20250917001"></script>
 
 
 
@@ -537,17 +537,9 @@
     <aspxform:XLabel ID="lblABS039" runat="server" />
     </td>
 
-
-
                             </tr>
                         </tbody>
                     </table>
-
-
-
-
-
-
 
                     <div class="mt-4">
                         <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" HasOption="true"></uc3:ucSelectCoSign>
@@ -794,11 +786,8 @@
             validateMsg = {
                 txtYMValue: '<%= PageLangs.Get("eform135_YMValue","計薪年月必填") %>',
                 txtYMERROR: '<%= PageLangs.Get("eform135_txtYMERROR","請輸入有效的YYYYMM格式") %>',
-
                 txtSDATEValue: '<%= PageLangs.Get("eform135_txtSDATEValue","考勤區間必填") %>',
-                //attachmentCountValue: '<%= PageLangs.Get("eform135_attachmentCountValue","請附加檔案") %>',
-                //attachFormValueValue: '<%= PageLangs.Get("eform135_attachFormValueValue","請附加表單") %>',
-                //coSignTextareaValue: '<%= PageLangs.Get("eform135_coSignTextareaValue","請選擇會簽人員") %>',
+                isClosefalse: '<%= PageLangs.Get("isClosefalse","「考勤未關帳，不允許送簽表單!」") %>',
             };
 
             var today = new Date();

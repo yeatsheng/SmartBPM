@@ -164,6 +164,96 @@ public class FRM135Service
     //}
 
 
+    /// <summary>
+    /// 檢查是否關帳
+    /// </summary>
+    /// <param IsClose=""></param>
+    /// <returns></returns>
+    public DataTable GetAtMonth(string cocode, string year, string month)
+    {
+        string jsonResult = "";
+        DataTable dt = new DataTable();
+
+        try
+        {
+            var inputList = new List<GetAtMonth>
+        {
+            new GetAtMonth { pCoCode = cocode, pYear = year, pMonth = month }
+        };
+
+            HRMWebService hrmSrv = new HRMWebService();
+            bool isSuccess = hrmSrv.GetAtMonth(inputList, out jsonResult);
+
+            if (isSuccess && !string.IsNullOrEmpty(jsonResult))
+            {
+                // 1. Parse 最外層 JArray
+                JArray root = JArray.Parse(jsonResult);
+
+                // 2. 先檢查第一個 <string>
+                string firstFlag = null;
+                if (root.Count > 0 &&
+                    root[0]["string"] != null &&
+                    ((JArray)root[0]["string"]).Count > 0)
+                {
+                    firstFlag = ((JArray)root[0]["string"])[0].ToString();
+                }
+
+                if (string.Compare(firstFlag, "Y", true) != 0)
+                {
+                    // 第一個不是 Y 就不處理
+                    return dt;
+                }
+
+                // 3. 取得第二個 <string>，實際上是 JSON
+                string innerJson = null;
+                if (root.Count > 0 &&
+                    root[0]["string"] != null &&
+                    ((JArray)root[0]["string"]).Count > 1)
+                {
+                    innerJson = ((JArray)root[0]["string"])[1].ToString();
+                }
+
+                if (string.IsNullOrEmpty(innerJson))
+                    return dt;
+
+                // 4. 解析內層 JSON
+                JObject innerObj = JObject.Parse(innerJson);
+
+                JToken diffgram = innerObj["diffgr:diffgram"];
+                if (diffgram != null)
+                {
+                    JToken newDataSet = diffgram["NewDataSet"];
+                    if (newDataSet != null)
+                    {
+                        JToken result = newDataSet["Result"];
+                        if (result != null)
+                        {
+                            // 建 DataTable
+                            dt.Columns.Add("BeginDate", typeof(string));
+                            dt.Columns.Add("EndDate", typeof(string));
+                            dt.Columns.Add("IsClose", typeof(string));
+
+                            DataRow dr = dt.NewRow();
+                            dr["BeginDate"] = result["BeginDate"] != null ? result["BeginDate"].ToString() : "";
+                            dr["EndDate"] = result["EndDate"] != null ? result["EndDate"].ToString() : "";
+                            dr["IsClose"] = result["IsClose"] != null ? result["IsClose"].ToString() : "";
+                            dt.Rows.Add(dr);
+                        }
+                    }
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine("GetAtMonth Error: " + ex.Message);
+        }
+
+        return dt;
+    }
+
+
+
+
     public DataTable GetMonthlyLeaveDataSUM(string cocode, string year, string month)
     {
         string jsonResult = "";
