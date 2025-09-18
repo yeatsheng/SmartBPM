@@ -25,5 +25,6 @@ public class FRM004
 	public string Agentid { get; set; }
 	public string Exceed_dept_limit { get; set; }
 	public string Late_applied_form { get; set; }
+	public string Agent_transfer { get; set; }
 }
 

@@ -1228,7 +1228,7 @@ public class FRM004Service
     /// <param name="enddate"></param>
     /// <param name="endtime"></param>
     /// <returns></returns> 
-    public string InsertAgentDataNewAgent(string cocode, string applyempno, string loginuser, string destinationUserC,string agentempno, string begindate, string begintime, string enddate, string endtime, string efagent)
+    public string InsertAgentDataNewAgent(string cocode, string applyempno, string loginuser, string destinationUserC,string agentempno, string begindate, string begintime, string enddate, string endtime, string efagent,string agenttransfer)
     {
         List<string> stationASigners = destinationUserC.Split(';').ToList();
         var endsigner = stationASigners[stationASigners.Count - 1];
@@ -1256,7 +1256,8 @@ public class FRM004Service
                     _logSrv.Log(LogLevel.Information, ex);
                 }
             }
-            UpdateAgentDataNewAgentEF(applyempno, agentempno, begindate, begintime, enddate, endtime);
+            if (agenttransfer.Equals("Y"))
+                UpdateAgentDataNewAgentEF(applyempno, agentempno, begindate, begintime, enddate, endtime);
         }
 
         return "Y";

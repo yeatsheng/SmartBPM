@@ -289,7 +289,7 @@ public class eForm004 : YZServiceHandler
     public object InsertAgentDataNewAgent(HttpContext context)
     {
         var formData = GetFormData<Form004Data>();
-        var result = _frmSrv.InsertAgentDataNewAgent(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyEmpNo, LoginUser.UserID, formData.FRM004.DestinationUserC, formData.FRM004.Agentid, formData.FRM004.Leave_begin_date, formData.FRM004.Leave_begin_time, formData.FRM004.Leave_end_date, formData.FRM004.Leave_end_time,formData.FRM004.Set_eflow_agent);
+        var result = _frmSrv.InsertAgentDataNewAgent(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyEmpNo, LoginUser.UserID, formData.FRM004.DestinationUserC, formData.FRM004.Agentid, formData.FRM004.Leave_begin_date, formData.FRM004.Leave_begin_time, formData.FRM004.Leave_end_date, formData.FRM004.Leave_end_time, formData.FRM004.Set_eflow_agent, formData.FRM004.Agent_transfer);
         return new { result };
     }
     public object SetLeaveApproveResult(HttpContext context)
