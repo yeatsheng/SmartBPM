@@ -123,6 +123,9 @@
         {
             listItem.Text = PageLangs.Get(string.Format("EForm004_chkSetagent_{0}", listItem.Value), listItem.Text);
         }
+
+        //顯示瞭解按鈕
+        if (bpStation.Equals("H")) uceFormApply.HasUnderstand = true;
     }
 
 </script>

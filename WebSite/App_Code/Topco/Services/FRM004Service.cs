@@ -1256,8 +1256,7 @@ public class FRM004Service
                     _logSrv.Log(LogLevel.Information, ex);
                 }
             }
-            if (efagent.Equals("Y"))
-                UpdateAgentDataNewAgentEF(applyempno,agentempno,begindate,begintime,enddate,endtime);
+            UpdateAgentDataNewAgentEF(applyempno, agentempno, begindate, begintime, enddate, endtime);
         }
 
         return "Y";
