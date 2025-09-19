@@ -630,9 +630,9 @@
 
 
                 // ⛔ 先刪除 HTML 表格的 A 欄（每列的第 0 欄）：
-                for (let row of tbl.rows) {
-                    row.deleteCell(0);
-                }
+                //for (let row of tbl.rows) {
+                //    row.deleteCell(0);
+                //}
 
                 // 合併 A1 到 H1，寫上 coName（公司名稱）
                 sheet.mergeCells('A1:H1');
@@ -648,7 +648,9 @@
 
                 const trs = tbl.querySelectorAll('tr');
                 trs.forEach((tr, rowIdx) => {
-                    const cells = Array.from(tr.querySelectorAll('th, td'));
+                    //const cells = Array.from(tr.querySelectorAll('th, td'));
+                    // ✅ 跳過每列的第一個 <th>/<td>，避免空白 A 欄
+                    const cells = Array.from(tr.querySelectorAll('th, td')).slice(1);
 
                     // 將第12到16欄（L~P）取出移到最後
                     const fixedPart = cells.slice(0, 11);             // 前11欄
