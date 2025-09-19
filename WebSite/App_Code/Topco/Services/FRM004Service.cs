@@ -123,16 +123,16 @@ public class FRM004Service
         {
             if (admranknew > 6)
             {
-                if (leavedays <= 1) bpChainId = overdeptcount.Equals("Y") ? "supers-4" : "supers-5";
-                if (leavedays > 1 && leavedays <= 3) bpChainId = overdeptcount.Equals("Y") ? "supers-3" : "supers-4";
-                if (leavedays > 3) bpChainId = "supers-0";
+                if (leavedays <= 1) bpChainId = overdeptcount.Equals("Y") ? "supers-3" : "supers-4";
+                if (leavedays > 1 && leavedays <= 3) bpChainId = overdeptcount.Equals("Y") ? "supers-2" : "supers-3";
+                if (leavedays > 3) bpChainId = overdeptcount.Equals("Y") ? "supers-0" : "supers-1";
             }
-            if (admranknew > 3 && admranknew <= 6)
+            if (admranknew >= 3 && admranknew <= 6)
             {
                 if (leavedays <= 3) bpChainId = overdeptcount.Equals("Y") ? "supers-0" : "supers-1";
                 if (leavedays > 3) bpChainId = "supers-0";
             }
-            if (admranknew <= 3) bpChainId = "supers-0";
+            if (admranknew < 3) bpChainId = "supers-0";
         }
         else if (cocode.StartsWith("T"))
         {
