@@ -126,6 +126,8 @@
 
         //顯示瞭解按鈕
         if (bpStation.Equals("H")) uceFormApply.HasUnderstand = true;
+
+        if(bpStation.Equals("FINISH")) uceFormFileUpload.ReadOnly = false;
     }
 
 </script>
