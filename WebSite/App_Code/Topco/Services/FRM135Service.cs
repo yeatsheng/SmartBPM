@@ -961,14 +961,13 @@ ORDER BY SORTNO
         System.Diagnostics.Debug.WriteLine(soapRequest);
         // 或者如果是 Console 應用：
         Console.WriteLine(soapRequest);
-
         try
         {
             // 判斷當前網址，選擇對應的 WebService URL
             string currentUrl = HttpContext.Current.Request.Url.ToString().ToLower();
             if (currentUrl.Contains("portal.topco-global.com/bpm"))
             {
-                url = string.Format("http://10.129.7.67/erpws/efIntegration_ERP.asmx");
+                url = string.Format("http://10.129.1.67/erpws/efIntegration_ERP.asmx");
             }
             else
             {
@@ -1017,6 +1016,63 @@ ORDER BY SORTNO
         {
             System.Diagnostics.Debug.WriteLine("Error in GetEmployType: " + ex.Message);
         }
+
+
+        //try
+        //{
+        //    // 判斷當前網址，選擇對應的 WebService URL
+        //    string currentUrl = HttpContext.Current.Request.Url.ToString().ToLower();
+        //    if (currentUrl.Contains("portal.topco-global.com/bpm"))
+        //    {
+        //        url = string.Format("http://10.129.7.67/erpws/efIntegration_ERP.asmx");
+        //    }
+        //    else
+        //    {
+        //        url = string.Format("http://10.129.7.61/erpws/efIntegration_ERP.asmx");
+        //    }
+
+        //    // 調用 WebService 並取得結果
+        //    //dt = GetServiceResult(url, out resultStatus, out errorMessage);
+
+
+        //    // 4. 建立 HttpWebRequest 並設定 Header
+        //    var request = (HttpWebRequest)WebRequest.Create(url);
+        //    request.Method = "POST";
+        //    request.ContentType = "text/xml; charset=utf-8";
+        //    // 這裡的 SOAPAction 就是告訴服務要執行哪個 Method
+        //    request.Headers.Add("SOAPAction", "\"http://tempuri.org/InsertMonthlyAttendanceSummary\"");
+
+        //    // 5. 把整個 soapRequest 寫到 Request Body
+        //    using (var stream = request.GetRequestStream())
+        //    using (var writer = new StreamWriter(stream))
+        //    {
+        //        writer.Write(soapRequest);
+        //    }
+
+        //    // 6. 拿到回應並讀成字串
+        //    string responseXml;
+        //    using (var response = (HttpWebResponse)request.GetResponse())
+        //    using (var reader = new StreamReader(response.GetResponseStream()))
+        //    {
+        //        responseXml = reader.ReadToEnd();
+        //    }
+
+
+        //    // 把結果寫入 BPM 表單欄位
+
+        //    string dhr211Result = "";
+        //    dhr211Result = responseXml;
+        //    var insval = Insfrm135DHR211Status(FormInstID, dhr211Result);
+
+        //    // 7. responseXml 就是 WebService 回傳的完整 SOAP Envelope
+        //    Console.WriteLine("回傳的 SOAP：");
+        //    Console.WriteLine(responseXml);
+
+        //}
+        //catch (Exception ex)
+        //{
+        //    System.Diagnostics.Debug.WriteLine("Error in GetEmployType: " + ex.Message);
+        //}
 
         return dt;
     }
