@@ -17,6 +17,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Services;
+using System.Data;
 
 public class eFormInternalClass : YZServiceHandler
 {
@@ -46,8 +47,7 @@ public class eFormInternalClass : YZServiceHandler
         switch (bpStation)
         {
             case "":
-                result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
-
+                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
                 break;
             case "B":
                 break;
@@ -59,11 +59,44 @@ public class eFormInternalClass : YZServiceHandler
             case "Finish":
                 break;
             default:
-                result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
+                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
                 break;
         }
 
         return result;
     }
 
+    public string GetClass(HttpContext context)
+    {
+        var ClassID = context.Request.QueryString["ClassID"];
+        DataTable dt = new DataTable();
+        dt = _frmSrv.GetClassInfo(ClassID);
+        string tResult = "";
+
+        if (dt.Rows.Count > 0)
+        {
+            for (int i = 0; i < dt.Rows.Count; i++)
+            {
+                if (i != dt.Rows.Count - 1)
+                    tResult += dt.Rows[i]["ClassContent"].ToString().Trim() + "Φ" + dt.Rows[i]["ClassTime"].ToString().Trim() + "Φ" + dt.Rows[i]["ClassLimit"].ToString().Trim() + "§";
+                else
+                    tResult += dt.Rows[i]["ClassContent"].ToString().Trim() + "Φ" + dt.Rows[i]["ClassTime"].ToString().Trim() + "Φ" + dt.Rows[i]["ClassLimit"].ToString().Trim();
+            }
+        }
+        return tResult;
+    }
+    public string CheckRegisterLimitClass(String ClassID)
+    {
+        DataTable dt = new DataTable();
+        dt = _frmSrv.CheckRegisterLimitetClass(ClassID);
+        string tResult = dt.Rows[0]['IsLimit'];
+        return tResult;
+    }
+    public string RefreshRegisterInfo(String ClassID, String empNo)
+    {
+        DataTable dt = new DataTable();
+        dt = _frmSrv.CheckRegisterLimitetClass(ClassID, empNo);
+        string tResult = dt.Rows[0]['IsLimit'];
+        return tResult;
+    }
 }

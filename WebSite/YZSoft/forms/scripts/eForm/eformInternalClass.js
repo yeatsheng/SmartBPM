@@ -4,17 +4,10 @@ function applyDoTransaction(data) {
     TOPCO.tempData = data;//固定用法，將區域變數指定給全域，這樣在AJAX呼叫後才指定的到(call by ref)
 
     if (!validation(data)) return false;
-    var frm217 = data['FormData']['FRM217'];
+    var frmInternalClass = data['FormData']['FRMInternalClass'];
    
-    var resultData = TOPCO.ajax('../../Handlers/eForm217.ashx?method=DoTransaction', data['FormData']);
-    TOPCO.setFormValue('FRM217', 'DestinationUserB', resultData.DestinationUserB);
-
-
-    var ScheduledDate = frm217['ScheduledDate'];
-    var ScheduledDateVal = ScheduledDate.substring(0, 10);
-    var titleFolio = valueText["titleFolioText"];
-    var updateFolio = titleFolio + "(" + ScheduledDateVal + ")";
-    TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', updateFolio);
+    var resultData = TOPCO.ajax('../../Handlers/eFormInternalClass.ashx?method=DoTransaction', data['FormData']);
+    TOPCO.setFormValue('FRMInternalClass', 'DestinationUserA', resultData.DestinationUserA);
 
     return true;
 }
@@ -33,62 +26,71 @@ function validation(data) {
     //if (validateMsg === undefined) return true;
     var msg = '';
     var msgTRUE = '';
-    var frm217 = data['FormData']['FRM217'];
-
-    if (frm217['VisitorName'] == '') {
-        msg += (validateMsg['txtVisitorNameValue'] + '\n');
-        result = false;
-    }
-    if (frm217['IntervieweeID'] == '') {
-        msg += (validateMsg['atcIntervieweeIDValue'] + '\n');
-        result = false;
-    }
-
-
-    if (bpStation == "D") {
-        if (frm217['ArrivalDate'] == '') {
-            msg += (validateMsg['dtpArrivalDateValue'] + '\n');
-            result = false;
+    var RegisterLimit = '';
+    var frmInternalClass = data['FormData']['FRMInternalClass'];
+    $.ajax({
+        type: 'Post',
+        url: '../../Handlers/eFormInternalClass.ashx?method=CheckRegisterLimit&ClassID=' + frmInternalClass['ClassID'],
+        async: false,
+        success: function (result) {
+            var data = JSON.parse(result);
+            RegisterLimit = data;
+            return data.success;
+        },
+        error: function (jqXHR, textStatus, errorThrown) {
         }
-        if (frm217['ArrivalTime'] == '') {
-            msg += (validateMsg['txtArrivalTimeValue'] + '\n');
-            result = false;
-        }
-        debugger;
-        if (frm217['ArrivalTime'] !== '') {
-            // 定义 HH:MM 格式的正则表达式
-            var timeRegex = /^([01]\d|2[0-3]):([0-5]\d)$/;
-            // 检查 ArrivalTime 是否符合 HH:MM 格式
-            if (!timeRegex.test(frm217['ArrivalTime'])) {
-                msg += (validateMsg['errorArrivalTimeValue'] + '\n');
-                result = false;
+    });
+
+    if (RegisterLimit == 'false') {
+        msg += (validateMsg['txtRegisterLimitValue'] + '\n');
+    }
+    if (RegisterLimit == 'true') {
+        $.ajax({
+            type: 'Post',
+            url: '../../Handlers/eFormInternalClass.ashx?method=RefreshRegisterInfo&ClassID=' + frmInternalClass['ClassID'] + '&empNo=' + frmInternalClass['RegisterUser'],
+            async: false,
+            success: function (result) {
+                var data = JSON.parse(result);
+                return data.success;
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
             }
-        }
-
-        if (frm217['LeaveDate'] == '') {
-            msg += (validateMsg['dtpLeaveDateValue'] + '\n');
-            result = false;
-        }
-        if (frm217['LeaveTime'] == '') {
-            msg += (validateMsg['txtLeaveTimeValue'] + '\n');
-            result = false;
-        }
-        if (frm217['LeaveTime'] !== '') {
-            var timeRegex = /^([01]\d|2[0-3]):([0-5]\d)$/;
-            if (!timeRegex.test(frm217['LeaveTime'])) {
-                msg += (validateMsg['errorLeaveTimeValue'] + '\n');
-                result = false;
-            }
-        }
+        });
     }
-  
-
     if (msg != '') alert(msg + msgTRUE);
 
-     return msg == '' ;
-
+    return msg == '' ;
 }
+function ClassContentChange(val) {
+    debugger;
+    var ClassContentList = '';
+    if (val == '') {
+        return val;
+    }
+    $.ajax({
+        type: 'Post',
+        url: '../../Handlers/eFormInternalClass.ashx?method=GetClass&ClassID=' + val,
+        async: false,
+        data: JSON.stringify(data['FormData']),
+        success: function (result) {
+            var data = JSON.parse(result);
+            ClassContentList = data;
+            return data.success;
+        },
+        error: function (jqXHR, textStatus, errorThrown) {
+        }
+    });
+    debugger;
+    var GetClassContent = ClassContentList.split("§");
 
+    debugger;
+    var GetClassdetail = '';
+    GetClassdetail = GetClassContent[0].split("Φ");
+    $('#lblClassContent .yz-xform-field-label').text(GetClassdetail[0]);
+    $('#lblClassTime .yz-xform-field-label').text(GetClassdetail[1]);
+    $('#lblClassLimit .yz-xform-field-label').text(GetClassdetail[2]);
+    return "";
+}
 
 
 

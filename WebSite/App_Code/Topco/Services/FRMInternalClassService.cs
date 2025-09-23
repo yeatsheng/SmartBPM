@@ -22,30 +22,11 @@ public class FRMInternalClassService
     }
 
     /// <summary>
-    /// 取得受訪者資料
-    /// </summary>
-    /// <returns>受訪者資料</returns>
-    public DataTable GetInterviewee()
-    {
-        var sql = string.Format(@"
-                        select A.deptno,B.deptabbv,A.empno,A.empnamec empdata,A.empnamec,A.empno,B.cocode empvalues
-from dcd003$master A,dcd002$master B 
-where A.cocode=B.cocode and A.deptno=B.deptno and A.quitdate is null and A.estatus in ('1','2') 
-order by A.cocode,A.deptno,A.empno
-");
-
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
-        {
-            return ee.ExecuteDataTable(sql);
-        }
-    }
-
-    /// <summary>
     /// 取得相關會簽人員的簽核資訊
     /// </summary>
     /// <param name="formData"></param>
     /// <returns></returns>
-    public string GetAllUsersInStationB(FormInternalClassData formData)
+    public string GetAllUsersInStationA(FormInternalClassData formData)
     {
         var nextUser = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN);
 
@@ -53,6 +34,49 @@ order by A.cocode,A.deptno,A.empno
 
         return nextUser;
     }
- 
 
+    //導入課程名稱
+    public DataTable GetClass()
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = string.Format(@"
+                        select ClassID, ClassName from FRMInternalClass_R1 where enable = 'Y'
+            ");
+            return ee.ExecuteDataTable(sql);
+        }
+    }
+    //導入課程資訊
+    public DataTable GetClassInfo(string ClassID)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = string.Format(@"
+                        select ClassContent, ClassTime, ClassLimit from FRMInternalClass_R1 where ClassID = '{0}' and Enable = 'Y'
+            ", ClassID);
+            return ee.ExecuteDataTable(sql);
+        }
+    }
+    //更新報名人數與工號
+    public DataTable RefreshRegisterInfo(string ClassID, string empNo)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = string.Format(@"
+                        update FRMInternalClass_R1 set RegisterLimit = RegisterLimit+1, RegisterUser = concat(RegisterUser, '{1},') where ClassID = '{0}' and Enable = 'Y'
+            ", ClassID, empNo);
+            return ee.ExecuteDataTable(sql);
+        }
+    }
+    //檢查課程人數是否已滿
+    public DataTable CheckRegisterLimitClass(string ClassID)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = string.Format(@"
+                select case when ClassLimit > RegisterLimit then 'true' else 'false' end as IsLimit from FRMInternalClass_R1 where ClassID = '{0}' and Enable = 'Y'
+            ", ClassID);
+            return ee.ExecuteDataTable(sql);
+        }
+    }
 }
