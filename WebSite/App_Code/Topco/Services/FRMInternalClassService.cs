@@ -41,7 +41,7 @@ public class FRMInternalClassService
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             var sql = string.Format(@"
-                        select ClassID, ClassName from FRMInternalClass_R1 where enable = 'Y'
+                        select ClassID, ClassName from FRMInternalClass_R1 where Enable = 'Y'
             ");
             return ee.ExecuteDataTable(sql);
         }

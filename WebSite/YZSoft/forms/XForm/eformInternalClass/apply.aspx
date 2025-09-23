@@ -24,14 +24,17 @@
         uceFormHeader.FormName = formName;
 
         ddlClassName.XDataBind = ddlClassName.GetBPMBindingString(masterTable);
+        lblClassID.XDataBind = lblClassID.GetBPMBindingString(masterTable);
         lblClassContent.XDataBind = lblClassContent.GetBPMBindingString(masterTable);
         lblClassLimit.XDataBind = lblClassLimit.GetBPMBindingString(masterTable);
         lblClassTime.XDataBind = lblClassTime.GetBPMBindingString(masterTable);
-        hidClassName.XDataBind = hidClassName.GetBPMBindingString(masterTable);
+        //hidClassName.XDataBind = hidClassName.GetBPMBindingString(masterTable);
+        lblClassIDTitle.InnerText = PageLangs.Get("EFormInternalClass_ClassID", "課號");
         lblClassContentTitle.InnerText = PageLangs.Get("EFormInternalClass_ClassContent", "課程內容");
         lblClassLimitTitle.InnerText = PageLangs.Get("EFormInternalClass_ClassLimit", "課程人數限制");
         lblClassTimeTitle.InnerText = PageLangs.Get("EFormInternalClass_ClassTime", "上課時間");
-        hidClassName.Express = string.Format("javascript('ClassContentChange',{0})", ddlClassName.XDataBind);
+        hidExecute.Express = string.Format("javascript('ClassContentChange',{0})", ddlClassName.XDataBind);
+        hfBpStation.Value = GetBPstation();
 
         Bind(srv);
     }
@@ -56,7 +59,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eformInternalClass.js?202509230002"></script>
+    <script src="../../scripts/eForm/eformInternalClass.js?202509230004"></script>
 </head>
 <body>
     <form runat="server">
@@ -75,13 +78,15 @@
                         </div>
                         <div class="col-10 ContentA">
                             <aspxform:XDropDownList ID="ddlClassName" runat="server" class="form-select" aria-label="Default select example" DataTextField="ClassName" DataValueField="ClassID" SearchField="ClassID" onchange=""></aspxform:XDropDownList>
-                            <aspxform:XTextBox ID="hidClassName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                           <%-- <aspxform:XTextBox ID="hidClassName" runat="server" HiddenInput="true"></aspxform:XTextBox>--%>
+                            <aspxform:XTextBox ID="hidExecute" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
                     <table id="tableD1" runat="server" class="table table-bordered mt-4">
                         <thead class="table-secondary">
                             <tr>
                                 <th class="d-none" style="width: 100px;" id="thGno" runat="server"/>
+                                <th class="TBborder bg-gray align-middle" id="lblClassIDTitle" runat="server" />
                                 <th class="TBborder bg-gray align-middle" id="lblClassContentTitle" runat="server" />
                                 <th class="TBborder bg-gray align-middle" id="lblClassTimeTitle" runat="server" />
                                 <th class="TBborder bg-gray align-middle" id="lblClassLimitTitle" runat="server" />
@@ -89,6 +94,9 @@
                         </thead>
                         <tbody>
                             <tr>
+                                <td class="TBborder col-3 align-middle">
+                                    <aspxform:XLabel ID="lblClassID" runat="server"></aspxform:XLabel>
+                                </td>
                                 <td class="TBborder col-3 align-middle">
                                     <aspxform:XLabel ID="lblClassContent" runat="server"></aspxform:XLabel>
                                 </td>

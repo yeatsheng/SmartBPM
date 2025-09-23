@@ -28,9 +28,10 @@ function validation(data) {
     var msgTRUE = '';
     var RegisterLimit = '';
     var frmInternalClass = data['FormData']['FRMInternalClass'];
+    debugger;
     $.ajax({
         type: 'Post',
-        url: '../../Handlers/eFormInternalClass.ashx?method=CheckRegisterLimit&ClassID=' + frmInternalClass['ClassID'],
+        url: '../../Handlers/eFormInternalClass.ashx?method=CheckRegisterLimitClass&ClassID=' + frmInternalClass['ClassID'],
         async: false,
         success: function (result) {
             var data = JSON.parse(result);
@@ -40,14 +41,17 @@ function validation(data) {
         error: function (jqXHR, textStatus, errorThrown) {
         }
     });
+    debugger;
 
     if (RegisterLimit == 'false') {
         msg += (validateMsg['txtRegisterLimitValue'] + '\n');
     }
+    debugger;
     if (RegisterLimit == 'true') {
+        debugger;
         $.ajax({
             type: 'Post',
-            url: '../../Handlers/eFormInternalClass.ashx?method=RefreshRegisterInfo&ClassID=' + frmInternalClass['ClassID'] + '&empNo=' + frmInternalClass['RegisterUser'],
+            url: '../../Handlers/eFormInternalClass.ashx?method=RefreshRegisterInfo&ClassID=' + frmInternalClass['ClassID'] + '&empNo=' + data['FormData']['APP_EFORM_COMMON']['ApplyEmpNo'],
             async: false,
             success: function (result) {
                 var data = JSON.parse(result);
@@ -62,7 +66,6 @@ function validation(data) {
     return msg == '' ;
 }
 function ClassContentChange(val) {
-    debugger;
     var ClassContentList = '';
     if (val == '') {
         return val;
@@ -71,8 +74,8 @@ function ClassContentChange(val) {
         type: 'Post',
         url: '../../Handlers/eFormInternalClass.ashx?method=GetClass&ClassID=' + val,
         async: false,
-        data: JSON.stringify(data['FormData']),
         success: function (result) {
+            console.log('success', result);
             var data = JSON.parse(result);
             ClassContentList = data;
             return data.success;
@@ -80,12 +83,11 @@ function ClassContentChange(val) {
         error: function (jqXHR, textStatus, errorThrown) {
         }
     });
-    debugger;
     var GetClassContent = ClassContentList.split("§");
 
-    debugger;
     var GetClassdetail = '';
     GetClassdetail = GetClassContent[0].split("Φ");
+    $('#lblClassID .yz-xform-field-label').text(val);
     $('#lblClassContent .yz-xform-field-label').text(GetClassdetail[0]);
     $('#lblClassTime .yz-xform-field-label').text(GetClassdetail[1]);
     $('#lblClassLimit .yz-xform-field-label').text(GetClassdetail[2]);

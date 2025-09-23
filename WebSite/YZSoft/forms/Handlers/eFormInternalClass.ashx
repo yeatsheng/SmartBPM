@@ -85,18 +85,20 @@ public class eFormInternalClass : YZServiceHandler
         }
         return tResult;
     }
-    public string CheckRegisterLimitClass(String ClassID)
+    public string CheckRegisterLimitClass(HttpContext context)
     {
+        var ClassID = context.Request.QueryString["ClassID"];
         DataTable dt = new DataTable();
-        dt = _frmSrv.CheckRegisterLimitetClass(ClassID);
-        string tResult = dt.Rows[0]['IsLimit'];
+        dt = _frmSrv.CheckRegisterLimitClass(ClassID);
+        string tResult = dt.Rows[0]["IsLimit"].ToString().Trim();
         return tResult;
     }
-    public string RefreshRegisterInfo(String ClassID, String empNo)
+    public string RefreshRegisterInfo(HttpContext context)
     {
+        var ClassID = context.Request.QueryString["ClassID"];
+        var empNo = context.Request.QueryString["empNo"];
         DataTable dt = new DataTable();
-        dt = _frmSrv.CheckRegisterLimitetClass(ClassID, empNo);
-        string tResult = dt.Rows[0]['IsLimit'];
-        return tResult;
+        dt = _frmSrv.RefreshRegisterInfo(ClassID, empNo);
+        return "";
     }
 }

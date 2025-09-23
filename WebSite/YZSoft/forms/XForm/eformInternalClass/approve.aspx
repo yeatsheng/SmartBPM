@@ -26,10 +26,12 @@
         hfBpStation.Value = bpStation;
         
         ddlClassName.XDataBind = ddlClassName.GetBPMBindingString(masterTable);
+        lblClassID.XDataBind = lblClassID.GetBPMBindingString(masterTable);
         lblClassContent.XDataBind = lblClassContent.GetBPMBindingString(masterTable);
         lblClassLimit.XDataBind = lblClassLimit.GetBPMBindingString(masterTable);
         lblClassTime.XDataBind = lblClassTime.GetBPMBindingString(masterTable);
         hidClassName.XDataBind = hidClassName.GetBPMBindingString(masterTable);
+        lblClassIDTitle.InnerText = PageLangs.Get("EFormInternalClass_ClassID", "課號");
         lblClassContentTitle.InnerText = PageLangs.Get("EFormInternalClass_ClassContent", "課程內容");
         lblClassLimitTitle.InnerText = PageLangs.Get("EFormInternalClass_ClassLimit", "課程人數限制");
         lblClassTimeTitle.InnerText = PageLangs.Get("EFormInternalClass_ClassTime", "上課時間");
@@ -76,6 +78,7 @@
                         <thead class="table-secondary">
                             <tr>
                                 <th class="d-none" style="width: 100px;" id="thGno" runat="server"/>
+                                <th class="TBborder bg-gray align-middle" id="lblClassIDTitle" runat="server" />
                                 <th class="TBborder bg-gray align-middle" id="lblClassContentTitle" runat="server" />
                                 <th class="TBborder bg-gray align-middle" id="lblClassTimeTitle" runat="server" />
                                 <th class="TBborder bg-gray align-middle" id="lblClassLimitTitle" runat="server" />
@@ -83,6 +86,9 @@
                         </thead>
                         <tbody>
                             <tr>
+                                <td class="TBborder col-3 align-middle">
+                                    <aspxform:XLabel ID="lblClassID" runat="server"></aspxform:XLabel>
+                                </td>
                                 <td class="TBborder col-3 align-middle">
                                     <aspxform:XLabel ID="lblClassContent" runat="server"></aspxform:XLabel>
                                 </td>
