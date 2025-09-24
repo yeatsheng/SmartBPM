@@ -15,8 +15,6 @@ function applyDoTransaction(data) {
 function approveDoTransaction(data) {
     TOPCO.tempData = data;//固定用法，將區域變數指定給全域，這樣在AJAX呼叫後才指定的到(call by ref)
 
-    if (!validation(data)) return false;
-
     return true;
 }
 
