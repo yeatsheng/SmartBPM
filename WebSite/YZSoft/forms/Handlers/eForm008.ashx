@@ -61,7 +61,7 @@ public class eForm008 : YZServiceHandler
             //由階層主管關卡歸檔
             var destinationUsers = formData.FRM008.DestinationUserF.Split(';');
             var lastUser = destinationUsers.Any() ? destinationUsers[destinationUsers.Length - 1] : string.Empty;
-            if (bpStation == "F" && isdelayed == "N" && ishrfinish == "N" && _frmSrv.GetOwnerAccount(taskid, bpStation,LoginUser.UserID) == lastUser)
+            if (bpStation == "F" && isdelayed == "N" && ishrfinish == "N" && _frmSrv.GetOwnerAccount(taskid, bpStation, LoginUser.UserID) == lastUser)
             {
                 _frmSrv.UpdateAttendanceCard("PlanState_003", "OperatorResult_001", forminstid);
             }
@@ -205,6 +205,24 @@ public class eForm008 : YZServiceHandler
                 //補登原因為忘刷卡每月次數檢核
                 var splitRegdates = formData.FRM008.regdates.Split('/');
                 var regCount = Convert.ToDecimal(_frmSrv.GetMonthRegCount(formData.FRM008.regreason, formData.FRM008.empno, splitRegdates[0], splitRegdates[1]));
+                //每個勾選項分開計算次數(本表單)
+                if (!string.IsNullOrEmpty(formData.FRM008.worktimes))
+                {
+                    regCount++;
+                }
+                if (!string.IsNullOrEmpty(formData.FRM008.worktimee))
+                {
+                    regCount++;
+                }
+                if (!string.IsNullOrEmpty(formData.FRM008.resttimes))
+                {
+                    regCount++;
+                }
+                if (!string.IsNullOrEmpty(formData.FRM008.resttimee))
+                {
+                    regCount++;
+                }
+
                 if (cocode.StartsWith("T"))
                 {
                     if (regCount >= 2)
@@ -221,7 +239,7 @@ public class eForm008 : YZServiceHandler
                 }
                 if (!new List<string> { "Z", "T" }.Contains(cocode.Substring(0, 1)))
                 {
-                    if (!_frmSrv.IsScheduler(formData.FRM008.empno) && regCount >= 2)
+                    if (!_frmSrv.IsScheduler(formData.FRM008.empno) && regCount > 2)
                     {
                         result.RegCountCheck_Month = "N";
                     }
@@ -235,7 +253,24 @@ public class eForm008 : YZServiceHandler
                     {
                         regcount_year += Convert.ToDecimal(_frmSrv.GetMonthRegCount(formData.FRM008.regreason, formData.FRM008.empno, splitRegdates[0], i.ToString()));
                     }
-                    if (regcount_year >= 10)
+                    //每個勾選項分開計算次數(本表單)
+                    if (!string.IsNullOrEmpty(formData.FRM008.worktimes))
+                    {
+                        regcount_year++;
+                    }
+                    if (!string.IsNullOrEmpty(formData.FRM008.worktimee))
+                    {
+                        regcount_year++;
+                    }
+                    if (!string.IsNullOrEmpty(formData.FRM008.resttimes))
+                    {
+                        regcount_year++;
+                    }
+                    if (!string.IsNullOrEmpty(formData.FRM008.resttimee))
+                    {
+                        regcount_year++;
+                    }
+                    if (regcount_year > 10)
                     {
                         result.RegCountCheck_Year = "N";
                     }
