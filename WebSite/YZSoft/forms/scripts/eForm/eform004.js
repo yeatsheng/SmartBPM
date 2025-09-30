@@ -170,8 +170,8 @@ function validation(data) {
         }
         for (var i = 0; i < $('#tableD1 tr #lblleave_type_name').length; i++) {
             var leavetypecode = $("div[id=hidleave_type_code]").eq(i).find('input').val();
-            //假別選擇公假(健檢半日)
-            if (leavetypecode === companycode + '314' && $('#ucUsereFormHistory_atcAttachForm_txt_Value').val().indexOf('076.') === -1) {
+            //假別選擇公假(健檢半日)(J10不卡控)
+            if (cocode !== 'J10' && leavetypecode === companycode + '314' && $('#ucUsereFormHistory_atcAttachForm_txt_Value').val().indexOf('076.') === -1) {
                 msg += (validateMsg["WelfareValue"] + '\n');
                 result = false;
                 if (msg != '') alert(msg);
