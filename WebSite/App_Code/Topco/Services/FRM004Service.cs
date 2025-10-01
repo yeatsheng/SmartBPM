@@ -678,11 +678,15 @@ public class FRM004Service
     /// <returns></returns>
     public IEnumerable<FRM004Agent> getIsAgent(string empno,string begin,string end)
     {
-        var sql = string.Format(@"select m.FormInstID,Empno,Empnamec,STRING_AGG(leave_type_name, '/') leave_type_name,State,Leave_begin_date,Leave_begin_time,Leave_end_date,Leave_end_time,Set_eflow_agent,Set_weberp_agent from TOPCO_BPM.dbo.frm004 m 
-            left join TOPCO_BPM.dbo.frm004_d1 d on m.TaskID=d.TaskID 
+        var sql = string.Format(@"select m.FormInstID,Empno,Empnamec,leave_type_name = STUFF((
+        SELECT '/' + d.leave_type_name
+        FROM TOPCO_BPM.dbo.frm004_d1 d
+        WHERE d.TaskID = m.TaskID
+        FOR XML PATH(''), TYPE
+        ).value('.', 'nvarchar(max)'), 1, 1, ''),State,Leave_begin_date,Leave_begin_time,Leave_end_date,Leave_end_time,Set_eflow_agent,Set_weberp_agent from TOPCO_BPM.dbo.frm004 m 
             left join BPMDB.dbo.BPMInstTasks b on m.TaskID=b.TaskID 
             where Agentid =@empno and leave_begin_date+' '+ leave_begin_time<=@end and leave_end_date+' '+ leave_end_time>=@begin and b.State='Approved'
-            group by m.FormInstID,Empno,Empnamec,State,Leave_begin_date,Leave_begin_time,Leave_end_date,Leave_end_time,Set_eflow_agent,Set_weberp_agent");
+            group by m.TaskID,m.FormInstID,Empno,Empnamec,State,Leave_begin_date,Leave_begin_time,Leave_end_date,Leave_end_time,Set_eflow_agent,Set_weberp_agent");
         var sqlParams = new { empno = empno, begin = begin, end = end };
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
