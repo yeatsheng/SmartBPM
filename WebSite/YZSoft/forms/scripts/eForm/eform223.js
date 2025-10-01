@@ -27,7 +27,6 @@ function validation(data) {
     var RegisterLimit = '';
     var RegisterAgain = '';
     var frm223 = data['FormData']['FRM223'];
-    debugger;
 
     // 檢查是否有選擇課程
     if (frm223['ClassID'] == '') {
@@ -47,11 +46,11 @@ function validation(data) {
         error: function (jqXHR, textStatus, errorThrown) {
         }
     });
-    debugger;
 
     if (RegisterAgain == 'false') {
         msg += (validateMsg['txtRegisterAgainValue'] + '\n');
     }
+    debugger;
 
     // 檢查是否超出報名上限
     $.ajax({
@@ -66,7 +65,6 @@ function validation(data) {
         error: function (jqXHR, textStatus, errorThrown) {
         }
     });
-    debugger;
 
     if (RegisterLimit == 'false') {
         msg += (validateMsg['txtRegisterLimitValue'] + '\n');
@@ -75,7 +73,6 @@ function validation(data) {
 
     //確認可報名，填入資料
     if (RegisterLimit == 'true' && RegisterAgain == 'true') {
-        debugger;
         $.ajax({
             type: 'Post',
             url: '../../Handlers/eForm223.ashx?method=RefreshRegisterInfo&ClassID=' + frm223['ClassID'] + '&empNo=' + data['FormData']['APP_EFORM_COMMON']['ApplyEmpNo'] + '&empName=' + data['FormData']['APP_EFORM_COMMON']['ApplyEmpName'] + '&ClassName=' + frm223['ClassContent'],
