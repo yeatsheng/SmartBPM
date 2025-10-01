@@ -1,13 +1,13 @@
-﻿var formId = "FRMInternalClass";
+﻿var formId = "FRM223";
 
 function applyDoTransaction(data) {
     TOPCO.tempData = data;//固定用法，將區域變數指定給全域，這樣在AJAX呼叫後才指定的到(call by ref)
 
     if (!validation(data)) return false;
-    var frmInternalClass = data['FormData']['FRMInternalClass'];
+    var frm223 = data['FormData']['FRM223'];
    
-    var resultData = TOPCO.ajax('../../Handlers/eFormInternalClass.ashx?method=DoTransaction', data['FormData']);
-    TOPCO.setFormValue('FRMInternalClass', 'DestinationUserA', resultData.DestinationUserA);
+    var resultData = TOPCO.ajax('../../Handlers/eForm223.ashx?method=DoTransaction', data['FormData']);
+    TOPCO.setFormValue('FRM223', 'DestinationUserA', resultData.DestinationUserA);
 
     return true;
 }
@@ -25,11 +25,33 @@ function validation(data) {
     var msg = '';
     var msgTRUE = '';
     var RegisterLimit = '';
-    var frmInternalClass = data['FormData']['FRMInternalClass'];
+    var RegisterAgain = '';
+    var frm223 = data['FormData']['FRM223'];
     debugger;
+
+    // 檢查是否報名過
     $.ajax({
         type: 'Post',
-        url: '../../Handlers/eFormInternalClass.ashx?method=CheckRegisterLimitClass&ClassID=' + frmInternalClass['ClassID'],
+        url: '../../Handlers/eForm223.ashx?method=CheckRegisterAgain&EmpNo=' + YZSoft.LoginUser.Account + '&ClassID=' + frm223['ClassID'],
+        async: false,
+        success: function (result) {
+            var data = JSON.parse(result);
+            RegisterAgain = data;
+            return data.success;
+        },
+        error: function (jqXHR, textStatus, errorThrown) {
+        }
+    });
+    debugger;
+
+    if (RegisterAgain == 'false') {
+        msg += (validateMsg['txtRegisterAgainValue'] + '\n');
+    }
+
+    // 檢查是否超出報名上限
+    $.ajax({
+        type: 'Post',
+        url: '../../Handlers/eForm223.ashx?method=CheckRegisterLimitClass&ClassID=' + frm223['ClassID'],
         async: false,
         success: function (result) {
             var data = JSON.parse(result);
@@ -45,11 +67,13 @@ function validation(data) {
         msg += (validateMsg['txtRegisterLimitValue'] + '\n');
     }
     debugger;
-    if (RegisterLimit == 'true') {
+
+    //確認可報名，填入資料
+    if (RegisterLimit == 'true' && RegisterAgain == 'true') {
         debugger;
         $.ajax({
             type: 'Post',
-            url: '../../Handlers/eFormInternalClass.ashx?method=RefreshRegisterInfo&ClassID=' + frmInternalClass['ClassID'] + '&empNo=' + data['FormData']['APP_EFORM_COMMON']['ApplyEmpNo'],
+            url: '../../Handlers/eForm223.ashx?method=RefreshRegisterInfo&ClassID=' + frm223['ClassID'] + '&empNo=' + data['FormData']['APP_EFORM_COMMON']['ApplyEmpNo'] + '&empName=' + data['FormData']['APP_EFORM_COMMON']['ApplyEmpName'] + '&ClassName=' + frm223['ClassContent'],
             async: false,
             success: function (result) {
                 var data = JSON.parse(result);
@@ -70,7 +94,7 @@ function ClassContentChange(val) {
     }
     $.ajax({
         type: 'Post',
-        url: '../../Handlers/eFormInternalClass.ashx?method=GetClass&ClassID=' + val,
+        url: '../../Handlers/eForm223.ashx?method=GetClass&ClassID=' + val,
         async: false,
         success: function (result) {
             console.log('success', result);

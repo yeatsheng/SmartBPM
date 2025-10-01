@@ -16,10 +16,10 @@
 
     protected void Page_Load(object sender, EventArgs e)
     {
-        var masterTable = "FRMInternalClass";
-        var srv = new FRMInternalClassService(_dbSrv);
-        var formData = GetFormData<FormInternalClassData>();
-        var formName = PageLangs.Get("EFormName_InternalClass", "內部課程報名表");
+        var masterTable = "FRM223";
+        var srv = new FRM223Service(_dbSrv);
+        var formData = GetFormData<Form223Data>();
+        var formName = PageLangs.Get("EFormName_223", "內部課程報名表");
         Title = formName;
         uceFormHeader.FormName = formName;
 
@@ -29,16 +29,16 @@
         lblClassLimit.XDataBind = lblClassLimit.GetBPMBindingString(masterTable);
         lblClassTime.XDataBind = lblClassTime.GetBPMBindingString(masterTable);
         //hidClassName.XDataBind = hidClassName.GetBPMBindingString(masterTable);
-        lblClassIDTitle.InnerText = PageLangs.Get("EFormInternalClass_ClassID", "課號");
-        lblClassContentTitle.InnerText = PageLangs.Get("EFormInternalClass_ClassContent", "課程內容");
-        lblClassLimitTitle.InnerText = PageLangs.Get("EFormInternalClass_ClassLimit", "課程人數限制");
-        lblClassTimeTitle.InnerText = PageLangs.Get("EFormInternalClass_ClassTime", "上課時間");
+        lblClassIDTitle.InnerText = PageLangs.Get("EForm223_ClassID", "課號");
+        lblClassContentTitle.InnerText = PageLangs.Get("EForm223_ClassContent", "課程內容");
+        lblClassLimitTitle.InnerText = PageLangs.Get("EForm223_ClassLimit", "課程人數限制");
+        lblClassTimeTitle.InnerText = PageLangs.Get("EForm223_ClassTime", "上課時間");
         hidExecute.Express = string.Format("javascript('ClassContentChange',{0})", ddlClassName.XDataBind);
         hfBpStation.Value = GetBPstation();
 
         Bind(srv);
     }
-    private void Bind(FRMInternalClassService srv)
+    private void Bind(FRM223Service srv)
     {
         ddlClassName.DataSource = srv.GetClass();
         ddlClassName.DataBind();
@@ -49,7 +49,7 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:xform="xmlns:xform">
 <head runat="server">
-    <title><%=PageLangs.Get("EFormName_InternalClass", "內部課程報名表")%></title>
+    <title><%=PageLangs.Get("EFormName_223", "內部課程報名表")%></title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1, maximum-scale=0.5" />
     <link rel="stylesheet" href="../../style/eForm/style.css?20220713001">
@@ -59,7 +59,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eformInternalClass.js?202509240002"></script>
+    <script src="../../scripts/eForm/eform223.js?202510010003"></script>
 </head>
 <body>
     <form runat="server">
@@ -74,7 +74,7 @@
                     </br>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EFormInternalClass_ClassName", "課程名稱")%>
+                            <%=PageLangs.Get("EForm223_ClassName", "課程名稱")%>
                         </div>
                         <div class="col-10 ContentA">
                             <aspxform:XDropDownList ID="ddlClassName" runat="server" class="form-select" aria-label="Default select example" DataTextField="ClassName" DataValueField="ClassID" SearchField="ClassID" onchange=""></aspxform:XDropDownList>
@@ -147,11 +147,12 @@
             TOPCO.lockRejectForm();//退件後會將所有欄位(BPM控件)設定為唯讀
         });
         valueText = {
-            titleFolioText: '<%= PageLangs.Get("eformInternalClass_titleFolioText", "內部課程報名表")%>',
+            titleFolioText: '<%= PageLangs.Get("eform223_titleFolioText", "內部課程報名表")%>',
         };
         //必填欄位
         validateMsg = {
-            txtRegisterLimitValue: "<%= PageLangs.Get("eformInternalClass_validate_txtRegisterLimit","該課程報名已滿！") %>",
+            txtRegisterLimitValue: "<%= PageLangs.Get("eform223_validate_txtRegisterLimit","該課程報名已滿！") %>",
+            txtRegisterAgainValue: "<%= PageLangs.Get("eform223_validate_txtRegisterAgain","您已報名過此課程！") %>",
         };
     </script>
 

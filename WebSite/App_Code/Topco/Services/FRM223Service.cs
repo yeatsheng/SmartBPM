@@ -7,15 +7,15 @@ using Topco.DAL.Services.DB;
 using Topco.Utility.Service.Authentication;
 
 /// <summary>
-/// FRMInternalClassService 的摘要描述
+/// FRM223Service 的摘要描述
 /// </summary>
-public class FRMInternalClassService
+public class FRM223Service
 {
     private readonly IDbService _dbSrv;
     private readonly ProcessService _procSrv;
-    private const string FORM_ID = "InternalClass";
+    private const string FORM_ID = "223";
 
-    public FRMInternalClassService(IDbService dbSrv)
+    public FRM223Service(IDbService dbSrv)
     {
         _dbSrv = dbSrv;
         _procSrv = new ProcessService();
@@ -26,7 +26,7 @@ public class FRMInternalClassService
     /// </summary>
     /// <param name="formData"></param>
     /// <returns></returns>
-    public string GetAllUsersInStationA(FormInternalClassData formData)
+    public string GetAllUsersInStationA(Form223Data formData)
     {
         var nextUser = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN);
 
@@ -41,7 +41,7 @@ public class FRMInternalClassService
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             var sql = string.Format(@"
-                        select ClassID, ClassName from FRMInternalClass_R1 where Enable = 'Y'
+                        select ClassID, ClassName from FRM223_R1 where Enable = 'Y'
             ");
             return ee.ExecuteDataTable(sql);
         }
@@ -52,19 +52,31 @@ public class FRMInternalClassService
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             var sql = string.Format(@"
-                        select ClassContent, ClassTime, ClassLimit from FRMInternalClass_R1 where ClassID = '{0}' and Enable = 'Y'
+                        select ClassContent, ClassTime, ClassLimit from FRM223_R1 where ClassID = '{0}' and Enable = 'Y'
             ", ClassID);
             return ee.ExecuteDataTable(sql);
         }
     }
-    //更新報名人數與工號
-    public DataTable RefreshRegisterInfo(string ClassID, string empNo)
+    //更新報名人數(R1)，新增報名資料(L1)
+    public DataTable RefreshRegisterInfo(string ClassID, string empNo, string empName, string ClassName)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             var sql = string.Format(@"
-                        update FRMInternalClass_R1 set RegisterLimit = RegisterLimit+1, RegisterUser = concat(RegisterUser, '{1},') where ClassID = '{0}' and Enable = 'Y'
-            ", ClassID, empNo);
+                        update FRM223_R1 set RegisterLimit = RegisterLimit+1 where ClassID = '{0}' and Enable = 'Y';
+                        insert into FRM223_L1 (EmpNo, EmpName, ClassID, ClassName) values ('{1}', '{2}', '{0}', '{3}')
+            ", ClassID, empNo, empName, ClassName);
+            return ee.ExecuteDataTable(sql);
+        }
+    }
+    //檢查課程是否報名過
+    public DataTable CheckRegisterAgain(string EmpNo, string ClassID)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = string.Format(@"
+                select case when exists( select 1 from FRM223_L1 where EmpNo = {0} and ClassID = {1} ) then 'false' else 'true' end as IsAgain
+            ", EmpNo, long.Parse(ClassID));
             return ee.ExecuteDataTable(sql);
         }
     }
@@ -74,7 +86,7 @@ public class FRMInternalClassService
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             var sql = string.Format(@"
-                select case when ClassLimit > RegisterLimit then 'true' else 'false' end as IsLimit from FRMInternalClass_R1 where ClassID = '{0}' and Enable = 'Y'
+                select case when ClassLimit > RegisterLimit then 'true' else 'false' end as IsLimit from FRM223_R1 where ClassID = '{0}' and Enable = 'Y'
             ", ClassID);
             return ee.ExecuteDataTable(sql);
         }
