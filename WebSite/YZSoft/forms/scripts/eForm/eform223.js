@@ -29,6 +29,11 @@ function validation(data) {
     var frm223 = data['FormData']['FRM223'];
     debugger;
 
+    // 檢查是否有選擇課程
+    if (frm223['ClassID'] == '') {
+        msg += (validateMsg['txtChooseClassValue'] + '\n');
+    }
+    debugger;
     // 檢查是否報名過
     $.ajax({
         type: 'Post',

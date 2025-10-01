@@ -59,7 +59,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform223.js?202510010003"></script>
+    <script src="../../scripts/eForm/eform223.js?202510010004"></script>
 </head>
 <body>
     <form runat="server">
@@ -151,6 +151,7 @@
         };
         //必填欄位
         validateMsg = {
+            txtChooseClassValue:   "<%= PageLangs.Get("eform223_validate_txtChooseClass","您尚未選擇課程！") %>",
             txtRegisterLimitValue: "<%= PageLangs.Get("eform223_validate_txtRegisterLimit","該課程報名已滿！") %>",
             txtRegisterAgainValue: "<%= PageLangs.Get("eform223_validate_txtRegisterAgain","您已報名過此課程！") %>",
         };
