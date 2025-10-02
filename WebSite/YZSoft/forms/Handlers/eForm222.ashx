@@ -1,4 +1,4 @@
-﻿<%@ WebHandler Language="C#" Class="eFormSchalarship" %>
+﻿<%@ WebHandler Language="C#" Class="eForm222" %>
 
 using System;
 using System.Web;
@@ -19,30 +19,30 @@ using Topco.DAL.Services.DB;
 using System.Data;
 using Topco.Utility.Services;
 
-public class eFormSchalarship : YZServiceHandler
+public class eForm222 : YZServiceHandler
 {
     private readonly IDbService _dbSrv;
     private readonly IEncryptService _encryptSrv;
     private readonly IConfigService _configSrv;
     private readonly IBPMClientService _bpmClientSrv;
     private readonly ILogService _logSrv;
-    private readonly FRMSchalarshipService _frmSrv;
+    private readonly FRM222Service _frmSrv;
 
-    public eFormSchalarship()
+    public eForm222()
     {
         _dbSrv = new DbService();
         _encryptSrv = new EncryptService();
         _configSrv = new ConfigService();
         _bpmClientSrv = new BPMClientService();
         _logSrv = new LogService();
-        _frmSrv = new FRMSchalarshipService(_dbSrv);
+        _frmSrv = new FRM222Service(_dbSrv);
 
     }
     public object DoTransaction(HttpContext context)
     {
         var yzReq = new YZRequest(context);
-        var formData = yzReq.GetFromPostData<FormSchalarshipData>();
-        var result = new FRMSchalarshipDestinationUser();
+        var formData = yzReq.GetFromPostData<Form222Data>();
+        var result = new FRM222DestinationUser();
         var bpStation = GetBPstation();
         switch (bpStation)
         {
@@ -78,6 +78,13 @@ public class eFormSchalarship : YZServiceHandler
         var formData = yzReq.GetFromPostData<ActuallyHireDateData>();
         DataTable dt = new DataTable();
         dt = _frmSrv.GetActuallyHireDate(formData.CoCode, formData.ApplyEmpNo);
+        return dt;
+    }
+    public DataTable GetRecordInfo(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        DataTable dt = new DataTable();
+        dt = _frmSrv.GetRecordInfo();
         return dt;
     }
     #endregion

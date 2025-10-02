@@ -11,15 +11,15 @@ using Topco.Utility.Service;
 using BPM.Client;
 
 /// <summary>
-/// FRMSchalarshipService 的摘要描述
+/// FRM222Service 的摘要描述
 /// </summary>
-public class FRMSchalarshipService
+public class FRM222Service
 {
     private readonly IDbService _dbSrv;
     private readonly ProcessService _procSrv;
-    private const string FORM_ID = "Schalarship";
+    private const string FORM_ID = "222";
 
-    public FRMSchalarshipService(IDbService dbSrv)
+    public FRM222Service(IDbService dbSrv)
     {
         _dbSrv = dbSrv;
         _procSrv = new ProcessService();
@@ -30,7 +30,7 @@ public class FRMSchalarshipService
     /// </summary>
     /// <param name="formData"></param>
     /// <returns></returns>
-    public string GetAllUsersInStationA(FormSchalarshipData formData)
+    public string GetAllUsersInStationA(Form222Data formData)
     {
         var nextUser = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN);
 
@@ -64,6 +64,18 @@ public class FRMSchalarshipService
                 WHERE cocode =:CoCode AND empno =:ApplyEmpNo and estatus<>'3'
             ");
             dtResult = ee.ExecuteDataTable(sql, sqlParams);
+        }
+        return dtResult;
+    }
+    public DataTable GetRecordInfo()
+    {
+        DataTable dtResult = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = string.Format(@"
+                SELECT GroupName, Seniority, ApplySegment FROM FRM222_R1
+            ");
+            dtResult = ee.ExecuteDataTable(sql);
         }
         return dtResult;
     }

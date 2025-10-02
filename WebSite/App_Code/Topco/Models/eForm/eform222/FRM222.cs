@@ -1,4 +1,4 @@
-public class FRMSchalarship
+public class FRM222
 {
     public string TaskID { get; set; }
     public string CoCode { get; set; }
