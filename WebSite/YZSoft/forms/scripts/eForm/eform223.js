@@ -27,10 +27,14 @@ function validation(data) {
     var RegisterLimit = '';
     var RegisterAgain = '';
     var frm223 = data['FormData']['FRM223'];
-
-    // 檢查是否有選擇課程
-    if (frm223['ClassID'] == '') {
+    debugger;
+    // Regex檢查是否有選擇課程(ClassID是否合法)
+    var ClassIDRegex = /^[0-9]{4}(0[1-9]|1[0-2])[0-9]{3}$/;
+    if (!ClassIDRegex.test(frm223['ClassID'])) {
         msg += (validateMsg['txtChooseClassValue'] + '\n');
+        // 沒選擇直接跳提醒
+        alert(msg + msgTRUE);
+        return msg == '';
     }
     debugger;
     // 檢查是否報名過
