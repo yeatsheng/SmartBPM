@@ -103,6 +103,10 @@ function validation(data) {
         return file.fileid;
     });
 
+    if (frm222['ApplyGroup'] == '') {
+        msg += (validateMsg['txtApplyGroupValue'] + '\n');
+        result = false;
+    }
     if (frm222['SalaryBank'] == '') {
         msg += (validateMsg['txtSalaryBankValue'] + '\n');
         result = false;

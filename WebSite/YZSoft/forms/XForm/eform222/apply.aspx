@@ -62,7 +62,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform222.js?202510030001"></script>
+    <script src="../../scripts/eForm/eform222.js?202510030002"></script>
 </head>
 <body>
     <form runat="server">
@@ -245,6 +245,7 @@
         };
         //必填欄位
         validateMsg = {
+            txtApplyGroupValue: '<%= PageLangs.Get("eform222_txtApplyGroupValue","申請組別必填")%>',
             txtSalaryBankValue: '<%= PageLangs.Get("eform222_txtSalaryBankValue","銀行類別必填")%>',
             txtSalaryAccountValue: '<%= PageLangs.Get("eform222_txtSalaryAccountValue","銀行帳號必填")%>',
             txtRelationshipValue: '<%= PageLangs.Get("eform222_txtRelationshipValue","獎勵對象關係必填")%>',
