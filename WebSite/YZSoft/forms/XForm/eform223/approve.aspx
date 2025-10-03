@@ -37,7 +37,7 @@
         lblClassTimeTitle.InnerText = PageLangs.Get("EForm223_ClassTime", "上課時間");
         uceFormApply.HasUnderstand = true;
         uceFormApply.HasApprove = false;
-        uceFormApply.HasSave = false;
+        uceFormApply.HasSave = true;
     }
 </script>
 <!DOCTYPE html>
@@ -137,6 +137,8 @@
         };
 
         TOPCO.FnsReady.push(function () {
+            var btn = document.getElementById('Custom_PostSaveDraft_XButton');
+            if (btn) btn.style.display = 'none';
             //表單載入後事件
         });
         TOPCO.FnAfterPost = function (data) {

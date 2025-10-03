@@ -35,7 +35,6 @@
         lblClassTimeTitle.InnerText = PageLangs.Get("EForm223_ClassTime", "上課時間");
         hidExecute.Express = string.Format("javascript('ClassContentChange',{0})", ddlClassName.XDataBind);
         hfBpStation.Value = GetBPstation();
-        uceFormApply.HasSave = false;
 
         Bind(srv);
     }
@@ -145,6 +144,8 @@
 
         TOPCO.FnsReady.push(function () {
             //表單載入後事件
+            var btn = document.getElementById('Custom_PostSaveDraft_XButton');
+            if (btn) btn.style.display = 'none';
             TOPCO.lockRejectForm();//退件後會將所有欄位(BPM控件)設定為唯讀
         });
         valueText = {
