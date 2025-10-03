@@ -66,11 +66,7 @@ function checkPermission() {
                     window.open('', '_self').close();
                     window.close();
                 }
-                // 自動填入部門、姓名、工號、到職日期
-                $('#lblDepartment div').text(YZSoft.LoginUser.UserDeptFullName);
-                $('#lblEmployeeName').text(YZSoft.LoginUser.UserName);
-                $('#lblEmployeeID').text(YZSoft.LoginUser.Account);
-                $('#lblFirstDayOfWork').text(ActuallyHireDate);
+                debugger;
             }
         }
     }
@@ -135,7 +131,7 @@ function validation(data) {
         msg += (validateMsg['txtSchoolGradeValue'] + '\n');
         result = false;
     }
-    if (files.length == 1) {//附件未上傳或缺漏!
+    if (files.length == 0) {//附件未上傳或缺漏!
         msg += (validateMsg['uceFormFileUploadValue'] + '\n');
         result = false;
         $('#divFormFileUpload .Title').addClass('font-red');

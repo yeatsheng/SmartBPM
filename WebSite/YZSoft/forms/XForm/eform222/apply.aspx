@@ -24,10 +24,6 @@
 
         var formData = GetFormData<Form222Data>();
         rblApplyGroup.XDataBind = rblApplyGroup.GetBPMBindingString(masterTable);
-        lblDepartment.XDataBind = lblDepartment.GetBPMBindingString(masterTable);
-        lblEmployeeID.XDataBind = lblEmployeeID.GetBPMBindingString(masterTable);
-        lblEmployeeName.XDataBind = lblEmployeeName.GetBPMBindingString(masterTable);
-        lblFirstDayOfWork.XDataBind = lblFirstDayOfWork.GetBPMBindingString(masterTable);
         txtSalaryBank.XDataBind = txtSalaryBank.GetBPMBindingString(masterTable);
         txtSalaryAccount.XDataBind = txtSalaryAccount.GetBPMBindingString(masterTable);
         txtRelationship.XDataBind = txtRelationship.GetBPMBindingString(masterTable);
@@ -35,6 +31,16 @@
         txtSchool.XDataBind = txtSchool.GetBPMBindingString(masterTable);
         txtSchoolDepartment.XDataBind = txtSchoolDepartment.GetBPMBindingString(masterTable);
         txtSchoolGrade.XDataBind = txtSchoolGrade.GetBPMBindingString(masterTable);
+        hidActuallyHireDate.XDataBind = hidActuallyHireDate.GetBPMBindingString(masterTable);
+        lblDepartment.XDataBind = lblDepartment.GetBPMBindingString(masterTable);
+        lblEmployeeID.XDataBind = lblEmployeeID.GetBPMBindingString(masterTable);
+        lblEmployeeName.XDataBind = lblEmployeeName.GetBPMBindingString(masterTable);
+        lblFirstDayOfWork.XDataBind = lblFirstDayOfWork.GetBPMBindingString(masterTable);
+
+        lblDepartment.Text = LoginUser.UserDeptFullName;
+        lblEmployeeID.Text = LoginUser.UserID;
+        lblEmployeeName.Text = LoginUser.UserName;
+        lblFirstDayOfWork.Text = LoginUser.GHireDate;
 
         if (Request["tid"] != null)
         {
@@ -56,7 +62,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform222.js?202510020002"></script>
+    <script src="../../scripts/eForm/eform222.js?202510030001"></script>
 </head>
 <body>
     <form runat="server">
@@ -88,6 +94,7 @@
                     <div class="row TBborder">
                         <div class="col-12 Title bg-gray">
                             <%=PageLangs.Get("EForm222_Applicant", "申請人")%>
+                            <aspxform:XTextBox ID="hidActuallyHireDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -210,7 +217,6 @@
                 <input type="hidden" id="hfDataTid" runat="server">
                 <input type="hidden" id="hfIsReject" runat="server">
                 <input type="hidden" id="hfBpStation" runat="server">
-                <input type="hidden" id="hidActuallyHireDate" runat="server">
             </div>
             <div>
             </div>
@@ -235,7 +241,7 @@
 
         });
         valueText = {
-            titleFolioText: '<%= PageLangs.Get("eform222_titleFolioText", "教育獎助學金申請表")%>',
+            
         };
         //必填欄位
         validateMsg = {
