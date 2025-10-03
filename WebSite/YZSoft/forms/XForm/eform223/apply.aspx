@@ -35,6 +35,7 @@
         lblClassTimeTitle.InnerText = PageLangs.Get("EForm223_ClassTime", "上課時間");
         hidExecute.Express = string.Format("javascript('ClassContentChange',{0})", ddlClassName.XDataBind);
         hfBpStation.Value = GetBPstation();
+        uceFormApply.HasSave = false;
 
         Bind(srv);
     }

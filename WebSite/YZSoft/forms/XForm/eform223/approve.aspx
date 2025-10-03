@@ -35,10 +35,9 @@
         lblClassContentTitle.InnerText = PageLangs.Get("EForm223_ClassContent", "課程內容");
         lblClassLimitTitle.InnerText = PageLangs.Get("EForm223_ClassLimit", "課程人數限制");
         lblClassTimeTitle.InnerText = PageLangs.Get("EForm223_ClassTime", "上課時間");
-        if (bpStation.Equals("A")){
-            uceFormApply.HasUnderstand = true;
-            uceFormApply.HasApprove = false;
-        }
+        uceFormApply.HasUnderstand = true;
+        uceFormApply.HasApprove = false;
+        uceFormApply.HasSave = false;
     }
 </script>
 <!DOCTYPE html>
