@@ -33,7 +33,7 @@
         lblClassContentTitle.InnerText = PageLangs.Get("EForm223_ClassContent", "課程內容");
         lblClassLimitTitle.InnerText = PageLangs.Get("EForm223_ClassLimit", "課程人數限制");
         lblClassTimeTitle.InnerText = PageLangs.Get("EForm223_ClassTime", "上課時間");
-        hidExecute.Express = string.Format("javascript('ClassContentChange',{0})", ddlClassName.XDataBind);
+        hidExecute.Express = string.Format("javascript('ClassContentChange',{0})", (ddlClassName.XDataBind == "") ? lblClassID.XDataBind : ddlClassName.XDataBind);
         hfBpStation.Value = GetBPstation();
 
         Bind(srv);
@@ -59,7 +59,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform223.js?202510020002"></script>
+    <script src="../../scripts/eForm/eform223.js?202510070001"></script>
 </head>
 <body>
     <form runat="server">
@@ -135,7 +135,7 @@
     <script type="text/javascript">
 
         TOPCO.FnBeforeDraft = function (data) {
-            return applyDoTransaction(data);
+            return draftDoTransaction(data);
         }
 
         TOPCO.FnBeforeSubmit = function (data) {
@@ -144,8 +144,6 @@
 
         TOPCO.FnsReady.push(function () {
             //表單載入後事件
-            var btn = document.getElementById('Custom_PostSaveDraft_XButton');
-            if (btn) btn.style.display = 'none';
             TOPCO.lockRejectForm();//退件後會將所有欄位(BPM控件)設定為唯讀
         });
         valueText = {

@@ -1,5 +1,14 @@
 ﻿var formId = "FRM223";
 
+function draftDoTransaction(data) {
+    debugger;
+    TOPCO.tempData = data;//固定用法，將區域變數指定給全域，這樣在AJAX呼叫後才指定的到(call by ref)
+    $('#lblClassID .yz-xform-field-label').text(data['FormData']['FRM223']['ClassID']);
+    $('#lblClassContent .yz-xform-field-label').text(data['FormData']['FRM223']['ClassContent']);
+    $('#lblClassTime .yz-xform-field-label').text(data['FormData']['FRM223']['ClassTime']);
+    $('#lblClassLimit .yz-xform-field-label').text(data['FormData']['FRM223']['ClassLimit']);
+    return true;
+}
 function applyDoTransaction(data) {
     TOPCO.tempData = data;//固定用法，將區域變數指定給全域，這樣在AJAX呼叫後才指定的到(call by ref)
 
@@ -9,6 +18,17 @@ function applyDoTransaction(data) {
     var resultData = TOPCO.ajax('../../Handlers/eForm223.ashx?method=DoTransaction', data['FormData']);
     TOPCO.setFormValue('FRM223', 'DestinationUserA', resultData.DestinationUserA);
 
+    $.ajax({
+        type: 'Post',
+        url: '../../Handlers/eForm223.ashx?method=RefreshRegisterInfo&ClassID=' + frm223['ClassID'] + '&empNo=' + data['FormData']['APP_EFORM_COMMON']['ApplyEmpNo'] + '&empName=' + data['FormData']['APP_EFORM_COMMON']['ApplyEmpName'] + '&ClassName=' + frm223['ClassContent'],
+        async: false,
+        success: function (result) {
+            var data = JSON.parse(result);
+            return data.success;
+        },
+        error: function (jqXHR, textStatus, errorThrown) {
+        }
+    });
     return true;
 }
 
@@ -75,20 +95,6 @@ function validation(data) {
     }
     debugger;
 
-    //確認可報名，填入資料
-    if (RegisterLimit == 'true' && RegisterAgain == 'true') {
-        $.ajax({
-            type: 'Post',
-            url: '../../Handlers/eForm223.ashx?method=RefreshRegisterInfo&ClassID=' + frm223['ClassID'] + '&empNo=' + data['FormData']['APP_EFORM_COMMON']['ApplyEmpNo'] + '&empName=' + data['FormData']['APP_EFORM_COMMON']['ApplyEmpName'] + '&ClassName=' + frm223['ClassContent'],
-            async: false,
-            success: function (result) {
-                var data = JSON.parse(result);
-                return data.success;
-            },
-            error: function (jqXHR, textStatus, errorThrown) {
-            }
-        });
-    }
     if (msg != '') alert(msg + msgTRUE);
 
     return msg == '' ;
