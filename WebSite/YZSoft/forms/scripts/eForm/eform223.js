@@ -2,11 +2,11 @@
 
 function draftDoTransaction(data) {
     debugger;
+    data['FormData']['FRM223']['ClassID'] = $('#lblClassID .yz-xform-field-label').val;
+    data['FormData']['FRM223']['ClassContent'] = $('#lblClassContent .yz-xform-field-label').val;
+    data['FormData']['FRM223']['ClassTime'] = $('#lblClassTime .yz-xform-field-label').val;
+    data['FormData']['FRM223']['ClassLimit'] = $('#lblClassLimit .yz-xform-field-label').val;
     TOPCO.tempData = data;//固定用法，將區域變數指定給全域，這樣在AJAX呼叫後才指定的到(call by ref)
-    $('#lblClassID .yz-xform-field-label').text(data['FormData']['FRM223']['ClassID']);
-    $('#lblClassContent .yz-xform-field-label').text(data['FormData']['FRM223']['ClassContent']);
-    $('#lblClassTime .yz-xform-field-label').text(data['FormData']['FRM223']['ClassTime']);
-    $('#lblClassLimit .yz-xform-field-label').text(data['FormData']['FRM223']['ClassLimit']);
     return true;
 }
 function applyDoTransaction(data) {
