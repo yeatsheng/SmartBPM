@@ -1,5 +1,10 @@
 ﻿var formId = "FRM222";
 
+function draftDoTransaction(data) {
+    TOPCO.tempData = data;//固定用法，將區域變數指定給全域，這樣在AJAX呼叫後才指定的到(call by ref)
+    return true;
+}
+
 function applyDoTransaction(data) {
     TOPCO.tempData = data;//固定用法，將區域變數指定給全域，這樣在AJAX呼叫後才指定的到(call by ref)
 
