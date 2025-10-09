@@ -86,11 +86,11 @@
                         </div>
                         <div class="col-10 ContentA">
                             <aspxform:XRadioButtonList ID="rblApplyGroup" runat="server" RepeatDirection="Horizontal">
-                                <asp:ListItem Value="1" id="rblApplyGroup_1" type="radio" name="ApplyGroupOptions" Text="幼稚園"></asp:ListItem>
-                                <asp:ListItem Value="2" id="rblApplyGroup_2" type="radio" name="ApplyGroupOptions" Text="國小"></asp:ListItem>
-                                <asp:ListItem Value="3" id="rblApplyGroup_3" type="radio" name="ApplyGroupOptions" Text="國中"></asp:ListItem>
-                                <asp:ListItem Value="4" id="rblApplyGroup_4" type="radio" name="ApplyGroupOptions" Text="高中/職"></asp:ListItem>
-                                <asp:ListItem Value="5" id="rblApplyGroup_5" type="radio" name="ApplyGroupOptions" Text="大專"></asp:ListItem>
+                                <asp:ListItem Value="1" id="rblApplyGroup_1" type="radio" name="ApplyGroupOptions"></asp:ListItem>
+                                <asp:ListItem Value="2" id="rblApplyGroup_2" type="radio" name="ApplyGroupOptions"></asp:ListItem>
+                                <asp:ListItem Value="3" id="rblApplyGroup_3" type="radio" name="ApplyGroupOptions"></asp:ListItem>
+                                <asp:ListItem Value="4" id="rblApplyGroup_4" type="radio" name="ApplyGroupOptions"></asp:ListItem>
+                                <asp:ListItem Value="5" id="rblApplyGroup_5" type="radio" name="ApplyGroupOptions"></asp:ListItem>
                             </aspxform:XRadioButtonList>
                         </div>
                     </div>
