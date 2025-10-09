@@ -46,6 +46,10 @@
         {
             hfBpStation.Value = GetBPstation();
         }
+        foreach (ListItem listItem in rblApplyGroup.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("eform222_ApplyGroupType_{0}", listItem.Value), listItem.Text);
+        }
     }
 
 </script>
