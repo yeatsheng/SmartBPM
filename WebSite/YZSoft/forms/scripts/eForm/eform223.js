@@ -128,5 +128,13 @@ function ClassContentChange(val) {
     return "";
 }
 
+function addD2Row() {
+    debugger;
+    var grid = agent.findGridFromTableName('', 'FRM223_D1');
+    grid.appendBlock(0);
+}
 
-
+function deleteD2Row(obj) {
+    var $btn = $(obj);
+    debugger;
+}
