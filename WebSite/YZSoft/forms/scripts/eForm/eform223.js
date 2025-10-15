@@ -20,7 +20,7 @@ function applyDoTransaction(data) {
 
     $.ajax({
         type: 'Post',
-        url: '../../Handlers/eForm223.ashx?method=RefreshRegisterInfo&ClassID=' + frm223['ClassID'] + '&empNo=' + data['FormData']['APP_EFORM_COMMON']['ApplyEmpNo'] + '&empName=' + data['FormData']['APP_EFORM_COMMON']['ApplyEmpName'] + '&ClassName=' + frm223['ClassContent'],
+        url: '../../Handlers/eForm223.ashx?method=RefreshRegisterInfo&ClassID=' + frm223['ClassID'],
         async: false,
         success: function (result) {
             var data = JSON.parse(result);
@@ -47,17 +47,17 @@ function validation(data) {
     var RegisterLimit = '';
     var RegisterAgain = '';
     var frm223 = data['FormData']['FRM223'];
+    var grid = agent.findGridFromTableName('', 'FRM223_D1');
     debugger;
-    // Regex檢查是否有選擇課程(ClassID是否合法)
-    var ClassIDRegex = /^[0-9]{4}(0[1-9]|1[0-2])[0-9]{3}$/;
-    if (!ClassIDRegex.test(frm223['ClassID'])) {
+    // 檢查grid中有沒有資料
+    if (grid.Blocks.length == 0) {
         msg += (validateMsg['txtChooseClassValue'] + '\n');
-        // 沒選擇直接跳提醒
+        // 沒資料直接跳提醒
         alert(msg + msgTRUE);
         return msg == '';
     }
     debugger;
-    // 檢查是否報名過
+    // 檢查是否報名過 改為去d1檢查
     $.ajax({
         type: 'Post',
         url: '../../Handlers/eForm223.ashx?method=CheckRegisterAgain&EmpNo=' + YZSoft.LoginUser.Account + '&ClassID=' + frm223['ClassID'],
@@ -130,11 +130,47 @@ function ClassContentChange(val) {
 
 function addD2Row() {
     debugger;
+    var msg = '';
+    var msgTRUE = '';
     var grid = agent.findGridFromTableName('', 'FRM223_D1');
+    var t = grid.Blocks.length;
+    var ddlID = $('#ddlClassName select')[0].options.selectedIndex;
+    var classID = $('#lblClassID .yz-xform-field-label')[0].textContent;
+    var className = $('#ddlClassName select')[0].options[ddlID].innerText;
+    // 檢查未選擇課程
+    if (ddlID == 0) {
+        msg += (validateMsg['txtChooseClassValue'] + '\n');
+        alert(msg + msgTRUE);
+        return;
+    }
+    // 檢查是否選擇到重複課程
+    for (let i = 0; i < t;i++) {
+        if (classID == grid.Blocks[i].Eles[3]._value) {
+            msg += (validateMsg['txtChoosedAgainValue'] + '\n');
+            alert(msg + msgTRUE);
+            return;
+        }
+    }
+    // 檢查完畢新增選擇課程
     grid.appendBlock(0);
+    grid.Blocks[t].Eles[1].setValue(YZSoft.LoginUser.Account);
+    grid.Blocks[t].Eles[2].setValue(YZSoft.LoginUser.UserName);
+    grid.Blocks[t].Eles[3].setValue(classID);
+    grid.Blocks[t].Eles[4].setValue(className);
+    return;
 }
 
 function deleteD2Row(obj) {
-    var $btn = $(obj);
     debugger;
+    var $btn = $(obj);
+    var grid = agent.findGridFromTableName('', 'FRM223_D1');
+    grid.deleteBlocks(parseInt($btn.parent().parent().find('td').first().find('span').html()) - 1, 1);
+    return;
+
+}
+
+function deleteFirstRow() {
+    var grid = agent.findGridFromTableName('', 'FRM223_D1');
+    grid.deleteBlocks(0);
+    return;
 }

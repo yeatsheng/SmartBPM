@@ -106,11 +106,8 @@ public class eForm223 : YZServiceHandler
     public string RefreshRegisterInfo(HttpContext context)
     {
         var ClassID = context.Request.QueryString["ClassID"];
-        var empNo = context.Request.QueryString["empNo"];
-        var empName = context.Request.QueryString["empName"];
-        var ClassName = context.Request.QueryString["ClassName"];
         DataTable dt = new DataTable();
-        dt = _frmSrv.RefreshRegisterInfo(ClassID, empNo, empName, ClassName);
+        dt = _frmSrv.RefreshRegisterInfo(ClassID);
         return "";
     }
 }

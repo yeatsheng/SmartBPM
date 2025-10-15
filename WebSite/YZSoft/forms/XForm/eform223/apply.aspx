@@ -29,7 +29,7 @@
         lblClassContent.XDataBind = lblClassContent.GetBPMBindingString(masterTable);
         lblClassLimit.XDataBind = lblClassLimit.GetBPMBindingString(masterTable);
         lblClassTime.XDataBind = lblClassTime.GetBPMBindingString(masterTable);
-        //hidClassName.XDataBind = hidClassName.GetBPMBindingString(masterTable);
+        hidClassName.XDataBind = hidClassName.GetBPMBindingString(masterTable);
         //lblCurrentClass.InnerText = PageLangs.Get("EForm223_CurrentClass", "目前選擇課程:");
         lblClassIDTitle.InnerText = PageLangs.Get("EForm223_ClassID", "課號");
         lblClassContentTitle.InnerText = PageLangs.Get("EForm223_ClassContent", "課程內容");
@@ -40,6 +40,8 @@
         hfBpStation.Value = GetBPstation();
 
         tableD2.SetGridAttr(d1Table);
+        lblRegisterID.XDataBind = lblRegisterID.GetBPMBindingString(d1Table);
+        lblRegisterName.XDataBind = lblRegisterName.GetBPMBindingString(d1Table);
         lblChoosedClassID.XDataBind = lblChoosedClassID.GetBPMBindingString(d1Table);
         lblChoosedClassName.XDataBind = lblChoosedClassName.GetBPMBindingString(d1Table);
 
@@ -66,7 +68,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform223.js?202510140002"></script>
+    <script src="../../scripts/eForm/eform223.js?202510150001"></script>
 </head>
 <body>
     <form runat="server">
@@ -85,7 +87,7 @@
                         </div>
                         <div class="col-8 ContentA">
                             <aspxform:XDropDownList ID="ddlClassName" runat="server" class="form-select" aria-label="Default select example" DataTextField="ClassName" DataValueField="ClassID" SearchField="ClassID" onchange=""></aspxform:XDropDownList>
-                           <%-- <aspxform:XTextBox ID="hidClassName" runat="server" HiddenInput="true"></aspxform:XTextBox>--%>
+                            <aspxform:XTextBox ID="hidClassName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             <aspxform:XTextBox ID="hidExecute" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                         <div class="col-2 ContentA tg-0pky" colspan="3" style="solid #b6b6b6 !important">
@@ -128,16 +130,24 @@
                     <table id="tableD2" runat="server" class="table table-bordered mt-4">
                         <thead class="table-secondary">
                             <tr>
-                                <th scope="col" class="TBborder col-3 bg-gray">#</th>
+                                <th scope="col" class="TBborder col-1 bg-gray">#</th>
+                                <th scope="col" class="TBborder col-2 bg-gray"><%=PageLangs.Get("EForm223_RegisterID", "工號")%></th>
+                                <th scope="col" class="TBborder col-2 bg-gray"><%=PageLangs.Get("EForm223_RegisterName", "姓名")%></th>
                                 <th scope="col" class="TBborder col-3 bg-gray"><%=PageLangs.Get("EForm223_ClassID", "課號")%></th>
                                 <th scope="col" class="TBborder col-3 bg-gray"><%=PageLangs.Get("EForm223_ClassContent", "課程內容")%></th>
-                                <th scope="col" class="TBborder col-3 bg-gray"></th>
+                                <th scope="col" class="TBborder col-1 bg-gray"></th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td class="TBborder col-3 align-middle">
+                                <td class="TBborder col-1 align-middle">
                                     <aspxform:XGridLineNo ID="gnoD2" runat="server" BorderStyle="None" BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo>
+                                </td>
+                                <td class="TBborder col-2 align-middle">
+                                    <aspxform:XLabel ID="lblRegisterID" runat="server"></aspxform:XLabel>
+                                </td>
+                                <td class="TBborder col-2 align-middle">
+                                    <aspxform:XLabel ID="lblRegisterName" runat="server"></aspxform:XLabel>
                                 </td>
                                 <td class="TBborder col-3 align-middle">
                                     <aspxform:XLabel ID="lblChoosedClassID" runat="server"></aspxform:XLabel>
@@ -145,7 +155,7 @@
                                 <td class="TBborder col-3 align-middle">
                                     <aspxform:XLabel ID="lblChoosedClassName" runat="server"></aspxform:XLabel>
                                 </td>
-                                <td class="text-start TBborder col-3 align-middle">
+                                <td class="text-start TBborder col-1 align-middle">
                                     <a onclick="deleteD2Row(this);" style="cursor: pointer;">
                                         <img src="../../images/eform/trash.gif" style="border-width: 0px;">
                                         <span style="padding-left: 2px;">刪除</span>
@@ -189,6 +199,7 @@
 
         TOPCO.FnsReady.push(function () {
             //表單載入後事件
+            deleteFirstRow();
             TOPCO.lockRejectForm();//退件後會將所有欄位(BPM控件)設定為唯讀
         });
         valueText = {
@@ -198,7 +209,8 @@
         validateMsg = {
             txtChooseClassValue:   "<%= PageLangs.Get("eform223_validate_txtChooseClass","您尚未選擇課程！") %>",
             txtRegisterLimitValue: "<%= PageLangs.Get("eform223_validate_txtRegisterLimit","該課程報名已滿！") %>",
-            txtRegisterAgainValue: "<%= PageLangs.Get("eform223_validate_txtRegisterAgain","您已報名過此課程！") %>",
+            txtRegisterAgainValue: "<%= PageLangs.Get("eform223_validate_txtRegisterAgain","您已報名過此課程") %>",
+            txtChoosedAgainValue: "<%= PageLangs.Get("eform223_validate_txtRegisterAgain","您已選擇過此課程！") %>",
         };
     </script>
 

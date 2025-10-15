@@ -57,15 +57,14 @@ public class FRM223Service
             return ee.ExecuteDataTable(sql);
         }
     }
-    //更新報名人數(R1)，新增報名資料(L1)
-    public DataTable RefreshRegisterInfo(string ClassID, string empNo, string empName, string ClassName)
+    //更新報名人數(R1)
+    public DataTable RefreshRegisterInfo(string ClassID)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             var sql = string.Format(@"
-                        update FRM223_R1 set RegisterLimit = RegisterLimit+1 where ClassID = '{0}' and Enable = 'Y';
-                        insert into FRM223_L1 (EmpNo, EmpName, ClassID, ClassName) values ('{1}', '{2}', '{0}', '{3}')
-            ", ClassID, empNo, empName, ClassName);
+                        update FRM223_R1 set RegisterLimit = RegisterLimit+1 where ClassID = '{0}' and Enable = 'Y'
+            ", ClassID);
             return ee.ExecuteDataTable(sql);
         }
     }
