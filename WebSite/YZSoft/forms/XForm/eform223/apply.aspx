@@ -39,7 +39,7 @@
         hidExecute.Express = string.Format("javascript('ClassContentChange',{0})", (ddlClassName.XDataBind == "") ? lblClassID.XDataBind : ddlClassName.XDataBind);
         hfBpStation.Value = GetBPstation();
 
-        tableD2.SetGridAttr(d1Table);
+        tableD1.SetGridAttr(d1Table);
         lblRegisterID.XDataBind = lblRegisterID.GetBPMBindingString(d1Table);
         lblRegisterName.XDataBind = lblRegisterName.GetBPMBindingString(d1Table);
         lblChoosedClassID.XDataBind = lblChoosedClassID.GetBPMBindingString(d1Table);
@@ -68,7 +68,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform223.js?202510150001"></script>
+    <script src="../../scripts/eForm/eform223.js?202510160003"></script>
 </head>
 <body>
     <form runat="server">
@@ -94,7 +94,7 @@
                             <button type="button" class="btn btn-secondary" onclick="addD2Row()"><%=PageLangs.Get("eform223_AddClass", "加入選擇課程")%></button>
                         </div>
                     </div>
-                    <table id="tableD1" runat="server" class="table table-bordered mt-4">
+                    <table id="tableD2" runat="server" class="table table-bordered mt-4">
                         <thead class="table-secondary">
                             <tr>
                                 <th class="d-none" style="width: 100px;" id="thGno" runat="server"/>
@@ -127,7 +127,7 @@
                             <%=PageLangs.Get("EForm223_ChoosenClass", "目前已選所有課程 : ")%>
                         </div>
                     </div>
-                    <table id="tableD2" runat="server" class="table table-bordered mt-4">
+                    <table id="tableD1" runat="server" class="table table-bordered mt-4">
                         <thead class="table-secondary">
                             <tr>
                                 <th scope="col" class="TBborder col-1 bg-gray">#</th>
@@ -141,7 +141,7 @@
                         <tbody>
                             <tr>
                                 <td class="TBborder col-1 align-middle">
-                                    <aspxform:XGridLineNo ID="gnoD2" runat="server" BorderStyle="None" BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo>
+                                    <aspxform:XGridLineNo ID="xgdSN" runat="server" BorderStyle="None" BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo>
                                 </td>
                                 <td class="TBborder col-2 align-middle">
                                     <aspxform:XLabel ID="lblRegisterID" runat="server"></aspxform:XLabel>
@@ -208,8 +208,8 @@
         //必填欄位
         validateMsg = {
             txtChooseClassValue:   "<%= PageLangs.Get("eform223_validate_txtChooseClass","您尚未選擇課程！") %>",
-            txtRegisterLimitValue: "<%= PageLangs.Get("eform223_validate_txtRegisterLimit","該課程報名已滿！") %>",
-            txtRegisterAgainValue: "<%= PageLangs.Get("eform223_validate_txtRegisterAgain","您已報名過此課程") %>",
+            txtRegisterLimitValue: "<%= PageLangs.Get("eform223_validate_txtRegisterLimit","報名已滿！") %>",
+            txtRegisterAgainValue: "<%= PageLangs.Get("eform223_validate_txtRegisterAgain","您已報名過") %>",
             txtChoosedAgainValue: "<%= PageLangs.Get("eform223_validate_txtRegisterAgain","您已選擇過此課程！") %>",
         };
     </script>

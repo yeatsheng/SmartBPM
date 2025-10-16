@@ -13,12 +13,14 @@ public class FRM223Service
 {
     private readonly IDbService _dbSrv;
     private readonly ProcessService _procSrv;
+    private readonly SharedService _sharedSrv;
     private const string FORM_ID = "223";
 
     public FRM223Service(IDbService dbSrv)
     {
         _dbSrv = dbSrv;
         _procSrv = new ProcessService();
+        _sharedSrv = new SharedService();
     }
 
     /// <summary>
@@ -74,7 +76,7 @@ public class FRM223Service
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             var sql = string.Format(@"
-                select case when exists( select 1 from FRM223_L1 where EmpNo = {0} and ClassID = {1} ) then 'false' else 'true' end as IsAgain
+                select case when exists( select 1 from FRM223_D1 where RegisterID = {0} and ChoosedClassID = {1} ) then 'false' else 'true' end as IsAgain
             ", EmpNo, long.Parse(ClassID));
             return ee.ExecuteDataTable(sql);
         }

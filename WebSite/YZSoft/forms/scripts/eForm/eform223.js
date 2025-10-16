@@ -11,24 +11,28 @@ function draftDoTransaction(data) {
 }
 function applyDoTransaction(data) {
     TOPCO.tempData = data;//固定用法，將區域變數指定給全域，這樣在AJAX呼叫後才指定的到(call by ref)
-
+    debugger;
     if (!validation(data)) return false;
     var frm223 = data['FormData']['FRM223'];
+    var grid = agent.findGridFromTableName('', 'FRM223_D1');
    
     var resultData = TOPCO.ajax('../../Handlers/eForm223.ashx?method=DoTransaction', data['FormData']);
     TOPCO.setFormValue('FRM223', 'DestinationUserA', resultData.DestinationUserA);
 
-    $.ajax({
-        type: 'Post',
-        url: '../../Handlers/eForm223.ashx?method=RefreshRegisterInfo&ClassID=' + frm223['ClassID'],
-        async: false,
-        success: function (result) {
-            var data = JSON.parse(result);
-            return data.success;
-        },
-        error: function (jqXHR, textStatus, errorThrown) {
-        }
-    });
+    // 加入所有d1中的課程
+    for (let i = 0; i < grid.Blocks.length; i++) {
+        $.ajax({
+            type: 'Post',
+            url: '../../Handlers/eForm223.ashx?method=RefreshRegisterInfo&ClassID=' + grid.Blocks[i].Eles[3]._value,
+            async: false,
+            success: function (result) {
+                var data = JSON.parse(result);
+                return data.success;
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+            }
+        });
+    }
     return true;
 }
 
@@ -44,8 +48,6 @@ function validation(data) {
     //if (validateMsg === undefined) return true;
     var msg = '';
     var msgTRUE = '';
-    var RegisterLimit = '';
-    var RegisterAgain = '';
     var frm223 = data['FormData']['FRM223'];
     var grid = agent.findGridFromTableName('', 'FRM223_D1');
     debugger;
@@ -57,41 +59,45 @@ function validation(data) {
         return msg == '';
     }
     debugger;
-    // 檢查是否報名過 改為去d1檢查
-    $.ajax({
-        type: 'Post',
-        url: '../../Handlers/eForm223.ashx?method=CheckRegisterAgain&EmpNo=' + YZSoft.LoginUser.Account + '&ClassID=' + frm223['ClassID'],
-        async: false,
-        success: function (result) {
-            var data = JSON.parse(result);
-            RegisterAgain = data;
-            return data.success;
-        },
-        error: function (jqXHR, textStatus, errorThrown) {
+    for (let i = 0; i < grid.Blocks.length; i++) {
+        // 檢查是否報名過 改為去d1檢查
+        var RegisterLimit = '';
+        var RegisterAgain = '';
+        $.ajax({
+            type: 'Post',
+            url: '../../Handlers/eForm223.ashx?method=CheckRegisterAgain&EmpNo=' + YZSoft.LoginUser.Account + '&ClassID=' + grid.Blocks[i].Eles[3]._value,
+            async: false,
+            success: function (result) {
+                var data = JSON.parse(result);
+                RegisterAgain = data;
+                return data.success;
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+            }
+        });
+
+        if (RegisterAgain == 'false') {
+            msg += (validateMsg['txtRegisterAgainValue'] + ' ' + grid.Blocks[i].Eles[4]._value + '\n');
         }
-    });
 
-    if (RegisterAgain == 'false') {
-        msg += (validateMsg['txtRegisterAgainValue'] + '\n');
-    }
-    debugger;
+        // 檢查報名的課程是否超出報名上限
+        $.ajax({
+            type: 'Post',
+            url: '../../Handlers/eForm223.ashx?method=CheckRegisterLimitClass&ClassID=' + grid.Blocks[i].Eles[3]._value,
+            async: false,
+            success: function (result) {
+                var data = JSON.parse(result);
+                RegisterLimit = data;
+                return data.success;
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+            }
+        });
 
-    // 檢查是否超出報名上限
-    $.ajax({
-        type: 'Post',
-        url: '../../Handlers/eForm223.ashx?method=CheckRegisterLimitClass&ClassID=' + frm223['ClassID'],
-        async: false,
-        success: function (result) {
-            var data = JSON.parse(result);
-            RegisterLimit = data;
-            return data.success;
-        },
-        error: function (jqXHR, textStatus, errorThrown) {
+        if (RegisterLimit == 'false') {
+            msg += (grid.Blocks[i].Eles[4]._value + ' ' + validateMsg['txtRegisterLimitValue'] + '\n');
         }
-    });
-
-    if (RegisterLimit == 'false') {
-        msg += (validateMsg['txtRegisterLimitValue'] + '\n');
+        debugger;
     }
     debugger;
 
@@ -135,7 +141,7 @@ function addD2Row() {
     var grid = agent.findGridFromTableName('', 'FRM223_D1');
     var t = grid.Blocks.length;
     var ddlID = $('#ddlClassName select')[0].options.selectedIndex;
-    var classID = $('#lblClassID .yz-xform-field-label')[0].textContent;
+    var classID = parseInt($('#lblClassID .yz-xform-field-label')[0].textContent);
     var className = $('#ddlClassName select')[0].options[ddlID].innerText;
     // 檢查未選擇課程
     if (ddlID == 0) {
