@@ -26,16 +26,6 @@
         var bpStation = GetBPstation();
         hfBpStation.Value = bpStation;
 
-        //ddlClassName.XDataBind = ddlClassName.GetBPMBindingString(masterTable);
-        //lblClassID.XDataBind = lblClassID.GetBPMBindingString(masterTable);
-        //lblClassContent.XDataBind = lblClassContent.GetBPMBindingString(masterTable);
-        //lblClassLimit.XDataBind = lblClassLimit.GetBPMBindingString(masterTable);
-        //lblClassTime.XDataBind = lblClassTime.GetBPMBindingString(masterTable);
-        //hidClassName.XDataBind = hidClassName.GetBPMBindingString(masterTable);
-        //lblClassIDTitle.InnerText = PageLangs.Get("EForm223_ClassID", "課號");
-        //lblClassContentTitle.InnerText = PageLangs.Get("EForm223_ClassContent", "課程內容");
-        //lblClassLimitTitle.InnerText = PageLangs.Get("EForm223_ClassLimit", "課程人數限制");
-        //lblClassTimeTitle.InnerText = PageLangs.Get("EForm223_ClassTime", "上課時間");
         tableD1.SetGridAttr(d1Table);
         lblRegisterID.XDataBind = lblRegisterID.GetBPMBindingString(d1Table);
         lblRegisterName.XDataBind = lblRegisterName.GetBPMBindingString(d1Table);
@@ -58,7 +48,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform223.js?202510160004"></script>
+    <script src="../../scripts/eForm/eform223.js?202510170001"></script>
 </head>
 <body>
     <form runat="server">
@@ -71,47 +61,6 @@
                     <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" DisplayStyle="D" ReadOnly="true"></uc3:uceFormApplyInfoHR>
                     
                     </br>
-<%--                    <div class="row TBborder">
-                        <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm223_ClassName", "課程名稱")%>
-                        </div>
-                        <div class="col-8 ContentA">
-                            <aspxform:XDropDownList ID="ddlClassName" runat="server" class="form-select" aria-label="Default select example" DataTextField="ClassName" DataValueField="ClassID" SearchField="ClassID" onchange="" ReadOnly="true"></aspxform:XDropDownList>
-                            <aspxform:XTextBox ID="hidClassName" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                            <aspxform:XTextBox ID="hidExecute" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                        </div>
-                        <div class="col-2 ContentA tg-0pky" colspan="3" style="solid #b6b6b6 !important">
-                            <button type="button" class="btn btn-secondary" onclick="addD2Row()"><%=PageLangs.Get("eform223_AddClass", "加入選擇課程")%></button>
-                        </div>
-                    </div>
-                    <table id="tableD2" runat="server" class="table table-bordered mt-4">
-                        <thead class="table-secondary">
-                            <tr>
-                                <th class="d-none" style="width: 100px;" id="thGno" runat="server"/>
-                                <th class="TBborder bg-gray align-middle" id="lblClassIDTitle" runat="server" />
-                                <th class="TBborder bg-gray align-middle" id="lblClassContentTitle" runat="server" />
-                                <th class="TBborder bg-gray align-middle" id="lblClassTimeTitle" runat="server" />
-                                <th class="TBborder bg-gray align-middle" id="lblClassLimitTitle" runat="server" />
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td class="TBborder col-3 align-middle">
-                                    <aspxform:XLabel ID="lblClassID" runat="server"></aspxform:XLabel>
-                                </td>
-                                <td class="TBborder col-3 align-middle">
-                                    <aspxform:XLabel ID="lblClassContent" runat="server"></aspxform:XLabel>
-                                </td>
-                                <td class="TBborder col-3 align-middle">
-                                    <aspxform:XLabel ID="lblClassTime" runat="server"></aspxform:XLabel>
-                                </td>
-                                <td class="TBborder col-3 align-middle">
-                                    <aspxform:XLabel ID="lblClassLimit" runat="server"></aspxform:XLabel>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                    </br>--%>
                     <div class="row">
                         <div class="col-12 text-start">
                             <%=PageLangs.Get("EForm223_ChoosenClass", "目前已選所有課程 : ")%>
@@ -125,7 +74,6 @@
                                 <th scope="col" class="TBborder col-2 bg-gray"><%=PageLangs.Get("EForm223_RegisterName", "姓名")%></th>
                                 <th scope="col" class="TBborder col-3 bg-gray"><%=PageLangs.Get("EForm223_ClassID", "課號")%></th>
                                 <th scope="col" class="TBborder col-4 bg-gray"><%=PageLangs.Get("EForm223_ClassContent", "課程內容")%></th>
-                                <%--th scope="col" class="TBborder col-1 bg-gray"></th>--%>
                             </tr>
                         </thead>
                         <tbody>
@@ -145,12 +93,6 @@
                                 <td class="TBborder col-4 align-middle">
                                     <aspxform:XLabel ID="lblChoosedClassName" runat="server"></aspxform:XLabel>
                                 </td>
-                                <%--<td class="text-start TBborder col-1 align-middle">
-                                    <a onclick="deleteD2Row(this);" style="cursor: pointer;">
-                                        <img src="../../images/eform/trash.gif" style="border-width: 0px;">
-                                        <span style="padding-left: 2px;">刪除</span>
-                                    </a>
-                                </td>--%>
                             </tr>
                         </tbody>
                     </table>
