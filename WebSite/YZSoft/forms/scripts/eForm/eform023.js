@@ -20,6 +20,7 @@ function applyDoTransaction(data) {
     //塞資料
     TOPCO.setFormValue('FRM023', 'DestinationUserC', resultData.DestinationUserC);
     TOPCO.setFormValue('FRM023', 'DestinationUserD', resultData.DestinationUserD);
+    TOPCO.setFormValue('FRM023', 'DestinationUserB', resultData.DestinationUserB);
 
     var val33 = document.getElementById('atcKeeper_txt_Value').value;
     var keeperuser = document.getElementById('atcKeeper_txt_Text').value;
